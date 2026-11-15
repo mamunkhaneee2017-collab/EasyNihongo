@@ -103,6 +103,11 @@ fetch("/api/users/me", { credentials: "same-origin" })
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
         if (!data) return;
+        // Settings has no /api/dashboard call of its own, so the sidebar
+        // name/photo are filled from this request.
+        const sidebarName = document.getElementById("sidebarUserName");
+        if (sidebarName) sidebarName.textContent = data.user.fullName || "";
+        renderUserAvatar(document.getElementById("sidebarAvatar"), data.user);
         if (currentLevel && data.user.currentLevel) currentLevel.value = data.user.currentLevel;
         if (targetLevel && data.user.targetLevel) targetLevel.value = data.user.targetLevel;
         if (dailyGoal && data.user.dailyGoalMinutes) dailyGoal.value = data.user.dailyGoalMinutes;

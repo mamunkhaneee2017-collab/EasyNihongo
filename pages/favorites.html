@@ -112,8 +112,8 @@
     </ul>
 
     <div class="sidebar-user">
-        <img id="sidebarAvatar" src="../assets/images/avatar/avatar.png" alt="User">
-        <h4 id="sidebarUserName">Mamun</h4>
+        <span id="sidebarAvatar" class="user-avatar" aria-hidden="true"></span>
+        <h4 id="sidebarUserName"></h4>
         <p id="userLevel"></p>
     </div>
 
@@ -141,9 +141,9 @@
         </button>
 
         <div class="profile" id="profileWidget">
-            <img id="profileAvatar" src="../assets/images/profile/mamun.jpeg" alt="Profile">
+            <span id="profileAvatar" class="user-avatar" aria-hidden="true"></span>
             <div>
-                <h4 id="profileName">Mamun</h4>
+                <h4 id="profileName"></h4>
                 <small data-i18n="profile.student">Student</small>
             </div>
         </div>
@@ -226,10 +226,8 @@
             document.getElementById("sidebarUserName").textContent = user.name;
             document.getElementById("userLevel").textContent = user.jlptLevel;
             document.getElementById("profileName").textContent = user.name;
-            if (user.avatar) {
-                document.getElementById("sidebarAvatar").src = user.avatar;
-                document.getElementById("profileAvatar").src = user.avatar;
-            }
+            renderUserAvatar(document.getElementById("sidebarAvatar"), user);
+            renderUserAvatar(document.getElementById("profileAvatar"), user);
         })
         .catch(() => {});
 </script>

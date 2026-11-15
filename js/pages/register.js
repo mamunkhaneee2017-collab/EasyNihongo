@@ -9,7 +9,20 @@
 // too, and passed along to login.html after registration succeeds, so
 // the student lands where they meant to go instead of the dashboard.)
 
-const redirectParam = new URLSearchParams(window.location.search).get("redirect");
+// Same-site pages only (see the matching check in js/pages/login.js).
+function safeRedirect(value) {
+    if (!value) return null;
+    try {
+        const url = new URL(value, window.location.href);
+        if (url.origin !== window.location.origin) return null;
+        if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+        return value;
+    } catch {
+        return null;
+    }
+}
+
+const redirectParam = safeRedirect(new URLSearchParams(window.location.search).get("redirect"));
 
 if (redirectParam) {
     const loginLink = document.querySelector('a[href="login.html"]');
@@ -101,7 +114,12 @@ error.remove();
 
 function showError(input,message){
 
-const oldError=input.parentElement.querySelector(".error-message");
+// The message goes below the whole field (.input-group), not inside
+// .password-box — the eye icon is centred on .password-box, so text
+// added inside it pushed the icon down beside the error.
+const container=input.closest(".input-group")||input.parentElement;
+
+const oldError=container.querySelector(".error-message");
 
 if(oldError){
 
@@ -115,7 +133,7 @@ error.className="error-message js-error-message";
 
 error.innerText=message;
 
-input.parentElement.appendChild(error);
+container.appendChild(error);
 
 }
 // ==========================================

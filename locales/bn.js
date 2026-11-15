@@ -226,6 +226,7 @@ window.BN_STRINGS = {
     "character.slow": "ধীর",
     "character.strokeOrder": "স্ট্রোক অর্ডার",
     "character.autoPlay": "অটো প্লে",
+    "character.strokeNumbers": "নম্বর দেখাও",
     "character.exampleWords": "উদাহরণ শব্দ",
     "character.exampleSentence": "উদাহরণ বাক্য",
     "character.practiceWriting": "লেখা অনুশীলন",

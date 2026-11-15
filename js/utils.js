@@ -165,6 +165,52 @@
     window.registerDropdown = registerDropdown;
 
     /* ==========================================
+       USER AVATAR
+       Shows the signed-in student's own uploaded
+       photo, or — when they haven't set one —
+       their initials (first letter of the first
+       two name parts: "Abdul Karim" → "AK",
+       "Abdul" → "A"). Never a stock/other
+       person's photo. Used by the dashboard,
+       profile, favorites and settings pages on
+       their .user-avatar elements.
+    ========================================== */
+
+    function getNameInitials(name) {
+        const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+        // Array.from keeps multi-byte characters (Bangla, Japanese,
+        // emoji) whole instead of splitting a surrogate pair.
+        const letters = parts.slice(0, 2).map((p) => Array.from(p)[0]);
+        return letters.join("").toUpperCase() || "?";
+    }
+
+    function renderUserAvatar(el, user) {
+        if (!el) return;
+        const name = (user && (user.name || user.fullName)) || "";
+        const avatar = user && user.avatar;
+        const showInitials = () => {
+            el.classList.remove("has-photo");
+            el.textContent = getNameInitials(name);
+        };
+
+        el.setAttribute("title", name);
+        if (!avatar) return showInitials();
+
+        const img = document.createElement("img");
+        img.alt = "";
+        img.src = avatar;
+        // A deleted upload (the free host's disk is wiped on
+        // redeploy) falls back to initials instead of a broken image.
+        img.addEventListener("error", showInitials, { once: true });
+        el.textContent = "";
+        el.classList.add("has-photo");
+        el.appendChild(img);
+    }
+
+    window.getNameInitials = getNameInitials;
+    window.renderUserAvatar = renderUserAvatar;
+
+    /* ==========================================
        LANGUAGE SWITCHER
        Persists the choice and applies translations
        via js/i18n.js if it's loaded on the page.

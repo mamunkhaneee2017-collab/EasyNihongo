@@ -226,6 +226,7 @@ window.NE_STRINGS = {
     "character.slow": "ढिलो",
     "character.strokeOrder": "स्ट्रोक क्रम",
     "character.autoPlay": "अटो प्ले",
+    "character.strokeNumbers": "नम्बर देखाउ",
     "character.exampleWords": "उदाहरण शब्दहरू",
     "character.exampleSentence": "उदाहरण वाक्य",
     "character.practiceWriting": "लेख्ने अभ्यास",

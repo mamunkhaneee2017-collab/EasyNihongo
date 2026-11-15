@@ -111,8 +111,8 @@
     </ul>
 
     <div class="sidebar-user">
-        <img id="sidebarAvatar" src="../assets/images/avatar/avatar.png" alt="User">
-        <h4 id="sidebarUserName">Mamun</h4>
+        <span id="sidebarAvatar" class="user-avatar" aria-hidden="true"></span>
+        <h4 id="sidebarUserName"></h4>
         <p id="userLevel"></p>
     </div>
 
@@ -141,9 +141,9 @@
         </button>
 
         <div class="profile" id="profileWidget">
-            <img id="profileAvatar" src="../assets/images/profile/mamun.jpeg" alt="Profile">
+            <span id="profileAvatar" class="user-avatar" aria-hidden="true"></span>
             <div>
-                <h4 id="profileName">Mamun</h4>
+                <h4 id="profileName"></h4>
                 <small data-i18n="profile.student">Student</small>
             </div>
         </div>
@@ -158,7 +158,7 @@
 
         <div class="lesson">
             <span data-i18n="profile.name">Name</span>
-            <p id="detailName">Mamun</p>
+            <p id="detailName">—</p>
         </div>
 
         <div class="lesson">
@@ -233,10 +233,8 @@
             document.getElementById("detailName").textContent = user.name;
             document.getElementById("detailLevel").textContent = user.jlptLevel;
             document.getElementById("detailStreak").textContent = `${user.streak} Days`;
-            if (user.avatar) {
-                document.getElementById("sidebarAvatar").src = user.avatar;
-                document.getElementById("profileAvatar").src = user.avatar;
-            }
+            renderUserAvatar(document.getElementById("sidebarAvatar"), user);
+            renderUserAvatar(document.getElementById("profileAvatar"), user);
         })
         .catch(() => {});
 
@@ -287,10 +285,8 @@
                 document.getElementById("profileName").textContent = data.user.fullName;
                 document.getElementById("detailName").textContent = data.user.fullName;
                 document.getElementById("sidebarUserName").textContent = data.user.fullName;
-                if (data.user.avatar) {
-                    document.getElementById("sidebarAvatar").src = data.user.avatar;
-                    document.getElementById("profileAvatar").src = data.user.avatar;
-                }
+                renderUserAvatar(document.getElementById("sidebarAvatar"), data.user);
+                renderUserAvatar(document.getElementById("profileAvatar"), data.user);
             })
             .catch((err) => {
                 profileEditStatus.textContent = err.message;

@@ -45,10 +45,9 @@
     // The Courses dropdown lists how a student actually thinks about
     // progression — by level, not by content type — instead of the old
     // Vocabulary/Grammar/Kanji type-first grouping. N5 is fully open;
-    // N4, N3 and N2 require a session (hrefs are filled in below once the
+    // N4 through N1 require a session (hrefs are filled in below once the
     // /api/auth/me check this file already makes for the Login/Dashboard
-    // swap resolves, so no second request); N1 stays locked until
-    // that level's content is authored. This is a fixed list (not a
+    // swap resolves, so no second request). This is a fixed list (not a
     // data lookup) deliberately: header.js loads on every page site-wide
     // and must not be forced to load the (large) content data files.
     const groupIsActive = ["courses", "hiragana", "katakana"].includes(currentPage);
@@ -60,14 +59,11 @@
     // href is set once auth state is known (see the /api/auth/me handler
     // below) — "#" until then so a click before that resolves is a no-op
     // rather than a broken/unlocked link.
-    const gatedLevelsHtml = ["n4", "n3", "n2"]
+    const gatedLevelsHtml = ["n4", "n3", "n2", "n1"]
         .map((level) => `<a href="#" class="nav-level-gated" data-level="${level}" role="menuitem">${level.toUpperCase()}</a>`)
         .join("");
-    const lockedLevelsHtml = ["n1"]
-        .map((level) => `<span class="locked" aria-disabled="true" title="Coming soon">${level.toUpperCase()}</span>`)
-        .join("");
 
-    const dropdownItemsHtml = courseOverviewHtml + hiraganaHtml + katakanaHtml + n5Html + gatedLevelsHtml + lockedLevelsHtml;
+    const dropdownItemsHtml = courseOverviewHtml + hiraganaHtml + katakanaHtml + n5Html + gatedLevelsHtml;
 
     const otherLinksHtml = `<li><a href="${toPages}quiz.html"${currentPage === "quiz" ? ' class="active"' : ""} data-i18n="nav.quiz">JLPT Test</a></li>
                 <li><a href="${toPages}contact.html"${currentPage === "contact" ? ' class="active"' : ""} data-i18n="nav.contact">Contact</a></li>`;
@@ -196,7 +192,7 @@
     // exists — otherwise a logged-in student sees "Login" on every public
     // page (everywhere except the dashboard/profile/settings/favorites
     // pages, which use a separate authenticated layout entirely).
-    // Points every .nav-level-gated link (N4, N3, N2) at the
+    // Points every .nav-level-gated link (N4–N1) at the
     // level hub if a session exists, or at login.html?redirect=... (so
     // login/register hands the student straight back into that level)
     // if it doesn't. Resolved from the same auth check right below
@@ -216,6 +212,27 @@
             const redirectTarget = `level-hub.html?level=${link.dataset.level}`;
             link.href = `${toPages}login.html?redirect=${encodeURIComponent(redirectTarget)}`;
         });
+
+        // Same idea for any page link marked data-auth-href (e.g. the home
+        // page's feature cards and "Start Learning"): a signed-in student
+        // goes straight there; a visitor goes to login, then lands on it.
+        // The value is relative to pages/ (like the redirect param above);
+        // the static href (login.html) stays as the no-JS fallback.
+        // header.js runs near the top of <body>, so wait for the rest of
+        // the page (where those links live) if it's still being parsed.
+        const resolveAuthLinks = () => {
+            document.querySelectorAll("a[data-auth-href]").forEach((link) => {
+                const target = link.dataset.authHref;
+                link.href = isLoggedIn
+                    ? `${toPages}${target}`
+                    : `${toPages}login.html?redirect=${encodeURIComponent(target)}`;
+            });
+        };
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", resolveAuthLinks, { once: true });
+        } else {
+            resolveAuthLinks();
+        }
     };
 
     fetch("/api/auth/me", { credentials: "same-origin" })

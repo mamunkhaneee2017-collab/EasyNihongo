@@ -28,6 +28,29 @@ try {
     console.warn("data/site-stats.js missing — run: npm run generate:site-stats");
 }
 
+// Every authored kanji needs a stroke file, or its "View Stroke Order"
+// page shows an empty box. N2/N1 shipped without them once because the
+// generator wasn't re-run after the content was added.
+try {
+    const fs = require("fs");
+    const path = require("path");
+    const { flattenLevel } = require("../../data/content-helpers.js");
+    const kanjiData = require("../../data/kanji/kanji-data.js");
+    const strokeDir = path.join(__dirname, "..", "..", "data", "kanji", "strokes");
+    const have = new Set(fs.readdirSync(strokeDir));
+    const missing = new Set();
+    for (const level of Object.keys(kanjiData)) {
+        flattenLevel(kanjiData[level]).items.forEach((item) => {
+            if (!have.has(`${item.char.codePointAt(0)}.json`)) missing.add(item.char);
+        });
+    }
+    if (missing.size) {
+        console.warn(`${missing.size} kanji have no stroke-order file (${[...missing].slice(0, 10).join("")}…) — run: npm run generate:kanji-strokes`);
+    }
+} catch (err) {
+    console.warn("Could not check kanji stroke files:", err.message);
+}
+
 router.get("/", (req, res) => {
     const students = db.prepare(`SELECT COUNT(*) AS c FROM users WHERE role = 'student'`).get().c;
     const quizzesTaken = db.prepare(`SELECT COUNT(*) AS c FROM quiz_attempts`).get().c;

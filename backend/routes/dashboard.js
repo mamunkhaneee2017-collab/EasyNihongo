@@ -185,7 +185,8 @@ router.get("/", requireAuth, (req, res) => {
     res.json({
         user: {
             name: user.full_name,
-            avatar: user.avatar_path || "../assets/images/avatar/avatar.png",
+            // null → the page shows the student's initials, not a stock photo
+            avatar: user.avatar_path || null,
             jlptLevel: `${level} Student`,
             xp,
             targetXP,

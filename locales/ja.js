@@ -226,6 +226,7 @@ window.JA_STRINGS = {
     "character.slow": "ゆっくり",
     "character.strokeOrder": "筆順",
     "character.autoPlay": "自動再生",
+    "character.strokeNumbers": "番号表示",
     "character.exampleWords": "例単語",
     "character.exampleSentence": "例文",
     "character.practiceWriting": "書く練習",

@@ -229,6 +229,7 @@ window.EN_STRINGS = {
     "character.slow": "Slow",
     "character.strokeOrder": "Stroke Order",
     "character.autoPlay": "Auto Play",
+    "character.strokeNumbers": "Numbers",
     "character.exampleWords": "Example Words",
     "character.exampleSentence": "Example Sentence",
     "character.practiceWriting": "Practice Writing",

@@ -8,7 +8,22 @@
     to go, not on the dashboard.)
 ========================== */
 
-const redirectParam = new URLSearchParams(window.location.search).get("redirect");
+// Only same-site pages are allowed: without this check a crafted link
+// (?redirect=https://evil.example or javascript:...) would send the
+// student off-site — or run script — right after they log in.
+function safeRedirect(value) {
+    if (!value) return null;
+    try {
+        const url = new URL(value, window.location.href);
+        if (url.origin !== window.location.origin) return null;
+        if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+        return value;
+    } catch {
+        return null;
+    }
+}
+
+const redirectParam = safeRedirect(new URLSearchParams(window.location.search).get("redirect"));
 
 if (redirectParam) {
     const registerLink = document.querySelector('a[href="register.html"]');

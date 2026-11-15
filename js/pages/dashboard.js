@@ -290,10 +290,8 @@ function populateDashboard(data) {
     document.getElementById("profileName").textContent = user.name;
     document.getElementById("userLevel").textContent = user.jlptLevel;
 
-    if (user.avatar) {
-        document.getElementById("sidebarAvatar").src = user.avatar;
-        document.getElementById("profileAvatar").src = user.avatar;
-    }
+    renderUserAvatar(document.getElementById("sidebarAvatar"), user);
+    renderUserAvatar(document.getElementById("profileAvatar"), user);
 
     // Study time / XP
     document.getElementById("studyTime").textContent = user.studyTime;

@@ -253,16 +253,42 @@
     stroke-linejoin:round;
 }
 
+/* Stroke numbers (positions/states set in js/pages/character.js).
+   Earlier strokes: light white disc + red outline/number, so the black
+   ink stays readable; the stroke being drawn: solid red. Hard-coded
+   colours on purpose — like .stroke-path, this sits on the always-light
+   drawing "paper", not on a themed surface. */
+.stroke-number{
+    transition:opacity .2s ease;
+}
+
+.stroke-number.is-hidden,
+#strokeSvg.hide-numbers .stroke-number{
+    opacity:0;
+}
+
 .stroke-number-marker{
-    fill:#ef4444;
+    fill:rgba(255,255,255,.88);
+    stroke:#ef4444;
+    stroke-width:.6;
 }
 
 .stroke-number-text{
-    fill:white;
-    font-size:6px;
+    fill:#dc2626;
+    font-size:3.8px;
     font-weight:700;
     text-anchor:middle;
     dominant-baseline:central;
+    pointer-events:none;
+}
+
+.stroke-number.is-active .stroke-number-marker{
+    fill:#ef4444;
+    stroke:#ef4444;
+}
+
+.stroke-number.is-active .stroke-number-text{
+    fill:#fff;
 }
 
 .stroke-number-badge{

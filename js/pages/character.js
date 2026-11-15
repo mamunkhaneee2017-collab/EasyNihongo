@@ -272,14 +272,61 @@
         const BASE_DURATION_MS = 650;
 
         const strokeState = { revealed: 0, playing: false, pausedOffset: null };
+        const markerEls = [];
 
-        function startPointOf(d) {
-            const match = /M\s*([\-\d.]+)[ ,]+([\-\d.]+)/.exec(d);
-            return match ? { x: parseFloat(match[1]), y: parseFloat(match[2]) } : { x: 10, y: 10 };
+        /* Stroke-number markers. On a dense kanji (15+ strokes) big
+           numbers sitting on each stroke's start point used to bury the
+           character, so: (1) they're about one stroke-width wide,
+           (2) each sits just BEHIND its stroke's start, along the
+           stroke's opening direction, instead of on top of the ink,
+           (3) markers that still crowd each other are pushed apart, and
+           (4) only numbers for strokes drawn so far are shown — the
+           current one solid, earlier ones as light outlines. */
+        const MARKER_R = 3.2;           // viewBox is 100×100, strokes are 6 wide
+        const MARKER_OFFSET = 5.5;      // distance back from the stroke start
+        const MARKER_MIN_GAP = MARKER_R * 2 + 0.6;
+
+        function markerPositions() {
+            const pts = pathEls.map((path) => {
+                const len = path.getTotalLength();
+                const p0 = path.getPointAtLength(0);
+                const p1 = path.getPointAtLength(Math.min(5, len));
+                let dx = p0.x - p1.x;
+                let dy = p0.y - p1.y;
+                const m = Math.hypot(dx, dy) || 1;
+                dx /= m; dy /= m;
+                return { x: p0.x + dx * MARKER_OFFSET, y: p0.y + dy * MARKER_OFFSET };
+            });
+
+            // Pairwise relaxation: nudge overlapping markers apart.
+            for (let pass = 0; pass < 30; pass++) {
+                let moved = false;
+                for (let a = 0; a < pts.length; a++) {
+                    for (let b = a + 1; b < pts.length; b++) {
+                        let dx = pts[b].x - pts[a].x;
+                        let dy = pts[b].y - pts[a].y;
+                        let d = Math.hypot(dx, dy);
+                        if (d >= MARKER_MIN_GAP) continue;
+                        if (d < 0.01) { dx = 1; dy = 0; d = 1; }
+                        const push = (MARKER_MIN_GAP - d) / 2;
+                        pts[a].x -= (dx / d) * push; pts[a].y -= (dy / d) * push;
+                        pts[b].x += (dx / d) * push; pts[b].y += (dy / d) * push;
+                        moved = true;
+                    }
+                }
+                if (!moved) break;
+            }
+
+            const lo = MARKER_R + 0.5;
+            const hi = 100 - MARKER_R - 0.5;
+            return pts.map((p) => ({
+                x: Math.min(hi, Math.max(lo, p.x)),
+                y: Math.min(hi, Math.max(lo, p.y))
+            }));
         }
 
         function buildStrokeSvg() {
-            strokeDs.forEach((d, i) => {
+            strokeDs.forEach((d) => {
                 const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
                 path.setAttribute("d", d);
                 path.setAttribute("class", "stroke-path");
@@ -289,27 +336,44 @@
                 const length = path.getTotalLength();
                 path.style.strokeDasharray = String(length);
                 path.style.strokeDashoffset = String(length);
+            });
 
-                const start = startPointOf(d);
+            // Markers go in after every path so no stroke is painted over them.
+            markerPositions().forEach((pt, i) => {
+                const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                group.setAttribute("class", "stroke-number");
+
                 const marker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                marker.setAttribute("cx", start.x);
-                marker.setAttribute("cy", start.y);
-                marker.setAttribute("r", "4.5");
+                marker.setAttribute("cx", pt.x.toFixed(2));
+                marker.setAttribute("cy", pt.y.toFixed(2));
+                marker.setAttribute("r", String(MARKER_R));
                 marker.setAttribute("class", "stroke-number-marker");
-                svg.appendChild(marker);
+                group.appendChild(marker);
 
                 const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-                text.setAttribute("x", start.x);
-                text.setAttribute("y", start.y);
+                text.setAttribute("x", pt.x.toFixed(2));
+                text.setAttribute("y", pt.y.toFixed(2));
                 text.setAttribute("class", "stroke-number-text");
                 text.textContent = String(i + 1);
-                svg.appendChild(text);
+                group.appendChild(text);
+
+                svg.appendChild(group);
+                markerEls.push(group);
             });
             updateStrokeBadge();
         }
 
+        // `current` = index of the stroke being drawn (or last drawn).
+        function updateMarkers(current) {
+            markerEls.forEach((g, i) => {
+                g.classList.toggle("is-hidden", i > current);
+                g.classList.toggle("is-active", i === current);
+            });
+        }
+
         function updateStrokeBadge() {
             if (strokeNumberBadge) strokeNumberBadge.textContent = `${Math.min(strokeState.revealed, pathEls.length)} / ${pathEls.length}`;
+            updateMarkers(strokeState.revealed - 1);
         }
 
         function currentSpeed() {
@@ -338,6 +402,7 @@
             if (!path) { onDone(); return; }
             const length = path.getTotalLength();
             const duration = BASE_DURATION_MS / currentSpeed();
+            updateMarkers(i);
             path.style.transition = `stroke-dashoffset ${duration}ms linear`;
             requestAnimationFrame(() => { path.style.strokeDashoffset = "0"; });
             clearTimeout(path._doneTimer);
@@ -388,6 +453,18 @@
             autoPlayToggle.checked = localStorage.getItem("kanaAutoPlay") === "1";
             autoPlayToggle.addEventListener("change", () => {
                 localStorage.setItem("kanaAutoPlay", autoPlayToggle.checked ? "1" : "0");
+            });
+        }
+
+        const numbersToggle = document.getElementById("strokeNumbersToggle");
+        if (numbersToggle && svg) {
+            let showNumbers = true;
+            try { showNumbers = localStorage.getItem("strokeNumbers") !== "0"; } catch { /* storage blocked */ }
+            numbersToggle.checked = showNumbers;
+            svg.classList.toggle("hide-numbers", !showNumbers);
+            numbersToggle.addEventListener("change", () => {
+                svg.classList.toggle("hide-numbers", !numbersToggle.checked);
+                try { localStorage.setItem("strokeNumbers", numbersToggle.checked ? "1" : "0"); } catch { /* storage blocked */ }
             });
         }
 
