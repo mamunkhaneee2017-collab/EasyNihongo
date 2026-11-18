@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/navbar.css">
 <link rel="stylesheet" href="../css/footer.css">
-<link rel="stylesheet" href="../css/pages/vocabulary-topics.css">
+<link rel="stylesheet" href="../css/pages/chapters.css">
 <link rel="stylesheet" href="../css/dark.css">
 
 </head>
@@ -39,7 +39,7 @@
 
 <main id="main-content">
 
-<section class="topics-hero">
+<section class="chapters-hero">
     <div class="container">
         <span class="hero-eyebrow" data-i18n="topics.eyebrow">Browse by Topic</span>
         <h1 data-i18n="topics.title">Vocabulary by Subject</h1>
@@ -47,10 +47,11 @@
     </div>
 </section>
 
-<section class="topics-grid-section">
+<section class="chapters-grid-section">
     <div class="container">
-        <div class="topics-grid" id="topicsGrid">
-            <!-- Topic cards injected by js/pages/vocabulary-topics.js -->
+        <!-- Same chapter-card grid as a level's vocabulary chapters
+             (pages/chapters.html), injected by js/pages/vocabulary-topics.js -->
+        <div class="chapters-grid" id="topicsGrid">
         </div>
     </div>
 </section>

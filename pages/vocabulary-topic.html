@@ -43,7 +43,7 @@
 <section class="chapter-hero">
     <div class="container chapter-hero-top">
         <div>
-            <span class="hero-eyebrow" id="topicBadge">Topic</span>
+            <span class="hero-eyebrow" id="topicBadge">Topic &middot; Vocabulary</span>
             <h1 id="topicTitle">Vocabulary</h1>
         </div>
         <button type="button" id="langToggleBtn" class="lang-toggle-btn">
@@ -61,7 +61,12 @@
 <section class="chapter-content-section">
     <div class="container">
         <div class="lesson-items-grid" id="topicItemsGrid">
-            <!-- Word cards injected by js/pages/vocabulary-topic.js -->
+            <!-- Word cards (same as a vocabulary chapter) injected by js/pages/vocabulary-topic.js -->
+        </div>
+
+        <div class="chapter-nav">
+            <a href="#" id="prevTopicBtn" class="btn btn-outline chapter-nav-btn"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="topics.prevTopic">Previous Topic</span></a>
+            <a href="#" id="nextTopicBtn" class="btn btn-primary chapter-nav-btn"><span data-i18n="topics.nextTopic">Next Topic</span> <i class="fa-solid fa-arrow-right"></i></a>
         </div>
     </div>
 </section>
@@ -74,6 +79,7 @@
 <script src="../data/vocabulary/vocabulary-topics-data.js"></script>
 <script src="../data/vocabulary/vocabulary-data.js"></script>
 <script src="../js/speech.js"></script>
+<script src="../js/vocab-card.js"></script>
 <script src="../js/pages/vocabulary-topic.js"></script>
 <script src="../locales/en.js"></script>
 <script src="../locales/bn.js"></script>

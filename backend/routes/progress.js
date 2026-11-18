@@ -86,8 +86,20 @@ router.post("/favorite", requireAuth, (req, res) => {
 
 router.get("/completed", requireAuth, (req, res) => {
     const { contentType, level } = req.query;
-    if (!LEVEL_TYPES.includes(contentType) || !level) {
-        return res.status(400).json({ error: "contentType (kanji/grammar) and level are required." });
+
+    // Topics list page: every topic's learned indexes in one request,
+    // keyed by topic id ({ byTopic: { kitchen: [0, 3], ... } }).
+    if (TOPIC_TYPES.includes(contentType) && !level) {
+        const rows = db
+            .prepare(`SELECT level, item_index FROM progress_items WHERE user_id = ? AND content_type = ?`)
+            .all(req.session.user.id, contentType);
+        const byTopic = {};
+        rows.forEach((r) => { (byTopic[r.level] = byTopic[r.level] || []).push(r.item_index); });
+        return res.json({ byTopic });
+    }
+
+    if (!(LEVEL_TYPES.includes(contentType) || TOPIC_TYPES.includes(contentType)) || !level) {
+        return res.status(400).json({ error: "contentType (kanji/grammar/vocabulary/vocabulary-topic) and level are required." });
     }
     const rows = db
         .prepare(
@@ -101,10 +113,13 @@ router.post("/complete", requireAuth, (req, res) => {
     const { contentType, level, itemIndex } = req.body || {};
     const index = parseInt(itemIndex, 10);
 
-    if (!LEVEL_TYPES.includes(contentType) || !level) {
-        return res.status(400).json({ error: "contentType (kanji/grammar) and level are required." });
+    const isTopic = TOPIC_TYPES.includes(contentType);
+    if (!(LEVEL_TYPES.includes(contentType) || isTopic) || !level) {
+        return res.status(400).json({ error: "contentType (kanji/grammar/vocabulary/vocabulary-topic) and level are required." });
     }
-    if (!content.levelItemExists(contentType, level, index)) {
+    // Topic items are indexed within their topic (level = topic id).
+    const exists = isTopic ? content.topicItemExists(level, index) : content.levelItemExists(contentType, level, index);
+    if (!exists) {
         return res.status(400).json({ error: "That item does not exist." });
     }
 

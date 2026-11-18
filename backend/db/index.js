@@ -141,6 +141,38 @@ if (favoritesTopicRow && !favoritesTopicRow.sql.includes("'vocabulary-topic'")) 
     }
 }
 
+// "Vocabulary by Subject" topics gained Mark-as-Learned (same as a level
+// vocabulary chapter), so progress_items must accept
+// content_type='vocabulary-topic' (level = topic id). Same one-time,
+// row-preserving rebuild as above.
+const progressTopicRow = db
+    .prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'progress_items'")
+    .get();
+
+if (progressTopicRow && !progressTopicRow.sql.includes("'vocabulary-topic'")) {
+    db.exec("BEGIN;");
+    try {
+        db.exec(`
+            CREATE TABLE progress_items_new (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                content_type TEXT NOT NULL CHECK(content_type IN ('kanji','grammar','hiragana','katakana','vocabulary','vocabulary-topic')),
+                level TEXT NOT NULL,
+                item_index INTEGER NOT NULL,
+                completed_at TEXT NOT NULL DEFAULT (datetime('now')),
+                UNIQUE(user_id, content_type, level, item_index)
+            );
+            INSERT INTO progress_items_new SELECT * FROM progress_items;
+            DROP TABLE progress_items;
+            ALTER TABLE progress_items_new RENAME TO progress_items;
+        `);
+        db.exec("COMMIT;");
+    } catch (err) {
+        db.exec("ROLLBACK;");
+        throw err;
+    }
+}
+
 // Footer/contact social icons: Facebook, Instagram, YouTube, LinkedIn.
 // Social links start empty — the icons show as "coming soon" placeholders
 // until the site's own accounts exist and are entered in the admin panel.

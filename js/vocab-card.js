@@ -1,0 +1,42 @@
+/* ==========================================
+   VOCABULARY CARD (shared)
+   The inner markup of one vocabulary word card —
+   word + furigana, meaning, example sentence with
+   its own audio button. Used by both a level's
+   vocabulary chapter (js/pages/chapter.js) and a
+   "Vocabulary by Subject" topic
+   (js/pages/vocabulary-topic.js), so the two
+   always look and behave the same.
+
+   Furigana convention: `reading` holds HIRAGANA
+   and is omitted for words/sentences that are
+   already all kana.
+========================================== */
+
+(function () {
+
+    function escapeAttr(str) {
+        return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    function renderVocabularyItem(item) {
+        return `
+            <div class="lesson-item-main">
+                <span class="lesson-word">${item.word}</span>
+                ${item.reading ? `<span class="lesson-reading">${item.reading}</span>` : ""}
+            </div>
+            <p class="meaning" data-i18n-en="${escapeAttr(item.meanings.en)}" data-i18n-bn="${escapeAttr(item.meanings.bn)}">${item.meanings.en}</p>
+            ${item.example ? `
+            <div class="lesson-example">
+                <div class="lesson-example-text">
+                    <p class="example-jp">${item.example.jp}</p>
+                    ${item.example.reading ? `<p class="example-reading">${item.example.reading}</p>` : ""}
+                    <p class="example-translation" data-i18n-en="${escapeAttr(item.example.meanings.en)}" data-i18n-bn="${escapeAttr(item.example.meanings.bn)}">${item.example.meanings.en}</p>
+                </div>
+                <button class="audio-btn" data-speak="${escapeAttr(item.example.jp)}" title="Listen"><i class="fa-solid fa-volume-high"></i></button>
+            </div>` : ""}`;
+    }
+
+    window.EasyNihongoVocabCard = { renderVocabularyItem, escapeAttr };
+
+})();

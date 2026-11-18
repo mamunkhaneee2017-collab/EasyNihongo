@@ -60,23 +60,8 @@
         return reading ? `<span class="${className}">${reading}</span>` : "";
     }
 
-    function renderVocabularyItem(item) {
-        return `
-            <div class="lesson-item-main">
-                <span class="lesson-word">${item.word}</span>
-                ${readingSpan(item.reading, "lesson-reading")}
-            </div>
-            <p class="meaning" data-i18n-en="${escapeAttr(item.meanings.en)}" data-i18n-bn="${escapeAttr(item.meanings.bn)}">${item.meanings.en}</p>
-            ${item.example ? `
-            <div class="lesson-example">
-                <div class="lesson-example-text">
-                    <p class="example-jp">${item.example.jp}</p>
-                    ${item.example.reading ? `<p class="example-reading">${item.example.reading}</p>` : ""}
-                    <p class="example-translation" data-i18n-en="${escapeAttr(item.example.meanings.en)}" data-i18n-bn="${escapeAttr(item.example.meanings.bn)}">${item.example.meanings.en}</p>
-                </div>
-                <button class="audio-btn" data-speak="${escapeAttr(item.example.jp)}" title="Listen"><i class="fa-solid fa-volume-high"></i></button>
-            </div>` : ""}`;
-    }
+    // Shared with the "Vocabulary by Subject" topic pages (js/vocab-card.js).
+    const renderVocabularyItem = window.EasyNihongoVocabCard.renderVocabularyItem;
 
     function renderGrammarItem(item) {
         const connectionHtml = (item.connection || []).length

@@ -1,11 +1,15 @@
 /* ==========================================
    SINGLE TOPIC VOCABULARY PAGE (?topic=kitchen)
-   Flat word list with the same favorite (star)
-   and audio (Web Speech API) buttons as every
-   other content type, plus the EN/BN language
-   toggle shared with chapter.js. Favorites use
-   contentType "vocabulary-topic" with the topic
-   id as `level` (see backend/routes/progress.js).
+   Built the same way as a level's vocabulary
+   chapter (js/pages/chapter.js): identical word
+   cards (js/vocab-card.js) with example sentence,
+   favorite star, Mark as Learned and audio, the
+   EN/BN content toggle, and previous/next topic.
+
+   Favorites and learned progress use contentType
+   "vocabulary-topic", the topic id as `level`,
+   and the item's index within this topic (see
+   backend/routes/progress.js).
 ========================================== */
 
 (function () {
@@ -13,30 +17,36 @@
     const params = new URLSearchParams(window.location.search);
     const topicId = params.get("topic") || "";
 
-    const topic = (typeof vocabularyTopicsData !== "undefined" ? vocabularyTopicsData : []).find((t) => t.id === topicId);
+    const topics = typeof vocabularyTopicsData !== "undefined" ? vocabularyTopicsData : [];
+    const topicIndex = topics.findIndex((t) => t.id === topicId);
+    const topic = topics[topicIndex];
 
     const badge = document.getElementById("topicBadge");
     const title = document.getElementById("topicTitle");
     const grid = document.getElementById("topicItemsGrid");
+    const prevBtn = document.getElementById("prevTopicBtn");
+    const nextBtn = document.getElementById("nextTopicBtn");
+
+    const { renderVocabularyItem, escapeAttr } = window.EasyNihongoVocabCard;
 
     if (!topic) {
         if (title) title.textContent = "Topic not found";
         if (grid) grid.innerHTML = `<p class="no-results">That topic doesn't exist.</p>`;
+        prevBtn?.setAttribute("hidden", "");
+        nextBtn?.setAttribute("hidden", "");
         return;
     }
 
-    if (badge) badge.textContent = "Topic";
+    if (badge) badge.textContent = `Topic ${topicIndex + 1} · Vocabulary`;
     if (title) title.textContent = topic.title;
     document.title = `${topic.title} Vocabulary | Easy Japanese`;
-
-    function escapeAttr(str) {
-        return String(str || "").replace(/"/g, "&quot;");
-    }
 
     // Side note pointing at the N5 chapter (and its conversation/story)
     // that reinforces this topic's words — curated per-topic via the
     // `chapterRef` field, not auto-detected. Silently omitted if the
     // topic has no chapterRef or vocabulary-data.js isn't loaded.
+    // The sentence follows the site language (locales/*.js,
+    // "topics.chapterRef"), re-rendered on every language switch.
     const refNote = document.getElementById("topicChapterRef");
     if (refNote && topic.chapterRef && typeof vocabularyData !== "undefined") {
         const n5Chapters = (vocabularyData.n5 && vocabularyData.n5.chapters) || [];
@@ -44,31 +54,48 @@
         if (chapterIndex !== -1) {
             const refChapter = n5Chapters[chapterIndex];
             refNote.href = `chapter.html?level=n5&type=vocabulary&chapter=${chapterIndex + 1}`;
-            refNote.innerHTML = `<i class="fa-solid fa-diagram-project"></i> এই শব্দগুলো Chapter ${chapterIndex + 1}: ${refChapter.title}-এর কথোপকথন ও গল্পেও ব্যবহৃত হয়েছে`;
+
+            // On a switch, the i18n:change event carries the new language
+            // (it fires before the choice is saved to localStorage).
+            const renderRefNote = (event) => {
+                let lang = event && event.detail && event.detail.lang;
+                if (!lang) {
+                    try { lang = localStorage.getItem("lang") || "en"; } catch { lang = "en"; }
+                }
+                const dict = window[lang.toUpperCase() + "_STRINGS"] || {};
+                const template = dict["topics.chapterRef"]
+                    || (window.EN_STRINGS || {})["topics.chapterRef"]
+                    || "These words also appear in the conversation and stories of Chapter {n}: {title}";
+                const text = template.split("{n}").join(chapterIndex + 1).split("{title}").join(refChapter.title);
+                refNote.innerHTML = `<i class="fa-solid fa-diagram-project"></i> `;
+                refNote.appendChild(document.createTextNode(text));
+            };
+
+            renderRefNote();
+            document.addEventListener("i18n:change", renderRefNote);
             refNote.hidden = false;
         }
     }
 
+    /* ---------------- RENDER CARDS (same markup as chapter.js) ---------------- */
+
     if (grid) {
         grid.innerHTML = topic.items
-            .map(
-                (item, index) => `
-            <div class="lesson-item-card">
-                <button class="favorite-btn" data-index="${index}" title="Favorite">
-                    <i class="fa-regular fa-star"></i>
-                </button>
-                <div class="lesson-item-main">
-                    <span class="lesson-word">${item.word}</span>
-                    ${item.reading ? `<span class="lesson-reading">${item.reading}</span>` : ""}
-                </div>
-                <p class="meaning" data-i18n-en="${escapeAttr(item.meanings.en)}" data-i18n-bn="${escapeAttr(item.meanings.bn)}">${item.meanings.en}</p>
-                <div class="card-actions">
-                    <button class="audio-btn" data-speak="${escapeAttr(item.word)}" title="Listen">
-                        <i class="fa-solid fa-volume-high"></i>
+            .map((item, index) => `
+                <div class="lesson-item-card">
+                    <button class="favorite-btn" data-index="${index}" title="Favorite">
+                        <i class="fa-regular fa-star"></i>
                     </button>
-                </div>
-            </div>`
-            )
+                    ${renderVocabularyItem(item)}
+                    <div class="card-actions">
+                        <button class="learned-btn" data-index="${index}">
+                            <i class="fa-regular fa-circle-check"></i> Mark as Learned
+                        </button>
+                        <button class="audio-btn" data-speak="${escapeAttr(item.word)}" title="Listen">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>`)
             .join("");
     }
 
@@ -118,29 +145,87 @@
         })
         .catch(() => {});
 
+    /* ---------------- MARK AS LEARNED ---------------- */
+
+    function setLearnedButtonState(button, learned) {
+        button.classList.toggle("active", learned);
+        button.innerHTML = learned
+            ? '<i class="fa-solid fa-circle-check"></i> Learned'
+            : '<i class="fa-regular fa-circle-check"></i> Mark as Learned';
+    }
+
+    document.querySelectorAll(".learned-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+            fetch("/api/progress/complete", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({ contentType: "vocabulary-topic", level: topicId, itemIndex: button.dataset.index })
+            })
+                .then(async (res) => {
+                    if (!res.ok) throw new Error("not logged in");
+                    const data = await res.json();
+                    setLearnedButtonState(button, data.completed);
+                })
+                .catch(() => {
+                    alert("Log in to save your learned words.");
+                });
+        });
+    });
+
+    fetch(`/api/progress/completed?contentType=vocabulary-topic&level=${encodeURIComponent(topicId)}`, { credentials: "same-origin" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+            if (!data || !Array.isArray(data.itemIndexes)) return;
+            data.itemIndexes.forEach((index) => {
+                const button = document.querySelector(`.learned-btn[data-index="${index}"]`);
+                if (button) setLearnedButtonState(button, true);
+            });
+        })
+        .catch(() => {});
+
+    /* ---------------- LANGUAGE TOGGLE (EN / BN) ---------------- */
+
     const langToggleBtn = document.getElementById("langToggleBtn");
     const langToggleLabel = document.getElementById("langToggleLabel");
     const LABELS = { en: "EN", bn: "বাং" };
+    const TOGGLE_SELECTOR = ".meaning[data-i18n-en], .example-translation[data-i18n-en]";
 
     function applyLang(lang) {
         if (langToggleLabel) langToggleLabel.textContent = LABELS[lang] || "EN";
-        document.querySelectorAll(".meaning[data-i18n-en]").forEach((el) => {
+        document.querySelectorAll(TOGGLE_SELECTOR).forEach((el) => {
             el.textContent = lang === "bn" ? el.dataset.i18nBn : el.dataset.i18nEn;
         });
     }
 
-    // Own storage key ("contentLang"), separate from the site-wide "lang"
-    // key the navbar switcher uses — this toggle only swaps this page's
-    // word-meaning content between EN/BN, independent of UI language.
-    let currentLang = localStorage.getItem("contentLang") || "en";
+    // Same "contentLang" key as chapter.js, separate from the site-wide
+    // UI "lang" — it only swaps word meanings / example translations.
+    let currentLang = "en";
+    try { currentLang = localStorage.getItem("contentLang") || "en"; } catch { /* storage blocked */ }
     applyLang(currentLang);
 
     if (langToggleBtn) {
         langToggleBtn.addEventListener("click", () => {
             currentLang = currentLang === "bn" ? "en" : "bn";
-            localStorage.setItem("contentLang", currentLang);
+            try { localStorage.setItem("contentLang", currentLang); } catch { /* storage blocked */ }
             applyLang(currentLang);
         });
     }
+
+    /* ---------------- PREV / NEXT TOPIC ---------------- */
+
+    function setNav(button, target) {
+        if (!button) return;
+        if (target) {
+            button.href = `vocabulary-topic.html?topic=${target.id}`;
+        } else {
+            button.classList.add("disabled");
+            button.setAttribute("aria-disabled", "true");
+            button.addEventListener("click", (e) => e.preventDefault());
+        }
+    }
+
+    setNav(prevBtn, topics[topicIndex - 1]);
+    setNav(nextBtn, topics[topicIndex + 1]);
 
 })();
