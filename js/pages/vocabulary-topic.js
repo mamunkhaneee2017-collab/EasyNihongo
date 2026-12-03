@@ -79,9 +79,26 @@
 
     /* ---------------- RENDER CARDS (same markup as chapter.js) ---------------- */
 
+    // Optional `groups` ([{ jp, en, bn, size }], in item order) split a
+    // long topic into sections, like a level's chapters. Items stay one
+    // flat list so progress/favorite indexes are unchanged.
+    const groupStarts = new Map();
+    let groupOffset = 0;
+    (topic.groups || []).forEach((group) => {
+        groupStarts.set(groupOffset, group);
+        groupOffset += group.size;
+    });
+
+    const groupHeading = (group) => `
+                <h2 class="topic-group-title">
+                    <span lang="ja">${group.jp}</span>
+                    <span class="topic-group-label" data-i18n-en="${escapeAttr(group.en)}" data-i18n-bn="${escapeAttr(group.bn)}">${group.en}</span>
+                    <span class="topic-group-count">${group.size}</span>
+                </h2>`;
+
     if (grid) {
         grid.innerHTML = topic.items
-            .map((item, index) => `
+            .map((item, index) => `${groupStarts.has(index) ? groupHeading(groupStarts.get(index)) : ""}
                 <div class="lesson-item-card">
                     <button class="favorite-btn" data-index="${index}" title="Favorite">
                         <i class="fa-regular fa-star"></i>
@@ -189,7 +206,7 @@
     const langToggleBtn = document.getElementById("langToggleBtn");
     const langToggleLabel = document.getElementById("langToggleLabel");
     const LABELS = { en: "EN", bn: "বাং" };
-    const TOGGLE_SELECTOR = ".meaning[data-i18n-en], .example-translation[data-i18n-en]";
+    const TOGGLE_SELECTOR = ".meaning[data-i18n-en], .example-translation[data-i18n-en], .topic-group-label[data-i18n-en]";
 
     function applyLang(lang) {
         if (langToggleLabel) langToggleLabel.textContent = LABELS[lang] || "EN";

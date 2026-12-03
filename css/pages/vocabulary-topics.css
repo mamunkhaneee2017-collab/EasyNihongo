@@ -19,6 +19,39 @@
     font-weight:600;
 }
 
+/* Section heading inside a long topic (e.g. Kitchen's
+   categories). Spans the whole card grid; same look as
+   the search page's group titles. */
+.topic-group-title{
+    grid-column:1 / -1;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+    font-size:19px;
+    margin:18px 0 0;
+    color:var(--ink);
+}
+
+.topic-group-title:first-child{
+    margin-top:0;
+}
+
+.topic-group-label{
+    font-size:14px;
+    font-weight:600;
+    color:var(--text-muted);
+}
+
+.topic-group-count{
+    background:var(--surface-2);
+    color:var(--text-muted);
+    font-size:12px;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:20px;
+}
+
 .topic-chapter-ref:hover{
     filter:brightness(.97);
 }
