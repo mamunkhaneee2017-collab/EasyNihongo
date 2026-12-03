@@ -56,9 +56,11 @@ const jlptFormat = (function () {
         "text-grammar": N("Text grammar", "অনুচ্ছেদের ব্যাকরণ", "文章の文法", "अनुच्छेदको व्याकरण"),
         "reading-short": N("Comprehension (short passages)", "ছোট লেখা বোঝা", "内容理解（短文）", "छोटो लेख बुझाइ"),
         "reading-mid": N("Comprehension (mid-size passages)", "মাঝারি লেখা বোঝা", "内容理解（中文）", "मध्यम लेख बुझाइ"),
+        "reading-long": N("Comprehension (long passages)", "দীর্ঘ লেখা বোঝা", "内容理解（長文）", "लामो लेख बुझाइ"),
         "info-retrieval": N("Information retrieval", "তথ্য খুঁজে বের করা", "情報検索", "सूचना खोजी"),
         "task": N("Task-based comprehension", "কী করতে হবে বোঝা", "課題理解", "कार्य बुझाइ"),
         "point": N("Comprehension of key points", "মূল তথ্য বোঝা", "ポイント理解", "मुख्य बुँदा बुझाइ"),
+        "summary": N("Summary comprehension", "মূল বক্তব্য বোঝা", "概要理解", "सारांश बुझाइ"),
         "utterance": N("Verbal expressions", "পরিস্থিতি অনুযায়ী কী বলবে", "発話表現", "परिस्थिति अनुसार अभिव्यक्ति"),
         "response": N("Quick response", "তাৎক্ষণিক উত্তর", "即時応答", "तुरुन्त प्रतिक्रिया")
     };
