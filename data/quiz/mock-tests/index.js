@@ -12,7 +12,9 @@
 const mockTestIndex = [
     { id: "n5-1", level: "n5", set: 1, questions: 67 },
     { id: "n4-1", level: "n4", set: 1, questions: 85 },
-    { id: "n3-1", level: "n3", set: 1, questions: 102 }
+    { id: "n3-1", level: "n3", set: 1, questions: 102 },
+    { id: "n2-1", level: "n2", set: 1, questions: 104 },
+    { id: "n1-1", level: "n1", set: 1, questions: 99 }
 ];
 
 if (typeof module !== "undefined" && module.exports) {

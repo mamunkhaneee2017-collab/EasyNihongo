@@ -48,6 +48,7 @@ const jlptFormat = (function () {
     const MONDAI_TYPES = {
         "kanji-reading": N("Kanji reading", "কাঞ্জির উচ্চারণ", "漢字読み", "खान्जी पठन"),
         "orthography": N("Orthography (writing)", "সঠিক বানান", "表記", "लेखन"),
+        "word-formation": N("Word formation", "শব্দ গঠন (উপসর্গ/প্রত্যয়)", "語形成", "शब्द निर्माण"),
         "context": N("Contextually-defined expressions", "প্রসঙ্গ অনুযায়ী শব্দ", "文脈規定", "सन्दर्भ अनुसार शब्द"),
         "paraphrase": N("Paraphrases", "সমার্থক বাক্য", "言い換え類義", "समानार्थी वाक्य"),
         "usage": N("Usage", "শব্দের ব্যবহার", "用法", "प्रयोग"),
@@ -57,11 +58,14 @@ const jlptFormat = (function () {
         "reading-short": N("Comprehension (short passages)", "ছোট লেখা বোঝা", "内容理解（短文）", "छोटो लेख बुझाइ"),
         "reading-mid": N("Comprehension (mid-size passages)", "মাঝারি লেখা বোঝা", "内容理解（中文）", "मध्यम लेख बुझाइ"),
         "reading-long": N("Comprehension (long passages)", "দীর্ঘ লেখা বোঝা", "内容理解（長文）", "लामो लेख बुझाइ"),
+        "integrated-reading": N("Integrated comprehension", "দুটি লেখা মিলিয়ে বোঝা", "統合理解", "दुई लेख मिलाएर बुझाइ"),
+        "thematic": N("Thematic comprehension (long passage)", "লেখকের মূল বক্তব্য বোঝা", "主張理解（長文）", "लेखकको मुख्य विचार बुझाइ"),
         "info-retrieval": N("Information retrieval", "তথ্য খুঁজে বের করা", "情報検索", "सूचना खोजी"),
         "task": N("Task-based comprehension", "কী করতে হবে বোঝা", "課題理解", "कार्य बुझाइ"),
         "point": N("Comprehension of key points", "মূল তথ্য বোঝা", "ポイント理解", "मुख्य बुँदा बुझाइ"),
         "summary": N("Summary comprehension", "মূল বক্তব্য বোঝা", "概要理解", "सारांश बुझाइ"),
         "utterance": N("Verbal expressions", "পরিস্থিতি অনুযায়ী কী বলবে", "発話表現", "परिस्थिति अनुसार अभिव्यक्ति"),
+        "integrated": N("Integrated listening", "একাধিক তথ্য মিলিয়ে বোঝা", "統合理解", "धेरै जानकारी मिलाएर बुझाइ"),
         "response": N("Quick response", "তাৎক্ষণিক উত্তর", "即時応答", "तुरुन्त प्रतिक्रिया")
     };
 

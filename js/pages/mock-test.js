@@ -246,7 +246,7 @@
             const u = new SpeechSynthesisUtterance(text);
             u.lang = "ja-JP";
             if (voices.length) u.voice = voices[(spk === "M" ? 1 : spk === "F" ? 0 : 0) % voices.length];
-            u.pitch = spk === "M" ? 0.7 : spk === "F" ? 1.2 : 1;
+            u.pitch = spk === "M" ? 0.7 : spk === "F" ? 1.2 : spk === "S" ? 1.05 : 1;
             u.rate = 0.95;
             u.onend = next;
             u.onerror = next;
@@ -768,7 +768,7 @@
                 seenPassage.add(pKey);
             }
             const transcript = q.audio ? `<details class="mk-transcript"><summary><i class="fa-solid fa-file-lines"></i> ${esc(t("mk.transcript", null, lang))}</summary>
-                <div lang="ja">${scriptLines(q).map(([s, txt]) => `<p><b>${s === "N" ? "🎙" : s === "M" ? "👨" : "👩"}</b> ${esc(txt)}</p>`).join("")}</div></details>` : "";
+                <div lang="ja">${scriptLines(q).map(([s, txt]) => `<p><b>${s === "N" ? "🎙" : s === "S" ? "📢" : s === "M" ? "👨" : "👩"}</b> ${esc(txt)}</p>`).join("")}</div></details>` : "";
             return `<article class="qz-rev-item ${status}">
                 <div class="qz-rev-head">
                     <span>${it.num} · ${esc(t("mk.mondai", { n: it.mondai.no }, lang))} <span lang="ja">${esc(FMT.MONDAI_TYPES[it.mondai.type].ja)}</span></span>
