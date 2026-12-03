@@ -267,6 +267,18 @@
 
     renderConversationAndStories();
 
+    /* ---------------- CHAPTER QUIZ (js/quiz-engine.js) ---------------- */
+
+    // 10 random 4-option questions generated from this chapter's own
+    // items, optional timer — a new set every time it's opened.
+    if (window.EasyNihongoQuiz && chapter.itemCount > 0) {
+        const quiz = window.EasyNihongoQuiz;
+        const repaint = quiz.renderCta(document.getElementById("chapterQuizSection"), {
+            key: `chapter:${type}:${level}:${chapterNum}`,
+            onStart: () => quiz.openChapterQuiz(type, level, chapterNum, chapter.title, () => repaint && repaint())
+        });
+    }
+
     /* ---------------- MARK AS LEARNED ---------------- */
 
     function setLearnedButtonState(button, learned) {

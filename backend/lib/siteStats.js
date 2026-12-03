@@ -40,12 +40,14 @@ function computeContentStats() {
         grammarExamples += g.reduce((s, item) => s + (item.examples || []).length, 0);
         vocabularyLevel += v.length;
         chapters += levelChapters;
-        quizQuestions += (content.quizData[level] || []).length;
+        // Every lesson item feeds the generated chapter/practice quizzes.
+        quizQuestions += k.length + g.length + v.length;
 
         perLevel[level] = { lessons: levelChapters, kanji: k.length, grammar: g.length, vocabulary: v.length };
     });
 
     const topicWords = content.vocabularyTopicsData.reduce((s, t) => s + (t.items || []).length, 0);
+    quizQuestions += topicWords + content.mockTestIndex.reduce((s, m) => s + content.mockTestQuestionCount(m.id), 0);
 
     return {
         levels: LEVELS.length,

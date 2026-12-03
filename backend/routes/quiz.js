@@ -9,7 +9,7 @@ const router = express.Router();
 // Hiragana/Katakana quiz "levels" are synthetic strings like
 // "kana:hiragana:ka" (one gojuon row) or "kana:hiragana:final" (cumulative
 // review) — generated client-side per module, not authored in
-// data/quiz/quiz-data.js. Validated against data/kana-rows.js instead.
+// data/quiz/. Validated against data/kana-rows.js instead.
 function isValidKanaQuizLevel(level) {
     const parts = String(level).split(":");
     if (parts.length !== 3 || parts[0] !== "kana") return false;
@@ -24,7 +24,7 @@ router.post("/attempts", requireAuth, (req, res) => {
     const correctNum = parseInt(correct, 10);
     const totalNum = parseInt(total, 10);
 
-    if (!level || (!content.quizData[level] && !isValidKanaQuizLevel(level))) {
+    if (!level || (!content.isValidQuizKey(level) && !isValidKanaQuizLevel(level))) {
         return res.status(400).json({ error: "Unknown quiz level." });
     }
     if (!Number.isInteger(correctNum) || !Number.isInteger(totalNum) || totalNum <= 0 || correctNum < 0 || correctNum > totalNum) {

@@ -25,10 +25,13 @@ function summarizeLevelSet(rawData) {
 }
 
 function summarizeQuiz() {
-    return LEVELS.map((level) => {
-        const count = content.quizData[level].length;
-        return `${level.toUpperCase()}: ${count > 0 ? `${count} practice questions` : "not available yet"}`;
+    const mocks = LEVELS.map((level) => {
+        const sets = content.mockTestIndex.filter((m) => m.level === level);
+        return `${level.toUpperCase()}: ${sets.length ? `${sets.length} full JLPT mock test(s)` : "mock test coming soon"}`;
     }).join("\n");
+    return `Every vocabulary, grammar and kanji chapter (and every vocabulary topic) has its own quiz at the bottom of the page: 10 random 4-option questions, new words each time, optional timer (none / total / per question), and a review with explanations in English, Bangla, Japanese or Nepali.
+The Test page also has a Practice Quiz builder (choose level, type, chapters, number of questions, timer), a "My Mistakes" review, and JLPT mock tests in the official format (timed sections in the official order, listening audio played once, sectional pass marks, A/B/C reference grades, full review with explanations):
+${mocks}`;
 }
 
 let cached = null;
@@ -58,7 +61,7 @@ ${summarizeLevelSet(content.kanjiData)}
 VOCABULARY BY TOPIC (not tied to a JLPT level — everyday situational words):
 ${content.vocabularyTopicsData.map((t) => t.title).join(", ")}
 
-JLPT PRACTICE QUIZZES (multiple-choice, instant scoring):
+QUIZZES & JLPT MOCK TESTS:
 ${summarizeQuiz()}
 
 IMPORTANT: All five levels (N5, N4, N3, N2, N1) have vocabulary, grammar,

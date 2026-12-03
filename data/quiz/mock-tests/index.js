@@ -1,0 +1,19 @@
+/* ==========================================
+   JLPT MOCK TEST INDEX
+   Every mock test set that exists, so the Test
+   page can list them without loading each
+   set's questions. Add a new set by creating
+   data/quiz/mock-tests/<id>.js and one line
+   here — `questions` must match the file
+   (checked by the server at startup, see
+   backend/lib/contentData.js).
+========================================== */
+
+const mockTestIndex = [
+    { id: "n5-1", level: "n5", set: 1, questions: 67 },
+    { id: "n4-1", level: "n4", set: 1, questions: 85 }
+];
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = mockTestIndex;
+}

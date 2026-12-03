@@ -229,6 +229,19 @@
         });
     }
 
+    /* ---------------- TOPIC QUIZ (js/quiz-engine.js) ---------------- */
+
+    // 10 random questions from this topic's words — a new set each time
+    // (the engine rotates through every word before repeating any).
+    if (window.EasyNihongoQuiz) {
+        const quiz = window.EasyNihongoQuiz;
+        const repaint = quiz.renderCta(document.getElementById("topicQuizSection"), {
+            key: `topic:${topic.id}`,
+            titleKey: "qz.cta.topicTitle",
+            onStart: () => quiz.openTopicQuiz(topic.id, topic.title, () => repaint && repaint())
+        });
+    }
+
     /* ---------------- PREV / NEXT TOPIC ---------------- */
 
     function setNav(button, target) {

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#ef4444">
 
-<meta name="description" content="Take a free JLPT practice test on Easy Japanese - N5 to N1 multiple-choice questions with instant scoring.">
+<meta name="description" content="Free JLPT practice on Easy Japanese — build your own quiz from any level and chapter, review your mistakes, and take full JLPT-format mock tests with listening, sectional pass marks and explanations.">
 <meta name="author" content="Md Mamun Khan">
 
 <title>JLPT Test | Easy Japanese</title>
@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../css/navbar.css">
 <link rel="stylesheet" href="../css/footer.css">
 <link rel="stylesheet" href="../css/pages/quiz.css">
+<link rel="stylesheet" href="../css/quiz-engine.css">
         <!-- Always Last -->
 <link rel="stylesheet" href="../css/dark.css">
 
@@ -86,155 +87,29 @@
 
 
 <!-- ==========================================
-            LEVEL SELECT
+            TABS — Practice / Chapter quizzes /
+            JLPT mock tests / My results
+            (panels rendered by js/pages/quiz.js)
 ========================================== -->
-<section class="level-select" id="levelSelect">
+<section class="tp-section" id="testPage">
 
     <div class="container">
 
-        <div class="section-title reveal" data-anim="fade-up">
-            <span class="section-eyebrow" data-i18n="quiz.level.eyebrow">Choose Your Level</span>
-            <h2 data-i18n="quiz.level.title">Pick a JLPT Test to Begin</h2>
-            <p data-i18n="quiz.level.desc">Each test is timed only by you — take as long as you need, and get your score at the end.</p>
+        <div class="tp-tabs" role="tablist">
+            <button type="button" role="tab" class="tp-tab" data-tab="practice" aria-controls="panelPractice"><i class="fa-solid fa-dumbbell"></i> <span data-i18n="tp.tab.practice">Practice Quiz</span></button>
+            <button type="button" role="tab" class="tp-tab" data-tab="chapters" aria-controls="panelChapters"><i class="fa-solid fa-book-open"></i> <span data-i18n="tp.tab.chapters">Chapter Quizzes</span></button>
+            <button type="button" role="tab" class="tp-tab" data-tab="mock" aria-controls="panelMock"><i class="fa-solid fa-file-signature"></i> <span data-i18n="tp.tab.mock">JLPT Mock Tests</span></button>
+            <button type="button" role="tab" class="tp-tab" data-tab="history" aria-controls="panelHistory"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="tp.tab.history">My Results</span></button>
         </div>
 
-        <div class="level-grid">
-
-            <!-- N5 -->
-            <div class="level-card n5 reveal" data-anim="fade-up" data-delay="0">
-                <div class="level-top">
-                    <h2>JLPT N5</h2>
-                    <span class="badge badge-n5" data-i18n="quiz.badge.beginner">Beginner</span>
-                </div>
-                <p data-i18n="quiz.desc.n5">Basic vocabulary, particles, and everyday grammar.</p>
-                <div class="level-info">
-                    <span><i class="fa-solid fa-list-check"></i> <span data-i18n="quiz.questions8">8 Questions</span></span>
-                    <span><i class="fa-regular fa-clock"></i> <span data-i18n="quiz.min5">~5 Min</span></span>
-                </div>
-                <button class="btn-ripple start-test-btn" data-level="n5" data-i18n="quiz.startTest">Start Test</button>
-            </div>
-
-            <!-- N4 -->
-            <div class="level-card n4 reveal" data-anim="fade-up" data-delay="80">
-                <div class="level-top">
-                    <h2>JLPT N4</h2>
-                    <span class="badge badge-n4" data-i18n="quiz.badge.elementary">Elementary</span>
-                </div>
-                <p data-i18n="quiz.desc.n4">Conditional forms, obligation, and everyday conversation.</p>
-                <div class="level-info">
-                    <span><i class="fa-solid fa-list-check"></i> <span data-i18n="quiz.questions8">8 Questions</span></span>
-                    <span><i class="fa-regular fa-clock"></i> <span data-i18n="quiz.min5">~5 Min</span></span>
-                </div>
-                <button class="btn-ripple start-test-btn" data-level="n4" data-i18n="quiz.startTest">Start Test</button>
-            </div>
-
-            <!-- N3 -->
-            <div class="level-card locked n3 reveal" data-anim="fade-up" data-delay="160">
-                <i class="fa-solid fa-lock lock"></i>
-                <h2>JLPT N3</h2>
-                <p data-i18n="quiz.unlock.n3">Complete N4 to Unlock</p>
-            </div>
-
-            <!-- N2 -->
-            <div class="level-card locked n2 reveal" data-anim="fade-up" data-delay="240">
-                <i class="fa-solid fa-lock lock"></i>
-                <h2>JLPT N2</h2>
-                <p data-i18n="quiz.unlock.n2">Complete N3 to Unlock</p>
-            </div>
-
-            <!-- N1 -->
-            <div class="level-card locked n1 reveal" data-anim="fade-up" data-delay="320">
-                <i class="fa-solid fa-lock lock"></i>
-                <h2>JLPT N1</h2>
-                <p data-i18n="quiz.unlock.n1">Complete N2 to Unlock</p>
-            </div>
-
-        </div>
+        <div class="tp-panel" id="panelPractice" role="tabpanel" hidden></div>
+        <div class="tp-panel" id="panelChapters" role="tabpanel" hidden></div>
+        <div class="tp-panel" id="panelMock" role="tabpanel" hidden></div>
+        <div class="tp-panel" id="panelHistory" role="tabpanel" hidden></div>
 
     </div>
 
 </section>
-<!-- ==========================================
-            LEVEL SELECT END
-========================================== -->
-
-
-<!-- ==========================================
-            QUIZ INTERFACE (hidden until started)
-========================================== -->
-<section class="quiz-interface" id="quizInterface" hidden>
-
-    <div class="container quiz-box">
-
-        <div class="quiz-header">
-            <span class="quiz-level-badge" id="quizLevelBadge">N5</span>
-            <span class="quiz-progress-text" id="quizProgressText">Question 1 of 8</span>
-        </div>
-
-        <div class="quiz-bar">
-            <div class="quiz-bar-fill" id="quizBarFill"></div>
-        </div>
-
-        <h3 class="quiz-question" id="quizQuestion">Question text goes here</h3>
-
-        <div class="quiz-options" id="quizOptions">
-            <!-- Options injected by quiz.js -->
-        </div>
-
-        <div class="quiz-actions">
-            <button class="quit-btn" id="quitQuizBtn">
-                <i class="fa-solid fa-arrow-left"></i> <span data-i18n="quiz.quitTest">Quit Test</span>
-            </button>
-            <button class="btn-ripple primary-btn next-btn" id="nextQuestionBtn" disabled>
-                <span data-i18n="quiz.nextQuestion">Next Question</span> <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </div>
-
-    </div>
-
-</section>
-<!-- ==========================================
-            QUIZ INTERFACE END
-========================================== -->
-
-
-<!-- ==========================================
-            RESULTS SCREEN (hidden until finished)
-========================================== -->
-<section class="quiz-results" id="quizResults" hidden>
-
-    <div class="container results-box">
-
-        <div class="score-ring" id="scoreRing">
-            <span class="score-number" id="scoreNumber">0%</span>
-        </div>
-
-        <h2 id="resultTitle">Well done!</h2>
-        <p id="resultMessage">You answered 0 out of 0 questions correctly.</p>
-        <p id="quizSaveStatus" class="quiz-save-status"></p>
-
-        <div class="result-breakdown">
-            <div class="result-stat">
-                <span class="result-num correct" id="correctCount">0</span>
-                <span data-i18n="quiz.correct">Correct</span>
-            </div>
-            <div class="result-stat">
-                <span class="result-num incorrect" id="incorrectCount">0</span>
-                <span data-i18n="quiz.incorrect">Incorrect</span>
-            </div>
-        </div>
-
-        <div class="result-actions">
-            <button class="btn-ripple secondary-btn" id="retryTestBtn" data-i18n="quiz.retryTest">Retry Test</button>
-            <button class="btn-ripple primary-btn" id="backToLevelsBtn" data-i18n="quiz.backToLevels">Back to Levels</button>
-        </div>
-
-    </div>
-
-</section>
-<!-- ==========================================
-            RESULTS SCREEN END
-========================================== -->
 
 
     </main>
@@ -242,12 +117,20 @@
     <div id="site-footer"></div>
     <script src="../components/footer.js"></script>
 
-    <script src="../data/quiz/quiz-data.js"></script>
-    <script src="../js/pages/quiz.js"></script>
     <script src="../locales/en.js"></script>
     <script src="../locales/bn.js"></script>
     <script src="../locales/ja.js"></script>
     <script src="../locales/ne.js"></script>
+    <script src="../data/content-helpers.js"></script>
+    <script src="../data/vocabulary/vocabulary-data.js"></script>
+    <script src="../data/vocabulary/vocabulary-topics-data.js"></script>
+    <script src="../data/grammar/grammar-data.js"></script>
+    <script src="../data/kanji/kanji-data.js"></script>
+    <script src="../data/quiz/jlpt-format.js"></script>
+    <script src="../data/quiz/mock-tests/index.js"></script>
+    <script src="../js/speech.js"></script>
+    <script src="../js/quiz-engine.js"></script>
+    <script src="../js/pages/quiz.js"></script>
     <script src="../js/i18n.js"></script>
     <script src="../js/utils.js"></script>
     <script src="../data/site-stats.js"></script>

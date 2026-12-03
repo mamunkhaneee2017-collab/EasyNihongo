@@ -14,7 +14,18 @@ const DATA_DIR = path.join(__dirname, "..", "..", "data");
 const { flattenLevel } = require(path.join(DATA_DIR, "content-helpers.js"));
 const kanjiData = require(path.join(DATA_DIR, "kanji", "kanji-data.js"));
 const grammarData = require(path.join(DATA_DIR, "grammar", "grammar-data.js"));
-const quizData = require(path.join(DATA_DIR, "quiz", "quiz-data.js"));
+const mockTestIndex = require(path.join(DATA_DIR, "quiz", "mock-tests", "index.js"));
+// Each mock test set's questions, keyed by id (data/quiz/mock-tests/<id>.js).
+const mockTests = {};
+mockTestIndex.forEach((m) => {
+    mockTests[m.id] = require(path.join(DATA_DIR, "quiz", "mock-tests", `${m.id}.js`));
+});
+mockTestIndex.forEach((m) => {
+    const n = mockTestQuestionCount(m.id);
+    if (n !== m.questions) {
+        console.warn(`[mock tests] data/quiz/mock-tests/index.js says ${m.id} has ${m.questions} questions, the file has ${n}.`);
+    }
+});
 const vocabularyData = require(path.join(DATA_DIR, "vocabulary", "vocabulary-data.js"));
 const vocabularyTopicsData = require(path.join(DATA_DIR, "vocabulary", "vocabulary-topics-data.js"));
 const coursesData = require(path.join(DATA_DIR, "courses", "courses-data.js"));
@@ -76,8 +87,41 @@ function flatItemExists(contentType, itemIndex) {
     return Number.isInteger(itemIndex) && itemIndex >= 0 && itemIndex < source.length;
 }
 
+function mockTestQuestionCount(id) {
+    const test = mockTests[id];
+    if (!test) return 0;
+    return test.sections.reduce((s, sec) => s + sec.mondai.reduce((m, md) => m + md.questions.length, 0), 0);
+}
+
+// "Quiz levels" for the dashboard's lessons total = the JLPT mock tests
+// (chapter/topic/practice quizzes are generated from lesson items, which
+// the dashboard already counts as lessons).
 function quizLevelsWithContent() {
-    return Object.keys(quizData).filter((level) => quizData[level].length > 0);
+    return mockTestIndex.map((m) => m.id);
+}
+
+// Keys a quiz attempt can be saved under (see js/quiz-engine.js):
+//   chapter:<type>:<level>:<n>   quiz under a vocabulary/grammar/kanji chapter
+//   topic:<topicId>              quiz under a Vocabulary-by-Topic page
+//   practice:<level>:<type>      Test page practice builder
+//   mistakes                     "My Mistakes" review
+//   mock:<id>                    JLPT mock test
+const QUIZ_TYPES = ["vocabulary", "grammar", "kanji"];
+function isValidQuizKey(key) {
+    const parts = String(key || "").split(":");
+    if (parts[0] === "mistakes") return parts.length === 1;
+    if (parts[0] === "mock") return parts.length === 2 && !!mockTests[parts[1]];
+    if (parts[0] === "topic") return parts.length === 2 && !!TOPIC_KEYED[parts[1]];
+    if (parts[0] === "practice") {
+        return parts.length === 3 && !!LEVEL_KEYED.vocabulary[parts[1]] && (QUIZ_TYPES.includes(parts[2]) || parts[2] === "mixed");
+    }
+    if (parts[0] === "chapter") {
+        if (parts.length !== 4 || !QUIZ_TYPES.includes(parts[1])) return false;
+        const lvl = LEVEL_KEYED[parts[1]][parts[2]];
+        const n = parseInt(parts[3], 10);
+        return !!lvl && String(n) === parts[3] && n >= 1 && n <= lvl.chapters.length;
+    }
+    return false;
 }
 
 function topicItemExists(topicId, itemIndex) {
@@ -123,7 +167,10 @@ function resolveTopicItem(topicId, index) {
 module.exports = {
     kanjiData,
     grammarData,
-    quizData,
+    mockTestIndex,
+    mockTests,
+    mockTestQuestionCount,
+    isValidQuizKey,
     vocabularyData,
     vocabularyTopicsData,
     coursesData,
