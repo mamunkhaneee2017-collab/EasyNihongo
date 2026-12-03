@@ -298,6 +298,9 @@
        JLPT MOCK TESTS
     ========================================== */
 
+    // Five mock sets per level is the full set — no "more coming" card then.
+    const FULL_SETS = 5;
+
     function mockAttempts(id) {
         return Q.store.get("enMockAttempts", []).filter((a) => a.test === id);
     }
@@ -351,12 +354,12 @@
                         </div>
                     </div>`;
                 }).join("")}
-                <div class="tp-card tp-mock-card tp-soon">
+                ${sets.length < FULL_SETS ? `<div class="tp-card tp-mock-card tp-soon">
                     <i class="fa-solid fa-hourglass-half"></i>
                     <h3>${esc(sets.length ? t("tp.moreSoon") : t("tp.mockSoon", { level: level.toUpperCase() }))}</h3>
                     <p class="tp-muted">${esc(t("tp.mockSoonDesc"))}</p>
                     <button type="button" class="btn btn-outline" id="tpGoPractice">${esc(t("tp.practiceInstead"))}</button>
-                </div>
+                </div>` : ""}
             </div>
             <p class="mk-disclaimer"><i class="fa-solid fa-circle-info"></i> ${esc(t("mk.disclaimer"))}</p>`;
 
@@ -365,7 +368,7 @@
             savePrefs();
             renderMock();
         }));
-        document.getElementById("tpGoPractice").addEventListener("click", () => {
+        document.getElementById("tpGoPractice")?.addEventListener("click", () => {
             prefs.level = level;
             prefs.type = "mixed";
             selectTab("practice", true);

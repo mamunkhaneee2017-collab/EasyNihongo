@@ -71,7 +71,7 @@ const SAMPLE_RATE = 22050;
 const KBPS = 40;
 const LEAD_IN_MS = 400;
 // A line shorter than this (or with no real signal) means the voice failed.
-const MIN_LINE_MS = 250;
+const MIN_LINE_MS = 150;
 
 const args = process.argv.slice(2);
 const force = args.includes("--force");
@@ -184,7 +184,7 @@ function hasSound(samples) {
     if (samples.length < SAMPLE_RATE * MIN_LINE_MS / 1000) return false;
     let loud = 0;
     for (let i = 0; i < samples.length; i++) if (Math.abs(samples[i]) > 1000) loud++;
-    return loud > SAMPLE_RATE * 0.1;
+    return loud > SAMPLE_RATE * 0.05;
 }
 
 function encodeMp3(samples, mp3Path) {
