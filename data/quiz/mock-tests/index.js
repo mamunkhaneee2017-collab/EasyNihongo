@@ -21,6 +21,10 @@ const mockTestIndex = [
     { id: "n4-4", level: "n4", set: 4, questions: 85 },
     { id: "n4-5", level: "n4", set: 5, questions: 85 },
     { id: "n3-1", level: "n3", set: 1, questions: 102 },
+    { id: "n3-2", level: "n3", set: 2, questions: 102 },
+    { id: "n3-3", level: "n3", set: 3, questions: 102 },
+    { id: "n3-4", level: "n3", set: 4, questions: 102 },
+    { id: "n3-5", level: "n3", set: 5, questions: 102 },
     { id: "n2-1", level: "n2", set: 1, questions: 104 },
     { id: "n1-1", level: "n1", set: 1, questions: 99 }
 ];
