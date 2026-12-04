@@ -30,7 +30,13 @@
 
     const ATTEMPTS_KEY = "enMockAttempts";
     const PROGRESS_KEY = "enMockProgress:";
-    const AUDIO_BASE = "../assets/audio/mock/";
+    // Listening MP3s live in Cloudflare R2 (mockAudioBase, set in
+    // data/quiz/mock-tests/index.js) so they don't bloat the repo; the
+    // site's own copy is tried next, then the browser's voice.
+    const LOCAL_AUDIO_BASE = "../assets/audio/mock/";
+    const AUDIO_BASES = (typeof mockAudioBase !== "undefined" && mockAudioBase)
+        ? [mockAudioBase.replace(/\/?$/, "/"), LOCAL_AUDIO_BASE]
+        : [LOCAL_AUDIO_BASE];
 
     const root = document.getElementById("mockRoot");
     const params = new URLSearchParams(window.location.search);
@@ -217,22 +223,29 @@
         if (window.speechSynthesis) window.speechSynthesis.cancel();
     }
 
-    // Plays the generated MP3; falls back to the browser's own Japanese
-    // voice reading the script if the file can't be loaded.
-    function playItemAudio(q, onEnd) {
-        stopAudio();
-        const audio = new Audio(AUDIO_BASE + q.audio + ".mp3");
+    // Plays the generated MP3 from each of AUDIO_BASES in turn; falls back
+    // to the browser's own Japanese voice reading the script if none loads.
+    function playItemAudio(q, onEnd, baseIndex) {
+        const bi = baseIndex || 0;
+        if (bi === 0) stopAudio();
+        if (bi >= AUDIO_BASES.length) { speakLines(scriptLines(q), onEnd); return; }
+        const audio = new Audio(AUDIO_BASES[bi] + q.audio + ".mp3");
         currentAudio = audio;
-        let fellBack = false;
-        const fallback = () => {
-            if (fellBack) return;
-            fellBack = true;
-            speakLines(scriptLines(q), onEnd);
+        let failed = false;
+        const next = () => {
+            if (failed || currentAudio !== audio) return;
+            failed = true;
+            currentAudio = null;
+            playItemAudio(q, onEnd, bi + 1);
         };
         audio.addEventListener("ended", () => { if (currentAudio === audio) currentAudio = null; onEnd && onEnd(); });
-        audio.addEventListener("error", fallback);
+        audio.addEventListener("error", next);
         const p = audio.play();
-        if (p && p.catch) p.catch(fallback);
+        if (p && p.catch) p.catch((err) => {
+            // Autoplay refusal isn't a missing file: go straight to the voice.
+            if (err && err.name === "NotAllowedError") { failed = true; currentAudio = null; speakLines(scriptLines(q), onEnd); }
+            else next();
+        });
     }
 
     function speakLines(lines, onEnd) {

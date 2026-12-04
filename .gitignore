@@ -16,3 +16,8 @@ vendor/
 # Optimized JPEGs actually used by the site are committed under assets/images/hero/.
 assets/images/hero/*.HEIC
 assets/images/hero/*.MOV
+
+# Mock-test listening MP3s are served from Cloudflare R2
+# (scripts/upload-mock-audio.js, mockAudioBase in data/quiz/mock-tests/index.js).
+# Sets committed before the move stay tracked until they're uploaded.
+assets/audio/mock/
