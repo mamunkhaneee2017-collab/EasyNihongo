@@ -19,6 +19,15 @@
    and posted to /api/quiz/attempts for XP.
    An exam in progress is saved too, so a page
    refresh can resume it.
+
+   Part practice (?id=…&part=vocab|grammar|
+   listening): one part on its own, timed like
+   the real section. N1/N2 have one combined
+   言語知識・読解 section, which is split into
+   its 文字・語彙 and 文法・読解 questions with
+   the time shared out by question count. A part
+   is scored only on the scoring sections it
+   touches; it passes if each meets its minimum.
 ========================================== */
 
 (function () {
@@ -42,11 +51,16 @@
     const params = new URLSearchParams(window.location.search);
     const testId = params.get("id") || "";
     const attemptParam = params.get("attempt");
+    const partParam = params.get("part");
+    const PART_ICONS = { vocab: "fa-font", grammar: "fa-book-open", listening: "fa-headphones" };
     const meta = INDEX.find((m) => m.id === testId);
 
     let test = null;         // raw data
     let fmt = null;          // jlptFormat.LEVELS[level]
-    let sections = [];       // normalized
+    let fullSections = [];   // normalized, official order
+    let parts = [];          // [{ key, sec }] for part practice
+    let mode = null;         // null = full test, else a part key
+    let sections = [];       // what is being taken now: fullSections or one part
     let state = null;        // exam in progress
     let view = { lang: Q.uiLang(), reviewLang: Q.uiLang(), filter: "all", reviewSection: 0 };
     let currentAudio = null;
@@ -102,7 +116,7 @@
 
     function init() {
         fmt = FMT.LEVELS[test.level];
-        sections = test.sections.map((sec, si) => {
+        fullSections = test.sections.map((sec, si) => {
             const fmtSec = fmt.sections.find((s) => s.id === sec.id) || { name: { en: sec.id }, minutes: 30 };
             const items = [];
             sec.mondai.forEach((m, mi) => {
@@ -125,6 +139,9 @@
             return { id: sec.id, name: fmtSec.name, minutes: fmtSec.minutes, items, isListening: sec.id === "choukai" };
         });
 
+        sections = fullSections;
+        parts = buildParts();
+
         document.title = `${L(test.title, "en")} | Easy Japanese`;
 
         document.addEventListener("i18n:change", (e) => {
@@ -136,7 +153,50 @@
             const a = getAttempts().find((x) => x.aid === attemptParam);
             if (a) { showResult(a); return; }
         }
+        if (partParam && parts.some((p) => p.key === partParam)) { showPartIntro(partParam); return; }
         showIntro();
+    }
+
+    function buildParts() {
+        const byId = (id) => fullSections.find((s) => s.id === id);
+        const listening = byId("choukai");
+        let list;
+        if (byId("moji")) {
+            list = [{ key: "vocab", sec: byId("moji") }, { key: "grammar", sec: byId("bunpouDokkai") }, { key: "listening", sec: listening }];
+        } else {
+            const gd = byId("gengoDokkai");
+            const v = gd ? gd.items.filter((it) => it.mondai.ref === "vocab") : [];
+            const g = gd ? gd.items.filter((it) => it.mondai.ref !== "vocab") : [];
+            const mins = (n) => Math.max(5, Math.round((gd.minutes * n) / gd.items.length / 5) * 5);
+            const part = (items, name) => ({ id: gd.id, name, minutes: mins(items.length), items, isListening: false });
+            list = [
+                { key: "vocab", sec: v.length ? part(v, FMT.SECTION_NAMES.moji) : null },
+                { key: "grammar", sec: g.length ? part(g, FMT.SECTION_NAMES.bunpouDokkai) : null },
+                { key: "listening", sec: listening }
+            ];
+        }
+        return list.filter((p) => p.sec && p.sec.items.length);
+    }
+
+    function setMode(key) {
+        const p = key && parts.find((x) => x.key === key);
+        mode = p ? p.key : null;
+        sections = p ? [p.sec] : fullSections;
+    }
+
+    function partLabel(key, lang) {
+        return key ? t("mk.part." + key, null, lang) : t("mk.parts.full", null, lang);
+    }
+
+    // Scoring sections (fmt.groups) a set of sections draws questions from.
+    function groupsIn(secs) {
+        const ids = new Set();
+        secs.forEach((s) => s.items.forEach((it) => ids.add(it.mondai.group)));
+        return fmt.groups.filter((g) => ids.has(g.id));
+    }
+
+    function progressKey() {
+        return PROGRESS_KEY + test.id + (mode ? ":" + mode : "");
     }
 
     let rerender = () => {};
@@ -146,7 +206,7 @@
 
     function saveProgress() {
         if (!state) return;
-        Q.store.set(PROGRESS_KEY + test.id, {
+        Q.store.set(progressKey(), {
             answers: state.answers, flags: state.flags, played: state.played,
             section: state.section, deadline: state.deadline, idx: state.idx,
             startedAt: state.startedAt, phase: state.phase
@@ -154,7 +214,7 @@
     }
 
     function clearProgress() {
-        try { localStorage.removeItem(PROGRESS_KEY + test.id); } catch (e) { /* ignore */ }
+        try { localStorage.removeItem(progressKey()); } catch (e) { /* ignore */ }
     }
 
     function totalQuestions() {
@@ -273,10 +333,12 @@
     ========================================== */
 
     function showIntro() {
+        setMode(null);
         rerender = showIntro;
         stopAudio();
+        if (partParam || attemptParam) history.replaceState(null, "", `?id=${test.id}`);
         const lang = view.lang;
-        const progress = Q.store.get(PROGRESS_KEY + test.id, null);
+        const progress = Q.store.get(progressKey(), null);
         const attempts = attemptsForTest();
         const totalMin = sections.reduce((s, sec) => s + sec.minutes, 0);
         root.innerHTML = `
@@ -298,6 +360,18 @@
                     <span>${esc(t("mk.passInfo", { pass: fmt.passTotal, max: fmt.maxTotal }))}
                     ${fmt.groups.map((g) => `${esc(L(g.name))}: ${g.min}/${g.max}`).join(" · ")}</span>
                 </div>
+
+                <h3 class="mk-h3">${esc(t("mk.parts.title"))}</h3>
+                <p class="mk-small mk-parts-sub">${esc(t("mk.parts.sub"))}</p>
+                <div class="mk-parts">${parts.map((p) => {
+                    const inProgress = !!Q.store.get(PROGRESS_KEY + test.id + ":" + p.key, null);
+                    return `<button type="button" class="mk-part" data-part="${p.key}">
+                        <i class="fa-solid ${PART_ICONS[p.key]} mk-part-icon"></i>
+                        <span class="mk-part-name"><strong>${esc(partLabel(p.key))}</strong><small lang="ja">${esc(p.sec.name.ja)}</small></span>
+                        <span class="mk-part-meta">${esc(t("mk.parts.meta", { q: p.sec.items.length, min: p.sec.minutes }))}</span>
+                        <span class="mk-part-go">${esc(inProgress ? t("mk.resume") : t("mk.parts.start"))} <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>`;
+                }).join("")}</div>
 
                 <h3 class="mk-h3">${esc(t("mk.rules.title"))}</h3>
                 <ul class="mk-rules">
@@ -321,6 +395,15 @@
                 ${attemptsTable(attempts)}
             </div>` : ""}`;
 
+        bindStartButtons(progress);
+        root.querySelectorAll(".mk-part").forEach((b) => b.addEventListener("click", () => {
+            showPartIntro(b.dataset.part);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }));
+        bindAttemptLinks();
+    }
+
+    function bindStartButtons(progress) {
         const start = document.getElementById("mkStart");
         if (start) start.addEventListener("click", () => startExam());
         const resume = document.getElementById("mkResume");
@@ -331,6 +414,55 @@
             clearProgress();
             startExam();
         });
+    }
+
+    // Intro for a single part (?part=…): its time, questions, pass rule.
+    function showPartIntro(key) {
+        setMode(key);
+        if (!mode) { showIntro(); return; }
+        rerender = () => showPartIntro(key);
+        stopAudio();
+        history.replaceState(null, "", `?id=${test.id}&part=${mode}`);
+        const lang = view.lang;
+        const sec = sections[0];
+        const progress = Q.store.get(progressKey(), null);
+        const attempts = attemptsForTest().filter((a) => a.part === mode);
+        root.innerHTML = `
+            <div class="mk-card">
+                <span class="qz-badge">JLPT ${test.level.toUpperCase()} · ${esc(t("mk.parts.badge"))}</span>
+                <h1 class="mk-h1"><i class="fa-solid ${PART_ICONS[mode]} mk-part-h-icon"></i> ${esc(partLabel(mode))}</h1>
+                <p class="mk-sub">${esc(L(test.title))} · <span lang="ja">${esc(sec.name.ja)}</span>${lang !== "ja" ? ` — ${esc(L(sec.name))}` : ""}</p>
+                <p class="mk-note"><i class="fa-regular fa-clock"></i> ${esc(t("mk.parts.meta", { q: sec.items.length, min: sec.minutes }))}</p>
+
+                <div class="mk-pass-info">
+                    <i class="fa-solid fa-flag-checkered"></i>
+                    <span>${esc(t("mk.parts.passInfo"))}
+                    ${groupsIn(sections).map((g) => `${esc(L(g.name))}: ${g.min}/${g.max}`).join(" · ")}</span>
+                </div>
+
+                <h3 class="mk-h3">${esc(t("mk.rules.title"))}</h3>
+                <ul class="mk-rules">
+                    <li><i class="fa-solid fa-circle-info"></i> ${esc(t("mk.parts.rule"))}</li>
+                    <li><i class="fa-regular fa-clock"></i> ${esc(t("mk.rules.timer"))}</li>
+                    ${sec.isListening ? `<li><i class="fa-solid fa-headphones"></i> ${esc(t("mk.rules.audio"))}</li>` : ""}
+                    <li><i class="fa-solid fa-flag"></i> ${esc(t("mk.rules.flag"))}</li>
+                    <li><i class="fa-solid fa-language"></i> ${esc(t("mk.rules.review"))}</li>
+                </ul>
+
+                <div class="qz-actions qz-actions-center">
+                    ${progress ? `<button type="button" class="btn btn-primary" id="mkResume"><i class="fa-solid fa-play"></i> ${esc(t("mk.resume"))}</button>
+                        <button type="button" class="btn btn-outline" id="mkRestart"><i class="fa-solid fa-rotate-right"></i> ${esc(t("mk.restart"))}</button>`
+                        : `<button type="button" class="btn btn-primary" id="mkStart"><i class="fa-solid fa-play"></i> ${esc(t("mk.parts.start"))}</button>`}
+                    <button type="button" class="btn btn-outline" id="mkFull"><i class="fa-solid fa-layer-group"></i> ${esc(t("mk.parts.fullBtn"))}</button>
+                    <a class="btn btn-outline" href="quiz.html#mock"><i class="fa-solid fa-arrow-left"></i> ${esc(t("mk.backToTests"))}</a>
+                </div>
+            </div>
+            ${attempts.length ? `<div class="mk-card">
+                <h3 class="mk-h3">${esc(t("mk.pastAttempts"))}</h3>
+                ${attemptsTable(attempts)}
+            </div>` : ""}`;
+        bindStartButtons(progress);
+        document.getElementById("mkFull").addEventListener("click", () => showIntro());
         bindAttemptLinks();
     }
 
@@ -338,8 +470,8 @@
         return `<table class="mk-table mk-attempts">
             <thead><tr><th>${esc(t("mk.date"))}</th><th>${esc(t("mk.score"))}</th><th>${esc(t("mk.result"))}</th><th></th></tr></thead>
             <tbody>${attempts.map((a) => `<tr>
-                <td>${esc(new Date(a.at).toLocaleString())}</td>
-                <td><strong>${a.result.total}</strong> / ${fmt.maxTotal}</td>
+                <td>${esc(new Date(a.at).toLocaleString())}<br><small>${esc(partLabel(a.part))}</small></td>
+                <td><strong>${a.result.total}</strong> / ${a.result.max || fmt.maxTotal}</td>
                 <td><span class="mk-pill ${a.result.passed ? "pass" : "fail"}">${esc(a.result.passed ? t("mk.passed") : t("mk.failed"))}</span></td>
                 <td><button type="button" class="mk-link" data-aid="${esc(a.aid)}">${esc(t("mk.viewResult"))} <i class="fa-solid fa-arrow-right"></i></button></td>
             </tr>`).join("")}</tbody></table>`;
@@ -398,7 +530,7 @@
         saveProgress();
         rerender = showSectionStart;
         root.innerHTML = `<div class="mk-card mk-center">
-            <span class="qz-badge">${esc(t("mk.sectionN", { n: state.section + 1, total: sections.length }))}</span>
+            <span class="qz-badge">${esc(mode ? partLabel(mode) : t("mk.sectionN", { n: state.section + 1, total: sections.length }))}</span>
             <h2 class="mk-h1" lang="ja">${esc(sec.name.ja)}</h2>
             <p class="mk-sub">${esc(L(sec.name))} · ${esc(t("mk.minutes", { n: sec.minutes }))} · ${sec.items.length} ${esc(t("mk.questions"))}</p>
             <p class="mk-note"><i class="fa-solid fa-headphones"></i> ${esc(t("mk.soundCheck"))}</p>
@@ -454,7 +586,7 @@
             <div class="mk-exam">
                 <div class="mk-topbar">
                     <div class="mk-top-title">
-                        <span class="qz-badge">JLPT ${test.level.toUpperCase()} · ${esc(t("mk.sectionN", { n: state.section + 1, total: sections.length }))}</span>
+                        <span class="qz-badge">JLPT ${test.level.toUpperCase()} · ${esc(mode ? partLabel(mode) : t("mk.sectionN", { n: state.section + 1, total: sections.length }))}</span>
                         <strong lang="ja">${esc(sec.name.ja)}</strong>
                     </div>
                     <span class="mk-answered">${esc(t("mk.answered", { n: answered, total: sec.items.length }))}</span>
@@ -622,17 +754,22 @@
             Object.keys(perMondai).forEach((k) => mondai.push(perMondai[k]));
         });
         let sum = 0;
+        let max = 0;
         let allMin = true;
-        const groupScores = fmt.groups.map((g) => {
+        // A part is scored only on the scoring sections it has questions in.
+        const used = mode ? fmt.groups.filter((g) => groups[g.id].total > 0) : fmt.groups;
+        const groupScores = used.map((g) => {
             const r = groups[g.id];
             const score = r.total ? Math.round((r.correct / r.total) * g.max) : 0;
             sum += score;
+            max += g.max;
             if (score < g.min) allMin = false;
             return { id: g.id, score, correct: r.correct, total: r.total };
         });
         return {
-            correct, total: sum, questions: total,
-            passed: sum >= fmt.passTotal && allMin,
+            correct, total: sum, questions: total, max,
+            part: mode,
+            passed: mode ? allMin : sum >= fmt.passTotal && allMin,
             groups: groupScores,
             refs: Object.keys(refs).map((id) => ({ id, grade: FMT.refGrade(refs[id].correct / refs[id].total), correct: refs[id].correct, total: refs[id].total })),
             mondai
@@ -645,6 +782,7 @@
         const attempt = {
             aid: "a" + Date.now().toString(36),
             test: test.id,
+            part: mode,
             at: Date.now(),
             seconds: Math.round((Date.now() - state.startedAt) / 1000),
             answers: state.answers,
@@ -653,18 +791,22 @@
         const all = getAttempts();
         all.unshift(attempt);
         Q.store.set(ATTEMPTS_KEY, all.slice(0, 40));
+        const titles = {};
+        Object.keys(test.title || {}).forEach((lg) => {
+            titles[lg] = mode ? `${L(test.title, lg)} — ${partLabel(mode, lg)}` : L(test.title, lg);
+        });
         Q.addHistory({
-            key: `mock:${test.id}`,
+            key: `mock:${test.id}${mode ? ":" + mode : ""}`,
             kind: "mock",
-            title: L(test.title, "en"),
-            titles: test.title,
+            title: titles.en || L(test.title, "en"),
+            titles,
             badge: `JLPT ${test.level.toUpperCase()}`,
             href: `mock-test.html?id=${test.id}&attempt=${attempt.aid}`,
             correct: result.correct,
             total: result.questions,
-            percent: Math.round((result.total / fmt.maxTotal) * 100),
+            percent: Math.round((result.total / result.max) * 100),
             score: result.total,
-            maxScore: fmt.maxTotal,
+            maxScore: result.max,
             passed: result.passed,
             seconds: attempt.seconds,
             at: attempt.at
@@ -672,6 +814,7 @@
         clearProgress();
         state = null;
         attempt.saveState = "pending";
+        // The server knows mock tests only as mock:<id>; parts count there too.
         Q.postAttempt(`mock:${test.id}`, result.correct, result.questions)
             .then(() => { attempt.saveState = "saved"; })
             .catch(() => { attempt.saveState = "local"; })
@@ -687,10 +830,12 @@
     let resultRerender = null;
 
     function showResult(attempt) {
+        setMode(attempt.part || null);
         resultRerender = () => showResult(attempt);
         rerender = resultRerender;
         stopAudio();
         const r = attempt.result;
+        const rMax = r.max || fmt.maxTotal;
         const lang = view.lang;
         const save = attempt.saveState === "saved" ? `<i class="fa-solid fa-cloud"></i> ${esc(t("qz.saved"))}`
             : attempt.saveState === "local" ? `<i class="fa-solid fa-floppy-disk"></i> ${esc(t("qz.savedLocal"))}` : "";
@@ -698,13 +843,13 @@
             <div class="mk-card">
                 <div class="mk-result-head ${r.passed ? "pass" : "fail"}">
                     <div>
-                        <span class="qz-badge">${esc(L(test.title))}</span>
+                        <span class="qz-badge">${esc(L(test.title))}${attempt.part ? ` · ${esc(partLabel(attempt.part))}` : ""}</span>
                         <h1 class="mk-h1">${esc(r.passed ? t("mk.passed") : t("mk.failed"))} <span lang="ja">${r.passed ? "合格" : "不合格"}</span></h1>
                         <p class="mk-sub">${esc(new Date(attempt.at).toLocaleString())} · ${esc(t("mk.duration", { time: Q.fmtTime(attempt.seconds) }))}</p>
                     </div>
                     <div class="mk-total">
-                        <strong>${r.total}</strong><span>/ ${fmt.maxTotal}</span>
-                        <small>${esc(t("mk.passMark", { n: fmt.passTotal }))}</small>
+                        <strong>${r.total}</strong><span>/ ${rMax}</span>
+                        <small>${esc(attempt.part ? t("mk.parts.passRule") : t("mk.passMark", { n: fmt.passTotal }))}</small>
                     </div>
                 </div>
 
@@ -722,12 +867,12 @@
                     }).join("")}
                 </div>
 
-                <h3 class="mk-h3">${esc(t("mk.reference"))}</h3>
+                ${r.refs.length ? `<h3 class="mk-h3">${esc(t("mk.reference"))}</h3>
                 <div class="mk-refs">
                     ${r.refs.map((ref) => `<div class="mk-ref"><span class="mk-grade g${ref.grade}">${ref.grade}</span>
                         <span>${esc(L(FMT.REF_NAMES[ref.id]))}<br><small>${esc(t("mk.correctOf", { c: ref.correct, t: ref.total }))}</small></span></div>`).join("")}
                 </div>
-                <p class="mk-small">${esc(t("mk.refExplain"))}</p>
+                <p class="mk-small">${esc(t("mk.refExplain"))}</p>` : ""}
 
                 <h3 class="mk-h3">${esc(t("mk.byMondai"))}</h3>
                 <table class="mk-table">
@@ -750,6 +895,7 @@
             </div>`;
         document.getElementById("mkReview").addEventListener("click", () => { view.reviewLang = view.lang; view.reviewSection = 0; showReview(attempt); });
         document.getElementById("mkRetake").addEventListener("click", () => {
+            if (attempt.part) { showPartIntro(attempt.part); return; }
             history.replaceState(null, "", `?id=${test.id}`);
             showIntro();
         });

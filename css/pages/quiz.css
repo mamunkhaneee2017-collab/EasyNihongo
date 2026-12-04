@@ -1236,3 +1236,42 @@ body.dark #darkModeBtn{
     }
 
 }
+
+/* Part-practice links on a mock test card */
+.tp-mock-parts{
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid var(--border);
+    font-size:13px;
+    color:var(--text-muted);
+}
+
+.tp-mock-parts > div{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:8px;
+}
+
+.tp-mock-parts a{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 12px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    color:var(--text);
+    font-weight:600;
+    text-decoration:none;
+    transition:border-color .2s ease, color .2s ease;
+}
+
+.tp-mock-parts a:hover,
+.tp-mock-parts a:focus-visible{
+    border-color:var(--primary);
+    color:var(--primary);
+}
+
+.tp-mock-parts i{
+    color:var(--primary);
+}

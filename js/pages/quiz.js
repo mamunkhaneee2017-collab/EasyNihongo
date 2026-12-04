@@ -333,7 +333,9 @@
 
             <div class="tp-mock-grid">
                 ${sets.map((m) => {
-                    const atts = mockAttempts(m.id);
+                    // Best/last score and pass badge describe full tests only;
+                    // part-practice attempts are scored out of a smaller max.
+                    const atts = mockAttempts(m.id).filter((a) => !a.part);
                     const last = atts[0];
                     const best = atts.reduce((b, a) => Math.max(b, a.result.total), -1);
                     return `<div class="tp-card tp-mock-card">
@@ -351,6 +353,14 @@
                         <div class="tp-mock-actions">
                             <a class="btn btn-primary" href="mock-test.html?id=${m.id}"><i class="fa-solid fa-play"></i> ${esc(atts.length ? t("mk.retake") : t("mk.start"))}</a>
                             ${last ? `<a class="btn btn-outline" href="mock-test.html?id=${m.id}&attempt=${last.aid}">${esc(t("mk.viewResult"))}</a>` : ""}
+                        </div>
+                        <div class="tp-mock-parts">
+                            <span>${esc(t("mk.parts.short"))}</span>
+                            <div>
+                                <a href="mock-test.html?id=${m.id}&part=vocab"><i class="fa-solid fa-font"></i> ${esc(t("mk.part.vocab"))}</a>
+                                <a href="mock-test.html?id=${m.id}&part=grammar"><i class="fa-solid fa-book-open"></i> ${esc(t("mk.part.grammar"))}</a>
+                                <a href="mock-test.html?id=${m.id}&part=listening"><i class="fa-solid fa-headphones"></i> ${esc(t("mk.part.listening"))}</a>
+                            </div>
                         </div>
                     </div>`;
                 }).join("")}
