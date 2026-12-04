@@ -194,7 +194,9 @@ const vocabularyData = {
                     { word: "外国人", reading: "がいこくじん", meanings: { en: "Foreigner", bn: "বিদেশি" }, example: { jp: "この町には外国人が多いです。", reading: "このまちにはがいこくじんがおおいです。", meanings: { en: "There are many foreigners in this town.", bn: "এই শহরে অনেক বিদেশি আছে।" } } },
                     { word: "留学生", reading: "りゅうがくせい", meanings: { en: "International student", bn: "বিদেশি শিক্ষার্থী" }, example: { jp: "私は日本の留学生です。", reading: "わたしはにほんのりゅうがくせいです。", meanings: { en: "I'm an international student in Japan.", bn: "আমি জাপানে একজন বিদেশি শিক্ষার্থী।" } } },
                     { word: "生徒", reading: "せいと", meanings: { en: "Pupil, student", bn: "ছাত্রছাত্রী" }, example: { jp: "このクラスには生徒が三十人います。", reading: "このクラスにはせいとがさんじゅうにんいます。", meanings: { en: "There are thirty pupils in this class.", bn: "এই ক্লাসে ত্রিশজন ছাত্রছাত্রী আছে।" } } },
-                    { word: "日本", reading: "にほん", meanings: { en: "Japan", bn: "জাপান" }, example: { jp: "日本はきれいな国です。", reading: "にほんはきれいなくにです。", meanings: { en: "Japan is a beautiful country.", bn: "জাপান একটা সুন্দর দেশ।" } } }
+                    { word: "日本", reading: "にほん", meanings: { en: "Japan", bn: "জাপান" }, example: { jp: "日本はきれいな国です。", reading: "にほんはきれいなくにです。", meanings: { en: "Japan is a beautiful country.", bn: "জাপান একটা সুন্দর দেশ।" } } },
+                    { word: "おじさん", meanings: { en: "Uncle; middle-aged man", bn: "চাচা, মামা" }, example: { jp: "おじさんは東京に住んでいます。", reading: "おじさんはとうきょうにすんでいます。", meanings: { en: "My uncle lives in Tokyo.", bn: "চাচা টোকিওতে থাকেন।" } } },
+                    { word: "人々", reading: "ひとびと", meanings: { en: "People", bn: "লোকজন" }, example: { jp: "町の人々は親切です。", reading: "まちのひとびとはしんせつです。", meanings: { en: "The people of the town are kind.", bn: "শহরের লোকজন দয়ালু।" } } }
                 ]
             },
             {
@@ -266,7 +268,26 @@ const vocabularyData = {
                     { word: "毎年", reading: "まいとし", meanings: { en: "Every year", bn: "প্রতি বছর" }, example: { jp: "毎年、夏に海へ行きます。", reading: "まいとし、なつにうみへいきます。", meanings: { en: "Every year I go to the sea in summer.", bn: "প্রতি বছর গ্রীষ্মে সমুদ্রে যাই।" } } },
                     { word: "お昼", reading: "おひる", meanings: { en: "Noon; lunch", bn: "দুপুর; দুপুরের খাবার" }, example: { jp: "お昼は何を食べますか。", reading: "おひるはなにをたべますか。", meanings: { en: "What will you have for lunch?", bn: "দুপুরে কী খাবেন?" } } },
                     { word: "休み", reading: "やすみ", meanings: { en: "Holiday, day off; rest", bn: "ছুটি; বিশ্রাম" }, example: { jp: "明日は休みです。", reading: "あしたはやすみです。", meanings: { en: "Tomorrow is a day off.", bn: "কাল ছুটি।" } } },
-                    { word: "夏休み", reading: "なつやすみ", meanings: { en: "Summer vacation", bn: "গ্রীষ্মের ছুটি" }, example: { jp: "夏休みに国へ帰ります。", reading: "なつやすみにくにへかえります。", meanings: { en: "I'll go home during summer vacation.", bn: "গ্রীষ্মের ছুটিতে দেশে ফিরব।" } } }
+                    { word: "夏休み", reading: "なつやすみ", meanings: { en: "Summer vacation", bn: "গ্রীষ্মের ছুটি" }, example: { jp: "夏休みに国へ帰ります。", reading: "なつやすみにくにへかえります。", meanings: { en: "I'll go home during summer vacation.", bn: "গ্রীষ্মের ছুটিতে দেশে ফিরব।" } } },
+                    { word: "二月", reading: "にがつ", meanings: { en: "February", bn: "ফেব্রুয়ারি" }, example: { jp: "二月はとても寒いです。", reading: "にがつはとてもさむいです。", meanings: { en: "February is very cold.", bn: "ফেব্রুয়ারি মাসে খুব ঠান্ডা।" } } },
+                    { word: "三月", reading: "さんがつ", meanings: { en: "March", bn: "মার্চ" }, example: { jp: "三月に学校を卒業します。", reading: "さんがつにがっこうをそつぎょうします。", meanings: { en: "I'll graduate from school in March.", bn: "মার্চে স্কুল শেষ করব।" } } },
+                    { word: "四月", reading: "しがつ", meanings: { en: "April", bn: "এপ্রিল" }, example: { jp: "日本の学校は四月に始まります。", reading: "にほんのがっこうはしがつにはじまります。", meanings: { en: "Japanese schools start in April.", bn: "জাপানের স্কুল এপ্রিলে শুরু হয়।" } } },
+                    { word: "五月", reading: "ごがつ", meanings: { en: "May", bn: "মে" }, example: { jp: "五月は天気がいいです。", reading: "ごがつはてんきがいいです。", meanings: { en: "The weather is nice in May.", bn: "মে মাসে আবহাওয়া ভালো।" } } },
+                    { word: "六月", reading: "ろくがつ", meanings: { en: "June", bn: "জুন" }, example: { jp: "六月は雨が多いです。", reading: "ろくがつはあめがおおいです。", meanings: { en: "It rains a lot in June.", bn: "জুনে বৃষ্টি বেশি হয়।" } } },
+                    { word: "七月", reading: "しちがつ", meanings: { en: "July", bn: "জুলাই" }, example: { jp: "七月に海へ行きます。", reading: "しちがつにうみへいきます。", meanings: { en: "I'll go to the sea in July.", bn: "জুলাইয়ে সমুদ্রে যাব।" } } },
+                    { word: "八月", reading: "はちがつ", meanings: { en: "August", bn: "আগস্ট" }, example: { jp: "八月は一番暑いです。", reading: "はちがつはいちばんあついです。", meanings: { en: "August is the hottest.", bn: "আগস্টে সবচেয়ে গরম।" } } },
+                    { word: "九月", reading: "くがつ", meanings: { en: "September", bn: "সেপ্টেম্বর" }, example: { jp: "九月に日本へ来ました。", reading: "くがつににほんへきました。", meanings: { en: "I came to Japan in September.", bn: "সেপ্টেম্বরে জাপানে এসেছি।" } } },
+                    { word: "十月", reading: "じゅうがつ", meanings: { en: "October", bn: "অক্টোবর" }, example: { jp: "十月は涼しいです。", reading: "じゅうがつはすずしいです。", meanings: { en: "October is cool.", bn: "অক্টোবরে আবহাওয়া ঠান্ডা-ঠান্ডা।" } } },
+                    { word: "十一月", reading: "じゅういちがつ", meanings: { en: "November", bn: "নভেম্বর" }, example: { jp: "十一月に旅行します。", reading: "じゅういちがつにりょこうします。", meanings: { en: "I'll travel in November.", bn: "নভেম্বরে ভ্রমণ করব।" } } },
+                    { word: "十二月", reading: "じゅうにがつ", meanings: { en: "December", bn: "ডিসেম্বর" }, example: { jp: "十二月は忙しいです。", reading: "じゅうにがつはいそがしいです。", meanings: { en: "December is busy.", bn: "ডিসেম্বরে ব্যস্ততা বেশি।" } } },
+                    { word: "一週間", reading: "いっしゅうかん", meanings: { en: "One week", bn: "এক সপ্তাহ" }, example: { jp: "一週間、休みます。", reading: "いっしゅうかん、やすみます。", meanings: { en: "I'll take a week off.", bn: "এক সপ্তাহ ছুটি নেব।" } } },
+                    { word: "一年", reading: "いちねん", meanings: { en: "One year", bn: "এক বছর" }, example: { jp: "日本に来て一年です。", reading: "にほんにきていちねんです。", meanings: { en: "It's been a year since I came to Japan.", bn: "জাপানে এসেছি এক বছর হলো।" } } },
+                    { word: "半年", reading: "はんとし", meanings: { en: "Half a year", bn: "ছয় মাস" }, example: { jp: "半年、日本語を勉強しました。", reading: "はんとし、にほんごをべんきょうしました。", meanings: { en: "I studied Japanese for half a year.", bn: "ছয় মাস জাপানি পড়েছি।" } } },
+                    { word: "午前中", reading: "ごぜんちゅう", meanings: { en: "During the morning", bn: "সকালের মধ্যে" }, example: { jp: "午前中は家にいます。", reading: "ごぜんちゅうはいえにいます。", meanings: { en: "I'll be home in the morning.", bn: "সকালে বাসায় থাকব।" } } },
+                    { word: "冬休み", reading: "ふゆやすみ", meanings: { en: "Winter vacation", bn: "শীতের ছুটি" }, example: { jp: "冬休みにスキーをします。", reading: "ふゆやすみにスキーをします。", meanings: { en: "I'll ski during winter vacation.", bn: "শীতের ছুটিতে স্কি করব।" } } },
+                    { word: "春休み", reading: "はるやすみ", meanings: { en: "Spring vacation", bn: "বসন্তের ছুটি" }, example: { jp: "春休みは短いです。", reading: "はるやすみはみじかいです。", meanings: { en: "Spring vacation is short.", bn: "বসন্তের ছুটি ছোট।" } } },
+                    { word: "休み時間", reading: "やすみじかん", meanings: { en: "Break time (at school)", bn: "টিফিন পিরিয়ড" }, example: { jp: "休み時間に友達と話します。", reading: "やすみじかんにともだちとはなします。", meanings: { en: "I talk with friends during break.", bn: "বিরতিতে বন্ধুদের সাথে গল্প করি।" } } },
+                    { word: "放課後", reading: "ほうかご", meanings: { en: "After school", bn: "স্কুল ছুটির পরে" }, example: { jp: "放課後、サッカーをします。", reading: "ほうかご、サッカーをします。", meanings: { en: "I play soccer after school.", bn: "স্কুল ছুটির পর ফুটবল খেলি।" } } }
                 ]
             },
             {
@@ -321,7 +342,8 @@ const vocabularyData = {
                     { word: "大好き", reading: "だいすき", meanings: { en: "Love, like very much", bn: "খুব পছন্দ" }, example: { jp: "私は寿司が大好きです。", reading: "わたしはすしがだいすきです。", meanings: { en: "I love sushi.", bn: "আমার সুশি খুব পছন্দ।" } } },
                     { word: "大変", reading: "たいへん", meanings: { en: "Very; hard, tough", bn: "খুব; কঠিন" }, example: { jp: "仕事は大変ですか。", reading: "しごとはたいへんですか。", meanings: { en: "Is your job hard?", bn: "কাজটা কি কঠিন?" } } },
                     { word: "丈夫", reading: "じょうぶ", meanings: { en: "Strong, sturdy, healthy", bn: "মজবুত, সুস্থ" }, example: { jp: "このかばんは丈夫です。", reading: "このかばんはじょうぶです。", meanings: { en: "This bag is sturdy.", bn: "এই ব্যাগটা মজবুত।" } } },
-                    { word: "立派", reading: "りっぱ", meanings: { en: "Splendid, fine", bn: "চমৎকার, জমকালো" }, example: { jp: "立派な家ですね。", reading: "りっぱないえですね。", meanings: { en: "What a splendid house.", bn: "কী চমৎকার বাড়ি!" } } }
+                    { word: "立派", reading: "りっぱ", meanings: { en: "Splendid, fine", bn: "চমৎকার, জমকালো" }, example: { jp: "立派な家ですね。", reading: "りっぱないえですね。", meanings: { en: "What a splendid house.", bn: "কী চমৎকার বাড়ি!" } } },
+                    { word: "速い", reading: "はやい", meanings: { en: "Fast (speed)", bn: "দ্রুত" }, example: { jp: "新幹線はとても速いです。", reading: "しんかんせんはとてもはやいです。", meanings: { en: "The bullet train is very fast.", bn: "বুলেট ট্রেন খুব দ্রুত।" } } }
                 ]
             },
             {
@@ -375,7 +397,12 @@ const vocabularyData = {
                     { word: "答える", reading: "こたえる", meanings: { en: "To answer", bn: "উত্তর দেওয়া" }, example: { jp: "質問に答えてください。", reading: "しつもんにこたえてください。", meanings: { en: "Please answer the question.", bn: "প্রশ্নের উত্তর দিন।" } } },
                     { word: "分かる", reading: "わかる", meanings: { en: "To understand", bn: "বোঝা" }, example: { jp: "日本語が少し分かります。", reading: "にほんごがすこしわかります。", meanings: { en: "I understand a little Japanese.", bn: "একটু জাপানি বুঝি।" } } },
                     { word: "頼む", reading: "たのむ", meanings: { en: "To ask, to request", bn: "অনুরোধ করা" }, example: { jp: "友達に手伝いを頼みました。", reading: "ともだちにてつだいをたのみました。", meanings: { en: "I asked a friend for help.", bn: "বন্ধুকে সাহায্যের অনুরোধ করলাম।" } } },
-                    { word: "下さい", reading: "ください", meanings: { en: "Please give me", bn: "দিন" }, example: { jp: "水を下さい。", reading: "みずをください。", meanings: { en: "Water, please.", bn: "পানি দিন।" } } }
+                    { word: "下さい", reading: "ください", meanings: { en: "Please give me", bn: "দিন" }, example: { jp: "水を下さい。", reading: "みずをください。", meanings: { en: "Water, please.", bn: "পানি দিন।" } } },
+                    { word: "色鉛筆", reading: "いろえんぴつ", meanings: { en: "Colored pencil", bn: "রঙিন পেনসিল" }, example: { jp: "色鉛筆で絵をかきました。", reading: "いろえんぴつでえをかきました。", meanings: { en: "I drew a picture with colored pencils.", bn: "রঙিন পেনসিল দিয়ে ছবি আঁকলাম।" } } },
+                    { word: "筆箱", reading: "ふでばこ", meanings: { en: "Pencil case", bn: "পেনসিল বক্স" }, example: { jp: "筆箱に鉛筆が三本あります。", reading: "ふでばこにえんぴつがさんぼんあります。", meanings: { en: "There are three pencils in my pencil case.", bn: "পেনসিল বক্সে তিনটা পেনসিল আছে।" } } },
+                    { word: "運動会", reading: "うんどうかい", meanings: { en: "Sports day", bn: "ক্রীড়া দিবস" }, example: { jp: "十月に運動会があります。", reading: "じゅうがつにうんどうかいがあります。", meanings: { en: "There's a sports day in October.", bn: "অক্টোবরে ক্রীড়া দিবস আছে।" } } },
+                    { word: "卒業式", reading: "そつぎょうしき", meanings: { en: "Graduation ceremony", bn: "সমাবর্তন" }, example: { jp: "卒業式で泣きました。", reading: "そつぎょうしきでなきました。", meanings: { en: "I cried at the graduation ceremony.", bn: "সমাবর্তনে কেঁদেছিলাম।" } } },
+                    { word: "入学式", reading: "にゅうがくしき", meanings: { en: "Entrance ceremony", bn: "ভর্তি অনুষ্ঠান" }, example: { jp: "四月に入学式があります。", reading: "しがつににゅうがくしきがあります。", meanings: { en: "The entrance ceremony is in April.", bn: "এপ্রিলে ভর্তি অনুষ্ঠান হয়।" } } }
                 ]
             },
             {
@@ -426,7 +453,14 @@ const vocabularyData = {
                     { word: "レコード", meanings: { en: "Record (music)", bn: "রেকর্ড" }, example: { jp: "父は古いレコードを聞きます。", reading: "ちちはふるいレコードをききます。", meanings: { en: "My father listens to old records.", bn: "বাবা পুরোনো রেকর্ড শোনেন।" } } },
                     { word: "ラジカセ", meanings: { en: "Radio-cassette player", bn: "রেডিও-ক্যাসেট প্লেয়ার" }, example: { jp: "ラジカセで音楽を聞きました。", reading: "ラジカセでおんがくをききました。", meanings: { en: "I listened to music on the radio-cassette player.", bn: "রেডিও-ক্যাসেট প্লেয়ারে গান শুনলাম।" } } },
                     { word: "ペット", meanings: { en: "Pet", bn: "পোষা প্রাণী" }, example: { jp: "ペットを飼っていますか。", reading: "ペットをかっていますか。", meanings: { en: "Do you have a pet?", bn: "আপনার কোনো পোষা প্রাণী আছে?" } } },
-                    { word: "できる", meanings: { en: "Can, to be able to", bn: "পারা" }, example: { jp: "私は泳ぐことができます。", reading: "わたしはおよぐことができます。", meanings: { en: "I can swim.", bn: "আমি সাঁতার কাটতে পারি।" } } }
+                    { word: "できる", meanings: { en: "Can, to be able to", bn: "পারা" }, example: { jp: "私は泳ぐことができます。", reading: "わたしはおよぐことができます。", meanings: { en: "I can swim.", bn: "আমি সাঁতার কাটতে পারি।" } } },
+                    { word: "野球", reading: "やきゅう", meanings: { en: "Baseball", bn: "বেসবল" }, example: { jp: "日曜日に野球をします。", reading: "にちようびにやきゅうをします。", meanings: { en: "I play baseball on Sundays.", bn: "রবিবারে বেসবল খেলি।" } } },
+                    { word: "サッカー", meanings: { en: "Soccer, football", bn: "ফুটবল" }, example: { jp: "弟はサッカーが好きです。", reading: "おとうとはサッカーがすきです。", meanings: { en: "My little brother likes soccer.", bn: "ছোট ভাই ফুটবল পছন্দ করে।" } } },
+                    { word: "卓球", reading: "たっきゅう", meanings: { en: "Table tennis", bn: "টেবিল টেনিস" }, example: { jp: "友達と卓球をしました。", reading: "ともだちとたっきゅうをしました。", meanings: { en: "I played table tennis with a friend.", bn: "বন্ধুর সাথে টেবিল টেনিস খেললাম।" } } },
+                    { word: "バスケットボール", meanings: { en: "Basketball", bn: "বাস্কেটবল" }, example: { jp: "放課後にバスケットボールをします。", reading: "ほうかごにバスケットボールをします。", meanings: { en: "I play basketball after school.", bn: "স্কুল ছুটির পর বাস্কেটবল খেলি।" } } },
+                    { word: "バレーボール", meanings: { en: "Volleyball", bn: "ভলিবল" }, example: { jp: "海でバレーボールをしました。", reading: "うみでバレーボールをしました。", meanings: { en: "We played volleyball at the beach.", bn: "সমুদ্রসৈকতে ভলিবল খেললাম।" } } },
+                    { word: "空手", reading: "からて", meanings: { en: "Karate", bn: "কারাতে" }, example: { jp: "毎週、空手を習っています。", reading: "まいしゅう、からてをならっています。", meanings: { en: "I take karate lessons every week.", bn: "প্রতি সপ্তাহে কারাতে শিখি।" } } },
+                    { word: "アニメ", meanings: { en: "Anime", bn: "অ্যানিমে" }, example: { jp: "日本のアニメが大好きです。", reading: "にほんのアニメがだいすきです。", meanings: { en: "I love Japanese anime.", bn: "জাপানি অ্যানিমে খুব পছন্দ।" } } }
                 ]
             },
             {
@@ -507,7 +541,9 @@ const vocabularyData = {
                     { word: "出口", reading: "でぐち", meanings: { en: "Exit", bn: "বহির্গমন পথ" }, example: { jp: "出口はどこですか。", reading: "でぐちはどこですか。", meanings: { en: "Where is the exit?", bn: "বের হওয়ার পথ কোথায়?" } } },
                     { word: "在る", reading: "ある", meanings: { en: "To be, to exist (things)", bn: "থাকা (জিনিস)" }, example: { jp: "駅の前に銀行が在ります。", reading: "えきのまえにぎんこうがあります。", meanings: { en: "There is a bank in front of the station.", bn: "স্টেশনের সামনে একটা ব্যাংক আছে।" } } },
                     { word: "要る", reading: "いる", meanings: { en: "To need", bn: "দরকার হওয়া" }, example: { jp: "パスポートが要ります。", reading: "パスポートがいります。", meanings: { en: "You need a passport.", bn: "পাসপোর্ট লাগবে।" } } },
-                    { word: "ない", meanings: { en: "There isn't, not", bn: "নেই" }, example: { jp: "お金がない。", reading: "おかねがない。", meanings: { en: "I have no money.", bn: "টাকা নেই।" } } }
+                    { word: "ない", meanings: { en: "There isn't, not", bn: "নেই" }, example: { jp: "お金がない。", reading: "おかねがない。", meanings: { en: "I have no money.", bn: "টাকা নেই।" } } },
+                    { word: "天井", reading: "てんじょう", meanings: { en: "Ceiling", bn: "সিলিং" }, example: { jp: "この部屋は天井が高いです。", reading: "このへやはてんじょうがたかいです。", meanings: { en: "This room has a high ceiling.", bn: "এই ঘরের সিলিং উঁচু।" } } },
+                    { word: "風呂場", reading: "ふろば", meanings: { en: "Bathroom (for bathing)", bn: "গোসলখানা" }, example: { jp: "風呂場を掃除しました。", reading: "ふろばをそうじしました。", meanings: { en: "I cleaned the bathroom.", bn: "গোসলখানা পরিষ্কার করলাম।" } } }
                 ]
             },
             {
@@ -620,7 +656,17 @@ const vocabularyData = {
                     { word: "ハンカチ", meanings: { en: "Handkerchief", bn: "রুমাল" }, example: { jp: "ハンカチを忘れました。", reading: "ハンカチをわすれました。", meanings: { en: "I forgot my handkerchief.", bn: "রুমাল ভুলে গেছি।" } } },
                     { word: "キロ", meanings: { en: "Kilo(gram), kilo(meter)", bn: "কিলো" }, example: { jp: "りんごを一キロ買いました。", reading: "りんごをいちキロかいました。", meanings: { en: "I bought a kilo of apples.", bn: "এক কিলো আপেল কিনলাম।" } } },
                     { word: "グラム", meanings: { en: "Gram", bn: "গ্রাম" }, example: { jp: "肉を三百グラムください。", reading: "にくをさんびゃくグラムください。", meanings: { en: "Three hundred grams of meat, please.", bn: "তিনশো গ্রাম মাংস দিন।" } } },
-                    { word: "メートル", meanings: { en: "Meter", bn: "মিটার" }, example: { jp: "駅まで五百メートルです。", reading: "えきまでごひゃくメートルです。", meanings: { en: "It's 500 meters to the station.", bn: "স্টেশন পর্যন্ত পাঁচশো মিটার।" } } }
+                    { word: "メートル", meanings: { en: "Meter", bn: "মিটার" }, example: { jp: "駅まで五百メートルです。", reading: "えきまでごひゃくメートルです。", meanings: { en: "It's 500 meters to the station.", bn: "স্টেশন পর্যন্ত পাঁচশো মিটার।" } } },
+                    { word: "コンビニ", meanings: { en: "Convenience store", bn: "কনভিনিয়েন্স স্টোর" }, example: { jp: "コンビニでお弁当を買いました。", reading: "コンビニでおべんとうをかいました。", meanings: { en: "I bought a boxed lunch at the convenience store.", bn: "কনভিনিয়েন্স স্টোর থেকে বেন্তো কিনলাম।" } } },
+                    { word: "薬屋", reading: "くすりや", meanings: { en: "Pharmacy", bn: "ওষুধের দোকান" }, example: { jp: "薬屋で風邪薬を買いました。", reading: "くすりやでかぜぐすりをかいました。", meanings: { en: "I bought cold medicine at the pharmacy.", bn: "ওষুধের দোকান থেকে সর্দির ওষুধ কিনলাম।" } } },
+                    { word: "花屋", reading: "はなや", meanings: { en: "Flower shop", bn: "ফুলের দোকান" }, example: { jp: "花屋でバラを買いました。", reading: "はなやでバラをかいました。", meanings: { en: "I bought roses at the flower shop.", bn: "ফুলের দোকান থেকে গোলাপ কিনলাম।" } } },
+                    { word: "魚屋", reading: "さかなや", meanings: { en: "Fish shop", bn: "মাছের দোকান" }, example: { jp: "魚屋の魚は新しいです。", reading: "さかなやのさかなはあたらしいです。", meanings: { en: "The fish at the fish shop is fresh.", bn: "মাছের দোকানের মাছ তাজা।" } } },
+                    { word: "肉屋", reading: "にくや", meanings: { en: "Butcher shop", bn: "মাংসের দোকান" }, example: { jp: "肉屋で牛肉を買います。", reading: "にくやでぎゅうにくをかいます。", meanings: { en: "I buy beef at the butcher's.", bn: "মাংসের দোকান থেকে গরুর মাংস কিনি।" } } },
+                    { word: "パン屋", reading: "パンや", meanings: { en: "Bakery", bn: "রুটির দোকান" }, example: { jp: "駅の前にパン屋があります。", reading: "えきのまえにパンやがあります。", meanings: { en: "There's a bakery in front of the station.", bn: "স্টেশনের সামনে একটা রুটির দোকান আছে।" } } },
+                    { word: "靴屋", reading: "くつや", meanings: { en: "Shoe store", bn: "জুতার দোকান" }, example: { jp: "靴屋で新しい靴を買いました。", reading: "くつやであたらしいくつをかいました。", meanings: { en: "I bought new shoes at the shoe store.", bn: "জুতার দোকান থেকে নতুন জুতা কিনলাম।" } } },
+                    { word: "美容院", reading: "びよういん", meanings: { en: "Beauty salon, hair salon", bn: "বিউটি পার্লার" }, example: { jp: "美容院で髪を切りました。", reading: "びよういんでかみをきりました。", meanings: { en: "I had my hair cut at the salon.", bn: "পার্লারে চুল কাটালাম।" } } },
+                    { word: "お釣り", reading: "おつり", meanings: { en: "Change (money)", bn: "খুচরা ফেরত" }, example: { jp: "お釣りは百円です。", reading: "おつりはひゃくえんです。", meanings: { en: "Your change is 100 yen.", bn: "আপনার ফেরত একশো ইয়েন।" } } },
+                    { word: "ペットボトル", meanings: { en: "Plastic bottle", bn: "প্লাস্টিকের বোতল" }, example: { jp: "ペットボトルの水を買いました。", reading: "ペットボトルのみずをかいました。", meanings: { en: "I bought a bottle of water.", bn: "এক বোতল পানি কিনলাম।" } } }
                 ]
             },
             {
@@ -659,7 +705,17 @@ const vocabularyData = {
                     { word: "丁度", reading: "ちょうど", meanings: { en: "Exactly, just", bn: "ঠিক" }, example: { jp: "今、丁度三時です。", reading: "いま、ちょうどさんじです。", meanings: { en: "It's exactly three o'clock now.", bn: "এখন ঠিক তিনটা।" } } },
                     { word: "すぐに", meanings: { en: "Immediately, soon", bn: "এখনই" }, example: { jp: "すぐに行きます。", reading: "すぐにいきます。", meanings: { en: "I'll go right away.", bn: "এখনই যাচ্ছি।" } } },
                     { word: "もっと", meanings: { en: "More", bn: "আরও" }, example: { jp: "もっと食べてください。", reading: "もっとたべてください。", meanings: { en: "Please eat more.", bn: "আরও খান।" } } },
-                    { word: "かかる", meanings: { en: "To take (time, money)", bn: "লাগা (সময়, টাকা)" }, example: { jp: "駅まで十分かかります。", reading: "えきまでじゅっぷんかかります。", meanings: { en: "It takes ten minutes to the station.", bn: "স্টেশন পর্যন্ত দশ মিনিট লাগে।" } } }
+                    { word: "かかる", meanings: { en: "To take (time, money)", bn: "লাগা (সময়, টাকা)" }, example: { jp: "駅まで十分かかります。", reading: "えきまでじゅっぷんかかります。", meanings: { en: "It takes ten minutes to the station.", bn: "স্টেশন পর্যন্ত দশ মিনিট লাগে।" } } },
+                    { word: "東口", reading: "ひがしぐち", meanings: { en: "East exit", bn: "পূর্ব দিকের গেট" }, example: { jp: "駅の東口で待っています。", reading: "えきのひがしぐちでまっています。", meanings: { en: "I'm waiting at the station's east exit.", bn: "স্টেশনের পূর্ব গেটে অপেক্ষা করছি।" } } },
+                    { word: "西口", reading: "にしぐち", meanings: { en: "West exit", bn: "পশ্চিম দিকের গেট" }, example: { jp: "西口を出て右です。", reading: "にしぐちをでてみぎです。", meanings: { en: "Go out the west exit and turn right.", bn: "পশ্চিম গেট দিয়ে বের হয়ে ডানে।" } } },
+                    { word: "北口", reading: "きたぐち", meanings: { en: "North exit", bn: "উত্তর দিকের গেট" }, example: { jp: "北口にバス乗り場があります。", reading: "きたぐちにバスのりばがあります。", meanings: { en: "There's a bus stop at the north exit.", bn: "উত্তর গেটে বাসস্ট্যান্ড আছে।" } } },
+                    { word: "南口", reading: "みなみぐち", meanings: { en: "South exit", bn: "দক্ষিণ দিকের গেট" }, example: { jp: "南口の前に公園があります。", reading: "みなみぐちのまえにこうえんがあります。", meanings: { en: "There's a park in front of the south exit.", bn: "দক্ষিণ গেটের সামনে পার্ক আছে।" } } },
+                    { word: "改札口", reading: "かいさつぐち", meanings: { en: "Ticket gate", bn: "টিকিট গেট" }, example: { jp: "改札口で会いましょう。", reading: "かいさつぐちであいましょう。", meanings: { en: "Let's meet at the ticket gate.", bn: "টিকিট গেটে দেখা করি।" } } },
+                    { word: "バス停", reading: "バスてい", meanings: { en: "Bus stop", bn: "বাস স্টপ" }, example: { jp: "バス停でバスを待ちます。", reading: "バスていでバスをまちます。", meanings: { en: "I wait for the bus at the bus stop.", bn: "বাস স্টপে বাসের অপেক্ষা করি।" } } },
+                    { word: "横断歩道", reading: "おうだんほどう", meanings: { en: "Crosswalk", bn: "জেব্রা ক্রসিং" }, example: { jp: "横断歩道を渡りましょう。", reading: "おうだんほどうをわたりましょう。", meanings: { en: "Let's use the crosswalk.", bn: "জেব্রা ক্রসিং দিয়ে পার হই।" } } },
+                    { word: "歩道橋", reading: "ほどうきょう", meanings: { en: "Pedestrian bridge", bn: "ফুটওভার ব্রিজ" }, example: { jp: "歩道橋を渡って学校へ行きます。", reading: "ほどうきょうをわたってがっこうへいきます。", meanings: { en: "I cross the footbridge to go to school.", bn: "ফুটওভার ব্রিজ পার হয়ে স্কুলে যাই।" } } },
+                    { word: "一階", reading: "いっかい", meanings: { en: "First floor, ground floor", bn: "নিচতলা" }, example: { jp: "受付は一階です。", reading: "うけつけはいっかいです。", meanings: { en: "Reception is on the first floor.", bn: "অভ্যর্থনা নিচতলায়।" } } },
+                    { word: "二階", reading: "にかい", meanings: { en: "Second floor", bn: "দোতলা" }, example: { jp: "私の部屋は二階です。", reading: "わたしのへやはにかいです。", meanings: { en: "My room is on the second floor.", bn: "আমার ঘর দোতলায়।" } } }
                 ]
             },
             {
@@ -818,7 +874,17 @@ const vocabularyData = {
                     { word: "鳥", reading: "とり", meanings: { en: "Bird", bn: "পাখি" }, example: { jp: "木の上に鳥がいます。", reading: "きのうえにとりがいます。", meanings: { en: "There's a bird in the tree.", bn: "গাছের ওপর একটা পাখি আছে।" } } },
                     { word: "鳴く", reading: "なく", meanings: { en: "To cry, to chirp (animals)", bn: "ডাকা" }, example: { jp: "朝、鳥が鳴いています。", reading: "あさ、とりがないています。", meanings: { en: "The birds are singing in the morning.", bn: "সকালে পাখি ডাকছে।" } } },
                     { word: "池", reading: "いけ", meanings: { en: "Pond", bn: "পুকুর" }, example: { jp: "池に魚がいます。", reading: "いけにさかながいます。", meanings: { en: "There are fish in the pond.", bn: "পুকুরে মাছ আছে।" } } },
-                    { word: "川", reading: "かわ", meanings: { en: "River", bn: "নদী" }, example: { jp: "川で泳ぎました。", reading: "かわでおよぎました。", meanings: { en: "I swam in the river.", bn: "নদীতে সাঁতার কাটলাম।" } } }
+                    { word: "川", reading: "かわ", meanings: { en: "River", bn: "নদী" }, example: { jp: "川で泳ぎました。", reading: "かわでおよぎました。", meanings: { en: "I swam in the river.", bn: "নদীতে সাঁতার কাটলাম।" } } },
+                    { word: "月", reading: "つき", meanings: { en: "Moon", bn: "চাঁদ" }, example: { jp: "今夜は月がきれいです。", reading: "こんやはつきがきれいです。", meanings: { en: "The moon is beautiful tonight.", bn: "আজ রাতে চাঁদ খুব সুন্দর।" } } },
+                    { word: "豚", reading: "ぶた", meanings: { en: "Pig", bn: "শূকর" }, example: { jp: "農場に豚がいます。", reading: "のうじょうにぶたがいます。", meanings: { en: "There are pigs on the farm.", bn: "খামারে শূকর আছে।" } } },
+                    { word: "羊", reading: "ひつじ", meanings: { en: "Sheep", bn: "ভেড়া" }, example: { jp: "羊が草を食べています。", reading: "ひつじがくさをたべています。", meanings: { en: "The sheep are eating grass.", bn: "ভেড়াগুলো ঘাস খাচ্ছে।" } } },
+                    { word: "鶏", reading: "にわとり", meanings: { en: "Chicken (bird)", bn: "মুরগি" }, example: { jp: "朝、鶏が鳴きます。", reading: "あさ、にわとりがなきます。", meanings: { en: "The rooster crows in the morning.", bn: "সকালে মোরগ ডাকে।" } } },
+                    { word: "ねずみ", meanings: { en: "Mouse, rat", bn: "ইঁদুর" }, example: { jp: "台所にねずみがいました。", reading: "だいどころにねずみがいました。", meanings: { en: "There was a mouse in the kitchen.", bn: "রান্নাঘরে একটা ইঁদুর ছিল।" } } },
+                    { word: "うさぎ", meanings: { en: "Rabbit", bn: "খরগোশ" }, example: { jp: "うさぎは耳が長いです。", reading: "うさぎはみみがながいです。", meanings: { en: "Rabbits have long ears.", bn: "খরগোশের কান লম্বা।" } } },
+                    { word: "熊", reading: "くま", meanings: { en: "Bear", bn: "ভালুক" }, example: { jp: "山で熊を見ました。", reading: "やまでくまをみました。", meanings: { en: "I saw a bear in the mountains.", bn: "পাহাড়ে একটা ভালুক দেখলাম।" } } },
+                    { word: "ライオン", meanings: { en: "Lion", bn: "সিংহ" }, example: { jp: "動物園でライオンを見ました。", reading: "どうぶつえんでライオンをみました。", meanings: { en: "I saw a lion at the zoo.", bn: "চিড়িয়াখানায় সিংহ দেখলাম।" } } },
+                    { word: "パンダ", meanings: { en: "Panda", bn: "পান্ডা" }, example: { jp: "パンダはとても可愛いです。", reading: "パンダはとてもかわいいです。", meanings: { en: "Pandas are very cute.", bn: "পান্ডা খুব মিষ্টি।" } } },
+                    { word: "キリン", meanings: { en: "Giraffe", bn: "জিরাফ" }, example: { jp: "キリンは首が長いです。", reading: "キリンはくびがながいです。", meanings: { en: "Giraffes have long necks.", bn: "জিরাফের গলা লম্বা।" } } }
                 ]
             },
             {
@@ -871,7 +937,18 @@ const vocabularyData = {
                     { word: "レストラン", meanings: { en: "Restaurant", bn: "রেস্টুরেন্ট" }, example: { jp: "駅の前にレストランがあります。", reading: "えきのまえにレストランがあります。", meanings: { en: "There's a restaurant in front of the station.", bn: "স্টেশনের সামনে একটা রেস্টুরেন্ট আছে।" } } },
                     { word: "夕飯", reading: "ゆうはん", meanings: { en: "Supper, dinner", bn: "রাতের খাবার" }, example: { jp: "夕飯は何ですか。", reading: "ゆうはんはなんですか。", meanings: { en: "What's for dinner?", bn: "রাতে কী খাবার?" } } },
                     { word: "ゆっくり", meanings: { en: "Slowly; leisurely", bn: "ধীরে; আরাম করে" }, example: { jp: "ゆっくり食べてください。", reading: "ゆっくりたべてください。", meanings: { en: "Please eat slowly.", bn: "আস্তে আস্তে খান।" } } },
-                    { word: "なかなか", meanings: { en: "Quite; (not) easily", bn: "বেশ; সহজে (না)" }, example: { jp: "このラーメンはなかなかおいしい。", meanings: { en: "This ramen is quite good.", bn: "এই রামেনটা বেশ মজার।" } } }
+                    { word: "なかなか", meanings: { en: "Quite; (not) easily", bn: "বেশ; সহজে (না)" }, example: { jp: "このラーメンはなかなかおいしい。", meanings: { en: "This ramen is quite good.", bn: "এই রামেনটা বেশ মজার।" } } },
+                    { word: "クッキー", meanings: { en: "Cookie", bn: "বিস্কুট" }, example: { jp: "母とクッキーを作りました。", reading: "ははとクッキーをつくりました。", meanings: { en: "I made cookies with my mother.", bn: "মায়ের সাথে বিস্কুট বানালাম।" } } },
+                    { word: "せんべい", meanings: { en: "Rice cracker", bn: "চালের ক্র্যাকার" }, example: { jp: "お茶とせんべいを食べます。", reading: "おちゃとせんべいをたべます。", meanings: { en: "I eat rice crackers with tea.", bn: "চায়ের সাথে চালের ক্র্যাকার খাই।" } } },
+                    { word: "おにぎり", meanings: { en: "Rice ball", bn: "ভাতের বল" }, example: { jp: "コンビニでおにぎりを買いました。", reading: "コンビニでおにぎりをかいました。", meanings: { en: "I bought a rice ball at the convenience store.", bn: "কনভিনিয়েন্স স্টোর থেকে ওনিগিরি কিনলাম।" } } },
+                    { word: "焼き肉", reading: "やきにく", meanings: { en: "Grilled meat, yakiniku", bn: "গ্রিল করা মাংস" }, example: { jp: "週末に焼き肉を食べに行きました。", reading: "しゅうまつにやきにくをたべにいきました。", meanings: { en: "We went out for yakiniku on the weekend.", bn: "সপ্তাহান্তে গ্রিল করা মাংস খেতে গেলাম।" } } },
+                    { word: "焼き鳥", reading: "やきとり", meanings: { en: "Grilled chicken skewers", bn: "চিকেন কাবাব" }, example: { jp: "この店の焼き鳥はおいしいです。", reading: "このみせのやきとりはおいしいです。", meanings: { en: "This shop's yakitori is delicious.", bn: "এই দোকানের চিকেন কাবাব সুস্বাদু।" } } },
+                    { word: "ハンバーガー", meanings: { en: "Hamburger", bn: "হ্যামবার্গার" }, example: { jp: "昼ご飯にハンバーガーを食べました。", reading: "ひるごはんにハンバーガーをたべました。", meanings: { en: "I had a hamburger for lunch.", bn: "দুপুরে হ্যামবার্গার খেলাম।" } } },
+                    { word: "ピザ", meanings: { en: "Pizza", bn: "পিৎজা" }, example: { jp: "みんなでピザを食べました。", reading: "みんなでピザをたべました。", meanings: { en: "We all ate pizza together.", bn: "সবাই মিলে পিৎজা খেলাম।" } } },
+                    { word: "スパゲッティ", meanings: { en: "Spaghetti", bn: "স্প্যাগেটি" }, example: { jp: "スパゲッティを作りました。", reading: "スパゲッティをつくりました。", meanings: { en: "I made spaghetti.", bn: "স্প্যাগেটি রান্না করলাম।" } } },
+                    { word: "みそ汁", reading: "みそしる", meanings: { en: "Miso soup", bn: "মিসো স্যুপ" }, example: { jp: "毎朝、みそ汁を飲みます。", reading: "まいあさ、みそしるをのみます。", meanings: { en: "I have miso soup every morning.", bn: "প্রতিদিন সকালে মিসো স্যুপ খাই।" } } },
+                    { word: "コーラ", meanings: { en: "Cola", bn: "কোলা" }, example: { jp: "冷たいコーラを飲みました。", reading: "つめたいコーラをのみました。", meanings: { en: "I drank a cold cola.", bn: "ঠান্ডা কোলা খেলাম।" } } },
+                    { word: "温かい", reading: "あたたかい", meanings: { en: "Warm (food, drink)", bn: "গরম (খাবার)" }, example: { jp: "温かいスープが飲みたいです。", reading: "あたたかいスープがのみたいです。", meanings: { en: "I want to have some warm soup.", bn: "গরম স্যুপ খেতে ইচ্ছে করছে।" } } }
                 ]
             },
             {
@@ -914,7 +991,8 @@ const vocabularyData = {
                     { word: "もらう", meanings: { en: "To receive", bn: "পাওয়া" }, example: { jp: "プレゼントをもらいました。", meanings: { en: "I received a present.", bn: "আমি উপহার পেয়েছি।" } } },
                     { word: "貸す", reading: "かす", meanings: { en: "To lend", bn: "ধার দেওয়া" }, example: { jp: "本を貸します。", reading: "ほんをかします。", meanings: { en: "I lend a book.", bn: "আমি বই ধার দিই।" } } },
                     { word: "借りる", reading: "かりる", meanings: { en: "To borrow", bn: "ধার নেওয়া" }, example: { jp: "お金を借ります。", reading: "おかねをかります。", meanings: { en: "I borrow money.", bn: "আমি টাকা ধার নিই।" } } },
-                    { word: "電話をかける", reading: "でんわをかける", meanings: { en: "To make a phone call", bn: "ফোন করা" }, example: { jp: "電話をかけます。", reading: "でんわをかけます。", meanings: { en: "I make a phone call.", bn: "আমি ফোন করি।" } } }
+                    { word: "電話をかける", reading: "でんわをかける", meanings: { en: "To make a phone call", bn: "ফোন করা" }, example: { jp: "電話をかけます。", reading: "でんわをかけます。", meanings: { en: "I make a phone call.", bn: "আমি ফোন করি।" } } },
+                    { word: "年賀状", reading: "ねんがじょう", meanings: { en: "New Year's card", bn: "নববর্ষের কার্ড" }, example: { jp: "友達に年賀状を送りました。", reading: "ともだちにねんがじょうをおくりました。", meanings: { en: "I sent New Year's cards to my friends.", bn: "বন্ধুদের নববর্ষের কার্ড পাঠালাম।" } } }
                 ]
             },
             {
@@ -1021,7 +1099,13 @@ const vocabularyData = {
                     { word: "本当", reading: "ほんとう", meanings: { en: "Truth, real", bn: "সত্যি" }, example: { jp: "それは本当ですか。", reading: "それはほんとうですか。", meanings: { en: "Is that true?", bn: "এটা কি সত্যি?" } } },
                     { word: "結構", reading: "けっこう", meanings: { en: "Fine; quite; no thank you", bn: "যথেষ্ট; বেশ" }, example: { jp: "いいえ、結構です。", reading: "いいえ、けっこうです。", meanings: { en: "No, thank you.", bn: "না, ঠিক আছে।" } } },
                     { word: "いかが", meanings: { en: "How (polite)", bn: "কেমন" }, example: { jp: "お茶はいかがですか。", reading: "おちゃはいかがですか。", meanings: { en: "Would you like some tea?", bn: "চা খাবেন?" } } },
-                    { word: "一緒", reading: "いっしょ", meanings: { en: "Together", bn: "একসাথে" }, example: { jp: "一緒に行きましょう。", reading: "いっしょにいきましょう。", meanings: { en: "Let's go together.", bn: "একসাথে যাই।" } } }
+                    { word: "一緒", reading: "いっしょ", meanings: { en: "Together", bn: "একসাথে" }, example: { jp: "一緒に行きましょう。", reading: "いっしょにいきましょう。", meanings: { en: "Let's go together.", bn: "একসাথে যাই।" } } },
+                    { word: "右側", reading: "みぎがわ", meanings: { en: "Right side", bn: "ডান দিক" }, example: { jp: "駅の右側に銀行があります。", reading: "えきのみぎがわにぎんこうがあります。", meanings: { en: "There's a bank on the right side of the station.", bn: "স্টেশনের ডান দিকে ব্যাংক আছে।" } } },
+                    { word: "左側", reading: "ひだりがわ", meanings: { en: "Left side", bn: "বাম দিক" }, example: { jp: "日本では車は左側を走ります。", reading: "にほんではくるまはひだりがわをはしります。", meanings: { en: "In Japan, cars drive on the left.", bn: "জাপানে গাড়ি বাম দিক দিয়ে চলে।" } } },
+                    { word: "真ん中", reading: "まんなか", meanings: { en: "The middle, center", bn: "ঠিক মাঝখানে" }, example: { jp: "部屋の真ん中にテーブルがあります。", reading: "へやのまんなかにテーブルがあります。", meanings: { en: "There's a table in the middle of the room.", bn: "ঘরের ঠিক মাঝখানে টেবিল আছে।" } } },
+                    { word: "早く", reading: "はやく", meanings: { en: "Early; quickly", bn: "তাড়াতাড়ি" }, example: { jp: "早く起きてください。", reading: "はやくおきてください。", meanings: { en: "Please get up early.", bn: "তাড়াতাড়ি উঠুন।" } } },
+                    { word: "遅く", reading: "おそく", meanings: { en: "Late", bn: "দেরিতে" }, example: { jp: "昨日は遅く寝ました。", reading: "きのうはおそくねました。", meanings: { en: "I went to bed late yesterday.", bn: "কাল দেরিতে ঘুমিয়েছি।" } } },
+                    { word: "もう一度", reading: "もういちど", meanings: { en: "Once more", bn: "আরেকবার" }, example: { jp: "もう一度言ってください。", reading: "もういちどいってください。", meanings: { en: "Please say it once more.", bn: "আরেকবার বলুন।" } } }
                 ]
             },
             {
@@ -1070,7 +1154,13 @@ const vocabularyData = {
                     { word: "意見", reading: "いけん", meanings: { en: "Opinion", bn: "মতামত" }, example: { jp: "意見を言ってください。", reading: "いけんをいってください。", meanings: { en: "Please give your opinion.", bn: "আপনার মতামত দিন।" } } },
                     { word: "交通", reading: "こうつう", meanings: { en: "Traffic / transportation", bn: "যোগাযোগ ব্যবস্থা" }, example: { jp: "交通が便利です。", reading: "こうつうがべんりです。", meanings: { en: "The transportation is convenient.", bn: "যোগাযোগ ব্যবস্থা সুবিধাজনক।" } } },
                     { word: "最近", reading: "さいきん", meanings: { en: "Recently", bn: "সম্প্রতি" }, example: { jp: "最近、忙しいです。", reading: "さいきん、いそがしいです。", meanings: { en: "I've been busy recently.", bn: "সম্প্রতি আমি ব্যস্ত।" } } },
-                    { word: "たぶん", meanings: { en: "Probably", bn: "সম্ভবত" }, example: { jp: "たぶん明日は晴れです。", reading: "たぶんあしたははれです。", meanings: { en: "It will probably be sunny tomorrow.", bn: "আগামীকাল সম্ভবত রোদ উঠবে।" } } }
+                    { word: "たぶん", meanings: { en: "Probably", bn: "সম্ভবত" }, example: { jp: "たぶん明日は晴れです。", reading: "たぶんあしたははれです。", meanings: { en: "It will probably be sunny tomorrow.", bn: "আগামীকাল সম্ভবত রোদ উঠবে।" } } },
+                    { word: "お客さん", reading: "おきゃくさん", meanings: { en: "Customer, guest", bn: "গ্রাহক, অতিথি" }, example: { jp: "今日はお客さんが多いです。", reading: "きょうはおきゃくさんがおおいです。", meanings: { en: "There are many customers today.", bn: "আজ অনেক গ্রাহক।" } } },
+                    { word: "看護師", reading: "かんごし", meanings: { en: "Nurse", bn: "নার্স" }, example: { jp: "姉は病院の看護師です。", reading: "あねはびょういんのかんごしです。", meanings: { en: "My older sister is a hospital nurse.", bn: "বড় বোন হাসপাতালের নার্স।" } } },
+                    { word: "警察官", reading: "けいさつかん", meanings: { en: "Police officer", bn: "পুলিশ অফিসার" }, example: { jp: "警察官に道を聞きました。", reading: "けいさつかんにみちをききました。", meanings: { en: "I asked a police officer the way.", bn: "পুলিশ অফিসারকে রাস্তা জিজ্ঞেস করলাম।" } } },
+                    { word: "消防士", reading: "しょうぼうし", meanings: { en: "Firefighter", bn: "দমকলকর্মী" }, example: { jp: "消防士は強いです。", reading: "しょうぼうしはつよいです。", meanings: { en: "Firefighters are strong.", bn: "দমকলকর্মীরা শক্তিশালী।" } } },
+                    { word: "会社員", reading: "かいしゃいん", meanings: { en: "Office worker", bn: "কোম্পানির কর্মচারী" }, example: { jp: "父は会社員です。", reading: "ちちはかいしゃいんです。", meanings: { en: "My father is an office worker.", bn: "বাবা একজন কোম্পানির কর্মচারী।" } } },
+                    { word: "銀行員", reading: "ぎんこういん", meanings: { en: "Bank employee", bn: "ব্যাংক কর্মচারী" }, example: { jp: "兄は銀行員です。", reading: "あにはぎんこういんです。", meanings: { en: "My older brother is a bank employee.", bn: "বড় ভাই ব্যাংকে চাকরি করে।" } } }
                 ]
             },
             {
@@ -1116,7 +1206,14 @@ const vocabularyData = {
                     { word: "七日", reading: "なのか", meanings: { en: "The 7th (day); seven days", bn: "৭ তারিখ; সাত দিন" }, example: { jp: "七月七日は七夕です。", reading: "しちがつなのかはたなばたです。", meanings: { en: "July 7th is Tanabata.", bn: "সাত জুলাই হলো তানাবাতা।" } } },
                     { word: "八日", reading: "ようか", meanings: { en: "The 8th (day); eight days", bn: "৮ তারিখ; আট দিন" }, example: { jp: "八日に国へ帰ります。", reading: "ようかにくにへかえります。", meanings: { en: "I'll go back to my country on the 8th.", bn: "আট তারিখে দেশে ফিরব।" } } },
                     { word: "九日", reading: "ここのか", meanings: { en: "The 9th (day); nine days", bn: "৯ তারিখ; নয় দিন" }, example: { jp: "九日までに出してください。", reading: "ここのかまでにだしてください。", meanings: { en: "Please submit it by the 9th.", bn: "নয় তারিখের মধ্যে জমা দিন।" } } },
-                    { word: "一月", reading: "ひとつき", meanings: { en: "One month", bn: "এক মাস" }, example: { jp: "一月に一回、映画を見ます。", reading: "ひとつきにいっかい、えいがをみます。", meanings: { en: "I see a movie once a month.", bn: "মাসে একবার সিনেমা দেখি।" } } }
+                    { word: "一月", reading: "ひとつき", meanings: { en: "One month", bn: "এক মাস" }, example: { jp: "一月に一回、映画を見ます。", reading: "ひとつきにいっかい、えいがをみます。", meanings: { en: "I see a movie once a month.", bn: "মাসে একবার সিনেমা দেখি।" } } },
+                    { word: "何人", reading: "なんにん", meanings: { en: "How many people", bn: "কতজন" }, example: { jp: "家族は何人ですか。", reading: "かぞくはなんにんですか。", meanings: { en: "How many people are in your family?", bn: "আপনার পরিবারে কতজন?" } } },
+                    { word: "何回", reading: "なんかい", meanings: { en: "How many times", bn: "কতবার" }, example: { jp: "日本へ何回来ましたか。", reading: "にほんへなんかいきましたか。", meanings: { en: "How many times have you come to Japan?", bn: "জাপানে কতবার এসেছেন?" } } },
+                    { word: "何時間", reading: "なんじかん", meanings: { en: "How many hours", bn: "কত ঘণ্টা" }, example: { jp: "毎日何時間寝ますか。", reading: "まいにちなんじかんねますか。", meanings: { en: "How many hours do you sleep every day?", bn: "প্রতিদিন কত ঘণ্টা ঘুমান?" } } },
+                    { word: "何曜日", reading: "なんようび", meanings: { en: "What day of the week", bn: "কী বার" }, example: { jp: "今日は何曜日ですか。", reading: "きょうはなんようびですか。", meanings: { en: "What day of the week is it today?", bn: "আজ কী বার?" } } },
+                    { word: "何月", reading: "なんがつ", meanings: { en: "What month", bn: "কোন মাস" }, example: { jp: "誕生日は何月ですか。", reading: "たんじょうびはなんがつですか。", meanings: { en: "What month is your birthday?", bn: "আপনার জন্মদিন কোন মাসে?" } } },
+                    { word: "何日", reading: "なんにち", meanings: { en: "What date; how many days", bn: "কত তারিখ; কত দিন" }, example: { jp: "今日は何日ですか。", reading: "きょうはなんにちですか。", meanings: { en: "What's the date today?", bn: "আজ কত তারিখ?" } } },
+                    { word: "何年", reading: "なんねん", meanings: { en: "What year; how many years", bn: "কোন সাল; কত বছর" }, example: { jp: "日本に何年住んでいますか。", reading: "にほんになんねんすんでいますか。", meanings: { en: "How many years have you lived in Japan?", bn: "জাপানে কত বছর ধরে আছেন?" } } }
                 ]
             },
             {
