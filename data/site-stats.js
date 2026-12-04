@@ -8,15 +8,15 @@
 
 const SITE_CONTENT_STATS = {
     "levels": 5,
-    "lessons": 543,
+    "lessons": 551,
     "kanji": 2257,
     "kanjiExampleWords": 4831,
     "grammar": 465,
     "grammarExamples": 1395,
-    "vocabulary": 8957,
-    "vocabularyChapters": 319,
+    "vocabulary": 9204,
+    "vocabularyChapters": 327,
     "kana": 208,
-    "quizQuestions": 14421,
+    "quizQuestions": 14668,
     "perLevel": {
         "n5": {
             "lessons": 70,
@@ -25,10 +25,10 @@ const SITE_CONTENT_STATS = {
             "vocabulary": 1000
         },
         "n4": {
-            "lessons": 96,
+            "lessons": 104,
             "kanji": 194,
             "grammar": 85,
-            "vocabulary": 1240
+            "vocabulary": 1487
         },
         "n3": {
             "lessons": 113,
