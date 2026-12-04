@@ -3013,6 +3013,40 @@ const vocabularyData = {
                     { word: "剥く", reading: "むく", meanings: { en: "to peel", bn: "খোসা ছাড়ানো" }, example: { jp: "りんごの皮を剥きました。", reading: "りんごのかわをむきました。", meanings: { en: "I peeled the apple.", bn: "আপেলের খোসা ছাড়ালাম।" } } },
                     { word: "ご覧になる", reading: "ごらんになる", meanings: { en: "to see (honorific)", bn: "দেখা (সম্মানসূচক)" }, example: { jp: "この写真をご覧になりましたか。", reading: "このしゃしんをごらんになりましたか。", meanings: { en: "Have you seen this photo?", bn: "আপনি কি এই ছবিটি দেখেছেন?" } } }
                 ]
+            },
+            {
+                id: "toiletries-grooming",
+                title: "Toiletries & Grooming",
+                items: [
+                    { word: "歯磨き粉", reading: "はみがきこ", meanings: { en: "toothpaste", bn: "টুথপেস্ট" }, example: { jp: "歯磨き粉がなくなりました。", reading: "はみがきこがなくなりました。", meanings: { en: "We're out of toothpaste.", bn: "টুথপেস্ট শেষ হয়ে গেছে।" } } },
+                    { word: "シャンプー", meanings: { en: "shampoo", bn: "শ্যাম্পু" }, example: { jp: "このシャンプーはいい香りがします。", reading: "このシャンプーはいいかおりがします。", meanings: { en: "This shampoo smells nice.", bn: "এই শ্যাম্পুর গন্ধ সুন্দর।" } } },
+                    { word: "リンス", meanings: { en: "hair conditioner", bn: "কন্ডিশনার" }, example: { jp: "シャンプーの後でリンスをします。", reading: "シャンプーのあとでリンスをします。", meanings: { en: "I use conditioner after shampoo.", bn: "শ্যাম্পুর পরে কন্ডিশনার দিই।" } } },
+                    { word: "ボディソープ", meanings: { en: "body wash", bn: "বডি ওয়াশ" }, example: { jp: "ボディソープで体を洗います。", reading: "ボディソープでからだをあらいます。", meanings: { en: "I wash my body with body wash.", bn: "বডি ওয়াশ দিয়ে শরীর ধুই।" } } },
+                    { word: "ハンドソープ", meanings: { en: "hand soap", bn: "হ্যান্ড ওয়াশ" }, example: { jp: "ハンドソープで手を洗ってください。", reading: "ハンドソープでてをあらってください。", meanings: { en: "Please wash your hands with hand soap.", bn: "হ্যান্ড ওয়াশ দিয়ে হাত ধুয়ে নিন।" } } },
+                    { word: "洗顔", reading: "せんがん", meanings: { en: "face washing", bn: "মুখ ধোয়া" }, example: { jp: "朝起きたら、まず洗顔します。", reading: "あさおきたら、まずせんがんします。", meanings: { en: "When I get up, I wash my face first.", bn: "সকালে উঠে আগে মুখ ধুই।" } } },
+                    { word: "洗顔料", reading: "せんがんりょう", meanings: { en: "face wash (product)", bn: "ফেসওয়াশ" }, example: { jp: "新しい洗顔料を買いました。", reading: "あたらしいせんがんりょうをかいました。", meanings: { en: "I bought a new face wash.", bn: "নতুন ফেসওয়াশ কিনলাম।" } } },
+                    { word: "バスタオル", meanings: { en: "bath towel", bn: "গোসলের তোয়ালে" }, example: { jp: "バスタオルを干しました。", reading: "バスタオルをほしました。", meanings: { en: "I hung the bath towels out to dry.", bn: "গোসলের তোয়ালে শুকাতে দিলাম।" } } },
+                    { word: "トイレットペーパー", meanings: { en: "toilet paper", bn: "টয়লেট পেপার" }, example: { jp: "トイレットペーパーを買っておいてください。", reading: "トイレットペーパーをかっておいてください。", meanings: { en: "Please buy some toilet paper.", bn: "টয়লেট পেপার কিনে রাখো।" } } },
+                    { word: "くし", meanings: { en: "comb", bn: "চিরুনি" }, example: { jp: "くしで髪をとかしました。", reading: "くしでかみをとかしました。", meanings: { en: "I combed my hair.", bn: "চিরুনি দিয়ে চুল আঁচড়ালাম।" } } },
+                    { word: "ヘアブラシ", meanings: { en: "hairbrush", bn: "চুলের ব্রাশ" }, example: { jp: "ヘアブラシを忘れました。", reading: "ヘアブラシをわすれました。", meanings: { en: "I forgot my hairbrush.", bn: "চুলের ব্রাশ আনতে ভুলে গেছি।" } } },
+                    { word: "化粧品", reading: "けしょうひん", meanings: { en: "cosmetics", bn: "প্রসাধনী" }, example: { jp: "姉は化粧品の会社で働いています。", reading: "あねはけしょうひんのかいしゃではたらいています。", meanings: { en: "My sister works at a cosmetics company.", bn: "বড় বোন প্রসাধনী কোম্পানিতে কাজ করে।" } } },
+                    { word: "リップクリーム", meanings: { en: "lip balm", bn: "লিপবাম" }, example: { jp: "冬はリップクリームが必要です。", reading: "ふゆはリップクリームがひつようです。", meanings: { en: "You need lip balm in winter.", bn: "শীতে লিপবাম লাগে।" } } },
+                    { word: "ひげそり", meanings: { en: "shaving; razor", bn: "দাড়ি কামানো, রেজার" }, example: { jp: "毎朝ひげそりをします。", reading: "まいあさひげそりをします。", meanings: { en: "I shave every morning.", bn: "প্রতিদিন সকালে দাড়ি কামাই।" } } },
+                    { word: "毛抜き", reading: "けぬき", meanings: { en: "tweezers", bn: "চিমটা" }, example: { jp: "毛抜きでとげを抜きました。", reading: "けぬきでとげをぬきました。", meanings: { en: "I pulled out the splinter with tweezers.", bn: "চিমটা দিয়ে কাঁটা তুললাম।" } } },
+                    { word: "綿棒", reading: "めんぼう", meanings: { en: "cotton swab", bn: "কটন বাড" }, example: { jp: "綿棒で耳を掃除しました。", reading: "めんぼうでみみをそうじしました。", meanings: { en: "I cleaned my ears with a cotton swab.", bn: "কটন বাড দিয়ে কান পরিষ্কার করলাম।" } } },
+                    { word: "日焼け止め", reading: "ひやけどめ", meanings: { en: "sunscreen", bn: "সানস্ক্রিন" }, example: { jp: "海に行く前に日焼け止めを塗りました。", reading: "うみにいくまえにひやけどめをぬりました。", meanings: { en: "I put on sunscreen before going to the beach.", bn: "সমুদ্রে যাওয়ার আগে সানস্ক্রিন মাখলাম।" } } },
+                    { word: "虫よけ", reading: "むしよけ", meanings: { en: "insect repellent", bn: "পোকা তাড়ানোর ওষুধ" }, example: { jp: "キャンプには虫よけを持って行きます。", reading: "キャンプにはむしよけをもっていきます。", meanings: { en: "I take insect repellent camping.", bn: "ক্যাম্পে পোকা তাড়ানোর ওষুধ নিয়ে যাই।" } } },
+                    { word: "漂白剤", reading: "ひょうはくざい", meanings: { en: "bleach", bn: "ব্লিচ" }, example: { jp: "白いシャツを漂白剤で洗いました。", reading: "しろいシャツをひょうはくざいであらいました。", meanings: { en: "I washed the white shirt with bleach.", bn: "সাদা শার্ট ব্লিচ দিয়ে ধুলাম।" } } },
+                    { word: "美容師", reading: "びようし", meanings: { en: "hairdresser", bn: "হেয়ারড্রেসার" }, example: { jp: "美容師に短くしてもらいました。", reading: "びようしにみじかくしてもらいました。", meanings: { en: "The hairdresser cut it short for me.", bn: "হেয়ারড্রেসার চুল ছোট করে দিলেন।" } } },
+                    { word: "髪型", reading: "かみがた", meanings: { en: "hairstyle", bn: "চুলের ছাঁট" }, example: { jp: "新しい髪型が似合いますね。", reading: "あたらしいかみがたがにあいますね。", meanings: { en: "Your new hairstyle suits you.", bn: "নতুন চুলের ছাঁটে তোমাকে মানিয়েছে।" } } },
+                    { word: "前髪", reading: "まえがみ", meanings: { en: "bangs, fringe", bn: "কপালের চুল" }, example: { jp: "前髪を少し切りました。", reading: "まえがみをすこしきりました。", meanings: { en: "I trimmed my bangs a little.", bn: "কপালের চুল একটু কাটলাম।" } } },
+                    { word: "パーマ", meanings: { en: "perm", bn: "চুল কোঁকড়ানো (পার্ম)" }, example: { jp: "初めてパーマをかけました。", reading: "はじめてパーマをかけました。", meanings: { en: "I got a perm for the first time.", bn: "প্রথমবার চুল পার্ম করলাম।" } } },
+                    { word: "寝癖", reading: "ねぐせ", meanings: { en: "bed hair", bn: "ঘুমের পর এলোমেলো চুল" }, example: { jp: "寝癖が直りません。", reading: "ねぐせがなおりません。", meanings: { en: "My bed hair won't lie flat.", bn: "ঘুম থেকে ওঠার পর চুল ঠিক হচ্ছে না।" } } },
+                    { word: "二度寝", reading: "にどね", meanings: { en: "going back to sleep", bn: "আবার ঘুমিয়ে পড়া" }, example: { jp: "二度寝して遅刻しました。", reading: "にどねしてちこくしました。", meanings: { en: "I went back to sleep and was late.", bn: "আবার ঘুমিয়ে পড়ে দেরি হলো।" } } },
+                    { word: "髪を切る", reading: "かみをきる", meanings: { en: "to cut one's hair", bn: "চুল কাটা" }, example: { jp: "明日、髪を切りに行きます。", reading: "あした、かみをきりにいきます。", meanings: { en: "I'm going to get a haircut tomorrow.", bn: "আগামীকাল চুল কাটাতে যাব।" } } },
+                    { word: "爪を切る", reading: "つめをきる", meanings: { en: "to cut one's nails", bn: "নখ কাটা" }, example: { jp: "夜に爪を切ってはいけないと言われます。", reading: "よるにつめをきってはいけないといわれます。", meanings: { en: "They say you shouldn't cut your nails at night.", bn: "বলা হয় রাতে নখ কাটতে নেই।" } } },
+                    { word: "取り込む", reading: "とりこむ", meanings: { en: "to bring in (laundry)", bn: "ভেতরে আনা (কাপড়)" }, example: { jp: "雨が降る前に洗濯物を取り込みました。", reading: "あめがふるまえにせんたくものをとりこみました。", meanings: { en: "I brought the laundry in before it rained.", bn: "বৃষ্টির আগে কাপড় ভেতরে আনলাম।" } } }
+                ]
             }
         ]
     },
