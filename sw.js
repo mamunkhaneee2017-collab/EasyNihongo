@@ -83,7 +83,12 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
 
     if (event.request.method !== "GET") return;
-    if (new URL(event.request.url).origin !== self.location.origin) return;
+    const url = new URL(event.request.url);
+    if (url.origin !== self.location.origin) return;
+    // Resource files (books/PDFs/video, up to 50 MB each) go straight to
+    // the network: copying each one into the offline cache would fill the
+    // phone's storage, and video seeking (Range → 206) can't be cached.
+    if (url.pathname.startsWith("/api/materials/")) return;
 
     event.respondWith(
         fetch(event.request)
