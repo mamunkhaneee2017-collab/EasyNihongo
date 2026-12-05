@@ -3,8 +3,8 @@
 body{
     margin:0;
     font-family:'Poppins',sans-serif;
-    background:#f5f7fb;
-    color:#222;
+    background:var(--bg);
+    color:var(--text);
 }
 
 .register{
@@ -53,7 +53,7 @@ body{
 
 .subtitle{
     text-align:center;
-    color:#777;
+    color:var(--text-muted);
     margin-bottom:25px;
 }
 
@@ -72,6 +72,8 @@ body{
     width:100%;
     padding:14px;
     border:1px solid #d6d6d6;
+    background:var(--surface);
+    color:var(--text);
     border-radius:10px;
     font-size:15px;
     box-sizing:border-box;
@@ -99,7 +101,7 @@ body{
     top:50%;
     transform:translateY(-50%);
     cursor:pointer;
-    color:#666;
+    color:var(--text-muted);
 }
 
 .terms-box{
@@ -132,7 +134,7 @@ body{
 .divider{
     text-align:center;
     margin:18px 0;
-    color:#888;
+    color:var(--text-muted);
 }
 
 .social-register{
@@ -141,8 +143,9 @@ body{
 }
 
 .google-btn{
-    background:#fff;
-    border:1px solid #ddd;
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--border);
 }
 
 .github-btn{
@@ -183,4 +186,38 @@ body{
     display:block;
     margin-top:6px;
     font-size:13px;
+}
+
+/* Dark mode: the light page gradient, frosted-white form card, light
+   input border and pale-green security note have no token equivalent,
+   so they're swapped here. Without these the form card stays white
+   while dark mode turns its text white (labels and typed text vanish). */
+body.dark .register{
+    background:var(--bg);
+}
+
+body.dark .register-right{
+    background:var(--surface);
+}
+
+body.dark .input-group input,
+body.dark .input-group select{
+    border-color:var(--border);
+}
+
+body.dark .input-group select{
+    background:var(--surface-2);
+}
+
+body.dark .security-box{
+    background:rgba(22,163,74,.15);
+    color:#86efac;
+}
+
+body.dark .input-group input:-webkit-autofill,
+body.dark .input-group input:-webkit-autofill:hover,
+body.dark .input-group input:-webkit-autofill:focus{
+    -webkit-text-fill-color:var(--text);
+    box-shadow:0 0 0 1000px var(--surface-2) inset;
+    caret-color:var(--text);
 }
