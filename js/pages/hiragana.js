@@ -102,7 +102,7 @@ grid.innerHTML += `
 
 <div class="card" data-category="${category}" data-href="character.html?type=hiragana&char=${encodeURIComponent(item.character)}">
 
-    <button class="favorite" data-index="${index}" title="Favorite">
+    <button class="favorite" data-index="${index}" title="Favorite" data-i18n-title="learn.favorite">
 
         <i class="fa-regular fa-star"></i>
 
@@ -115,7 +115,7 @@ grid.innerHTML += `
     <button
         class="play-btn"
         data-speak="${item.character}"
-        title="Listen">
+        title="Listen" data-i18n-title="learn.listen">
 
         <i class="fa-solid fa-volume-high"></i>
 
@@ -195,7 +195,10 @@ fetch("/api/progress/favorite", {
     })
     .catch(() => {
         button.classList.toggle("active");
-        button.title = "Log in to save favorites across visits";
+        button.title = window.EasyNihongoI18n
+            ? window.EasyNihongoI18n.t("learn.loginFavoritesHint")
+            : "Log in to save favorites across visits";
+        button.removeAttribute("data-i18n-title");
     });
 
 });

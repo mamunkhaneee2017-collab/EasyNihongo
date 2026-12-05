@@ -1,8 +1,8 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
-const crypto = require("crypto");
 const multer = require("multer");
+const { safeFilename, clientError } = require("../../lib/uploads");
 const db = require("../../db");
 const requireAdmin = require("../../middleware/requireAdmin");
 const { UPLOADS_DIR: BASE_UPLOADS_DIR } = require("../../config/paths");
@@ -25,10 +25,7 @@ const ALLOWED_MEDIA = {
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, ADS_DIR),
-    filename: (req, file, cb) => {
-        const ext = path.extname(file.originalname);
-        cb(null, `${crypto.randomUUID()}${ext}`);
-    }
+    filename: safeFilename
 });
 
 const upload = multer({
@@ -36,7 +33,7 @@ const upload = multer({
     limits: { fileSize: 150 * 1024 * 1024 },
     fileFilter: (req, file, cb) => {
         if (!ALLOWED_MEDIA[file.mimetype]) {
-            return cb(new Error("Media must be an image (JPG/PNG/WEBP/GIF) or a video (MP4/WEBM/MOV/AVI)."));
+            return cb(clientError("Media must be an image (JPG/PNG/WEBP/GIF) or a video (MP4/WEBM/MOV/AVI)."));
         }
         cb(null, true);
     }
@@ -72,6 +69,12 @@ router.get("/", (req, res) => {
     res.json({ advertisements: rows.map(toPublicAd) });
 });
 
+// An ad link must be a normal web address (no javascript: or data: URLs).
+function badLink(linkUrl) {
+    if (linkUrl === undefined || linkUrl === null || String(linkUrl).trim() === "") return false;
+    return !/^https?:\/\/[^\s<>"]+$/i.test(String(linkUrl).trim());
+}
+
 router.post("/", upload.single("media"), (req, res) => {
     const { type, title, content, linkUrl, startDate, endDate, priority } = req.body || {};
 
@@ -89,6 +92,10 @@ router.post("/", upload.single("media"), (req, res) => {
     }
     if (startDate && endDate && endDate < startDate) {
         return res.status(400).json({ error: "End date can't be before start date." });
+    }
+    if (badLink(linkUrl)) {
+        if (req.file) fs.unlink(req.file.path, () => {});
+        return res.status(400).json({ error: "The link must start with http:// or https://." });
     }
 
     const mediaPath = req.file ? `/uploads/ads/${req.file.filename}` : null;
@@ -123,6 +130,11 @@ router.patch("/:id", upload.single("media"), (req, res) => {
     if (!ad) return res.status(404).json({ error: "Advertisement not found." });
 
     const { title, content, linkUrl, startDate, endDate, priority, isActive } = req.body || {};
+
+    if (badLink(linkUrl)) {
+        if (req.file) fs.unlink(req.file.path, () => {});
+        return res.status(400).json({ error: "The link must start with http:// or https://." });
+    }
 
     const startDateFinal = startDate !== undefined ? (startDate || null) : ad.start_date;
     const endDateFinal = endDate !== undefined ? (endDate || null) : ad.end_date;

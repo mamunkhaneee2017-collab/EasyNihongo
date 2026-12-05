@@ -58,9 +58,27 @@ app.use(
     })
 );
 
+// Uptime checks (Render health check, keep-alive pinger) use this, so
+// they never count as page visits.
+app.get("/api/health", (req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.json({ ok: true });
+});
+
 app.use(logVisit);
 
-app.use("/uploads", express.static(UPLOADS_DIR));
+// Uploaded files are served exactly as the type their extension says and
+// never "sniffed" into something else (e.g. HTML) by the browser. Upload
+// routes now name files by their checked MIME type, not the uploader's
+// filename, so an .html file can't be stored here in the first place.
+app.use("/uploads", express.static(UPLOADS_DIR, {
+    setHeaders: (res, filePath) => {
+        res.set("X-Content-Type-Options", "nosniff");
+        if (!/\.(png|jpe?g|webp|gif|mp4|webm|mov|avi|mp3|wav|pdf)$/i.test(filePath)) {
+            res.set("Content-Disposition", "attachment");
+        }
+    }
+}));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/auth", oauthRoutes);
@@ -92,7 +110,17 @@ app.use("/api/hero-photos", heroPhotosRoutes);
 app.use("/api/admin/hero-photos", adminHeroPhotosRoutes);
 app.use("/api/chatbot", chatbotRoutes);
 
-app.use(express.static(ROOT_DIR));
+// Only the folders and files the website itself needs are public. Serving
+// the whole project root used to expose backend source, package.json,
+// render.yaml, scripts and tests to anyone who guessed the URL.
+const PUBLIC_DIRS = ["admin", "assets", "components", "css", "data", "js", "locales", "pages", "licenses"];
+const PUBLIC_FILES = ["index.html", "404.html", "manifest.json", "sw.js"];
+PUBLIC_DIRS.forEach((dir) => app.use(`/${dir}`, express.static(path.join(ROOT_DIR, dir))));
+PUBLIC_FILES.forEach((file) => app.get(`/${file}`, (req, res) => res.sendFile(path.join(ROOT_DIR, file))));
+app.get("/", (req, res) => res.sendFile(path.join(ROOT_DIR, "index.html")));
+
+// Unknown API addresses answer JSON (the page 404 is for browsers).
+app.use("/api", (req, res) => res.status(404).json({ error: "Not found." }));
 
 app.use((req, res) => {
     res.status(404).sendFile(path.join(ROOT_DIR, "404.html"));
@@ -102,6 +130,10 @@ app.use((req, res) => {
 // here — always answer JSON so fetch()'s res.json() on the client never
 // chokes trying to parse Express's default HTML error page.
 app.use((err, req, res, next) => {
+    // A response already started (e.g. a file stream failed half-way) —
+    // hand over to Express so it closes the connection instead of trying
+    // to send a second response.
+    if (res.headersSent) return next(err);
     if (err instanceof multer.MulterError) {
         const message =
             err.code === "LIMIT_FILE_SIZE"
@@ -112,8 +144,14 @@ app.use((err, req, res, next) => {
         return res.status(400).json({ error: message });
     }
     if (err) {
-        console.error(err);
-        return res.status(400).json({ error: err.message || "Something went wrong." });
+        // Upload filters and body parsing reject bad input with a readable
+        // message (client error). Anything else is a bug on our side: log
+        // it, answer 500, and don't leak internals like SQL errors.
+        const clientError = err.expose || err.status === 400 || err.type === "entity.parse.failed" || err.clientError;
+        if (!clientError) console.error(err);
+        return res
+            .status(clientError ? err.status || 400 : 500)
+            .json({ error: clientError ? err.message : "Something went wrong on our side. Please try again." });
     }
     next();
 });

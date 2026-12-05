@@ -1,5 +1,6 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
+const { passwordProblem, cleanName } = require("../../lib/validate");
 const db = require("../../db");
 const requireAdmin = require("../../middleware/requireAdmin");
 
@@ -47,7 +48,7 @@ router.patch("/me", (req, res) => {
     const { fullName, currentPassword, newPassword } = req.body || {};
 
     const updates = {
-        full_name: fullName !== undefined && fullName !== "" ? fullName : admin.full_name,
+        full_name: (fullName !== undefined && cleanName(fullName)) || admin.full_name,
         password_hash: admin.password_hash
     };
 
@@ -55,9 +56,8 @@ router.patch("/me", (req, res) => {
         if (!currentPassword || !bcrypt.compareSync(currentPassword, admin.password_hash)) {
             return res.status(400).json({ error: "Current password is incorrect." });
         }
-        if (String(newPassword).length < 8) {
-            return res.status(400).json({ error: "New password must be at least 8 characters." });
-        }
+        const problem = passwordProblem(newPassword);
+        if (problem) return res.status(400).json({ error: problem });
         updates.password_hash = bcrypt.hashSync(newPassword, 10);
     }
 
@@ -66,6 +66,11 @@ router.patch("/me", (req, res) => {
         updates.password_hash,
         admin.id
     );
+
+    if (newPassword) {
+        db.prepare("UPDATE users SET session_version = session_version + 1 WHERE id = ?").run(admin.id);
+        req.session.user.ver = db.prepare("SELECT session_version FROM users WHERE id = ?").get(admin.id).session_version;
+    }
 
     res.json({ fullName: updates.full_name });
 });

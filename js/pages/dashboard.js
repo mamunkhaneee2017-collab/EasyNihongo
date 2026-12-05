@@ -109,7 +109,7 @@ function renderWeeklyChart(activityData, isMonthly) {
     if (!hasAnyActivity) {
         const empty = document.createElement("p");
         empty.className = "chart-empty-state";
-        empty.textContent = "No study activity yet — complete a lesson, practice a character, or take a quiz to see it here.";
+        empty.textContent = tr("dashboard.chartEmpty");
         chart.appendChild(empty);
         return;
     }
@@ -119,7 +119,9 @@ function renderWeeklyChart(activityData, isMonthly) {
         bar.className = "bar";
         bar.title = `${item.date || item.day}: ${item.percent}%`;
         bar.style.height = item.percent + "%";
-        bar.innerHTML = `<span>${item.day}</span>`;
+        const label = document.createElement("span");
+        label.textContent = item.date && !isMonthly ? weekdayShort(item.date) : item.day;
+        bar.appendChild(label);
         chart.appendChild(bar);
     });
 }
@@ -135,20 +137,27 @@ function renderContinueLearning(continueLearning) {
     if (!list) return;
 
     if (!continueLearning || !continueLearning.length) {
-        list.innerHTML = `<p class="continue-empty-state">You've completed every available chapter — nice work! Check back as new levels are added.</p>`;
+        list.innerHTML = "";
+        const empty = document.createElement("p");
+        empty.className = "continue-empty-state";
+        empty.textContent = tr("dashboard.continueEmpty");
+        list.appendChild(empty);
         return;
     }
+
+    const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const typeLabel = { grammar: "nav.grammar", kanji: "nav.kanji", vocabulary: "nav.vocabulary" };
 
     list.innerHTML = continueLearning
         .map(
             (item) => `
             <div class="lesson-item">
                 <div>
-                    <h3>${item.label}: ${item.title}</h3>
-                    <p>Chapter ${item.chapterNumber} &middot; ${item.level.toUpperCase()}</p>
+                    <h3>${esc(typeLabel[item.type] ? tr(typeLabel[item.type]) : item.label)}: ${esc(item.title)}</h3>
+                    <p>${esc(tr("dashboard.chapterN", { n: item.chapterNumber }))} &middot; ${esc(String(item.level).toUpperCase())}</p>
                 </div>
-                <a href="chapter.html?level=${item.level}&type=${item.type}&chapter=${item.chapterNumber}">
-                    <button type="button">Continue</button>
+                <a href="chapter.html?level=${encodeURIComponent(item.level)}&type=${encodeURIComponent(item.type)}&chapter=${encodeURIComponent(item.chapterNumber)}">
+                    <button type="button">${esc(tr("dashboard.continueBtn"))}</button>
                 </a>
             </div>`
         )
@@ -191,8 +200,17 @@ function renderStudyCalendar(activeDates) {
     const todayStr = now.toISOString().slice(0, 10);
 
     if (monthLabel) {
-        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        monthLabel.textContent = `${monthNames[month]} ${year}`;
+        monthLabel.textContent = now.toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
+    }
+
+    // Weekday header (Sunday first), in the UI language.
+    const headRow = body.closest("table") && body.closest("table").querySelector("thead tr");
+    if (headRow) {
+        const sunday = new Date(Date.UTC(2023, 0, 1)); // a Sunday
+        headRow.querySelectorAll("th").forEach((th, i) => {
+            const d = new Date(sunday.getTime() + i * 86400000);
+            th.textContent = d.toLocaleDateString(uiLocale(), { weekday: "narrow", timeZone: "UTC" });
+        });
     }
 
     const firstWeekday = new Date(year, month, 1).getDay();
@@ -222,10 +240,11 @@ function renderStudyCalendar(activeDates) {
     if (dayInfo) {
         body.querySelectorAll("td[data-date]").forEach((cell) => {
             cell.addEventListener("click", () => {
-                const minutes = minutesByDate.get(cell.dataset.date);
-                dayInfo.textContent = minutes
-                    ? `${cell.dataset.date}: ${minutes} minute${minutes === 1 ? "" : "s"} studied`
-                    : `${cell.dataset.date}: no study activity`;
+                const date = cell.dataset.date;
+                const minutes = minutesByDate.get(date);
+                if (!minutesByDate.has(date)) dayInfo.textContent = tr("dashboard.cal.none", { date });
+                else if (minutes > 0) dayInfo.textContent = tr("dashboard.cal.minutes", { date, n: minutes });
+                else dayInfo.textContent = tr("dashboard.cal.active", { date });
             });
         });
     }
@@ -235,17 +254,71 @@ function renderStudyCalendar(activeDates) {
     Notifications (built from JSON)
 ==========================*/
 
+// Translated text for strings built here (js/i18n.js is loaded first).
+function tr(key, vars) {
+    return window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key, vars) : key;
+}
+
+// Settings → Notifications switches (stored on this device).
+// A switch never touched counts as on.
+function notificationEnabled(group) {
+    const setting = {
+        reminder: "notif:notifDailyReminder",
+        achievement: "notif:notifAchievementAlerts",
+        announcement: "notif:notifCourseAnnouncements"
+    }[group];
+    return !setting || localStorage.getItem(setting) !== "false";
+}
+
+const NOTIFICATION_TEXT = {
+    streak: (n) => tr("dashboard.notif.streak", { n }),
+    goal: (n) => tr("dashboard.notif.goal", { n }),
+    quizzes: (n) => tr("dashboard.notif.quizzes", { n }),
+    resources: (n) => tr("dashboard.notif.resources", { n })
+};
+
 function renderNotifications(notifications) {
     const list = document.getElementById("notificationList");
     list.innerHTML = "";
 
-    notifications.forEach(text => {
+    const shown = (notifications || []).filter((item) =>
+        typeof item === "string" || notificationEnabled(item.group)
+    );
+
+    const texts = shown.map((item) =>
+        typeof item === "string" ? item : (NOTIFICATION_TEXT[item.type] || (() => ""))(item.n)
+    ).filter(Boolean);
+    if (!texts.length) texts.push(tr("dashboard.notif.welcome"));
+
+    texts.forEach((text) => {
         const li = document.createElement("li");
         li.textContent = text;
         list.appendChild(li);
     });
 
-    document.getElementById("notificationCount").textContent = notifications.length;
+    // The bell counts real alerts only, not the welcome line.
+    document.getElementById("notificationCount").textContent = shown.length;
+}
+
+// Locale for dates/weekdays in the current UI language.
+function uiLocale() {
+    const lang = localStorage.getItem("lang") || "en";
+    return { en: "en-US", bn: "bn-BD", ja: "ja-JP", ne: "ne-NP" }[lang] || "en-US";
+}
+
+function weekdayShort(dateStr) {
+    try {
+        return new Date(dateStr + "T00:00:00Z").toLocaleDateString(uiLocale(), { weekday: "short", timeZone: "UTC" });
+    } catch {
+        return dateStr;
+    }
+}
+
+function formatStudyTime(totalMinutes) {
+    const h = Math.floor(totalMinutes / 60);
+    const m = totalMinutes % 60;
+    if (h === 0) return tr("dashboard.time.minutes", { m });
+    return tr("dashboard.time.hoursMinutes", { h, m });
 }
 
 /*==========================
@@ -285,30 +358,34 @@ function populateDashboard(data) {
     const { user, statistics, kana, notifications, weeklyActivity, monthlyActivity, continueLearning, dailyMission, activeDatesThisMonth, achievements } = data;
 
     // Header / sidebar
-    document.getElementById("userName").textContent = `Welcome Back, ${user.name} 👋`;
+    document.getElementById("userName").textContent = tr("dashboard.welcomeName", { name: user.name });
     document.getElementById("sidebarUserName").textContent = user.name;
     document.getElementById("profileName").textContent = user.name;
-    document.getElementById("userLevel").textContent = user.jlptLevel;
+    document.getElementById("userLevel").textContent = user.jlpt
+        ? tr("dashboard.levelStudent", { level: user.jlpt })
+        : user.jlptLevel;
 
     renderUserAvatar(document.getElementById("sidebarAvatar"), user);
     renderUserAvatar(document.getElementById("profileAvatar"), user);
 
     // Study time / XP
-    document.getElementById("studyTime").textContent = user.studyTime;
+    document.getElementById("studyTime").textContent = typeof user.studyMinutesTotal === "number"
+        ? formatStudyTime(user.studyMinutesTotal)
+        : user.studyTime;
     document.getElementById("totalXP").textContent = `${user.xp.toLocaleString()} XP`;
     document.getElementById("xpText").textContent = `${user.xp} / ${user.targetXP} XP`;
     document.getElementById("xpFill").style.width = `${Math.min(100, (user.xp / user.targetXP) * 100)}%`;
 
     // XP-based game level (distinct from JLPT level)
     const gameLevel = Math.floor(user.xp / 100);
-    document.getElementById("xpLevel").textContent = `Level ${gameLevel}`;
+    document.getElementById("xpLevel").textContent = tr("dashboard.gameLevel", { n: gameLevel });
 
     // Today's goal — real studied/goal minutes from the backend, not
     // back-derived from a percentage (which silently assumed a fixed
     // 60-minute goal regardless of the user's actual daily_goal_minutes).
     document.getElementById("goalFill").style.width = `${user.todayGoal}%`;
-    document.getElementById("goalLabel").textContent = `Study ${user.dailyGoalMinutes} Minutes`;
-    document.getElementById("goalText").textContent = `${user.studiedMinutesToday} / ${user.dailyGoalMinutes} Minutes`;
+    document.getElementById("goalLabel").textContent = tr("dashboard.goalLabel", { n: user.dailyGoalMinutes });
+    document.getElementById("goalText").textContent = tr("dashboard.goalText", { done: user.studiedMinutesToday, goal: user.dailyGoalMinutes });
 
     // Overall progress ring
     document.getElementById("overallProgress").textContent = `${user.overallProgress}%`;
@@ -316,13 +393,13 @@ function populateDashboard(data) {
 
     // Top stat cards
     document.getElementById("cardTodayGoal").textContent = `${user.todayGoal}%`;
-    const currentJlpt = user.jlptLevel.split(" ")[0];
+    const currentJlpt = user.jlpt || user.jlptLevel.split(" ")[0];
     document.getElementById("cardJlptLevel").textContent = currentJlpt;
     const jlptGoalEl = document.getElementById("cardJlptGoal");
     if (jlptGoalEl) {
-        jlptGoalEl.textContent = user.targetLevel && user.targetLevel !== currentJlpt ? `Goal: ${user.targetLevel}` : "";
+        jlptGoalEl.textContent = user.targetLevel && user.targetLevel !== currentJlpt ? tr("dashboard.goalLevel", { level: user.targetLevel }) : "";
     }
-    document.getElementById("cardStreak").textContent = `🔥${user.streak} Days`;
+    document.getElementById("cardStreak").textContent = "🔥" + tr("dashboard.days", { n: user.streak });
     document.getElementById("cardLessons").textContent = statistics.lessons.completed;
 
     // Skill progress bars
@@ -337,13 +414,14 @@ function populateDashboard(data) {
         document.getElementById("kanaRemainingStat").textContent = Math.max(0, kana.total - kana.completed);
         document.getElementById("kanaAccuracyStat").textContent = `${kana.accuracyPercent}%`;
         document.getElementById("kanaCompletionFill").style.width = `${kana.completionPercent}%`;
-        document.getElementById("kanaCompletionText").textContent = `${kana.completionPercent}% complete`;
+        document.getElementById("kanaCompletionText").textContent = tr("dashboard.percentComplete", { n: kana.completionPercent });
     }
 
     // Weekly/Monthly chart toggle + notifications
     renderWeeklyChart(weeklyActivity, false);
     const rangeToggle = document.getElementById("chartRangeToggle");
-    if (rangeToggle) {
+    if (rangeToggle && !rangeToggle.dataset.bound) {
+        rangeToggle.dataset.bound = "1";
         rangeToggle.querySelectorAll(".chart-range-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
                 rangeToggle.querySelector(".chart-range-btn.active")?.classList.remove("active");
@@ -367,11 +445,11 @@ function populateDashboard(data) {
 function showLoadError() {
     const header = document.getElementById("userName");
     if (header) {
-        header.textContent = "Couldn't load dashboard data";
+        header.textContent = tr("dashboard.loadError");
     }
     const sub = header ? header.nextElementSibling : null;
     if (sub) {
-        sub.textContent = "Please check your connection and refresh the page.";
+        sub.textContent = tr("dashboard.loadErrorHint");
     }
 }
 
@@ -388,7 +466,11 @@ fetch("/api/dashboard", { credentials: "same-origin" })
         if (!res.ok) throw new Error("Failed to load dashboard data.");
         return res.json();
     })
-    .then((data) => populateDashboard(data))
+    .then((data) => {
+        populateDashboard(data);
+        // Text built in JS follows a language switch.
+        document.addEventListener("i18n:change", () => populateDashboard(data));
+    })
     .catch((error) => {
         console.error("Dashboard load error:", error);
         showLoadError();

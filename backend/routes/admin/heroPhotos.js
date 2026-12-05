@@ -1,8 +1,8 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
-const crypto = require("crypto");
 const multer = require("multer");
+const { safeFilename, clientError } = require("../../lib/uploads");
 const db = require("../../db");
 const requireAdmin = require("../../middleware/requireAdmin");
 const { UPLOADS_DIR: BASE_UPLOADS_DIR } = require("../../config/paths");
@@ -17,10 +17,7 @@ const VALID_SHAPES = new Set(["normal", "circle", "rounded-square", "blob", "hex
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, HERO_DIR),
-    filename: (req, file, cb) => {
-        const ext = path.extname(file.originalname);
-        cb(null, `${crypto.randomUUID()}${ext}`);
-    }
+    filename: safeFilename
 });
 
 const upload = multer({
@@ -28,7 +25,7 @@ const upload = multer({
     limits: { fileSize: 10 * 1024 * 1024 },
     fileFilter: (req, file, cb) => {
         if (!ALLOWED_IMAGE.has(file.mimetype)) {
-            return cb(new Error("Photo must be a JPG, PNG, or WEBP image."));
+            return cb(clientError("Photo must be a JPG, PNG, or WEBP image."));
         }
         cb(null, true);
     }

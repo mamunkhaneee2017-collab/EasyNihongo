@@ -1,4 +1,5 @@
 const express = require("express");
+const bcrypt = require("bcryptjs");
 const db = require("../../db");
 const requireAdmin = require("../../middleware/requireAdmin");
 const { isEmailBackupConfigured } = require("../../lib/notify");
@@ -12,6 +13,18 @@ const SERVER_STARTED_AT = new Date().toISOString();
 const router = express.Router();
 
 router.use(requireAdmin);
+
+// Remember the answer per password hash so bcrypt runs once, not on every load.
+const defaultPasswordCache = new Map();
+function usesDefaultPassword(userId) {
+    const row = db.prepare("SELECT password_hash FROM users WHERE id = ?").get(userId);
+    if (!row || !row.password_hash) return false;
+    if (!defaultPasswordCache.has(row.password_hash)) {
+        defaultPasswordCache.clear();
+        defaultPasswordCache.set(row.password_hash, bcrypt.compareSync("admin123", row.password_hash));
+    }
+    return defaultPasswordCache.get(row.password_hash);
+}
 
 router.get("/", (req, res) => {
     const studentCount = db.prepare(`SELECT COUNT(*) as c FROM users WHERE role = 'student'`).get().c;
@@ -54,7 +67,8 @@ router.get("/", (req, res) => {
             startedAt: SERVER_STARTED_AT,
             persistentStorage: process.env.PERSISTENT_STORAGE === "true",
             emailBackup: isEmailBackupConfigured()
-        }
+        },
+        usingDefaultPassword: usesDefaultPassword(req.session.user.id)
     });
 });
 

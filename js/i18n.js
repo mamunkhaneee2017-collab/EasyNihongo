@@ -42,6 +42,16 @@ window.EasyNihongoI18n = (function () {
             }
         });
 
+        // Tooltips (title) and screen-reader labels (aria-label).
+        document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+            const text = dict[el.dataset.i18nTitle] ?? STRINGS.en[el.dataset.i18nTitle];
+            if (text !== undefined) el.setAttribute("title", text);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+            const text = dict[el.dataset.i18nAria] ?? STRINGS.en[el.dataset.i18nAria];
+            if (text !== undefined) el.setAttribute("aria-label", text);
+        });
+
         document.documentElement.lang = STRINGS[lang] ? lang : "en";
 
         // Lets page scripts re-render text they build in JS (validation
@@ -61,6 +71,26 @@ window.EasyNihongoI18n = (function () {
         setLanguage(localStorage.getItem("lang") || "en");
     });
 
-    return { setLanguage, LANGUAGES };
+    function currentLang() {
+        const lang = localStorage.getItem("lang") || "en";
+        return STRINGS[lang] ? lang : "en";
+    }
+
+    // Translate one key for text built in JS: t("key", { n: 3 }) fills {n}.
+    // Falls back to English, then to the key itself.
+    function t(key, vars) {
+        let s = (STRINGS[currentLang()] || {})[key];
+        if (s === undefined) s = STRINGS.en[key];
+        if (s === undefined) s = key;
+        if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+        return s;
+    }
+
+    // Re-apply the current language, for content a page added later.
+    function refresh() {
+        apply(currentLang());
+    }
+
+    return { setLanguage, LANGUAGES, t, currentLang, refresh };
 
 })();

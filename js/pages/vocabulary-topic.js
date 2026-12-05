@@ -100,15 +100,15 @@
         grid.innerHTML = topic.items
             .map((item, index) => `${groupStarts.has(index) ? groupHeading(groupStarts.get(index)) : ""}
                 <div class="lesson-item-card">
-                    <button class="favorite-btn" data-index="${index}" title="Favorite">
+                    <button class="favorite-btn" data-index="${index}" title="Favorite" data-i18n-title="learn.favorite">
                         <i class="fa-regular fa-star"></i>
                     </button>
                     ${renderVocabularyItem(item)}
                     <div class="card-actions">
                         <button class="learned-btn" data-index="${index}">
-                            <i class="fa-regular fa-circle-check"></i> Mark as Learned
+                            <i class="fa-regular fa-circle-check"></i> <span data-i18n="learn.markLearned">Mark as Learned</span>
                         </button>
-                        <button class="audio-btn" data-speak="${escapeAttr(item.word)}" title="Listen">
+                        <button class="audio-btn" data-speak="${escapeAttr(item.word)}" title="Listen" data-i18n-title="learn.listen">
                             <i class="fa-solid fa-volume-high"></i>
                         </button>
                     </div>
@@ -141,12 +141,12 @@
                 body: JSON.stringify({ contentType: "vocabulary-topic", level: topicId, itemIndex: button.dataset.index })
             })
                 .then(async (res) => {
-                    if (!res.ok) throw new Error("not logged in");
+                    if (!res.ok) throw Object.assign(new Error("request failed"), { status: res.status });
                     const data = await res.json();
                     button.classList.toggle("active", data.favorited);
                 })
-                .catch(() => {
-                    alert("Log in to save your favorite words.");
+                .catch((err) => {
+                    window.EasyNihongoSaveFailed ? window.EasyNihongoSaveFailed(err, "learn.loginFavorites") : alert(err.message);
                 });
         });
     });
@@ -166,9 +166,10 @@
 
     function setLearnedButtonState(button, learned) {
         button.classList.toggle("active", learned);
-        button.innerHTML = learned
-            ? '<i class="fa-solid fa-circle-check"></i> Learned'
-            : '<i class="fa-regular fa-circle-check"></i> Mark as Learned';
+        const key = learned ? "learn.learned" : "learn.markLearned";
+        const text = window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key) : (learned ? "Learned" : "Mark as Learned");
+        button.innerHTML = `<i class="${learned ? "fa-solid" : "fa-regular"} fa-circle-check"></i> <span data-i18n="${key}"></span>`;
+        button.querySelector("span").textContent = text;
     }
 
     document.querySelectorAll(".learned-btn").forEach((button) => {
@@ -180,12 +181,12 @@
                 body: JSON.stringify({ contentType: "vocabulary-topic", level: topicId, itemIndex: button.dataset.index })
             })
                 .then(async (res) => {
-                    if (!res.ok) throw new Error("not logged in");
+                    if (!res.ok) throw Object.assign(new Error("request failed"), { status: res.status });
                     const data = await res.json();
                     setLearnedButtonState(button, data.completed);
                 })
-                .catch(() => {
-                    alert("Log in to save your learned words.");
+                .catch((err) => {
+                    window.EasyNihongoSaveFailed ? window.EasyNihongoSaveFailed(err, "learn.loginLearned") : alert(err.message);
                 });
         });
     });
@@ -218,7 +219,10 @@
     // Same "contentLang" key as chapter.js, separate from the site-wide
     // UI "lang" — it only swaps word meanings / example translations.
     let currentLang = "en";
-    try { currentLang = localStorage.getItem("contentLang") || "en"; } catch { /* storage blocked */ }
+    try {
+        currentLang = localStorage.getItem("contentLang") ||
+            (localStorage.getItem("lang") === "bn" ? "bn" : "en");
+    } catch { /* storage blocked */ }
     applyLang(currentLang);
 
     if (langToggleBtn) {

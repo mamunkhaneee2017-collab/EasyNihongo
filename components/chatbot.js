@@ -53,19 +53,19 @@
     const REPLY_START_TIMEOUT_MS = 35000;
 
     mount.innerHTML = `
-<div class="chatbot-panel" role="region" aria-label="Easy Japanese chat assistant">
+<div class="chatbot-panel" role="region" aria-label="Easy Japanese chat assistant" data-i18n-aria="chatbot.title">
     <div class="chatbot-header">
         <div class="chatbot-header-title">
             <i class="fa-solid fa-robot"></i>
-            <span>Easy Japanese Assistant</span>
+            <span data-i18n="chatbot.title">Easy Japanese Assistant</span>
         </div>
     </div>
 
     <div class="chatbot-messages" id="chatbotMessages"></div>
 
     <form class="chatbot-input-row" id="chatbotForm">
-        <input type="text" id="chatbotInput" placeholder="${t().placeholder}" autocomplete="off" maxlength="1000">
-        <button type="submit" aria-label="Send message">
+        <input type="text" id="chatbotInput" placeholder="${t().placeholder}" data-i18n-placeholder="chatbot.placeholder" autocomplete="off" maxlength="1000" aria-label="${t().placeholder}">
+        <button type="submit" aria-label="Send message" data-i18n-aria="chatbot.send">
             <i class="fa-solid fa-paper-plane"></i>
         </button>
     </form>

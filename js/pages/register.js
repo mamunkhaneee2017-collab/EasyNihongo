@@ -97,7 +97,28 @@ toggleConfirmPassword.classList.toggle("fa-eye-slash");
 // REMOVE OLD ERROR
 // ==========================================
 
+// Translated message for text built here (js/i18n.js loads after this file).
+function tr(key){
+    return window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key) : key;
+}
+
+// A message for the whole form (server/network problems), under the button.
+function showFormStatus(message){
+    let box = document.getElementById("registerStatus");
+    if (!box) {
+        box = document.createElement("p");
+        box.id = "registerStatus";
+        box.className = "form-status error";
+        box.setAttribute("role", "alert");
+        registerBtn.insertAdjacentElement("afterend", box);
+    }
+    box.textContent = message;
+}
+
 function clearErrors(){
+
+const status = document.getElementById("registerStatus");
+if (status) status.textContent = "";
 
 document.querySelectorAll(".error-message").forEach(error=>{
 
@@ -158,7 +179,7 @@ function isStrongPassword(password){
 
     const passwordPattern =
 
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,200}$/;
 
     return passwordPattern.test(password);
 
@@ -187,7 +208,7 @@ registerForm.addEventListener("submit", function(e){
 
             fullName,
 
-            "Full name is required."
+            tr("auth.err.nameRequired")
 
         );
 
@@ -205,7 +226,7 @@ if(email.value.trim()===""){
 
         email,
 
-        "Email is required."
+        tr("auth.err.emailRequired")
 
     );
 
@@ -219,7 +240,7 @@ else if(!isValidEmail(email.value.trim())){
 
         email,
 
-        "Please enter a valid email."
+        tr("auth.err.email")
 
     );
 
@@ -237,7 +258,7 @@ else if(!isValidEmail(email.value.trim())){
 
             password,
 
-            "Password is required."
+            tr("auth.err.passwordRequired")
 
         );
 
@@ -251,7 +272,7 @@ else if(!isStrongPassword(password.value)){
 
         password,
 
-        "Password must contain uppercase, lowercase, number and special character."
+        tr("auth.err.passwordWeak")
 
     );
 
@@ -269,7 +290,7 @@ else if(!isStrongPassword(password.value)){
 
             confirmPassword,
 
-            "Please confirm your password."
+            tr("auth.err.confirmRequired")
 
         );
 
@@ -283,7 +304,7 @@ else if(!isStrongPassword(password.value)){
 
             confirmPassword,
 
-            "Passwords do not match."
+            tr("auth.err.mismatch")
 
         );
 
@@ -301,7 +322,7 @@ else if(!isStrongPassword(password.value)){
 
             country,
 
-            "Please select your country."
+            tr("auth.err.country")
 
         );
 
@@ -315,7 +336,7 @@ else if(!isStrongPassword(password.value)){
 
     if(!terms.checked){
 
-        alert("Please accept the Terms & Conditions.");
+        showError(terms, tr("auth.err.terms"));
 
         isValid = false;
 
@@ -329,7 +350,7 @@ else if(!isStrongPassword(password.value)){
 
         registerBtn.disabled = true;
         const originalBtnHtml = registerBtn.innerHTML;
-        registerBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating account...';
+        registerBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + tr("auth.creating");
 
         fetch("/api/auth/register", {
             method: "POST",
@@ -345,13 +366,22 @@ else if(!isStrongPassword(password.value)){
             })
         })
             .then(async (res) => {
-                const data = await res.json();
-                if(!res.ok) throw new Error(data.error || "Registration failed.");
-                alert("🎉 Registration Successful! Please log in.");
-                window.location.href = redirectParam ? `login.html?redirect=${encodeURIComponent(redirectParam)}` : "login.html";
+                const data = await res.json().catch(() => ({}));
+                if(!res.ok){
+                    const err = new Error(data.error || tr("auth.err.generic"));
+                    err.code = data.code || (res.status === 429 ? "rate_limited" : "");
+                    throw err;
+                }
+                const params = new URLSearchParams({ registered: "1" });
+                if (redirectParam) params.set("redirect", redirectParam);
+                window.location.href = "login.html?" + params.toString();
             })
             .catch((err) => {
-                alert(err.message);
+                if (err.code === "email_taken") showError(email, tr("auth.err.emailTaken"));
+                else if (err.code === "weak_password") showError(password, tr("auth.err.passwordWeak"));
+                else if (err.code === "rate_limited") showFormStatus(tr("auth.err.tooMany"));
+                else if (err instanceof TypeError) showFormStatus(tr("auth.err.network"));
+                else showFormStatus(err.message);
                 registerBtn.disabled = false;
                 registerBtn.innerHTML = originalBtnHtml;
             });

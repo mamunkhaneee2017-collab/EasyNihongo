@@ -176,11 +176,19 @@ router.get("/", requireAuth, (req, res) => {
         .map((r) => ({ date: r.activity_date, minutes: r.minutes || 0 }));
 
     // ---- Notifications (derived from real state, not invented strings) ----
+    // Sent as { type, n } so the page can translate them and hide the
+    // kinds the student switched off in Settings → Notifications:
+    //   reminder      -> "Daily study reminder"
+    //   achievement   -> "Achievement & streak alerts"
+    //   announcement  -> "New course announcements"
+    const newResources = db
+        .prepare(`SELECT COUNT(*) AS c FROM materials WHERE status = 'published' AND created_at >= datetime('now', '-7 days')`)
+        .get().c;
     const notifications = [];
-    if (streak > 0) notifications.push(`🔥 You have a ${streak} day streak!`);
-    if (todayGoalPercent < 100) notifications.push("📚 Complete today's study goal.");
-    if (quizAttemptCount > 0) notifications.push(`🎉 You've completed ${quizAttemptCount} quiz attempt${quizAttemptCount === 1 ? "" : "s"}.`);
-    if (!notifications.length) notifications.push("👋 Welcome! Start a lesson or quiz to see your progress here.");
+    if (streak > 0) notifications.push({ type: "streak", group: "achievement", n: streak });
+    if (todayGoalPercent < 100) notifications.push({ type: "goal", group: "reminder", n: Math.max(0, user.daily_goal_minutes - studiedMinutesToday) });
+    if (quizAttemptCount > 0) notifications.push({ type: "quizzes", group: "achievement", n: quizAttemptCount });
+    if (newResources > 0) notifications.push({ type: "resources", group: "announcement", n: newResources });
 
     res.json({
         user: {
@@ -188,9 +196,11 @@ router.get("/", requireAuth, (req, res) => {
             // null → the page shows the student's initials, not a stock photo
             avatar: user.avatar_path || null,
             jlptLevel: `${level} Student`,
+            jlpt: level,
             xp,
             targetXP,
             studyTime: `${studyHours} Hours`,
+            studyMinutesTotal: activity.totalMinutes(userId),
             overallProgress,
             streak,
             todayGoal: todayGoalPercent,

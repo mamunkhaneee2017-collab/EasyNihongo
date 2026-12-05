@@ -109,6 +109,22 @@ router.get("/completed", requireAuth, (req, res) => {
     res.json({ itemIndexes: rows.map((r) => r.item_index) });
 });
 
+/* ---------------- STUDY TIME HEARTBEAT ---------------- */
+
+// Pages send this once a minute while a signed-in student has the tab
+// open and visible (js/study-timer.js). Each accepted ping is one real
+// minute of study time; pings closer than 50 s apart are ignored so a
+// script, several tabs or several devices cannot inflate the total.
+const lastPingByUser = new Map();
+router.post("/ping", requireAuth, (req, res) => {
+    const now = Date.now();
+    const userId = req.session.user.id;
+    if (now - (lastPingByUser.get(userId) || 0) < 50 * 1000) return res.json({ counted: false });
+    lastPingByUser.set(userId, now);
+    activity.logActivity(req.session.user.id, 1);
+    res.json({ counted: true });
+});
+
 router.post("/complete", requireAuth, (req, res) => {
     const { contentType, level, itemIndex } = req.body || {};
     const index = parseInt(itemIndex, 10);
@@ -132,6 +148,8 @@ router.post("/complete", requireAuth, (req, res) => {
 
     if (existing) {
         db.prepare(`DELETE FROM progress_items WHERE id = ?`).run(existing.id);
+        // Take back the XP the mark gave, so toggling cannot farm XP.
+        db.prepare(`UPDATE users SET xp = MAX(0, xp - 5) WHERE id = ?`).run(userId);
         return res.json({ completed: false });
     }
 
@@ -139,7 +157,7 @@ router.post("/complete", requireAuth, (req, res) => {
         `INSERT INTO progress_items (user_id, content_type, level, item_index) VALUES (?, ?, ?, ?)`
     ).run(userId, contentType, level, index);
 
-    activity.logActivity(userId, 2);
+    activity.logActivity(userId, 0);
     activity.addXp(userId, 5);
 
     res.json({ completed: true });
@@ -182,6 +200,9 @@ router.get("/favorites/all", requireAuth, (req, res) => {
    use, so simple COUNT(*) queries elsewhere keep working unmodified. */
 
 const CHARACTER_STATUSES = ["learning", "practicing", "completed", "mastered"];
+// Stages a page may set directly. completed/mastered are earned only
+// through /practice-attempt, where the server checks the score.
+const SETTABLE_STATUSES = ["learning", "practicing"];
 
 router.get("/character-status", requireAuth, (req, res) => {
     const { contentType } = req.query;
@@ -209,8 +230,8 @@ router.post("/character-status", requireAuth, (req, res) => {
     const { contentType, itemIndex, status } = req.body || {};
     const index = parseInt(itemIndex, 10);
 
-    if (!FLAT_TYPES.includes(contentType) || !CHARACTER_STATUSES.includes(status)) {
-        return res.status(400).json({ error: "contentType must be hiragana/katakana and status must be a valid stage." });
+    if (!FLAT_TYPES.includes(contentType) || !SETTABLE_STATUSES.includes(status)) {
+        return res.status(400).json({ error: "contentType must be hiragana/katakana and status must be learning or practicing." });
     }
     if (!content.flatItemExists(contentType, index)) {
         return res.status(400).json({ error: "That item does not exist." });
@@ -218,10 +239,14 @@ router.post("/character-status", requireAuth, (req, res) => {
 
     const userId = req.session.user.id;
     const existing = db
-        .prepare(`SELECT id FROM character_progress WHERE user_id = ? AND content_type = ? AND item_index = ?`)
+        .prepare(`SELECT id, status FROM character_progress WHERE user_id = ? AND content_type = ? AND item_index = ?`)
         .get(userId, contentType, index);
 
     if (existing) {
+        // Never move a character back to an earlier stage.
+        if (CHARACTER_STATUSES.indexOf(existing.status) >= CHARACTER_STATUSES.indexOf(status)) {
+            return res.json({ status: existing.status });
+        }
         db.prepare(`UPDATE character_progress SET status = ?, updated_at = datetime('now') WHERE id = ?`).run(status, existing.id);
     } else {
         db.prepare(
@@ -273,11 +298,9 @@ router.post("/practice-attempt", requireAuth, (req, res) => {
         ).run(userId, contentType, index, status, bestAccuracy, practiceCount);
     }
 
+    activity.logActivity(userId, 0);
     if (!wasAlreadyDone && (status === "completed" || status === "mastered")) {
-        activity.logActivity(userId, 2);
         activity.addXp(userId, 5);
-    } else {
-        activity.logActivity(userId, 1);
     }
 
     res.json({ status, bestAccuracy, practiceCount });

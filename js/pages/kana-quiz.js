@@ -63,12 +63,19 @@
         return currentType === "hiragana" ? parts[0] : (parts[1] || parts[0]);
     }
 
+    function tr(key, vars) {
+        return window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key, vars) : key;
+    }
+
     /* ---------------- MODULE GRID ---------------- */
 
     function renderGrid() {
         if (!grid) return;
         const list = DATA[currentType];
-        if (gridTitle) gridTitle.textContent = currentType === "hiragana" ? "Hiragana Rows" : "Katakana Rows";
+        if (gridTitle) {
+            gridTitle.dataset.i18n = currentType === "hiragana" ? "kanaQuiz.hiraganaRows" : "kanaQuiz.katakanaRows";
+            gridTitle.textContent = tr(gridTitle.dataset.i18n);
+        }
 
         const rowCardsHtml = ROWS.map((row) => {
             const chars = list.slice(row.startIndex, row.endIndex + 1).map((c) => c.character).join(" ");
@@ -77,7 +84,7 @@
                 <div class="level-card kana-module-card reveal">
                     <div class="level-top">
                         <h2>${rowLabelFor(row)}</h2>
-                        <span class="badge badge-kana">${count} chars</span>
+                        <span class="badge badge-kana">${count} <span data-i18n="kanaQuiz.chars">chars</span></span>
                     </div>
                     <p class="kana-module-preview">${chars}</p>
                     <div class="level-info">
@@ -92,7 +99,7 @@
             <div class="level-card kana-module-card kana-final-card reveal">
                 <div class="level-top">
                     <h2><i class="fa-solid fa-trophy"></i> <span data-i18n="kanaQuiz.finalReview">Final Review</span></h2>
-                    <span class="badge badge-kana-final">${list.length} chars</span>
+                    <span class="badge badge-kana-final">${list.length} <span data-i18n="kanaQuiz.chars">chars</span></span>
                 </div>
                 <p class="kana-module-preview" data-i18n="kanaQuiz.finalReviewDesc">Cumulative review across every character you've learned.</p>
                 <div class="level-info">
@@ -167,16 +174,16 @@
                 if (qType === "char-to-romaji") {
                     const distractors = buildDistractors(item, preferredPool, list, "romaji", 3);
                     const options = shuffle([item.romaji, ...distractors]);
-                    return { text: `What is the romaji for "${item.character}"?`, options, answer: options.indexOf(item.romaji), speak: null };
+                    return { text: tr("kanaQuiz.q.romajiFor", { char: item.character }), options, answer: options.indexOf(item.romaji), speak: null };
                 }
                 if (qType === "romaji-to-char") {
                     const distractors = buildDistractors(item, preferredPool, list, "character", 3);
                     const options = shuffle([item.character, ...distractors]);
-                    return { text: `Which character is "${item.romaji}"?`, options, answer: options.indexOf(item.character), speak: null };
+                    return { text: tr("kanaQuiz.q.whichChar", { romaji: item.romaji }), options, answer: options.indexOf(item.character), speak: null };
                 }
                 const distractors = buildDistractors(item, preferredPool, list, "character", 3);
                 const options = shuffle([item.character, ...distractors]);
-                return { text: "Listen and choose the correct character.", options, answer: options.indexOf(item.character), speak: item.character };
+                return { text: tr("kanaQuiz.q.listen"), options, answer: options.indexOf(item.character), speak: item.character };
             })
         );
     }
@@ -209,7 +216,7 @@
         const total = currentQuestions.length;
         const q = currentQuestions[currentIndex];
 
-        quizProgressText.textContent = `Question ${currentIndex + 1} of ${total}`;
+        quizProgressText.textContent = tr("qz.qOf", { n: currentIndex + 1, total });
         quizBarFill.style.width = `${(currentIndex / total) * 100}%`;
         quizQuestion.textContent = q.text;
 
@@ -233,8 +240,8 @@
         });
 
         nextQuestionBtn.innerHTML = currentIndex === total - 1
-            ? `Finish Quiz <i class="fa-solid fa-flag-checkered"></i>`
-            : `Next Question <i class="fa-solid fa-arrow-right"></i>`;
+            ? `${tr("kanaQuiz.finish")} <i class="fa-solid fa-flag-checkered"></i>`
+            : `${tr("kanaQuiz.next")} <i class="fa-solid fa-arrow-right"></i>`;
     }
 
     if (replayBtn) {
@@ -286,8 +293,8 @@
 
         scoreRing.style.setProperty("--score", percent);
         scoreNumber.textContent = `${percent}%`;
-        resultTitle.textContent = passed ? "Well done! 🎉" : "Keep practicing 💪";
-        resultMessage.textContent = `You answered ${correctAnswers} out of ${total} questions correctly.`;
+        resultTitle.textContent = passed ? tr("kanaQuiz.wellDone") : tr("kanaQuiz.keepPracticing");
+        resultMessage.textContent = tr("kanaQuiz.resultMessage", { correct: correctAnswers, total });
         correctCountEl.textContent = correctAnswers;
         incorrectCountEl.textContent = incorrect;
 
@@ -308,12 +315,12 @@
             body: JSON.stringify({ level, correct, total })
         })
             .then(async (res) => {
-                if (!res.ok) throw new Error("not logged in");
-                if (quizSaveStatus) quizSaveStatus.textContent = "✓ Saved to your dashboard.";
+                if (!res.ok) throw Object.assign(new Error("request failed"), { status: res.status });
+                if (quizSaveStatus) quizSaveStatus.textContent = "✓ " + tr("qz.saved");
             })
-            .catch(() => {
+            .catch((err) => {
                 if (quizSaveStatus) {
-                    quizSaveStatus.textContent = "Log in to save this result to your dashboard.";
+                    quizSaveStatus.textContent = err.status === 401 ? tr("kanaQuiz.loginToSave") : tr("auth.err.generic");
                     quizSaveStatus.className = "quiz-save-status error";
                 }
             });

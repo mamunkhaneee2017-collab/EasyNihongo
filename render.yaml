@@ -5,7 +5,7 @@ services:
     dockerfilePath: ./Dockerfile
     plan: free
     region: singapore
-    healthCheckPath: /
+    healthCheckPath: /api/health
     envVars:
       - key: SESSION_SECRET
         generateValue: true
@@ -20,4 +20,11 @@ services:
       - key: RESEND_API_KEY
         sync: false
       - key: NOTIFY_EMAIL
+        sync: false
+      # Sender for emails to students (password reset). Must be an address
+      # on a domain verified in Resend, e.g. "Easy Japanese <no-reply@yourdomain.com>".
+      - key: NOTIFY_FROM
+        sync: false
+      # Public address of the site, used in password-reset links.
+      - key: APP_BASE_URL
         sync: false

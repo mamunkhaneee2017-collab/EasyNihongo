@@ -30,17 +30,17 @@
 <div class="vocabulary-card locked ${level}">
     <i class="fa-solid fa-lock"></i>
     <h2>JLPT ${level.toUpperCase()}</h2>
-    <p>${prevLevel ? `Complete ${prevLevel.toUpperCase()} to Unlock` : "Coming soon"}</p>
+    <p>${prevLevel ? `<span data-i18n="lv.unlockHint">Complete the previous level to unlock</span>` : `<span data-i18n="lv.comingSoon">Coming soon</span>`}</p>
 </div>`;
         }
 
         return `
 <div class="vocabulary-card ${level}">
     <h2>JLPT ${level.toUpperCase()}</h2>
-    <p>${flat.items.length} Words</p>
-    <p>${flat.chapters.length} Chapters</p>
+    <p>${flat.items.length} <span data-i18n="lv.words">Words</span></p>
+    <p>${flat.chapters.length} <span data-i18n="lv.chaptersCap">Chapters</span></p>
     <a href="chapters.html?level=${level}&type=vocabulary">
-        <button>Start Learning</button>
+        <button data-i18n="lv.startLearning">Start Learning</button>
     </a>
 </div>`;
 

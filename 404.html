@@ -25,7 +25,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 <body data-page="">
 
-<a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
 
 <div id="site-header"></div>
 <script src="/components/header.js"></script>
@@ -37,16 +37,16 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
         <span class="error-code">迷 <small>404</small></span>
 
-        <h1>This page wandered off the map.</h1>
+        <h1 data-i18n="e404.title">This page wandered off the map.</h1>
 
-        <p>
+        <p data-i18n="e404.text">
             The page you're looking for doesn't exist, may have moved, or the
             link might be mistyped. Let's get you back on track.
         </p>
 
         <div class="error-actions">
-            <a href="/index.html" class="btn btn-primary"><i class="fa-solid fa-house"></i> Back to Home</a>
-            <a href="/pages/courses.html" class="btn btn-secondary">Browse Courses</a>
+            <a href="/index.html" class="btn btn-primary"><i class="fa-solid fa-house"></i> <span data-i18n="e404.home">Back to Home</span></a>
+            <a href="/pages/courses.html" class="btn btn-secondary" data-i18n="e404.courses">Browse Courses</a>
         </div>
 
     </div>

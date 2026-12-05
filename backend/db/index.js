@@ -270,4 +270,51 @@ if (!messageColumns.includes("country")) {
     db.exec("ALTER TABLE messages ADD COLUMN country TEXT;");
 }
 
+// Hero photos: the admin form's default shape is "normal" (rounded
+// rectangle) but the original CHECK constraint didn't allow it, so every
+// upload with the default failed. Rebuild once, keeping every row.
+const heroRow = db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'hero_photos'").get();
+if (heroRow && !heroRow.sql.includes("'normal'")) {
+    db.exec("BEGIN;");
+    try {
+        db.exec(`
+            CREATE TABLE hero_photos_new (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                image_path TEXT NOT NULL,
+                shape TEXT NOT NULL DEFAULT 'normal' CHECK(shape IN ('normal','circle','rounded-square','blob','hexagon')),
+                display_order INTEGER NOT NULL DEFAULT 0,
+                is_active INTEGER NOT NULL DEFAULT 1,
+                uploaded_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+                created_at TEXT NOT NULL DEFAULT (datetime('now'))
+            );
+            INSERT INTO hero_photos_new SELECT * FROM hero_photos;
+            DROP TABLE hero_photos;
+            ALTER TABLE hero_photos_new RENAME TO hero_photos;
+        `);
+        db.exec("COMMIT;");
+    } catch (err) {
+        db.exec("ROLLBACK;");
+        throw err;
+    }
+}
+
+// session_version: bumped whenever a user's sessions must end (password
+// changed/reset, account suspended). Each login stores the current value
+// and requireAuth rejects sessions carrying an older one.
+if (!db.prepare("PRAGMA table_info(users)").all().some((c) => c.name === "session_version")) {
+    db.exec("ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0;");
+}
+
+// Emails are case-insensitive: store them lowercase (where that doesn't
+// clash with another row) and stop new case-only duplicates.
+db.prepare("SELECT id, email FROM users WHERE email <> lower(email)").all().forEach((u) => {
+    const clash = db.prepare("SELECT 1 FROM users WHERE lower(email) = lower(?) AND id <> ?").get(u.email, u.id);
+    if (!clash) db.prepare("UPDATE users SET email = lower(email) WHERE id = ?").run(u.id);
+});
+try {
+    db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email_nocase ON users(lower(email));");
+} catch (err) {
+    console.warn("Could not add case-insensitive email index (duplicate emails exist):", err.message);
+}
+
 module.exports = db;

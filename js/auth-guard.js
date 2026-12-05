@@ -24,6 +24,8 @@
         })
         .then((data) => {
             window.EasyNihongoUser = data.user;
+            window.EasyNihongoSignedIn = true;
+            document.dispatchEvent(new CustomEvent("auth:signed-in"));
             return data.user;
         })
         .catch(() => {

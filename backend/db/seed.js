@@ -7,6 +7,9 @@ function seedAdmin() {
 
     const email = process.env.ADMIN_SEED_EMAIL || "admin@easyjapanese.com";
     const password = process.env.ADMIN_SEED_PASSWORD || "admin123";
+    if (!process.env.ADMIN_SEED_PASSWORD && process.env.NODE_ENV === "production") {
+        console.warn("WARNING: ADMIN_SEED_PASSWORD is not set — the admin account uses the default password. Set it on the host now.");
+    }
     const passwordHash = bcrypt.hashSync(password, 10);
 
     db.prepare(

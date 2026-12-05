@@ -20,9 +20,9 @@
     if (levelTitle) levelTitle.textContent = `JLPT ${level.toUpperCase()}`;
 
     const TYPES = [
-        { key: "vocabulary", label: "Vocabulary", icon: "fa-solid fa-book", data: typeof vocabularyData !== "undefined" ? vocabularyData : null },
-        { key: "grammar", label: "Grammar", icon: "fa-solid fa-pen", data: typeof grammarData !== "undefined" ? grammarData : null },
-        { key: "kanji", label: "Kanji", icon: "fa-solid fa-torii-gate", data: typeof kanjiData !== "undefined" ? kanjiData : null }
+        { key: "vocabulary", label: "Vocabulary", i18n: "nav.vocabulary", icon: "fa-solid fa-book", data: typeof vocabularyData !== "undefined" ? vocabularyData : null },
+        { key: "grammar", label: "Grammar", i18n: "nav.grammar", icon: "fa-solid fa-pen", data: typeof grammarData !== "undefined" ? grammarData : null },
+        { key: "kanji", label: "Kanji", i18n: "nav.kanji", icon: "fa-solid fa-torii-gate", data: typeof kanjiData !== "undefined" ? kanjiData : null }
     ];
 
     const grid = document.getElementById("levelHubGrid");
@@ -37,24 +37,24 @@
             return `
                 <div class="level-hub-card locked">
                     <i class="${type.icon}"></i>
-                    <h3>${type.label}</h3>
-                    <p>Coming soon</p>
+                    <h3 data-i18n="${type.i18n}">${type.label}</h3>
+                    <p><span data-i18n="lv.comingSoon">Coming soon</span></p>
                 </div>`;
         }
 
         return `
             <a href="chapters.html?level=${level}&type=${type.key}" class="level-hub-card">
                 <i class="${type.icon}"></i>
-                <h3>${type.label}</h3>
-                <p>${chapterCount} chapters &middot; ${itemCount} items</p>
+                <h3 data-i18n="${type.i18n}">${type.label}</h3>
+                <p>${chapterCount} <span data-i18n="lv.chapters">chapters</span> &middot; ${itemCount} <span data-i18n="lv.items">items</span></p>
             </a>`;
     }).join("");
 
     const topicsCardHtml = `
         <a href="vocabulary-topics.html" class="level-hub-card">
             <i class="fa-solid fa-layer-group"></i>
-            <h3>Browse by Topic</h3>
-            <p>Everyday, Kitchen, IT, Hospital &amp; more</p>
+            <h3 data-i18n="topics.eyebrow">Browse by Topic</h3>
+            <p data-i18n="lv.topicsDesc">Everyday, Kitchen, IT, Hospital &amp; more</p>
         </a>`;
 
     // Hiragana/Katakana are the kana alphabet itself, not per-level content
@@ -66,14 +66,14 @@
         <a href="hiragana.html" class="level-hub-card">
             <span class="level-hub-kana-char">あ</span>
             <span class="level-hub-kana-native">ひらがな</span>
-            <h3>Hiragana</h3>
-            <p>104 characters &middot; stroke order &amp; practice</p>
+            <h3 data-i18n="nav.hiragana">Hiragana</h3>
+            <p>104 <span data-i18n="lv.kanaDesc">characters &middot; stroke order &amp; practice</span></p>
         </a>
         <a href="katakana.html" class="level-hub-card">
             <span class="level-hub-kana-char">ア</span>
             <span class="level-hub-kana-native">カタカナ</span>
-            <h3>Katakana</h3>
-            <p>104 characters &middot; stroke order &amp; practice</p>
+            <h3 data-i18n="nav.katakana">Katakana</h3>
+            <p>104 <span data-i18n="lv.kanaDesc">characters &middot; stroke order &amp; practice</span></p>
         </a>` : "";
 
     grid.innerHTML = cardsHtml + kanaCardsHtml + topicsCardHtml;

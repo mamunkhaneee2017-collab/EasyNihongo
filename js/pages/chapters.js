@@ -24,8 +24,18 @@
     const badge = document.getElementById("chaptersBadge");
     const title = document.getElementById("chaptersTitle");
     const label = TYPE_LABELS[type] || type;
-    if (badge) badge.textContent = `${level.toUpperCase()} · ${label}`;
-    if (title) title.textContent = `${label} Chapters`;
+    const navKey = TYPE_LABELS[type] ? "nav." + type : null;
+    if (badge) {
+        badge.textContent = `${level.toUpperCase()} · `;
+        const typeSpan = document.createElement("span");
+        typeSpan.textContent = label;
+        if (navKey) typeSpan.dataset.i18n = navKey;
+        badge.appendChild(typeSpan);
+    }
+    if (title) {
+        title.textContent = `${label} Chapters`;
+        if (TYPE_LABELS[type]) title.dataset.i18n = "chapters.title." + type;
+    }
     document.title = `${label} Chapters | Easy Japanese`;
 
     const grid = document.getElementById("chaptersGrid");
@@ -35,7 +45,7 @@
     const flat = dataSource && dataSource[level] ? flattenLevel(dataSource[level]) : { chapters: [], items: [] };
 
     if (!flat.chapters.length) {
-        grid.innerHTML = `<p class="no-results">No chapters here yet for ${level.toUpperCase()} ${label} — check back soon.</p>`;
+        grid.innerHTML = `<p class="no-results" data-i18n="chapters.none">No chapters here yet — check back soon.</p>`;
         return;
     }
 
@@ -49,11 +59,11 @@
                     <div class="chapter-card-number">${i + 1}</div>
                     <div class="chapter-card-body">
                         <h3>${chapter.title}</h3>
-                        <p>${chapter.itemCount} items</p>
+                        <p>${chapter.itemCount} <span data-i18n="lv.items">items</span></p>
                         <div class="chapter-progress-bar">
                             <div class="chapter-progress-fill" style="width:${percent}%"></div>
                         </div>
-                        <span class="chapter-progress-label">${completed}/${chapter.itemCount} learned</span>
+                        <span class="chapter-progress-label">${completed}/${chapter.itemCount} <span data-i18n="lv.learned">learned</span></span>
                     </div>
                 </a>`;
         }).join("");
@@ -64,7 +74,10 @@
     fetch(`/api/progress/completed?contentType=${type}&level=${level}`, { credentials: "same-origin" })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
-            if (data && Array.isArray(data.itemIndexes)) render(data.itemIndexes);
+            if (data && Array.isArray(data.itemIndexes)) {
+                render(data.itemIndexes);
+                if (window.EasyNihongoI18n) window.EasyNihongoI18n.refresh();
+            }
         })
         .catch(() => {});
 

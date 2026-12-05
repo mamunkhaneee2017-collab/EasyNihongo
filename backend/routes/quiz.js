@@ -19,6 +19,20 @@ function isValidKanaQuizLevel(level) {
     return content.kanaRows.some((r) => r.id === rowId);
 }
 
+// Largest quiz the site can build (practice: 50, kana review stays below).
+// A mock test can never have more questions than the test itself
+// (a single-section attempt has fewer).
+const MAX_QUIZ_QUESTIONS = 100;
+// Quiz XP earned per day is capped so a scripted client cannot farm the
+// leaderboard (10 XP per correct answer -> about 30 full practice quizzes).
+const DAILY_QUIZ_XP_CAP = 3000;
+
+function maxQuestionsFor(level) {
+    const parts = String(level).split(":");
+    if (parts[0] === "mock") return content.mockTestQuestionCount(parts[1]);
+    return MAX_QUIZ_QUESTIONS;
+}
+
 router.post("/attempts", requireAuth, (req, res) => {
     const { level, correct, total } = req.body || {};
     const correctNum = parseInt(correct, 10);
@@ -27,7 +41,13 @@ router.post("/attempts", requireAuth, (req, res) => {
     if (!level || (!content.isValidQuizKey(level) && !isValidKanaQuizLevel(level))) {
         return res.status(400).json({ error: "Unknown quiz level." });
     }
-    if (!Number.isInteger(correctNum) || !Number.isInteger(totalNum) || totalNum <= 0 || correctNum < 0 || correctNum > totalNum) {
+    if (
+        typeof correct === "boolean" || typeof total === "boolean" ||
+        !/^\d+$/.test(String(correct)) || !/^\d+$/.test(String(total)) ||
+        !Number.isInteger(correctNum) || !Number.isInteger(totalNum) ||
+        totalNum <= 0 || correctNum < 0 || correctNum > totalNum ||
+        totalNum > maxQuestionsFor(level)
+    ) {
         return res.status(400).json({ error: "Invalid score." });
     }
 
@@ -38,10 +58,20 @@ router.post("/attempts", requireAuth, (req, res) => {
         `INSERT INTO quiz_attempts (user_id, level, correct, total, percent) VALUES (?, ?, ?, ?, ?)`
     ).run(userId, level, correctNum, totalNum, percent);
 
-    activity.logActivity(userId, Math.max(5, totalNum));
-    activity.addXp(userId, correctNum * 10);
+    // Study time comes from the page heartbeat (POST /api/progress/ping);
+    // this entry only marks the day as active for the streak.
+    activity.logActivity(userId, 0);
 
-    res.status(201).json({ percent, passed: percent >= 60 });
+    const earnedToday = db
+        .prepare(
+            `SELECT COALESCE(SUM(correct), 0) * 10 AS xp FROM quiz_attempts
+             WHERE user_id = ? AND date(taken_at) = date('now')`
+        )
+        .get(userId).xp - correctNum * 10;
+    const xpAwarded = Math.max(0, Math.min(correctNum * 10, DAILY_QUIZ_XP_CAP - earnedToday));
+    if (xpAwarded > 0) activity.addXp(userId, xpAwarded);
+
+    res.status(201).json({ percent, passed: percent >= 60, xpAwarded });
 });
 
 router.get("/attempts", requireAuth, (req, res) => {

@@ -13,7 +13,7 @@
 
 function activateSocialLink(id, url) {
     const link = document.getElementById(id);
-    if (!link || !url) return;
+    if (!link || !url || !/^https?:\/\//i.test(String(url))) return;
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -91,8 +91,8 @@ function activateSocialLink(id, url) {
     </div>
 
     <div class="footer-bottom">
-        &copy; 2026 Easy Japanese. All Rights Reserved.
-        <span class="footer-credit">Kana &amp; Kanji stroke-order data &copy; animCJK contributors.</span>
+        &copy; 2026 Easy Japanese. <span data-i18n="footer.rights">All Rights Reserved.</span>
+        <span class="footer-credit" data-i18n="footer.credit">Kana &amp; Kanji stroke-order data &copy; animCJK contributors.</span>
     </div>
 </footer>
 
@@ -113,7 +113,10 @@ function activateSocialLink(id, url) {
                 if (logoText) {
                     const words = settings.siteName.trim().split(" ");
                     const lastWord = words.pop();
-                    logoText.innerHTML = `${words.join(" ")}<span>${lastWord}</span>`;
+                    logoText.textContent = words.join(" ");
+                    const accent = document.createElement("span");
+                    accent.textContent = lastWord;
+                    logoText.appendChild(accent);
                 }
             }
 

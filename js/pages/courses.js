@@ -38,7 +38,7 @@
     <div class="course-card locked ${c.level} reveal" data-anim="fade-up" data-delay="${i * 80}">
         <i class="fa-solid fa-lock lock"></i>
         <h2>JLPT ${c.level.toUpperCase()}</h2>
-        <p>Complete ${c.unlockAfter} to Unlock</p>
+        <p data-i18n="lv.unlockHint">Complete the previous level to unlock</p>
     </div>`;
             return;
         }
@@ -47,23 +47,23 @@
     <div class="course-card ${c.level} reveal" data-anim="fade-up" data-delay="${i * 80}">
         <div class="course-top">
             <h2>JLPT ${c.level.toUpperCase()}</h2>
-            <span class="badge ${c.badge}">${c.badgeLabel}</span>
+            <span class="badge ${c.badge}" data-i18n="courses.badge.${c.level}">${c.badgeLabel}</span>
         </div>
 
-        <p>${c.description}</p>
+        <p data-i18n="courses.desc.${c.level}">${c.description}</p>
 
         <div class="info">
-            <span><i class="fa-solid fa-book"></i> <span data-stat="perLevel.${c.level}.lessons">—</span> Lessons</span>
-            <span><i class="fa-regular fa-clock"></i> ${c.hours} Hours</span>
+            <span><i class="fa-solid fa-book"></i> <span data-stat="perLevel.${c.level}.lessons">—</span> <span data-i18n="courses.stat.lessons">Lessons</span></span>
+            <span><i class="fa-regular fa-clock"></i> ${c.hours} <span data-i18n="courses.hoursUnit">Hours</span></span>
         </div>
 
         <div class="progress">
             <div class="progress-fill progress-${c.level}" data-progress="${c.progress}"></div>
         </div>
-        <span class="progress-label"><span class="counter" data-target="${c.progress}">0</span>% complete</span>
+        <span class="progress-label"><span class="counter" data-target="${c.progress}">0</span><span data-i18n="courses.percentComplete">% complete</span></span>
 
         <a href="level-hub.html?level=${c.level}" class="card-btn">
-            <button class="btn-ripple">${c.action}</button>
+            <button class="btn-ripple" data-i18n="courses.start">${c.action}</button>
         </a>
     </div>`;
 
@@ -161,7 +161,10 @@ function applyRealProgress(dashboard){
             counter.textContent = String(percent);
         }
         if(actionBtn){
-            actionBtn.textContent = percent > 0 ? "Continue" : "Start";
+            actionBtn.dataset.i18n = percent > 0 ? "dashboard.continueBtn" : "courses.start";
+            actionBtn.textContent = window.EasyNihongoI18n
+                ? window.EasyNihongoI18n.t(actionBtn.dataset.i18n)
+                : (percent > 0 ? "Continue" : "Start");
         }
 
     });
@@ -179,7 +182,9 @@ function applyRealProgress(dashboard){
 
     const percent = levelProgress[next.level] || 0;
 
-    title.textContent = `JLPT ${next.level.toUpperCase()} — ${next.label} Chapter ${next.chapterNumber}: ${next.title}`;
+    const t = (key, vars) => (window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key, vars) : key);
+    const typeName = ["grammar", "kanji", "vocabulary"].includes(next.type) ? t("nav." + next.type) : next.label;
+    title.textContent = `JLPT ${next.level.toUpperCase()} — ${typeName} ${t("dashboard.chapterN", { n: next.chapterNumber })}: ${next.title}`;
     barFill.dataset.progress = String(percent);
     barFill.style.width = `${percent}%`;
     percentCounter.dataset.target = String(percent);

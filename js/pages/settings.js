@@ -74,7 +74,16 @@ fontSizeButtons.forEach((btn) => {
     });
 });
 
-/* ---------------- Notification preferences (local, no delivery mechanism exists) ---------------- */
+/* ---------------- Notification preferences (this device) ----------------
+   Read by the rest of the site:
+     notifDailyReminder        -> dashboard "N more minutes to reach today's goal"
+     notifAchievementAlerts    -> dashboard streak / quiz achievement notices
+     notifCourseAnnouncements  -> scrolling announcement bar (components/header.js)
+                                  and the dashboard "new resources" notice */
+
+function tr(key, vars) {
+    return window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key, vars) : key;
+}
 
 const notificationCheckboxes = {
     notifDailyReminder: document.getElementById("notifDailyReminder"),
@@ -137,8 +146,8 @@ saveSettingsBtn.addEventListener("click", () => {
     })
         .then(async (res) => {
             const data = await res.json();
-            if (!res.ok) throw new Error(data.error || "Could not save settings.");
-            settingsStatus.textContent = "Settings saved.";
+            if (!res.ok) throw new Error(data.error || tr("settings.saveFailed"));
+            settingsStatus.textContent = tr("settings.saved");
             settingsStatus.className = "form-status success";
         })
         .catch((err) => {
@@ -171,19 +180,23 @@ if (changePasswordBtn) {
         passwordChangeStatus.className = "form-status";
 
         if (!currentPassword || !newPassword || !confirmNewPassword) {
-            passwordChangeStatus.textContent = "Please fill in all three password fields.";
+            passwordChangeStatus.textContent = tr("settings.pw.fillAll");
             passwordChangeStatus.className = "form-status error";
             return;
         }
 
-        if (newPassword.length < 8) {
-            passwordChangeStatus.textContent = "New password must be at least 8 characters.";
+        if (
+            newPassword.length < 8 || newPassword.length > 200 ||
+            !/[a-z]/.test(newPassword) || !/[A-Z]/.test(newPassword) ||
+            !/[0-9]/.test(newPassword) || !/[^A-Za-z0-9]/.test(newPassword)
+        ) {
+            passwordChangeStatus.textContent = tr("auth.err.passwordWeak");
             passwordChangeStatus.className = "form-status error";
             return;
         }
 
         if (newPassword !== confirmNewPassword) {
-            passwordChangeStatus.textContent = "New password and confirmation do not match.";
+            passwordChangeStatus.textContent = tr("auth.err.mismatch");
             passwordChangeStatus.className = "form-status error";
             return;
         }
@@ -201,9 +214,9 @@ if (changePasswordBtn) {
         })
             .then(async (res) => {
                 const data = await res.json();
-                if (!res.ok) throw new Error(data.error || "Could not change password.");
+                if (!res.ok) throw new Error(data.error || tr("settings.pw.failed"));
 
-                passwordChangeStatus.textContent = "Password changed.";
+                passwordChangeStatus.textContent = tr("settings.pw.changed");
                 passwordChangeStatus.className = "form-status success";
                 currentPasswordInput.value = "";
                 newPasswordInput.value = "";

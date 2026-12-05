@@ -155,7 +155,10 @@
             if (!ads) return;
 
             const textBanner = document.getElementById("adTextBanner");
-            if (ads.text && ads.text.content) {
+            // Settings → Notifications → "New course announcements" off
+            // hides this scrolling announcement bar on this device.
+            const announcementsOn = localStorage.getItem("notif:notifCourseAnnouncements") !== "false";
+            if (announcementsOn && ads.text && ads.text.content) {
                 textBanner.innerHTML = `
                     <div class="ad-banner-track">
                         <span class="ad-banner-item">${ads.text.content}</span>
@@ -164,15 +167,25 @@
                 textBanner.hidden = false;
             }
 
+            const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (m) => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            })[m]);
+            // Only web links may be used as an ad target (no javascript: etc.).
+            const safeLink = /^https?:\/\//i.test(String((ads.banner && ads.banner.linkUrl) || ""))
+                ? ads.banner.linkUrl
+                : "";
+            // Uploaded media always lives under /uploads/.
+            const safeMedia = (p) => (/^\/uploads\/[\w.\-\/]+$/.test(String(p || "")) ? p : "");
+
             const mediaBanner = document.getElementById("adMediaBanner");
             if (ads.banner && sessionStorage.getItem(`adDismissed_${ads.banner.id}`) !== "1") {
                 const mediaTag =
                     ads.banner.mediaType === "video"
-                        ? `<video src="${ads.banner.mediaPath}" autoplay muted loop playsinline></video>`
-                        : `<img src="${ads.banner.mediaPath}" alt="${ads.banner.title || "Advertisement"}">`;
+                        ? `<video src="${safeMedia(ads.banner.mediaPath)}" autoplay muted loop playsinline></video>`
+                        : `<img src="${safeMedia(ads.banner.mediaPath)}" alt="${esc(ads.banner.title || "Advertisement")}">`;
 
-                const inner = ads.banner.linkUrl
-                    ? `<a href="${ads.banner.linkUrl}" target="_blank" rel="noopener noreferrer" class="ad-media-link">${mediaTag}</a>`
+                const inner = safeLink
+                    ? `<a href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer" class="ad-media-link">${mediaTag}</a>`
                     : `<div class="ad-media-link">${mediaTag}</div>`;
 
                 mediaBanner.innerHTML = `
@@ -242,6 +255,12 @@
 
             if (!data || !data.user) return;
 
+            window.EasyNihongoSignedIn = true;
+            document.dispatchEvent(new CustomEvent("auth:signed-in"));
+
+            const tr = (key, fallback) =>
+                window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key) : fallback;
+
             const doLogout = (e) => {
                 e.preventDefault();
                 fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" })
@@ -251,14 +270,15 @@
 
             const desktopLogin = document.getElementById("navLoginBtn");
             if (desktopLogin) {
-                desktopLogin.textContent = "Dashboard";
+                desktopLogin.textContent = tr("sidebar.dashboard", "Dashboard");
                 desktopLogin.href = `${toPages}dashboard.html`;
-                desktopLogin.removeAttribute("data-i18n");
+                desktopLogin.dataset.i18n = "sidebar.dashboard";
 
                 const logoutBtn = document.createElement("a");
                 logoutBtn.href = "#";
                 logoutBtn.className = "secondary-btn nav-logout-btn";
-                logoutBtn.textContent = "Logout";
+                logoutBtn.textContent = tr("sidebar.logout", "Logout");
+                logoutBtn.dataset.i18n = "sidebar.logout";
                 logoutBtn.addEventListener("click", doLogout);
                 desktopLogin.insertAdjacentElement("afterend", logoutBtn);
             }
@@ -266,16 +286,17 @@
             const mobileItem = document.getElementById("navMobileLoginItem");
             if (mobileItem) {
                 const mobileLogin = mobileItem.querySelector("a");
-                mobileLogin.textContent = "Dashboard";
+                mobileLogin.textContent = tr("sidebar.dashboard", "Dashboard");
                 mobileLogin.href = `${toPages}dashboard.html`;
-                mobileLogin.removeAttribute("data-i18n");
+                mobileLogin.dataset.i18n = "sidebar.dashboard";
 
                 const logoutLi = document.createElement("li");
                 logoutLi.className = "nav-mobile-login";
                 const logoutLink = document.createElement("a");
                 logoutLink.href = "#";
                 logoutLink.className = "login-btn";
-                logoutLink.textContent = "Logout";
+                logoutLink.textContent = tr("sidebar.logout", "Logout");
+                logoutLink.dataset.i18n = "sidebar.logout";
                 logoutLink.addEventListener("click", doLogout);
                 logoutLi.appendChild(logoutLink);
                 mobileItem.insertAdjacentElement("afterend", logoutLi);
@@ -295,7 +316,10 @@
 
             const words = settings.siteName.trim().split(" ");
             const lastWord = words.pop();
-            logoText.innerHTML = `${words.join(" ")}<span>${lastWord}</span>`;
+            logoText.textContent = words.join(" ");
+            const accent = document.createElement("span");
+            accent.textContent = lastWord;
+            logoText.appendChild(accent);
         })
         .catch(() => {});
 

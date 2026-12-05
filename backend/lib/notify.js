@@ -83,4 +83,47 @@ function notifyNewInquiry(inq) {
         .catch((err) => console.error("Inquiry email backup failed:", err.message));
 }
 
-module.exports = { notifyNewInquiry, isEmailBackupConfigured };
+/* ---------- Emails to students (password reset) ----------
+   Resend only delivers to *any* address when the sender is on a domain
+   you verified in Resend (NOTIFY_FROM, e.g. "Easy Japanese
+   <no-reply@your-domain.com>"). With the default onboarding@resend.dev
+   sender it only reaches the Resend account owner, so student emails are
+   switched on only when both RESEND_API_KEY and NOTIFY_FROM are set. */
+
+function isUserEmailConfigured() {
+    return Boolean(process.env.RESEND_API_KEY && process.env.NOTIFY_FROM);
+}
+
+// Resolves true when Resend accepted the email.
+async function sendPasswordResetEmail(to, name, link) {
+    if (!isUserEmailConfigured()) return false;
+    const html = `
+        <div style="font-family:Arial,sans-serif;font-size:15px;color:#1e293b;max-width:520px">
+            <h2 style="margin:0 0 12px">Reset your Easy Japanese password</h2>
+            <p>Hi ${escapeHtml(name)},</p>
+            <p>Someone (hopefully you) asked to reset the password for this account. Click the button below within 1 hour to choose a new one.</p>
+            <p style="margin:24px 0"><a href="${escapeHtml(link)}" style="background:#ef4444;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Choose a new password</a></p>
+            <p style="color:#64748b;font-size:13px">If you didn't ask for this, ignore this email — your password stays the same.</p>
+        </div>`;
+    try {
+        const res = await fetch(RESEND_URL, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+            body: JSON.stringify({
+                from: process.env.NOTIFY_FROM,
+                to: [to],
+                subject: "Reset your Easy Japanese password",
+                html,
+                text: `Hi ${name},\n\nOpen this link within 1 hour to choose a new password:\n${link}\n\nIf you didn't ask for this, ignore this email.`
+            }),
+            signal: AbortSignal.timeout(10000)
+        });
+        if (!res.ok) console.error("Password reset email failed:", res.status, await res.text().catch(() => ""));
+        return res.ok;
+    } catch (err) {
+        console.error("Password reset email failed:", err.message);
+        return false;
+    }
+}
+
+module.exports = { notifyNewInquiry, isEmailBackupConfigured, isUserEmailConfigured, sendPasswordResetEmail };

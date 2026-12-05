@@ -44,13 +44,21 @@ document.addEventListener("DOMContentLoaded", function () {
         link.addEventListener("click", function (e) {
             if (!link.dataset.view) return;
             e.preventDefault();
+            if (window.location.hash !== "#" + link.dataset.view) {
+                history.pushState(null, "", "#" + link.dataset.view);
+            }
             switchView(link.dataset.view);
         });
     });
 
-    // Open the correct view based on URL hash on load
-    const initialHash = window.location.hash.replace("#", "");
-    if (initialHash) switchView(initialHash);
+    // Open the view named in the URL hash, on load and whenever it changes
+    // (back/forward buttons, links such as #settings).
+    function viewFromHash() {
+        const name = window.location.hash.replace("#", "") || "dashboard";
+        if (document.getElementById("view-" + name)) switchView(name);
+    }
+    viewFromHash();
+    window.addEventListener("hashchange", viewFromHash);
 
     /* ---------------- SIDEBAR TOGGLE (mobile) ---------------- */
 
@@ -236,6 +244,28 @@ document.addEventListener("DOMContentLoaded", function () {
         box.hidden = false;
     }
 
+    // The seeded admin password is public knowledge (admin123) — nag until it is changed.
+    function renderDefaultPasswordWarning(isDefault) {
+        let box = document.getElementById("defaultPasswordWarning");
+        if (!isDefault) { if (box) box.remove(); return; }
+        if (box) return;
+        const slot = document.getElementById("securityNoticeSlot");
+        if (!slot) return;
+        box = document.createElement("div");
+        box.id = "defaultPasswordWarning";
+        box.className = "storage-notice is-danger";
+        box.setAttribute("role", "alert");
+        box.innerHTML = `
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <strong>Your admin account still uses the default password</strong>
+                <p>Anyone who knows it can open this panel. Change it now under
+                <a href="#settings" data-view-link="settings">Settings → Change password</a>,
+                and set <code>ADMIN_SEED_PASSWORD</code> on the host so a reset database does not bring it back.</p>
+            </div>`;
+        slot.appendChild(box);
+    }
+
     function loadOverview() {
         fetch("/api/admin/overview", { credentials: "same-origin" })
             .then((res) => res.json())
@@ -245,6 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 document.getElementById("statUnread").textContent = data.unreadMessages.toLocaleString();
                 document.getElementById("statVisitorsToday").textContent = data.visitorsToday.toLocaleString();
                 renderStorageNotice(data.server);
+                renderDefaultPasswordWarning(data.usingDefaultPassword);
                 document.getElementById("messagesBadge").textContent = data.unreadMessages;
                 document.getElementById("notifDot").textContent = data.unreadMessages > 0 ? data.unreadMessages : "";
 
@@ -303,10 +334,10 @@ document.addEventListener("DOMContentLoaded", function () {
                         <li>
                             <div class="recent-avatar"><i class="fa-solid fa-${v.device === "Mobile" ? "mobile-screen" : v.device === "Tablet" ? "tablet-screen-button" : "desktop"}"></i></div>
                             <div class="recent-info">
-                                <strong>${v.path}</strong>
-                                <p>${v.device}</p>
+                                <strong>${escapeHtml(v.path)}</strong>
+                                <p>${escapeHtml(v.device)}</p>
                             </div>
-                            <span class="recent-time">${v.time}</span>
+                            <span class="recent-time">${escapeHtml(v.time)}</span>
                         </li>
                     `).join("")
                     : `<li class="empty-state">No visits recorded yet.</li>`;
@@ -760,11 +791,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     const status = adStatusInfo(ad);
                     return `
                 <tr>
-                    <td>${ad.title}</td>
+                    <td>${escapeHtml(ad.title)}</td>
                     <td>${ad.type === "text" ? "Text Scroll" : "Banner"}</td>
                     <td>${renderAdPreview(ad)}</td>
-                    <td><input type="date" class="inline-table-input" data-id="${ad.id}" data-field="startDate" value="${ad.startDate || ""}"></td>
-                    <td><input type="date" class="inline-table-input" data-id="${ad.id}" data-field="endDate" value="${ad.endDate || ""}"></td>
+                    <td><input type="date" class="inline-table-input" data-id="${ad.id}" data-field="startDate" value="${escapeHtml(ad.startDate || "")}"></td>
+                    <td><input type="date" class="inline-table-input" data-id="${ad.id}" data-field="endDate" value="${escapeHtml(ad.endDate || "")}"></td>
                     <td><input type="number" class="inline-table-input" data-id="${ad.id}" data-field="priority" value="${ad.priority}" min="0" step="1"></td>
                     <td><span class="badge ${status.cls}">${status.label}</span></td>
                     <td>
@@ -1414,10 +1445,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             return `
                 <tr>
-                    <td>${s.name}</td>
-                    <td>${s.email}</td>
-                    <td>${s.country || "—"}</td>
-                    <td>${s.level}</td>
+                    <td>${escapeHtml(s.name)}</td>
+                    <td>${escapeHtml(s.email)}</td>
+                    <td>${escapeHtml(s.country || "—")}</td>
+                    <td>${escapeHtml(s.level)}</td>
                     <td>${formatDate(s.joined)}</td>
                     <td>${statusBadge}</td>
                     <td>
@@ -1425,6 +1456,8 @@ document.addEventListener("DOMContentLoaded", function () {
                             <i class="fa-solid ${s.status === "active" ? "fa-ban" : "fa-check"}"
                                title="${s.status === "active" ? "Suspend" : "Reactivate"}"
                                data-action="toggle-status" data-id="${s.id}" data-status="${s.status}"></i>
+                            <i class="fa-solid fa-key" title="Reset password"
+                               data-action="reset-password" data-id="${s.id}" data-name="${escapeHtml(s.name)}"></i>
                         </div>
                     </td>
                 </tr>
@@ -1445,6 +1478,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (studentsTableBody) {
         studentsTableBody.addEventListener("click", (e) => {
+            const resetBtn = e.target.closest("[data-action='reset-password']");
+            if (resetBtn) {
+                if (!confirm(`Reset the password for ${resetBtn.dataset.name}? They will be signed out everywhere.`)) return;
+                fetch(`/api/admin/students/${resetBtn.dataset.id}/reset-password`, {
+                    method: "POST",
+                    credentials: "same-origin"
+                })
+                    .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+                    .then(({ ok, data }) => {
+                        if (!ok) throw new Error(data.error || "Could not reset the password.");
+                        prompt(`New temporary password for ${resetBtn.dataset.name}. Copy it and send it to the student — it will not be shown again:`, data.password);
+                    })
+                    .catch((err) => alert(err.message));
+                return;
+            }
+
             const target = e.target.closest("[data-action='toggle-status']");
             if (!target) return;
 
@@ -1470,9 +1519,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (tbody) {
                     tbody.innerHTML = data.visitors.map((v) => `
                         <tr>
-                            <td>${v.path}</td>
-                            <td>${v.device}</td>
-                            <td>${v.time}</td>
+                            <td>${escapeHtml(v.path)}</td>
+                            <td>${escapeHtml(v.device)}</td>
+                            <td>${escapeHtml(v.time)}</td>
                         </tr>
                     `).join("") || `<tr><td colspan="3" class="empty-state">No visits recorded yet.</td></tr>`;
                 }
@@ -1495,7 +1544,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     breakdown.innerHTML = deviceEntries.length
                         ? deviceEntries.map((d) => {
                             const pct = Math.round((d.count / total) * 100);
-                            return `<div class="country-row"><span>${d.device}</span><div class="country-bar"><div style="width:${pct}%"></div></div><b>${pct}%</b></div>`;
+                            return `<div class="country-row"><span>${escapeHtml(d.device)}</span><div class="country-bar"><div style="width:${pct}%"></div></div><b>${pct}%</b></div>`;
                         }).join("")
                         : `<p class="empty-state">No visits recorded yet.</p>`;
                 }

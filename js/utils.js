@@ -433,3 +433,50 @@
     });
 
 })();
+
+/* ==========================================
+   STUDY TIMER
+   Counts real study time: once a minute, while a
+   signed-in student has this tab visible and has
+   used the page in the last 5 minutes, it tells
+   the server (POST /api/progress/ping, which adds
+   one minute and ignores pings under 50 s apart).
+   components/header.js and js/auth-guard.js fire
+   "auth:signed-in" once they know who is logged in.
+========================================== */
+(function () {
+    let started = false;
+    let lastInput = Date.now();
+
+    function start() {
+        if (started) return;
+        started = true;
+
+        ["pointerdown", "keydown", "scroll", "touchstart", "mousemove"].forEach((type) => {
+            window.addEventListener(type, () => { lastInput = Date.now(); }, { passive: true });
+        });
+
+        const timer = setInterval(() => {
+            if (document.visibilityState !== "visible") return;
+            if (Date.now() - lastInput > 5 * 60 * 1000) return;
+            fetch("/api/progress/ping", { method: "POST", credentials: "same-origin" })
+                .then((res) => { if (res.status === 401) clearInterval(timer); })
+                .catch(() => {});
+        }, 60 * 1000);
+    }
+
+    if (window.EasyNihongoSignedIn) start();
+    else document.addEventListener("auth:signed-in", start, { once: true });
+})();
+
+/* ==========================================
+   SAVE FAILED MESSAGE
+   Lesson pages call this when saving a favorite,
+   a learned word, etc. fails. Only a real
+   "not logged in" (401) asks the student to log
+   in; any other failure says so plainly.
+========================================== */
+window.EasyNihongoSaveFailed = function (err, loginKey) {
+    const t = (key) => (window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key) : key);
+    alert(err && err.status === 401 ? t(loginKey || "learn.loginFavorites") : t("auth.err.generic"));
+};

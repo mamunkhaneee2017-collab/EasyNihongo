@@ -1,6 +1,7 @@
 const express = require("express");
 const path = require("path");
 const db = require("../db");
+const { currentUser } = require("../middleware/requireAuth");
 const { UPLOADS_DIR: BASE_UPLOADS_DIR } = require("../config/paths");
 
 const router = express.Router();
@@ -31,7 +32,8 @@ router.get("/", (req, res) => {
 // Admins may open drafts (preview before publishing); everyone else only
 // published files.
 function findMaterial(req) {
-    const isAdmin = req.session && req.session.user && req.session.user.role === "admin";
+    const viewer = currentUser(req);
+    const isAdmin = !!viewer && viewer.role === "admin";
     return db
         .prepare(`SELECT * FROM materials WHERE id = ?${isAdmin ? "" : " AND status = 'published'"}`)
         .get(req.params.id);

@@ -62,6 +62,8 @@
             : `${type}.html`;
     }
     if (backLabel) {
+        const backKey = type === "kanji" ? "character.backToKanji" : (type === "hiragana" ? "character.backToHiragana" : "character.backToKatakana");
+        backLabel.dataset.i18n = backKey;
         backLabel.textContent = type === "kanji" ? "Back to Kanji" : `Back to ${type === "hiragana" ? "Hiragana" : "Katakana"}`;
     }
     document.title = item
@@ -70,7 +72,7 @@
 
     if (!item) {
         const mainContent = document.getElementById("main-content");
-        if (mainContent) mainContent.innerHTML = `<p class="no-results" style="padding:80px 20px;text-align:center;">Character not found.</p>`;
+        if (mainContent) mainContent.innerHTML = `<p class="no-results" style="padding:80px 20px;text-align:center;" data-i18n="character.notFound">Character not found.</p>`;
         return;
     }
 
@@ -164,12 +166,12 @@
                 body: JSON.stringify(body)
             })
                 .then(async (res) => {
-                    if (!res.ok) throw new Error("not logged in");
+                    if (!res.ok) throw Object.assign(new Error("request failed"), { status: res.status });
                     const data = await res.json();
                     favoriteBtn.classList.toggle("active", data.favorited);
                 })
-                .catch(() => {
-                    alert("Log in to save your favorite characters.");
+                .catch((err) => {
+                    window.EasyNihongoSaveFailed ? window.EasyNihongoSaveFailed(err, "learn.loginFavorites") : alert(err.message);
                 });
         });
 
@@ -180,6 +182,10 @@
                 if (data && data.itemIndexes.includes(index)) favoriteBtn.classList.add("active");
             })
             .catch(() => {});
+    }
+
+    function tr(key, vars) {
+        return window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key, vars) : key;
     }
 
     /* ---------------- LEARNING PROGRESS BADGE (hiragana/katakana only) ----------------
@@ -196,12 +202,23 @@
         completed: "Completed",
         mastered: "Mastered"
     };
+    const STATUS_KEYS = {
+        "not-started": "character.status.notStarted",
+        learning: "character.status.learning",
+        practicing: "character.status.practicing",
+        completed: "character.status.completed",
+        mastered: "character.status.mastered"
+    };
 
     const progressBadge = document.getElementById("progressBadge");
 
     function setProgressBadge(status) {
         if (!progressBadge) return;
-        progressBadge.textContent = STATUS_LABELS[status] || STATUS_LABELS["not-started"];
+        const known = STATUS_LABELS[status] ? status : "not-started";
+        progressBadge.dataset.i18n = STATUS_KEYS[known];
+        progressBadge.textContent = window.EasyNihongoI18n
+            ? window.EasyNihongoI18n.t(STATUS_KEYS[known])
+            : STATUS_LABELS[known];
         progressBadge.className = "char-progress-badge" + (status !== "not-started" ? ` status-${status}` : "");
     }
 
@@ -493,13 +510,13 @@
                             ${ex.reading ? `<div class="example-word-reading">${ex.reading}</div>` : ""}
                             <div class="example-word-meaning-en">${ex.meanings.en}</div>
                             <div class="example-word-meaning-bn">${ex.meanings.bn}</div>
-                            <button class="audio-btn" id="exampleAudioBtn${i}" title="Listen"><i class="fa-solid fa-volume-high"></i></button>
+                            <button class="audio-btn" id="exampleAudioBtn${i}" title="Listen" data-i18n-title="learn.listen"><i class="fa-solid fa-volume-high"></i></button>
                         </div>`
                     )
                     .join("");
                 examples.forEach((ex, i) => wireAudioBtn(document.getElementById(`exampleAudioBtn${i}`), ex.word));
             } else {
-                exampleGrid.innerHTML = `<p class="no-results">No example words yet.</p>`;
+                exampleGrid.innerHTML = `<p class="no-results" data-i18n="character.noExamples">No example words yet.</p>`;
             }
         }
 
@@ -637,7 +654,12 @@
                 if (!userStrokes.length) {
                     if (resultBox) {
                         resultBox.hidden = false;
-                        resultBox.innerHTML = `<p class="accuracy-label">Draw the character first, then check.</p>`;
+                        resultBox.innerHTML = "";
+                        const msg = document.createElement("p");
+                        msg.className = "accuracy-label";
+                        msg.dataset.i18n = "character.drawFirst";
+                        msg.textContent = tr("character.drawFirst");
+                        resultBox.appendChild(msg);
                     }
                     return;
                 }
@@ -655,7 +677,7 @@
                     resultBox.hidden = false;
                     resultBox.innerHTML = `
                         <div class="accuracy-score">${result.overall}%</div>
-                        <p class="accuracy-label">${result.strokeCountMatch ? "Stroke count matches!" : `Expected ${strokeDs.length} strokes, you drew ${userStrokes.length}.`}</p>
+                        <p class="accuracy-label">${result.strokeCountMatch ? tr("character.strokeMatch") : tr("character.strokeMismatch", { expected: strokeDs.length, drawn: userStrokes.length })}</p>
                         <div class="stroke-score-list">
                             ${result.strokeScores.map((s, i) => `<span class="stroke-score-chip">#${i + 1}: ${s}%</span>`).join("")}
                         </div>`;

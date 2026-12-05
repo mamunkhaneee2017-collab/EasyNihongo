@@ -454,6 +454,8 @@ margin:auto;
 
 }
 
+}
+
 .remember label{
 
     display:flex;
@@ -496,6 +498,18 @@ margin:auto;
     color:var(--brand-dark);
 }
 
+.form-status a{
+    color:inherit;
+    font-weight:600;
+    text-decoration:underline;
+}
+
+body.dark .form-status.error{
+    color:#f87171;
+}
+
+body.dark .form-status.success{
+    color:#4ade80;
 }
 
 /* =====================================

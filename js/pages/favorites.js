@@ -88,7 +88,8 @@
         if (!grid) return;
 
         if (!filtered.length) {
-            grid.innerHTML = `<p class="no-results">No favorites yet — tap the star on any word, kanji, or character to save it here.</p>`;
+            grid.innerHTML = `<p class="no-results" data-i18n="favorites.empty">No favorites yet — tap the star on any word, kanji, or character to save it here.</p>`;
+            if (window.EasyNihongoI18n) window.EasyNihongoI18n.refresh();
             return;
         }
 
@@ -179,7 +180,7 @@
     function openQuickReview() {
         reviewList = allFavorites.filter(matchesFilters);
         if (!reviewList.length) {
-            alert("No favorites to review in this filter.");
+            alert(window.EasyNihongoI18n ? window.EasyNihongoI18n.t("favorites.noneToReview") : "No favorites to review in this filter.");
             return;
         }
         reviewIndex = 0;

@@ -61,19 +61,11 @@ async function step(name, fn) {
         await page.selectOption("#country", { index: 1 });
         await page.check("#terms");
 
-        const dialogPromise = new Promise((resolve) => {
-            page.once("dialog", async (dialog) => {
-                await dialog.accept();
-                resolve(dialog.message());
-            });
-        });
+        // Success sends the student to the login page, which shows
+        // "Account created" under the Login button (no pop-up).
         await page.click('button[type="submit"]');
-        const message = await Promise.race([
-            dialogPromise,
-            new Promise((_, reject) => setTimeout(() => reject(new Error("timed out waiting for the registration confirmation dialog")), 15000))
-        ]);
-        assert(message.includes("Successful"), `unexpected dialog message: ${message}`);
-        await page.waitForURL(/login\.html/, { timeout: 5000 });
+        await page.waitForURL(/login\.html\?registered=1/, { timeout: 15000 });
+        await page.waitForFunction(() => /Account created/.test(document.getElementById("formStatus")?.textContent || ""), null, { timeout: 5000 });
     });
 
     await step("Log in with the new account", async () => {

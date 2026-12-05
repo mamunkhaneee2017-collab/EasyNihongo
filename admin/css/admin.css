@@ -1257,6 +1257,26 @@ button {
     color: var(--admin-green);
 }
 
+.storage-notice.is-danger {
+    background: rgba(220, 38, 38, 0.08);
+    border-color: rgba(220, 38, 38, 0.45);
+}
+
+.storage-notice.is-danger i,
+.storage-notice.is-danger strong {
+    color: #dc2626;
+}
+
+body.dark .storage-notice.is-danger i,
+body.dark .storage-notice.is-danger strong {
+    color: #f87171;
+}
+
+.storage-notice a {
+    color: inherit;
+    font-weight: 600;
+}
+
 /* ---------- Inquiry inbox: stats / toolbar / detail ---------- */
 
 .badge-progress { background: #fef6e7; color: var(--admin-yellow); }

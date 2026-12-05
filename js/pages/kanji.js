@@ -35,7 +35,7 @@
     <div class="level-hub-card locked ${level}">
         <i class="fa-solid fa-lock"></i>
         <h3>JLPT ${level.toUpperCase()}</h3>
-        <p>${prevLevel ? `Complete ${prevLevel.toUpperCase()} to Unlock` : "Coming soon"}</p>
+        <p>${prevLevel ? `<span data-i18n="lv.unlockHint">Complete the previous level to unlock</span>` : `<span data-i18n="lv.comingSoon">Coming soon</span>`}</p>
     </div>`;
         }
 
@@ -43,7 +43,7 @@
     <a href="chapters.html?level=${level}&type=kanji" class="level-hub-card ${level}">
         <i class="fa-solid fa-torii-gate"></i>
         <h3>JLPT ${level.toUpperCase()}</h3>
-        <p>${flat.chapters.length} chapters &middot; ${flat.items.length} kanji</p>
+        <p>${flat.chapters.length} <span data-i18n="lv.chapters">chapters</span> &middot; ${flat.items.length} <span data-i18n="lv.kanji">kanji</span></p>
     </a>`;
 
     }).join("");

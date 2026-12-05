@@ -1,8 +1,8 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
-const crypto = require("crypto");
 const multer = require("multer");
+const { safeFilename, clientError } = require("../../lib/uploads");
 const db = require("../../db");
 const requireAdmin = require("../../middleware/requireAdmin");
 const { UPLOADS_DIR: BASE_UPLOADS_DIR } = require("../../config/paths");
@@ -37,10 +37,7 @@ const discard = (files) => (files || []).forEach((f) => fs.unlink(f.path, () => 
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, UPLOADS_DIR),
-    filename: (req, file, cb) => {
-        const ext = path.extname(file.originalname);
-        cb(null, `${crypto.randomUUID()}${ext}`);
-    }
+    filename: safeFilename
 });
 
 const upload = multer({
@@ -48,7 +45,7 @@ const upload = multer({
     limits: { fileSize: 50 * 1024 * 1024, files: 10 },
     fileFilter: (req, file, cb) => {
         if (!ALLOWED_MIME.has(file.mimetype)) {
-            return cb(new Error("Unsupported file type."));
+            return cb(clientError("Unsupported file type."));
         }
         cb(null, true);
     }
