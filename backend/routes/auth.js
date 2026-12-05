@@ -33,6 +33,7 @@ function toPublicUser(user) {
         email: user.email,
         role: user.role,
         country: user.country,
+        dateOfBirth: user.date_of_birth || null,
         currentLevel: user.current_level,
         targetLevel: user.target_level,
         dailyGoalMinutes: user.daily_goal_minutes,

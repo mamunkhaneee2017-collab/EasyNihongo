@@ -443,6 +443,13 @@ body{
     font-family:inherit;
 }
 
+.profile-edit-form .form-hint{
+    display:block;
+    margin-top:6px;
+    font-size:12px;
+    color:var(--text-muted);
+}
+
 .profile-edit-status{
     margin-top:12px;
     font-size:14px;

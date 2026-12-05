@@ -1,0 +1,263 @@
+/* ==========================================
+   RESULT CERTIFICATE  (js/certificate.js)
+   1) the details dialog (reuses .qz-overlay /
+      .qz-modal from quiz-engine.css on the mock
+      test page; standalone fallbacks below for
+      pages/verify.html)
+   2) the printed certificate: one A4 landscape
+      page, always light, whatever the theme.
+========================================== */
+
+/* ---------- dialog ---------- */
+
+.cert-modal{ max-width:520px; }
+
+.cert-modal-note{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    font-size:.88rem;
+    line-height:1.55;
+    padding:12px 14px;
+    border-radius:12px;
+    margin:0 0 18px;
+    background:var(--surface-2);
+    color:var(--text);
+}
+.cert-modal-note i{ margin-top:3px; }
+.cert-modal-note.ok i{ color:#16a34a; }
+.cert-modal-note.warn i{ color:#d97706; }
+.cert-modal-note a{ color:var(--brand); font-weight:600; }
+
+.cert-form{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+.cert-form label{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    font-size:.9rem;
+    font-weight:600;
+    color:var(--text);
+}
+.cert-form input{
+    font:inherit;
+    font-weight:400;
+    padding:11px 14px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--surface);
+    color:var(--text);
+    outline:none;
+}
+.cert-form input:focus{ border-color:var(--brand); }
+.cert-form input[readonly]{ background:var(--surface-2); color:var(--text-muted); cursor:not-allowed; }
+.cert-form small{ font-weight:400; font-size:.78rem; color:var(--text-muted); }
+.cert-form small a{ color:var(--brand); }
+.cert-form-error{ min-height:1em; margin:0; color:#dc2626; font-size:.85rem; }
+body.dark .cert-form-error{ color:#fca5a5; }
+body.dark .cert-form input{ background:var(--surface-2); color:var(--text); }
+body.dark .cert-form input[readonly]{ background:var(--surface); }
+.qz-center-body{ text-align:center; padding:40px 0; font-size:1.6rem; color:var(--brand); }
+
+/* ---------- printed certificate ---------- */
+
+.cert-print{ display:none; }
+
+@media print{
+
+    body.cert-printing > *:not(#qzPrintRoot){ display:none !important; }
+    body.cert-printing{
+        background:#fff !important;
+        margin:0 !important;
+        padding:0 !important;
+        transition:none !important;
+    }
+    body.cert-printing #qzPrintRoot{
+        display:block;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+    .cert-page{
+        width:297mm;
+        height:209mm;      /* a hair under 210mm so no blank 2nd page */
+        padding:9mm;
+        box-sizing:border-box;
+        overflow:hidden;
+        background:#fffdf7;
+        color:#1f2937;
+        font-family:'Poppins', 'Noto Sans JP', 'Noto Sans Bengali', sans-serif;
+    }
+
+    .cert-frame{
+        position:relative;
+        height:100%;
+        box-sizing:border-box;
+        border:2.2mm solid #14532d;
+        outline:0.5mm solid #b8962e;
+        outline-offset:-4mm;
+        padding:9mm 14mm 6mm;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        text-align:center;
+        background:
+            radial-gradient(circle at 0 0, rgba(184,150,46,.14) 0 22mm, transparent 22mm),
+            radial-gradient(circle at 100% 100%, rgba(184,150,46,.14) 0 22mm, transparent 22mm),
+            #fffdf7;
+    }
+    .cert-page.is-report .cert-frame{ border-color:#1e3a5f; }
+
+    .cert-watermark{
+        position:absolute;
+        left:50%;
+        top:54%;
+        width:95mm;
+        transform:translate(-50%, -50%);
+        opacity:.06;
+        pointer-events:none;
+    }
+
+    .cert-top{
+        width:100%;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        position:relative;
+    }
+    .cert-brand{ display:flex; align-items:center; gap:3mm; text-align:left; }
+    .cert-brand img{ width:17mm; height:auto; border-radius:1.5mm; }
+    .cert-brand div{ display:flex; flex-direction:column; font-size:15pt; font-weight:700; line-height:1.1; }
+    .cert-brand b{ display:block; }
+    .cert-easy{ color:#16a34a; }
+    .cert-jp{ color:#ef4444; }
+    .cert-brand small{ font-size:7.5pt; font-weight:500; color:#64748b; margin-top:1mm; }
+    .cert-no{ text-align:right; font-size:9pt; color:#475569; display:flex; flex-direction:column; }
+    .cert-no b{ font-size:11pt; color:#111827; letter-spacing:.04em; }
+    .cert-no-unverified{ color:#b45309 !important; border:0.4mm solid #b45309; padding:1mm 3mm; border-radius:1mm; }
+
+    .cert-heading{ margin-top:4mm; position:relative; }
+    .cert-heading h1{
+        margin:0;
+        font-family:'Noto Serif JP', Georgia, 'Times New Roman', serif;
+        font-size:30pt;
+        font-weight:700;
+        letter-spacing:.06em;
+        text-transform:uppercase;
+        color:#14532d;
+    }
+    .cert-page.is-report .cert-heading h1{ color:#1e3a5f; }
+    .cert-heading p{
+        margin:1mm 0 0;
+        font-family:'Noto Serif JP', serif;
+        font-size:13pt;
+        letter-spacing:.5em;
+        color:#b8962e;
+    }
+
+    .cert-lead{ margin:5mm 0 1mm; font-size:11pt; font-style:italic; color:#475569; }
+    .cert-name{
+        margin:0;
+        padding:0 12mm 1.5mm;
+        font-family:'Noto Serif JP', Georgia, serif;
+        font-size:26pt;
+        font-weight:700;
+        color:#111827;
+        border-bottom:0.5mm solid #b8962e;
+        line-height:1.25;
+        max-width:200mm;
+        overflow-wrap:anywhere;
+    }
+    .cert-ids{ display:flex; gap:8mm; justify-content:center; margin:2.5mm 0 0; font-size:10pt; color:#374151; }
+    .cert-ids small{ color:#64748b; font-size:8pt; text-transform:uppercase; letter-spacing:.06em; margin-right:1.5mm; }
+    .cert-body{ margin:3.5mm 0 0; max-width:220mm; font-size:11.5pt; line-height:1.55; color:#1f2937; }
+
+    .cert-scores{
+        display:flex;
+        gap:3mm;
+        align-items:stretch;
+        justify-content:center;
+        margin-top:5mm;
+        position:relative;
+    }
+    .cert-sec{
+        display:flex;
+        flex-direction:column;
+        justify-content:space-between;
+        min-width:38mm;
+        max-width:62mm;
+        padding:2.5mm 4mm;
+        border:0.35mm solid #d6c48a;
+        border-radius:2mm;
+        background:rgba(255,255,255,.75);
+        font-size:8pt;
+        color:#475569;
+    }
+    .cert-sec-name{ line-height:1.3; }
+    .cert-sec-name i{ display:block; font-style:normal; font-size:7.5pt; color:#94a3b8; }
+    .cert-sec strong{ font-size:16pt; color:#111827; margin:1mm 0; }
+    .cert-sec strong small{ font-size:9pt; color:#64748b; font-weight:500; }
+    .cert-sec-min.ok{ color:#15803d; }
+    .cert-sec-min.bad{ color:#b91c1c; }
+    .cert-total{ border-color:#14532d; background:#f0fdf4; }
+    .cert-page.is-report .cert-total{ border-color:#1e3a5f; background:#eff6ff; }
+
+    .cert-result{
+        width:26mm;
+        height:26mm;
+        align-self:center;
+        border-radius:50%;
+        border:0.9mm solid currentColor;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        font-family:'Noto Serif JP', serif;
+        font-size:15pt;
+        font-weight:700;
+        transform:rotate(-12deg);
+        margin-left:3mm;
+    }
+    .cert-result small{ font-family:'Poppins', sans-serif; font-size:5.5pt; letter-spacing:.08em; }
+    .cert-result.ok{ color:#dc2626; box-shadow:inset 0 0 0 0.6mm #fff, inset 0 0 0 1mm #dc2626; }
+    .cert-result.bad{ color:#64748b; }
+
+    .cert-bottom{
+        margin-top:auto;
+        width:100%;
+        display:grid;
+        grid-template-columns:1fr 1fr 1fr;
+        align-items:end;
+        gap:6mm;
+        position:relative;
+    }
+    .cert-dates{ display:flex; flex-direction:column; gap:1.5mm; text-align:left; font-size:9.5pt; color:#111827; }
+    .cert-dates small{ display:block; font-size:7.5pt; color:#64748b; text-transform:uppercase; letter-spacing:.06em; }
+    .cert-sign{ display:flex; flex-direction:column; align-items:center; }
+    .cert-sign-name{ font-family:'Noto Serif JP', Georgia, serif; font-style:italic; font-size:15pt; color:#14532d; }
+    .cert-sign-line{ width:55mm; border-top:0.35mm solid #374151; margin:1mm 0; }
+    .cert-sign small{ font-size:7.5pt; color:#64748b; }
+    .cert-verify{ display:flex; justify-content:flex-end; align-items:center; gap:3mm; text-align:left; }
+    .cert-qr{ width:22mm; height:22mm; }
+    .cert-qr svg{ width:100%; height:100%; display:block; }
+    .cert-verify-text{ display:flex; flex-direction:column; font-size:7.5pt; color:#475569; max-width:48mm; }
+    .cert-verify-text b{ font-size:9pt; color:#111827; letter-spacing:.03em; }
+    .cert-verify-text span{ overflow-wrap:anywhere; }
+    .cert-unverified{
+        max-width:70mm;
+        border:0.4mm dashed #b45309;
+        border-radius:2mm;
+        padding:2mm 3mm;
+        font-size:7.5pt;
+        color:#92400e;
+        display:flex;
+        flex-direction:column;
+        gap:.5mm;
+    }
+    .cert-unverified b{ font-size:9pt; text-transform:uppercase; letter-spacing:.06em; }
+
+    .cert-disclaimer{ margin:3mm 0 0; font-size:6.8pt; color:#94a3b8; position:relative; }
+}

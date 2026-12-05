@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ef4444">
+
+<meta name="description" content="Check that an Easy Japanese test certificate or score report is genuine by its certificate number.">
+<meta name="author" content="Md Mamun Khan">
+
+<title>Verify a Certificate | Easy Japanese</title>
+
+<link rel="icon" type="image/jpeg" href="../assets/icons/logo1.jpg">
+<link rel="manifest" href="../manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/reset.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/footer.css">
+<link rel="stylesheet" href="../css/certificate.css">
+<link rel="stylesheet" href="../css/pages/verify.css">
+<link rel="stylesheet" href="../css/dark.css">
+
+</head>
+
+<body data-page="verify">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div id="site-header"></div>
+<script src="../components/header.js"></script>
+
+<main id="main-content" class="vf-page">
+    <section class="vf-section">
+        <div class="container">
+            <div class="vf-card">
+                <div class="vf-icon"><i class="fa-solid fa-certificate"></i></div>
+                <h1 data-i18n="verify.title">Verify a Certificate</h1>
+                <p class="vf-sub" data-i18n="verify.subtitle">Enter the certificate number printed on an Easy Japanese certificate or score report (or scan its QR code).</p>
+                <form class="vf-form" id="verifyForm" novalidate>
+                    <input type="text" id="verifyInput" autocomplete="off" spellcheck="false" maxlength="20"
+                           placeholder="e.g. EJ-N5-ABCD-2345" data-i18n-placeholder="verify.placeholder" aria-label="Certificate number">
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="verify.button">Verify</span></button>
+                </form>
+                <div id="verifyResult" aria-live="polite"></div>
+                <p class="vf-disclaimer"><i class="fa-solid fa-circle-info"></i> <span data-i18n="verify.disclaimer">Easy Japanese certificates are for its own JLPT-style practice tests. They are not official JLPT certificates.</span></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../components/footer.js"></script>
+
+<script src="../locales/en.js"></script>
+<script src="../locales/bn.js"></script>
+<script src="../locales/ja.js"></script>
+<script src="../locales/ne.js"></script>
+<script src="../js/lib/qrcode.js"></script>
+<script src="../js/certificate.js"></script>
+<script src="../js/pages/verify.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/utils.js"></script>
+
+</body>
+
+</html>

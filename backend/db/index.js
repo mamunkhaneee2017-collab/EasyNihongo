@@ -24,6 +24,11 @@ if (!userColumns.includes("google_id")) {
 if (!userColumns.includes("github_id")) {
     db.exec("ALTER TABLE users ADD COLUMN github_id TEXT;");
 }
+// Date of birth is printed on result certificates (optional profile field).
+if (!userColumns.includes("date_of_birth")) {
+    db.exec("ALTER TABLE users ADD COLUMN date_of_birth TEXT;");
+}
+
 // Resources (materials) got a display title and a short description after
 // the table first shipped; older databases get the columns added here.
 const materialColumns = db.prepare("PRAGMA table_info(materials)").all().map((c) => c.name);

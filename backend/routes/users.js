@@ -39,12 +39,25 @@ function toPublicUser(user) {
         email: user.email,
         role: user.role,
         country: user.country,
+        dateOfBirth: user.date_of_birth || null,
         currentLevel: user.current_level,
         targetLevel: user.target_level,
         dailyGoalMinutes: user.daily_goal_minutes,
         avatar: user.avatar_path,
         xp: user.xp
     };
+}
+
+// "YYYY-MM-DD" of a real calendar day between 1900 and 3 years ago, else false.
+function validDateOfBirth(value) {
+    const s = String(value).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const d = new Date(s + "T00:00:00Z");
+    if (isNaN(d) || d.toISOString().slice(0, 10) !== s) return false;
+    const latest = new Date();
+    latest.setUTCFullYear(latest.getUTCFullYear() - 3);
+    if (d.getUTCFullYear() < 1900 || d > latest) return false;
+    return s;
 }
 
 router.get("/me", requireAuth, (req, res) => {
@@ -56,7 +69,15 @@ router.patch("/me", requireAuth, upload.single("avatar"), (req, res) => {
     const user = db.prepare("SELECT * FROM users WHERE id = ?").get(req.session.user.id);
     if (!user) return res.status(404).json({ error: "User not found." });
 
-    const { fullName, currentLevel, targetLevel, dailyGoalMinutes, currentPassword, newPassword } = req.body || {};
+    const { fullName, currentLevel, targetLevel, dailyGoalMinutes, currentPassword, newPassword, country, dateOfBirth } = req.body || {};
+
+    let dob = user.date_of_birth;
+    if (dateOfBirth !== undefined) {
+        dob = dateOfBirth ? validDateOfBirth(dateOfBirth) : null;
+        if (dob === false) {
+            return res.status(400).json({ error: "Please enter a real date of birth (YYYY-MM-DD)." });
+        }
+    }
 
     const updates = {
         full_name: fullName !== undefined && fullName !== "" ? fullName : user.full_name,
@@ -67,7 +88,9 @@ router.patch("/me", requireAuth, upload.single("avatar"), (req, res) => {
                 ? Math.max(10, parseInt(dailyGoalMinutes, 10) || user.daily_goal_minutes)
                 : user.daily_goal_minutes,
         password_hash: user.password_hash,
-        avatar_path: user.avatar_path
+        avatar_path: user.avatar_path,
+        country: country !== undefined ? (String(country).trim().slice(0, 60) || null) : user.country,
+        date_of_birth: dob
     };
 
     if (req.file) {
@@ -85,7 +108,8 @@ router.patch("/me", requireAuth, upload.single("avatar"), (req, res) => {
     }
 
     db.prepare(
-        `UPDATE users SET full_name = ?, current_level = ?, target_level = ?, daily_goal_minutes = ?, password_hash = ?, avatar_path = ?
+        `UPDATE users SET full_name = ?, current_level = ?, target_level = ?, daily_goal_minutes = ?, password_hash = ?, avatar_path = ?,
+                country = ?, date_of_birth = ?
          WHERE id = ?`
     ).run(
         updates.full_name,
@@ -94,6 +118,8 @@ router.patch("/me", requireAuth, upload.single("avatar"), (req, res) => {
         updates.daily_goal_minutes,
         updates.password_hash,
         updates.avatar_path,
+        updates.country,
+        updates.date_of_birth,
         user.id
     );
 

@@ -891,12 +891,28 @@
                     <button type="button" class="btn btn-primary" id="mkReview"><i class="fa-solid fa-magnifying-glass"></i> ${esc(t("qz.review"))}</button>
                     <button type="button" class="btn btn-outline" id="mkRetake"><i class="fa-solid fa-rotate-right"></i> ${esc(t("mk.retake"))}</button>
                     ${Q.printButtonHtml(lang, "mk-print")}
+                    ${!attempt.part && window.EasyNihongoCertificate ? `<button type="button" class="btn btn-outline mk-cert"><i class="fa-solid fa-award"></i> ${esc(t(r.passed ? "cert.button.pass" : "cert.button.report"))}</button>` : ""}
                     <a class="btn btn-outline" href="quiz.html#mock"><i class="fa-solid fa-arrow-left"></i> ${esc(t("mk.backToTests"))}</a>
                 </div>
                 <p class="qz-print-tip">${esc(t("qz.printTip"))}</p>
             </div>`;
         document.getElementById("mkReview").addEventListener("click", () => { view.reviewLang = view.lang; view.reviewSection = 0; showReview(attempt); });
         root.querySelector(".mk-print").addEventListener("click", () => printAttempt(attempt, lang, "all"));
+        const certBtn = root.querySelector(".mk-cert");
+        if (certBtn) certBtn.addEventListener("click", () => {
+            window.EasyNihongoCertificate.openForAttempt({
+                testId: test.id,
+                testTitle: L(test.title, "en"),
+                level: test.level.toUpperCase(),
+                attempt,
+                result: { total: r.total, max: rMax, passed: r.passed },
+                passMark: fmt.passTotal,
+                sections: r.groups.map((g) => {
+                    const def = fmt.groups.find((x) => x.id === g.id);
+                    return { name: L(def.name, "en"), nameJa: L(def.name, "ja"), score: g.score, max: def.max, min: def.min };
+                })
+            });
+        });
         document.getElementById("mkRetake").addEventListener("click", () => {
             if (attempt.part) { showPartIntro(attempt.part); return; }
             history.replaceState(null, "", `?id=${test.id}`);

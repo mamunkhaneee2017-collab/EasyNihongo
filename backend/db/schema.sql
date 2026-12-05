@@ -80,6 +80,30 @@ CREATE TABLE IF NOT EXISTS vocabulary_progress (
     UNIQUE(user_id, level)
 );
 
+-- Result certificates / score reports for JLPT-style mock tests. The
+-- student's name, country and birth date are copied in at issue time, so
+-- a later profile edit doesn't change an already-printed certificate.
+-- cert_no is random (not guessable) and is what /pages/verify.html looks up.
+CREATE TABLE IF NOT EXISTS certificates (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cert_no TEXT NOT NULL UNIQUE,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    test_key TEXT NOT NULL,
+    test_title TEXT NOT NULL,
+    level TEXT NOT NULL,
+    score INTEGER NOT NULL,
+    max_score INTEGER NOT NULL,
+    pass_mark INTEGER,
+    passed INTEGER NOT NULL,
+    sections_json TEXT,
+    attempt_at INTEGER NOT NULL,
+    full_name TEXT NOT NULL,
+    country TEXT,
+    date_of_birth TEXT,
+    issued_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(user_id, test_key, attempt_at)
+);
+
 CREATE TABLE IF NOT EXISTS materials (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     filename TEXT NOT NULL,

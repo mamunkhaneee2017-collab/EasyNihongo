@@ -169,6 +169,16 @@
         </div>
 
         <div class="lesson">
+            <span data-i18n="profile.country">Country</span>
+            <p id="detailCountry">—</p>
+        </div>
+
+        <div class="lesson">
+            <span data-i18n="profile.dateOfBirth">Date of birth</span>
+            <p id="detailDob">—</p>
+        </div>
+
+        <div class="lesson">
             <span data-i18n="profile.jlptLevel">JLPT Level</span>
             <p id="detailLevel">N3 Student</p>
         </div>
@@ -191,6 +201,21 @@
                 <div class="form-group">
                     <label for="editFullName" data-i18n="profile.name">Name</label>
                     <input type="text" id="editFullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editCountry" data-i18n="profile.country">Country</label>
+                    <input type="text" id="editCountry" maxlength="60" list="profileCountries" autocomplete="country-name">
+                    <datalist id="profileCountries">
+                        <option value="Bangladesh"><option value="Japan"><option value="India"><option value="Nepal"><option value="Pakistan">
+                        <option value="Sri Lanka"><option value="Indonesia"><option value="Vietnam"><option value="Philippines"><option value="Myanmar">
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label for="editDob" data-i18n="profile.dateOfBirth">Date of birth</label>
+                    <input type="date" id="editDob" min="1900-01-01">
+                    <small class="form-hint" data-i18n="profile.dobHint">Shown on your test certificates.</small>
                 </div>
 
                 <div class="form-group">
@@ -229,6 +254,22 @@
 <script>
     let currentProfileUser = null;
 
+    // Latest allowed birth date: 3 years ago (same rule as the server).
+    (function () {
+        const d = new Date();
+        d.setFullYear(d.getFullYear() - 3);
+        document.getElementById("editDob").max = d.toISOString().slice(0, 10);
+    })();
+
+    function showCountryDob(user) {
+        document.getElementById("editCountry").value = user.country || "";
+        document.getElementById("editDob").value = user.dateOfBirth || "";
+        document.getElementById("detailCountry").textContent = user.country || "—";
+        document.getElementById("detailDob").textContent = user.dateOfBirth
+            ? new Date(user.dateOfBirth + "T00:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+            : "—";
+    }
+
     fetch("/api/dashboard", { credentials: "same-origin" })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
@@ -251,6 +292,7 @@
             if (!data) return;
             currentProfileUser = data.user;
             document.getElementById("editFullName").value = data.user.fullName;
+            showCountryDob(data.user);
         })
         .catch(() => {});
 
@@ -268,6 +310,8 @@
 
         const formData = new FormData();
         formData.append("fullName", fullName);
+        formData.append("country", document.getElementById("editCountry").value.trim());
+        formData.append("dateOfBirth", document.getElementById("editDob").value);
         if (avatarFile) formData.append("avatar", avatarFile);
         if (currentPassword) formData.append("currentPassword", currentPassword);
         if (newPassword) formData.append("newPassword", newPassword);
@@ -291,6 +335,7 @@
                 document.getElementById("editNewPassword").value = "";
                 document.getElementById("profileName").textContent = data.user.fullName;
                 document.getElementById("detailName").textContent = data.user.fullName;
+                showCountryDob(data.user);
                 document.getElementById("sidebarUserName").textContent = data.user.fullName;
                 renderUserAvatar(document.getElementById("sidebarAvatar"), data.user);
                 renderUserAvatar(document.getElementById("profileAvatar"), data.user);
