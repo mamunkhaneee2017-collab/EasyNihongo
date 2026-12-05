@@ -9,7 +9,7 @@ const UPLOADS_DIR = path.join(BASE_UPLOADS_DIR, "materials");
 router.get("/", (req, res) => {
     const { level, category } = req.query;
 
-    let query = `SELECT id, original_name, level, category, mime_type, size_bytes, created_at
+    let query = `SELECT id, original_name, title, description, level, category, mime_type, size_bytes, created_at
                  FROM materials WHERE status = 'published'`;
     const params = [];
 
@@ -27,14 +27,48 @@ router.get("/", (req, res) => {
     res.json({ materials: rows });
 });
 
-router.get("/:id/download", (req, res) => {
-    const material = db
-        .prepare(`SELECT * FROM materials WHERE id = ? AND status = 'published'`)
+// Admins may open drafts (preview before publishing); everyone else only
+// published files.
+function findMaterial(req) {
+    const isAdmin = req.session && req.session.user && req.session.user.role === "admin";
+    return db
+        .prepare(`SELECT * FROM materials WHERE id = ?${isAdmin ? "" : " AND status = 'published'"}`)
         .get(req.params.id);
+}
 
-    if (!material) return res.status(404).json({ error: "File not found." });
+function sendMissing(res) {
+    res.status(404).json({ error: "File not found. It may have been removed — please ask the admin to upload it again." });
+}
 
-    res.download(path.join(UPLOADS_DIR, material.filename), material.original_name);
+router.get("/:id/download", (req, res) => {
+    const material = findMaterial(req);
+    if (!material) return sendMissing(res);
+
+    res.download(path.join(UPLOADS_DIR, material.filename), material.original_name, (err) => {
+        if (err && !res.headersSent) sendMissing(res);
+    });
+});
+
+// Opens the file in the browser tab (PDF viewer, image, audio/video player)
+// instead of saving it. Types a browser can't display still download.
+const INLINE_TYPES = /^(application\/pdf|text\/plain|image\/|audio\/|video\/)/;
+
+router.get("/:id/view", (req, res) => {
+    const material = findMaterial(req);
+    if (!material) return sendMissing(res);
+
+    const file = path.join(UPLOADS_DIR, material.filename);
+    if (!INLINE_TYPES.test(material.mime_type)) {
+        return res.download(file, material.original_name, (err) => {
+            if (err && !res.headersSent) sendMissing(res);
+        });
+    }
+    res.type(material.mime_type === "text/plain" ? "text/plain; charset=utf-8" : material.mime_type);
+    res.setHeader("Content-Disposition", `inline; filename*=UTF-8''${encodeURIComponent(material.original_name)}`);
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.sendFile(file, (err) => {
+        if (err && !res.headersSent) sendMissing(res);
+    });
 });
 
 module.exports = router;

@@ -297,9 +297,10 @@ if(searchInput){
 
 // ==========================================
 // COURSE MATERIALS
-// Published from the admin panel's Courses &
-// Files view (GET /api/materials — public,
-// published files only).
+// Published from the admin panel's Resources
+// view (GET /api/materials — public, published
+// files only). Logged-in students also get the
+// full Resources page (pages/resources.html).
 // ==========================================
 
 (function loadCourseMaterials(){
@@ -326,6 +327,10 @@ if(searchInput){
         return "txt";
     }
 
+    function esc(s){
+        return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    }
+
     function formatSize(bytes){
         if(bytes < 1024) return bytes + " B";
         if(bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
@@ -346,8 +351,8 @@ if(searchInput){
     <a class="material-card" href="/api/materials/${m.id}/download" download>
         <div class="material-icon"><i class="fa-solid ${icon}"></i></div>
         <div class="material-info">
-            <h3>${m.original_name}</h3>
-            <p>JLPT ${m.level} &middot; ${m.category} &middot; ${formatSize(m.size_bytes)}</p>
+            <h3>${esc(m.title || m.original_name)}</h3>
+            <p>JLPT ${esc(m.level)} &middot; ${esc(m.category)} &middot; ${formatSize(m.size_bytes)}</p>
         </div>
         <i class="fa-solid fa-download material-download"></i>
     </a>`;

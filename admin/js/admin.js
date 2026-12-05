@@ -303,7 +303,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* ==========================================
-       COURSES & FILES (materials)
+       RESOURCES (materials table) — students see the
+       published ones on pages/resources.html and the
+       Courses page.
     ========================================== */
 
     const filesTableBody = document.getElementById("filesTableBody");
@@ -317,7 +319,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const rows = allMaterials.filter((f) => {
             const type = mimeToType(f.mime_type);
             if (activeFilter !== "all" && type !== activeFilter) return false;
-            return matchesAdminSearch(f.original_name, f.level, f.category);
+            return matchesAdminSearch(f.title, f.original_name, f.level, f.category, f.description);
         });
 
         filesTableBody.innerHTML = rows.map((f) => {
@@ -332,11 +334,14 @@ document.addEventListener("DOMContentLoaded", function () {
                     <td>
                         <div class="file-type-cell">
                             <div class="file-type-icon ${t.cls}"><i class="fa-solid ${t.icon}"></i></div>
-                            <span>${f.original_name}</span>
+                            <div class="file-title-cell">
+                                <strong>${escapeHtml(f.title || f.original_name)}</strong>
+                                ${f.title && f.title !== f.original_name ? `<small>${escapeHtml(f.original_name)}</small>` : ""}
+                            </div>
                         </div>
                     </td>
-                    <td>${f.level}</td>
-                    <td>${f.category}</td>
+                    <td>${escapeHtml(f.level)}</td>
+                    <td>${escapeHtml(f.category)}</td>
                     <td>${type.toUpperCase()}</td>
                     <td>${formatSize(f.size_bytes)}</td>
                     <td>${formatDate(f.created_at)}</td>
@@ -344,6 +349,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <td>
                         <div class="row-actions">
                             <i class="fa-solid fa-eye" title="Preview" data-action="preview" data-id="${f.id}"></i>
+                            <i class="fa-solid fa-pen" title="Edit title, description, level, category" data-action="edit" data-id="${f.id}"></i>
                             <i class="fa-solid ${f.status === "published" ? "fa-box-archive" : "fa-arrow-up-from-bracket"}"
                                title="${f.status === "published" ? "Unpublish" : "Publish"}"
                                data-action="toggle-status" data-id="${f.id}" data-status="${f.status}"></i>
@@ -352,7 +358,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     </td>
                 </tr>
             `;
-        }).join("") || `<tr><td colspan="8" class="empty-state">No course materials yet — upload one above.</td></tr>`;
+        }).join("") || `<tr><td colspan="8" class="empty-state">No resources yet — upload one above.</td></tr>`;
     }
 
     function loadMaterials() {
@@ -374,7 +380,11 @@ document.addEventListener("DOMContentLoaded", function () {
             const id = target.dataset.id;
 
             if (target.dataset.action === "preview") {
-                window.open(`/api/materials/${id}/download`, "_blank");
+                window.open(`/api/materials/${id}/view`, "_blank", "noopener");
+            }
+
+            if (target.dataset.action === "edit") {
+                openResourceEdit(allMaterials.find((m) => String(m.id) === String(id)));
             }
 
             if (target.dataset.action === "toggle-status") {
@@ -392,6 +402,55 @@ document.addEventListener("DOMContentLoaded", function () {
                 fetch(`/api/admin/materials/${id}`, { method: "DELETE", credentials: "same-origin" })
                     .then(() => { loadMaterials(); loadOverview(); });
             }
+        });
+    }
+
+    /* ---------------- EDIT DIALOG ---------------- */
+
+    const editDialog = document.getElementById("resourceEditDialog");
+    let editingId = null;
+
+    function openResourceEdit(m) {
+        if (!m || !editDialog) return;
+        editingId = m.id;
+        document.getElementById("resourceEditFile").textContent = m.original_name;
+        document.getElementById("resourceEditName").value = m.title || m.original_name.replace(/\.[^.]+$/, "");
+        document.getElementById("resourceEditDesc").value = m.description || "";
+        document.getElementById("resourceEditLevel").value = m.level;
+        document.getElementById("resourceEditCategory").value = m.category;
+        document.getElementById("resourceEditStatus").textContent = "";
+        editDialog.showModal();
+    }
+
+    if (editDialog) {
+        document.getElementById("resourceEditCancel").addEventListener("click", () => editDialog.close());
+        document.getElementById("resourceEditForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const status = document.getElementById("resourceEditStatus");
+            const saveBtn = document.getElementById("resourceEditSave");
+            saveBtn.disabled = true;
+            fetch(`/api/admin/materials/${editingId}`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    title: document.getElementById("resourceEditName").value,
+                    description: document.getElementById("resourceEditDesc").value,
+                    level: document.getElementById("resourceEditLevel").value,
+                    category: document.getElementById("resourceEditCategory").value
+                })
+            })
+                .then(async (res) => {
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) throw new Error(data.error || "Could not save.");
+                    editDialog.close();
+                    loadMaterials();
+                })
+                .catch((err) => {
+                    status.textContent = err.message;
+                    status.className = "upload-status error";
+                })
+                .then(() => { saveBtn.disabled = false; });
         });
     }
 
@@ -465,11 +524,14 @@ document.addEventListener("DOMContentLoaded", function () {
             if (ext === "txt") return TYPE_ICON.txt;
             if (["mp3", "wav"].includes(ext)) return TYPE_ICON.audio;
             if (["mp4", "mov"].includes(ext)) return TYPE_ICON.video;
+            if (ext === "epub") return TYPE_ICON.doc;
             return TYPE_ICON.txt;
         }
 
         function updateUploadSubmitState() {
             uploadSubmitBtn.disabled = selectedFiles.length === 0;
+            const hint = document.getElementById("uploadTitleHint");
+            if (hint) hint.hidden = selectedFiles.length === 0;
         }
 
         function handleFiles(fileList) {
@@ -481,10 +543,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 row.className = "upload-preview-item";
                 row.innerHTML = `
                     <div class="file-type-icon ${meta.cls}"><i class="fa-solid ${meta.icon}"></i></div>
-                    <span class="file-name">${file.name}</span>
+                    <input type="text" class="file-title" maxlength="200" aria-label="Title students will see" placeholder="Title students will see">
+                    <span class="file-name" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</span>
                     <span class="file-size">${formatSize(file.size)}</span>
-                    <i class="fa-solid fa-xmark remove-file"></i>
+                    <i class="fa-solid fa-xmark remove-file" title="Remove"></i>
                 `;
+                const titleInput = row.querySelector(".file-title");
+                titleInput.value = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+                file._titleInput = titleInput;
                 row.querySelector(".remove-file").addEventListener("click", () => {
                     selectedFiles = selectedFiles.filter((f) => f !== file);
                     row.remove();
@@ -512,6 +578,12 @@ document.addEventListener("DOMContentLoaded", function () {
             selectedFiles.forEach((file) => formData.append("files", file));
             formData.append("level", level);
             formData.append("category", category);
+            formData.append("titles", JSON.stringify(selectedFiles.map((f) => (f._titleInput ? f._titleInput.value.trim() : ""))));
+            const descInput = document.getElementById("uploadDescription");
+            if (descInput) formData.append("description", descInput.value.trim());
+            const publishNow = document.getElementById("uploadPublishNow");
+            const published = !publishNow || publishNow.checked;
+            formData.append("publish", published ? "true" : "false");
 
             uploadSubmitBtn.disabled = true;
             uploadStatus.textContent = "Uploading…";
@@ -526,7 +598,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     const data = await res.json();
                     if (!res.ok) throw new Error(data.error || "Upload failed.");
 
-                    uploadStatus.textContent = `${data.materials.length} file(s) uploaded as drafts. Publish them from the table below.`;
+                    uploadStatus.textContent = published
+                        ? `${data.materials.length} file(s) uploaded and published — students can see them now.`
+                        : `${data.materials.length} file(s) uploaded as drafts. Publish them from the table below.`;
+                    if (descInput) descInput.value = "";
                     uploadStatus.className = "upload-status success";
                     uploadPreviewList.innerHTML = "";
                     selectedFiles = [];

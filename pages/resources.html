@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources | Easy Japanese</title>
+
+<link rel="icon" type="image/jpeg" href="../assets/icons/logo1.jpg">
+<link rel="manifest" href="../manifest.json">
+
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/reset.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/pages/dashboard.css">
+<link rel="stylesheet" href="../css/pages/favorites.css">
+<link rel="stylesheet" href="../css/pages/resources.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/dark.css">
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        <a href="../index.html">Easy<span>Japanese</span></a>
+    </div>
+
+    <ul>
+        <li>
+            <a href="../index.html">
+                <i class="fa-solid fa-house"></i>
+                <span data-i18n="sidebar.home">Home</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="dashboard.html">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span data-i18n="sidebar.dashboard">Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="courses.html">
+                <i class="fa-solid fa-book"></i>
+                <span data-i18n="nav.courses">Courses</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="vocabulary.html">
+                <i class="fa-solid fa-language"></i>
+                <span data-i18n="nav.vocabulary">Vocabulary</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="grammar.html">
+                <i class="fa-solid fa-pen"></i>
+                <span data-i18n="nav.grammar">Grammar</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="kanji.html">
+                <i class="fa-solid fa-torii-gate"></i>
+                <span data-i18n="nav.kanji">Kanji</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="favorites.html">
+                <i class="fa-solid fa-star"></i>
+                <span data-i18n="sidebar.favorites">My Favorites</span>
+            </a>
+        </li>
+
+        <li class="active">
+            <a href="resources.html">
+                <i class="fa-solid fa-folder-open"></i>
+                <span data-i18n="sidebar.resources">Resources</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="quiz.html">
+                <i class="fa-solid fa-circle-question"></i>
+                <span data-i18n="sidebar.quiz">Quiz</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span data-i18n="sidebar.profile">Profile</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                <span data-i18n="sidebar.settings">Settings</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="../index.html" id="logoutLink">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span data-i18n="sidebar.logout">Logout</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar-user">
+        <span id="sidebarAvatar" class="user-avatar" aria-hidden="true"></span>
+        <h4 id="sidebarUserName"></h4>
+        <p id="userLevel"></p>
+    </div>
+
+</aside>
+
+<!-- Main -->
+<main class="main-content">
+
+<header class="dashboard-header">
+
+    <div class="header-left">
+        <button id="menuToggle" class="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div>
+            <h1 data-i18n="resources.title">Resources</h1>
+            <p data-i18n="resources.subtitle">Books, PDFs, worksheets, audio and video shared by your teachers — open them here or download to study offline.</p>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <button id="darkModeBtn" class="theme-btn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="profile" id="profileWidget">
+            <span id="profileAvatar" class="user-avatar" aria-hidden="true"></span>
+            <div>
+                <h4 id="profileName"></h4>
+                <small data-i18n="profile.student">Student</small>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="favorites-toolbar resources-toolbar">
+    <div class="favorites-search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="resourcesSearchInput" placeholder="Search resources..." data-i18n-placeholder="resources.searchPlaceholder">
+    </div>
+
+    <div class="favorites-filter-group" id="resourcesLevelGroup" role="group" aria-label="JLPT level">
+        <button class="filter-btn active" data-level="all" data-i18n="resources.allLevels">All levels</button>
+        <button class="filter-btn" data-level="N5">N5</button>
+        <button class="filter-btn" data-level="N4">N4</button>
+        <button class="filter-btn" data-level="N3">N3</button>
+        <button class="filter-btn" data-level="N2">N2</button>
+        <button class="filter-btn" data-level="N1">N1</button>
+    </div>
+
+    <select id="resourcesCategory" class="resources-category" aria-label="Category">
+        <option value="all" data-i18n="resources.allCategories">All categories</option>
+    </select>
+</section>
+
+<section class="favorites-grid-section">
+    <p class="favorites-count" id="resourcesCount"></p>
+    <div class="resources-grid" id="resourcesGrid" aria-live="polite"></div>
+</section>
+
+</main>
+
+</div>
+
+<script src="../locales/en.js"></script>
+<script src="../locales/bn.js"></script>
+<script src="../locales/ja.js"></script>
+<script src="../locales/ne.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/auth-guard.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/pages/resources.js"></script>
+
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.querySelector(".sidebar");
+    menuToggle.addEventListener("click", () => sidebar.classList.toggle("show"));
+
+    const profileWidget = document.getElementById("profileWidget");
+    if (profileWidget) {
+        profileWidget.addEventListener("click", () => {
+            window.location.href = "profile.html";
+        });
+    }
+
+    fetch("/api/dashboard", { credentials: "same-origin" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+            if (!data) return;
+            const { user } = data;
+            document.getElementById("sidebarUserName").textContent = user.name;
+            document.getElementById("userLevel").textContent = user.jlptLevel;
+            document.getElementById("profileName").textContent = user.name;
+            renderUserAvatar(document.getElementById("sidebarAvatar"), user);
+            renderUserAvatar(document.getElementById("profileAvatar"), user);
+        })
+        .catch(() => {});
+</script>
+
+</body>
+</html>

@@ -24,6 +24,16 @@ if (!userColumns.includes("google_id")) {
 if (!userColumns.includes("github_id")) {
     db.exec("ALTER TABLE users ADD COLUMN github_id TEXT;");
 }
+// Resources (materials) got a display title and a short description after
+// the table first shipped; older databases get the columns added here.
+const materialColumns = db.prepare("PRAGMA table_info(materials)").all().map((c) => c.name);
+if (!materialColumns.includes("title")) {
+    db.exec("ALTER TABLE materials ADD COLUMN title TEXT;");
+}
+if (!materialColumns.includes("description")) {
+    db.exec("ALTER TABLE materials ADD COLUMN description TEXT;");
+}
+
 db.exec(`
     CREATE UNIQUE INDEX IF NOT EXISTS idx_users_google_id ON users(google_id) WHERE google_id IS NOT NULL;
     CREATE UNIQUE INDEX IF NOT EXISTS idx_users_github_id ON users(github_id) WHERE github_id IS NOT NULL;

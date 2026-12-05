@@ -37,7 +37,7 @@
                 </a>
 
                 <a href="#courses" class="admin-nav-link" data-view="courses">
-                    <i class="fa-solid fa-folder-open"></i> <span>Courses &amp; Files</span>
+                    <i class="fa-solid fa-folder-open"></i> <span>Resources</span>
                 </a>
 
                 <a href="#ads" class="admin-nav-link" data-view="ads">
@@ -87,7 +87,7 @@
 
                 <div class="admin-search">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="adminSearchInput" placeholder="Search students, messages, files...">
+                    <input type="text" id="adminSearchInput" placeholder="Search students, messages, resources...">
                 </div>
 
                 <div class="admin-topbar-right">
@@ -147,7 +147,7 @@
                             <div class="admin-stat-icon icon-red"><i class="fa-solid fa-folder-open"></i></div>
                             <div>
                                 <h3 id="statMaterials">0</h3>
-                                <p>Course Files</p>
+                                <p>Resources</p>
                             </div>
                         </div>
 
@@ -214,13 +214,13 @@
 
                 </section>
 
-                <!-- ============ COURSES & FILES VIEW ============ -->
+                <!-- ============ RESOURCES VIEW ============ -->
 
                 <section class="admin-view" id="view-courses">
 
                     <div class="view-header">
-                        <h1>Courses &amp; Files</h1>
-                        <p>Upload and manage PDFs, Word docs, slides, text notes, audio and video lessons.</p>
+                        <h1>Resources</h1>
+                        <p>Upload books, PDFs, worksheets, slides, audio and video for students. Published resources appear on every student's dashboard (Resources page) and on the Courses page.</p>
                     </div>
 
                     <div class="admin-card">
@@ -228,9 +228,9 @@
                         <div class="upload-zone" id="uploadZone">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                             <h3>Drag &amp; drop files here, or click to browse</h3>
-                            <p>Supported: PDF, DOC/DOCX, PPT/PPTX, TXT, MP3/WAV (audio), MP4 (video) — up to 200MB</p>
+                            <p>Supported: PDF, EPUB, DOC/DOCX, PPT/PPTX, TXT, MP3/WAV, MP4, JPG/PNG/WEBP, ZIP — up to 50 MB per file, 10 files at a time</p>
                             <input type="file" id="fileInput" multiple hidden
-                                accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.mp3,.wav,.mp4,.jpg,.jpeg,.png,.webp,.zip">
+                                accept=".pdf,.epub,.doc,.docx,.ppt,.pptx,.txt,.mp3,.wav,.mp4,.jpg,.jpeg,.png,.webp,.zip">
                             <button type="button" class="btn btn-primary" id="browseBtn">Choose Files</button>
                         </div>
 
@@ -250,6 +250,9 @@
                             <div class="form-group">
                                 <label>Category</label>
                                 <select id="uploadCategory">
+                                    <option>Textbook</option>
+                                    <option>Workbook</option>
+                                    <option>JLPT Practice</option>
                                     <option>Vocabulary</option>
                                     <option>Grammar</option>
                                     <option>Kanji</option>
@@ -262,7 +265,18 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label for="uploadDescription">Short description <small>(optional — shown to students)</small></label>
+                            <textarea id="uploadDescription" rows="2" maxlength="500" placeholder="e.g. Chapters 1–5 with answer key"></textarea>
+                        </div>
+
                         <div id="uploadPreviewList" class="upload-preview-list"></div>
+                        <p class="upload-hint" id="uploadTitleHint" hidden>Each file's title is what students see — edit it above if the file name isn't clear.</p>
+
+                        <label class="upload-publish">
+                            <input type="checkbox" id="uploadPublishNow" checked>
+                            <span>Publish now — students can see it right away (untick to save as a draft)</span>
+                        </label>
 
                         <button type="button" class="btn btn-primary" id="uploadSubmitBtn" disabled>Upload Files</button>
                         <p id="uploadStatus" class="upload-status"></p>
@@ -272,7 +286,7 @@
                     <div class="admin-card">
 
                         <div class="admin-card-header">
-                            <h3>All Course Materials</h3>
+                            <h3>All Resources</h3>
                             <div class="table-filters">
                                 <select id="filterType">
                                     <option value="all">All Types</option>
@@ -713,6 +727,37 @@
         </div>
 
     </div>
+
+    <!-- Edit a resource's title / description / level / category -->
+    <dialog class="admin-dialog" id="resourceEditDialog" aria-labelledby="resourceEditTitle">
+        <form method="dialog" class="admin-dialog-form" id="resourceEditForm">
+            <h3 id="resourceEditTitle">Edit resource</h3>
+            <p class="admin-dialog-file" id="resourceEditFile"></p>
+            <div class="form-group">
+                <label for="resourceEditName">Title</label>
+                <input type="text" id="resourceEditName" maxlength="200" required>
+            </div>
+            <div class="form-group">
+                <label for="resourceEditDesc">Short description</label>
+                <textarea id="resourceEditDesc" rows="3" maxlength="500"></textarea>
+            </div>
+            <div class="upload-meta-form">
+                <div class="form-group">
+                    <label for="resourceEditLevel">JLPT Level</label>
+                    <input type="text" id="resourceEditLevel" maxlength="40" required>
+                </div>
+                <div class="form-group">
+                    <label for="resourceEditCategory">Category</label>
+                    <input type="text" id="resourceEditCategory" maxlength="60" required>
+                </div>
+            </div>
+            <p class="upload-status" id="resourceEditStatus"></p>
+            <div class="admin-dialog-actions">
+                <button type="button" class="btn btn-outline" id="resourceEditCancel">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="resourceEditSave">Save</button>
+            </div>
+        </form>
+    </dialog>
 
     <script src="js/admin.js"></script>
 

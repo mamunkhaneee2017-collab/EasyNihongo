@@ -1,0 +1,176 @@
+/* ===================================
+        RESOURCES PAGE
+   Reuses the favorites toolbar (search box,
+   filter pills) — only the select and the
+   resource cards are new here.
+=================================== */
+
+.resources-category{
+    height:46px;
+    padding:0 16px;
+    border-radius:30px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    outline:none;
+}
+
+.resources-category:focus{
+    border-color:var(--brand);
+}
+
+.resources-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+}
+
+.resource-card{
+    display:flex;
+    flex-direction:column;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:18px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .2s ease, box-shadow .2s ease;
+}
+
+.resource-card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
+}
+
+.resource-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.resource-icon{
+    flex:0 0 auto;
+    width:48px;
+    height:48px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    background:var(--brand-light);
+    color:var(--brand-light-text);
+}
+
+.resource-icon.doc{ background:#dbeafe; color:#1d4ed8; }
+.resource-icon.ppt{ background:#ffedd5; color:#c2410c; }
+.resource-icon.txt,
+.resource-icon.zip{ background:var(--surface-2); color:var(--text-muted); }
+.resource-icon.audio{ background:#ede9fe; color:#6d28d9; }
+.resource-icon.video{ background:#dcfce7; color:#15803d; }
+.resource-icon.image{ background:#cffafe; color:#0e7490; }
+
+body.dark .resource-icon.doc{ background:rgba(59,130,246,.18); color:#93c5fd; }
+body.dark .resource-icon.ppt{ background:rgba(249,115,22,.18); color:#fdba74; }
+body.dark .resource-icon.audio{ background:rgba(139,92,246,.2); color:#c4b5fd; }
+body.dark .resource-icon.video{ background:rgba(34,197,94,.18); color:#86efac; }
+body.dark .resource-icon.image{ background:rgba(6,182,212,.18); color:#67e8f9; }
+
+.resource-tags{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    gap:6px;
+}
+
+.resource-tag{
+    font-size:11px;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:20px;
+    background:var(--surface-2);
+    color:var(--text-muted);
+}
+
+.resource-tag.level{
+    background:var(--brand-light);
+    color:var(--brand-light-text);
+}
+
+.resource-title{
+    font-size:16px;
+    font-weight:700;
+    color:var(--ink);
+    margin:0 0 6px;
+    line-height:1.4;
+    overflow-wrap:anywhere;
+}
+
+.resource-desc{
+    font-size:13.5px;
+    color:var(--text);
+    line-height:1.6;
+    margin:0 0 8px;
+}
+
+.resource-meta{
+    font-size:12px;
+    color:var(--text-muted);
+    margin:0 0 16px;
+}
+
+.resource-actions{
+    display:flex;
+    gap:10px;
+    margin-top:auto;
+}
+
+.resource-btn{
+    flex:1;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:10px 12px;
+    font-size:13px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+.resources-empty{
+    grid-column:1 / -1;
+    text-align:center;
+    padding:60px 20px;
+    background:var(--surface);
+    border:1px dashed var(--border);
+    border-radius:16px;
+    color:var(--text-muted);
+}
+
+.resources-empty i{
+    font-size:36px;
+    color:var(--brand);
+    margin-bottom:12px;
+}
+
+.resources-empty h3{
+    color:var(--ink);
+    margin:0 0 6px;
+}
+
+.resources-empty p{
+    margin:0;
+}
+
+@media (max-width:768px){
+    .resources-toolbar{
+        padding:0 16px;
+    }
+    .resources-category{
+        width:100%;
+    }
+}
