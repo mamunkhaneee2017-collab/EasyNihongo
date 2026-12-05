@@ -862,3 +862,204 @@ body.qz-open{
     }
 
 }
+
+
+/* ==========================================
+   PRINT / SAVE AS PDF  (js/quiz-engine.js printReport)
+   #qzPrintRoot is built only while printing. On screen it never
+   shows; in print, everything else on the page is hidden and the
+   report is always printed light (paper), whatever the theme.
+========================================== */
+
+.qz-print-tip{
+    text-align:center;
+    font-size:.8rem;
+    color:var(--text-muted);
+    margin:8px 0 0;
+}
+
+.mk-review-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.qz-print{ display:none; }
+
+@media print{
+
+    @page{ margin:14mm 12mm; }
+
+    body.qz-printing > *:not(#qzPrintRoot){ display:none !important; }
+
+    body.qz-printing{
+        background:#fff !important;
+        color:#111827 !important;
+        padding:0 !important;
+        margin:0 !important;
+        transition:none !important;
+    }
+
+    body.qz-printing #qzPrintRoot{
+        display:block;
+        /* light tokens for any reused component markup (passages,
+           explanations) even when the site is in dark mode */
+        --text:#1e293b; --text-muted:#475569; --ink:#111827;
+        --surface:#ffffff; --surface-2:#f1f5f9; --border:#cbd5e1;
+        --brand-light:#fee2e2; --brand-light-text:#b91c1c;
+        color:#1e293b;
+        font-family:var(--font-body), "Noto Sans JP", "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif;
+        font-size:11pt;
+        line-height:1.55;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+    /* zero specificity (:where) so the .qp-* colour rules below still win */
+    :where(#qzPrintRoot) *{ color:inherit; background:transparent; box-shadow:none; transition:none; }
+
+    .qp-head{
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-end;
+        border-bottom:3px solid #16a34a;
+        padding-bottom:6px;
+        margin-bottom:14px;
+    }
+    .qp-brand{ font-size:18pt; font-weight:700; }
+    .qp-brand .qp-easy{ color:#16a34a; }
+    .qp-brand .qp-jp{ color:#ef4444; }
+    .qp-meta{ text-align:right; font-size:8.5pt; color:#64748b; }
+
+    .qp-title{ font-size:17pt; margin:0 0 2px; color:#111827; }
+    .qp-sub{ margin:0 0 12px; color:#475569; font-size:9.5pt; }
+
+    .qp-summary{
+        border:1.5px solid #cbd5e1;
+        border-left:6px solid #ef4444;
+        border-radius:8px;
+        padding:10px 14px;
+        margin-bottom:12px;
+        display:flex;
+        gap:20px;
+        align-items:center;
+        flex-wrap:wrap;
+        break-inside:avoid;
+    }
+    .qp-summary.pass{ border-left-color:#16a34a; }
+    .qp-big{ display:flex; flex-direction:column; }
+    .qp-big strong{ font-size:22pt; line-height:1.1; color:#111827; }
+    .qp-big strong small{ font-size:12pt; color:#64748b; }
+    .qp-summary.pass .qp-big > span{ color:#15803d; font-weight:600; }
+    .qp-summary.fail .qp-big > span{ color:#b91c1c; font-weight:600; }
+
+    .qp-h2{
+        font-size:14pt;
+        margin:18px 0 8px;
+        padding-bottom:4px;
+        border-bottom:1.5px solid #cbd5e1;
+        color:#111827;
+        break-after:avoid;
+    }
+    .qp-h3{ font-size:11.5pt; margin:12px 0 4px; color:#111827; break-after:avoid; }
+
+    .qp-table{ width:100%; border-collapse:collapse; font-size:9.5pt; margin-bottom:6px; }
+    .qp-table th, .qp-table td{ border:1px solid #e2e8f0; padding:4px 8px; text-align:left; vertical-align:top; }
+    .qp-table th{ background:#f1f5f9 !important; width:40%; }
+    .qp-table td.ok{ color:#15803d; }
+    .qp-table td.bad{ color:#b91c1c; }
+    .qp-note-small{ font-size:8.5pt; color:#64748b; margin:6px 0 0; }
+
+    .qp-section{
+        font-size:12.5pt;
+        margin:16px 0 8px;
+        padding:4px 10px;
+        background:#f1f5f9 !important;
+        border-left:4px solid #ef4444;
+        color:#111827;
+        break-after:avoid;
+    }
+
+    .qp-item{
+        border:1px solid #e2e8f0;
+        border-left:4px solid #94a3b8;
+        border-radius:6px;
+        padding:8px 12px;
+        margin-bottom:8px;
+        break-inside:avoid;
+    }
+    .qp-item.ok{ border-left-color:#16a34a; }
+    .qp-item.bad{ border-left-color:#ef4444; }
+
+    .qp-item-head{
+        display:flex;
+        justify-content:space-between;
+        gap:10px;
+        font-size:9pt;
+        font-weight:600;
+        color:#475569;
+        margin-bottom:4px;
+    }
+    .qp-tag.ok{ color:#15803d; }
+    .qp-tag.bad{ color:#b91c1c; }
+    .qp-tag.skip{ color:#64748b; }
+
+    /* passage boxes may be long — allow those items to split */
+    .qp-item:has(.mk-passage){ break-inside:auto; }
+    #qzPrintRoot .mk-passage{
+        border:1px solid #e2e8f0;
+        background:#f8fafc !important;
+        border-radius:6px;
+        padding:8px 10px;
+        margin:4px 0 8px;
+        font-size:10pt;
+    }
+    #qzPrintRoot .mk-passage-title{ font-weight:700; margin:0 0 4px; }
+    #qzPrintRoot .mk-pnum{ border:1px solid #94a3b8; border-radius:4px; padding:0 5px; font-size:8.5pt; }
+    #qzPrintRoot .mk-pnum.current{ border-color:#ef4444; color:#b91c1c; font-weight:700; }
+    #qzPrintRoot .mk-slot{ display:inline-block; min-width:2.2em; border-bottom:1.5px solid #475569; margin:0 2px; text-align:center; }
+    #qzPrintRoot .mk-scene{ font-style:italic; color:#475569; }
+    #qzPrintRoot .mk-stem, .qp-stem{ margin:2px 0 6px; font-size:11pt; }
+
+    .qp-options{ list-style:none; margin:0 0 6px; padding:0; }
+    .qp-options li{
+        display:flex;
+        gap:8px;
+        align-items:baseline;
+        flex-wrap:wrap;
+        padding:2px 6px;
+        border-radius:4px;
+        font-size:10.5pt;
+    }
+    .qp-options li.correct{ background:#dcfce7 !important; }
+    .qp-options li.incorrect{ background:#fee2e2 !important; }
+    .qp-num{
+        flex:0 0 auto;
+        width:1.5em;
+        height:1.5em;
+        line-height:1.5em;
+        text-align:center;
+        border:1px solid #94a3b8;
+        border-radius:50%;
+        font-size:8.5pt;
+    }
+    .qp-note{ font-style:normal; font-size:8.5pt; font-weight:600; }
+    .qp-note.ok{ color:#15803d; }
+    .qp-note.bad{ color:#b91c1c; }
+
+    .qp-exp, .qp-transcript{
+        border-top:1px dashed #cbd5e1;
+        padding-top:4px;
+        margin-top:4px;
+        font-size:9.5pt;
+    }
+    .qp-exp p, .qp-transcript p{ margin:2px 0; }
+    .qp-exp-label{ font-weight:700; font-size:8.5pt; color:#475569; text-transform:uppercase; letter-spacing:.03em; }
+    .qp-gloss, #qzPrintRoot .qz-gloss{ margin:2px 0; padding-left:18px; }
+    #qzPrintRoot .qz-why{ margin:2px 0; }
+    /* the on-screen headword/sentence sizes are far too big for paper */
+    #qzPrintRoot .qz-jp-big{ font-size:18pt; line-height:1.3; margin:2px 0 4px; }
+    #qzPrintRoot .qz-meaning-big{ font-size:14pt; margin:2px 0 4px; }
+    #qzPrintRoot .qz-sentence{ font-size:13pt; margin:2px 0 4px; }
+    #qzPrintRoot .qz-prompt{ font-size:10pt; margin:0 0 2px; }
+}

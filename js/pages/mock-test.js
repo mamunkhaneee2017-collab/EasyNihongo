@@ -890,16 +890,95 @@
                 <div class="qz-actions qz-actions-center">
                     <button type="button" class="btn btn-primary" id="mkReview"><i class="fa-solid fa-magnifying-glass"></i> ${esc(t("qz.review"))}</button>
                     <button type="button" class="btn btn-outline" id="mkRetake"><i class="fa-solid fa-rotate-right"></i> ${esc(t("mk.retake"))}</button>
+                    ${Q.printButtonHtml(lang, "mk-print")}
                     <a class="btn btn-outline" href="quiz.html#mock"><i class="fa-solid fa-arrow-left"></i> ${esc(t("mk.backToTests"))}</a>
                 </div>
+                <p class="qz-print-tip">${esc(t("qz.printTip"))}</p>
             </div>`;
         document.getElementById("mkReview").addEventListener("click", () => { view.reviewLang = view.lang; view.reviewSection = 0; showReview(attempt); });
+        root.querySelector(".mk-print").addEventListener("click", () => printAttempt(attempt, lang, "all"));
         document.getElementById("mkRetake").addEventListener("click", () => {
             if (attempt.part) { showPartIntro(attempt.part); return; }
             history.replaceState(null, "", `?id=${test.id}`);
             showIntro();
         });
         window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ==========================================
+       PRINT / SAVE AS PDF
+       The whole attempt — every section, not just
+       the review tab on screen — in the chosen
+       explanation language, via Q.printReport.
+    ========================================== */
+
+    function printAttempt(attempt, lang, filter) {
+        const r = attempt.result;
+        const rMax = r.max || fmt.maxTotal;
+        const T = (k, v) => esc(t(k, v, lang));
+        const glossMeaning = (w) => (lang === "bn" && w[3] ? w[3] : w[2]);
+        const blocks = [];
+        sections.forEach((sec) => {
+            const seenPassage = new Set();
+            const items = [];
+            sec.items.forEach((it) => {
+                const q = it.q;
+                const a = attempt.answers[it.qid];
+                const ok = a === q.answer;
+                if (filter === "wrong" && ok) return;
+                const pKey = it.mi + ":" + q.p;
+                let pre = "";
+                if (it.mondai.passages && q.p !== undefined && !seenPassage.has(pKey)) {
+                    seenPassage.add(pKey);
+                    pre += passageHtml(it);
+                }
+                pre += stemHtml(it, lang);
+                const post = q.audio ? `<div class="qp-transcript"><p class="qp-exp-label">${T("mk.transcript")}</p>
+                    <div lang="ja">${scriptLines(q).map(([sp, txt]) => `<p><b>${sp === "N" ? "🎙" : sp === "S" ? "📢" : sp === "M" ? "👨" : "👩"}</b> ${esc(txt)}</p>`).join("")}</div></div>` : "";
+                const words = q.words && q.words.length ? `<p class="qp-exp-label">${T("mk.words")}</p>
+                    <ul class="qp-gloss">${q.words.map((w) => `<li><span lang="ja">${esc(w[0])}</span>${w[1] ? ` （${esc(w[1])}）` : ""} — ${esc(glossMeaning(w))}</li>`).join("")}</ul>` : "";
+                items.push({
+                    head: `${it.num} · ${T("mk.mondai", { n: it.mondai.no })} <span lang="ja">${esc(FMT.MONDAI_TYPES[it.mondai.type].ja)}</span>`,
+                    status: ok ? "ok" : a === undefined ? "skip" : "bad",
+                    pre,
+                    options: it.perm.map((oi, pos) => ({ num: pos + 1, html: optionLabel(it, oi, true), correct: oi === q.answer, mine: oi === a })),
+                    post,
+                    exp: `<p>${esc(L(q.exp, lang))}</p>${words}`
+                });
+            });
+            if (items.length) blocks.push({ heading: sec.name.ja + (lang !== "ja" && sec.name[lang] ? ` · ${sec.name[lang]}` : "") }, ...items);
+        });
+
+        const groups = r.groups.map((g) => {
+            const def = fmt.groups.find((x) => x.id === g.id);
+            const ok = g.score >= def.min;
+            return `<tr><td>${esc(L(def.name, lang))}</td><td><strong>${g.score}</strong> / ${def.max}</td><td>${T("mk.correctOf", { c: g.correct, t: g.total })}</td>
+                <td class="${ok ? "ok" : "bad"}">${ok ? "✓" : "✗"} ${T("mk.minNeeded", { n: def.min })}</td></tr>`;
+        }).join("");
+        const refs = r.refs.length ? `<h3 class="qp-h3">${T("mk.reference")}</h3><table class="qp-table"><tbody>
+            ${r.refs.map((ref) => `<tr><td>${esc(L(FMT.REF_NAMES[ref.id], lang))}</td><td><strong>${ref.grade}</strong></td><td>${T("mk.correctOf", { c: ref.correct, t: ref.total })}</td></tr>`).join("")}
+            </tbody></table>` : "";
+        const mondai = r.mondai.map((m) => `<tr><td>${m.section + 1}. ${T("mk.mondai", { n: m.no })}</td>
+            <td><span lang="ja">${esc(FMT.MONDAI_TYPES[m.type].ja)}</span>${lang !== "ja" ? ` · ${esc(L(FMT.MONDAI_TYPES[m.type], lang))}` : ""}</td><td>${m.correct} / ${m.total}</td></tr>`).join("");
+
+        const title = L(test.title, lang) + (attempt.part ? ` · ${partLabel(attempt.part, lang)}` : "");
+        Q.printReport({
+            lang,
+            fileName: `EasyJapanese - ${title}`,
+            title,
+            subtitle: `${esc(new Date(attempt.at).toLocaleString())} · ${T("mk.duration", { time: Q.fmtTime(attempt.seconds) })}`,
+            summaryHtml: `<div class="qp-summary ${r.passed ? "pass" : "fail"}">
+                    <div class="qp-big"><strong>${r.total} <small>/ ${rMax}</small></strong>
+                        <span>${T(r.passed ? "mk.passed" : "mk.failed")} <span lang="ja">${r.passed ? "合格" : "不合格"}</span> · ${esc(attempt.part ? t("mk.parts.passRule", null, lang) : t("mk.passMark", { n: fmt.passTotal }, lang))}</span></div>
+                </div>
+                <h3 class="qp-h3">${T("mk.sectionScores")}</h3>
+                <table class="qp-table"><tbody>${groups}</tbody></table>
+                ${refs}
+                <h3 class="qp-h3">${T("mk.byMondai")}</h3>
+                <table class="qp-table"><tbody>${mondai}</tbody></table>
+                <p class="qp-note-small">${T("mk.disclaimer")}</p>`,
+            blocks
+        });
     }
 
     /* ==========================================
@@ -958,7 +1037,10 @@
                         <span class="qz-badge">${esc(L(test.title))}</span>
                         <h1 class="mk-h1">${esc(t("mk.reviewTitle", null, lang))}</h1>
                     </div>
-                    <button type="button" class="btn btn-outline" id="mkBackResult"><i class="fa-solid fa-arrow-left"></i> ${esc(t("qz.backToResult", null, lang))}</button>
+                    <div class="mk-review-actions">
+                        ${Q.printButtonHtml(lang, "mk-print")}
+                        <button type="button" class="btn btn-outline" id="mkBackResult"><i class="fa-solid fa-arrow-left"></i> ${esc(t("qz.backToResult", null, lang))}</button>
+                    </div>
                 </div>
                 <div class="mk-tabs" role="tablist">
                     ${sections.map((s, i) => `<button type="button" role="tab" class="${i === view.reviewSection ? "active" : ""}" data-sec="${i}"><span lang="ja">${esc(s.name.ja)}</span></button>`).join("")}
@@ -980,6 +1062,7 @@
         root.querySelectorAll(".qz-filter button").forEach((b) => b.addEventListener("click", () => { view.filter = b.dataset.f; showReview(attempt); }));
         root.querySelectorAll(".mk-tabs button").forEach((b) => b.addEventListener("click", () => { view.reviewSection = parseInt(b.dataset.sec, 10); showReview(attempt); }));
         document.getElementById("mkBackResult").addEventListener("click", () => showResult(attempt));
+        root.querySelector(".mk-print").addEventListener("click", () => printAttempt(attempt, lang, view.filter));
         const nextSec = document.getElementById("mkNextSec");
         if (nextSec) nextSec.addEventListener("click", () => { view.reviewSection++; showReview(attempt); window.scrollTo({ top: 0, behavior: "smooth" }); });
         root.querySelectorAll(".mk-replay").forEach((b) => b.addEventListener("click", () => {

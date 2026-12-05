@@ -998,12 +998,15 @@ window.EasyNihongoQuiz = (function () {
                 <div class="qz-actions qz-actions-center">
                     <button type="button" class="btn btn-outline qz-review"><i class="fa-solid fa-magnifying-glass"></i> ${esc(t("qz.review"))}</button>
                     <button type="button" class="btn btn-primary qz-retry"><i class="fa-solid fa-rotate-right"></i> ${esc(t("qz.retry"))}</button>
+                    ${printButtonHtml(s.lang, "qz-print-btn")}
                     <button type="button" class="btn btn-outline qz-done">${esc(t("qz.close"))}</button>
                 </div>
+                <p class="qz-print-tip">${esc(t("qz.printTip"))}</p>
             </div>`;
         s.body.querySelector(".qz-review").addEventListener("click", () => { s.reviewLang = s.lang; renderReview(); });
         s.body.querySelector(".qz-retry").addEventListener("click", () => { if (s.config.timer) start(); else renderSetup(); });
         s.body.querySelector(".qz-done").addEventListener("click", () => close());
+        s.body.querySelector(".qz-print-btn").addEventListener("click", () => { s.reviewLang = s.lang; quizPrintReport(s); });
     }
 
     function langSwitchHtml(current) {
@@ -1049,13 +1052,125 @@ window.EasyNihongoQuiz = (function () {
             <div class="qz-review-list">${items || `<p class="qz-empty">${esc(t("qz.allCorrect", null, lang))}</p>`}</div>
             <div class="qz-actions qz-actions-center">
                 <button type="button" class="btn btn-outline qz-back"><i class="fa-solid fa-arrow-left"></i> ${esc(t("qz.backToResult", null, lang))}</button>
+                ${printButtonHtml(lang, "qz-print-btn")}
                 <button type="button" class="btn btn-primary qz-retry"><i class="fa-solid fa-rotate-right"></i> ${esc(t("qz.retry", null, lang))}</button>
             </div>`;
         s.body.querySelectorAll(".qz-lang-switch button").forEach((b) => b.addEventListener("click", () => { s.reviewLang = b.dataset.lang; renderReview(); }));
         s.body.querySelectorAll(".qz-filter button").forEach((b) => b.addEventListener("click", () => { s.reviewFilter = b.dataset.f; renderReview(); }));
         s.body.querySelector(".qz-back").addEventListener("click", renderResult);
+        s.body.querySelector(".qz-print-btn").addEventListener("click", () => quizPrintReport(s));
         s.body.querySelector(".qz-retry").addEventListener("click", () => { if (s.config.timer) start(); else renderSetup(); });
         s.overlay.querySelector(".qz-modal").scrollTop = 0;
+    }
+
+    /* ==========================================
+       PRINT / SAVE AS PDF
+       One report layout for chapter quizzes and
+       mock tests: result summary + every question
+       with its answer and explanation. Rendered
+       into #qzPrintRoot and printed with the
+       browser's own dialog, whose "Save as PDF"
+       is the download — it keeps Japanese, Bangla
+       and Nepali text intact without bundling
+       fonts into a JS PDF library.
+    ========================================== */
+
+    function printButtonHtml(lang, cls) {
+        return `<button type="button" class="btn btn-outline ${cls || ""}" title="${esc(t("qz.printTip", null, lang))}"><i class="fa-solid fa-print"></i> ${esc(t("qz.print", null, lang))}</button>`;
+    }
+
+    // report = { lang, fileName, title, subtitle, summaryHtml, blocks }
+    // blocks: { heading } | { head, status, pre, options:[{num, html, correct, mine}], post, exp }
+    // head/pre/post/exp/html are trusted HTML built by the caller.
+    function printReport(report) {
+        const lang = report.lang || uiLang();
+        const T = (k, v) => esc(t(k, v, lang));
+        const tagText = { ok: t("qz.correct", null, lang), bad: t("qz.incorrect", null, lang), skip: t("qz.unanswered", null, lang) };
+        const blocks = report.blocks.map((b) => {
+            if (b.heading) return `<h3 class="qp-section">${esc(b.heading)}</h3>`;
+            return `<article class="qp-item ${b.status}">
+                <div class="qp-item-head"><span>${b.head}</span><span class="qp-tag ${b.status}">${esc(tagText[b.status])}</span></div>
+                ${b.pre || ""}
+                <ul class="qp-options">${b.options.map((o) => `<li class="${o.correct ? "correct" : o.mine ? "incorrect" : ""}">
+                    <span class="qp-num">${o.num}</span><span class="qp-opt">${o.html}</span>
+                    ${o.correct ? `<em class="qp-note ok">✓ ${T("qz.print.correctAnswer")}</em>` : ""}${o.mine && !o.correct ? `<em class="qp-note bad">✗ ${T("qz.yourAnswer")}</em>` : ""}${o.mine && o.correct ? `<em class="qp-note ok">${T("qz.yourAnswer")}</em>` : ""}
+                </li>`).join("")}</ul>
+                ${b.post || ""}
+                ${b.exp ? `<div class="qp-exp"><p class="qp-exp-label">${T("qz.print.explanation")}</p>${b.exp}</div>` : ""}
+            </article>`;
+        }).join("");
+
+        const old = document.getElementById("qzPrintRoot");
+        if (old) old.remove();
+        const root = document.createElement("div");
+        root.id = "qzPrintRoot";
+        root.className = "qz-print";
+        root.lang = lang;
+        root.innerHTML = `
+            <header class="qp-head">
+                <div class="qp-brand"><span class="qp-easy">Easy</span><span class="qp-jp">Japanese</span></div>
+                <div class="qp-meta">${esc(location.host || "")}<br>${T("qz.print.printed", { date: new Date().toLocaleString() })}</div>
+            </header>
+            <h1 class="qp-title">${esc(report.title)}</h1>
+            ${report.subtitle ? `<p class="qp-sub">${report.subtitle}</p>` : ""}
+            ${report.summaryHtml || ""}
+            <h2 class="qp-h2">${T("qz.print.answers")}</h2>
+            ${blocks || `<p>${T("qz.allCorrect")}</p>`}`;
+        document.body.appendChild(root);
+        document.body.classList.add("qz-printing");
+
+        // The page title becomes the suggested PDF file name.
+        const prevTitle = document.title;
+        document.title = report.fileName || report.title;
+        let cleaned = false;
+        const cleanup = () => {
+            if (cleaned) return;
+            cleaned = true;
+            document.body.classList.remove("qz-printing");
+            root.remove();
+            document.title = prevTitle;
+            window.removeEventListener("afterprint", cleanup);
+        };
+        window.addEventListener("afterprint", cleanup);
+        // Let fonts/layout settle before the dialog snapshots the page.
+        // No timed cleanup: print() doesn't block on mobile Chrome, and the
+        // report is display:none on screen anyway, so it waits for afterprint
+        // (a later printReport replaces it if that event never comes).
+        setTimeout(() => window.print(), 60);
+    }
+
+    function quizPrintReport(s) {
+        const lang = s.reviewLang || s.lang;
+        const r = s.result;
+        const passed = r.percent >= PASS_PERCENT;
+        const blocks = s.questions.map((q, i) => {
+            const a = s.answers[i];
+            const ok = a === q.answer;
+            if (s.screen === "review" && s.reviewFilter === "wrong" && ok) return null;
+            return {
+                head: esc(t("qz.qNum", { n: i + 1 }, lang)),
+                status: ok ? "ok" : (a === -1 || a === undefined ? "skip" : "bad"),
+                pre: `<div class="qp-stem">${q.stem(lang)}</div>`,
+                options: q.choices.map((c, ci) => ({ num: ci + 1, html: q.option(c, lang), correct: ci === q.answer, mine: ci === a })),
+                exp: q.explain(lang)
+            };
+        }).filter(Boolean);
+        printReport({
+            lang,
+            fileName: `EasyJapanese - ${s.config.title}`,
+            title: s.config.title,
+            subtitle: esc(s.config.badge || ""),
+            summaryHtml: `<div class="qp-summary ${passed ? "pass" : "fail"}">
+                <div class="qp-big"><strong>${r.percent}%</strong><span>${esc(passed ? t("qz.result.pass", null, lang) : t("qz.result.keep", null, lang))}</span></div>
+                <table class="qp-table"><tbody>
+                    <tr><th>${esc(t("qz.correct", null, lang))}</th><td>${r.correct} / ${r.total}</td></tr>
+                    <tr><th>${esc(t("qz.incorrect", null, lang))}</th><td>${r.total - r.correct - r.unanswered}</td></tr>
+                    <tr><th>${esc(t("qz.unanswered", null, lang))}</th><td>${r.unanswered}</td></tr>
+                    <tr><th>${esc(t("qz.time", null, lang))}</th><td>${fmtTime(r.seconds)}</td></tr>
+                </tbody></table>
+            </div>`,
+            blocks
+        });
     }
 
     /* ==========================================
@@ -1123,7 +1238,8 @@ window.EasyNihongoQuiz = (function () {
         levelFlat, chapterEntries, levelEntries, topicEntries, mistakeEntries,
         buildQuestions,
         open, close,
-        openChapterQuiz, openTopicQuiz, renderCta, langSwitchHtml
+        openChapterQuiz, openTopicQuiz, renderCta, langSwitchHtml,
+        printButtonHtml, printReport
     };
 
 })();
