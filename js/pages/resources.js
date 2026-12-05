@@ -87,7 +87,7 @@
         const d = new Date(String(sqlDate).replace(" ", "T") + "Z");
         if (isNaN(d)) return "";
         const locale = { en: "en-US", bn: "bn-BD", ja: "ja-JP", ne: "ne-NP" }[lang()] || "en-US";
-        return d.toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" });
+        return d.toLocaleString(locale, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     }
 
     function matches(m) {
@@ -122,7 +122,8 @@
                 </div>
                 <h3 class="resource-title">${esc(title)}</h3>
                 ${m.description ? `<p class="resource-desc">${esc(m.description)}</p>` : ""}
-                <p class="resource-meta">${esc(meta.label)} · ${formatSize(m.size_bytes)} · ${esc(formatDate(m.created_at))}</p>
+                <p class="resource-meta">${esc(meta.label)} · ${formatSize(m.size_bytes)}</p>
+                <p class="resource-uploaded" title="${esc(t("resources.uploadedAt", { date: formatDate(m.created_at) }))}"><i class="fa-regular fa-clock"></i> ${esc(formatDate(m.created_at))}</p>
                 <div class="resource-actions">
                     ${viewable ? `<a class="btn btn-outline resource-btn" href="/api/materials/${m.id}/view" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i> ${esc(t("resources.view"))}</a>` : ""}
                     <a class="btn btn-primary resource-btn" href="/api/materials/${m.id}/download" download><i class="fa-solid fa-download"></i> ${esc(t("resources.download"))}</a>

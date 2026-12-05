@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="../css/pages/dashboard.css">
 <link rel="stylesheet" href="../css/navbar.css">
 <link rel="stylesheet" href="../css/dark.css">
+<!-- resource-card icons/tags, shared with pages/resources.html -->
+<link rel="stylesheet" href="../css/pages/resources.css">
 <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -309,6 +311,23 @@
                 </tbody>
             </table>
         </div>
+    </div>
+</section>
+
+<!-- ==========================================
+            LATEST RESOURCES
+    Newest files the admin published (GET /api/materials),
+    with the exact upload date and time.
+========================================== -->
+<section class="dashboard-resources">
+    <div class="continue-card">
+        <div class="dash-resources-head">
+            <h2 data-i18n="dashboard.latestResources">Latest Resources</h2>
+            <a href="resources.html" class="dash-resources-all"><span data-i18n="dashboard.viewAllResources">View all</span> <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <ul class="dash-resources-list" id="latestResourcesList">
+            <!-- injected by JS -->
+        </ul>
     </div>
 </section>
 

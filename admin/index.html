@@ -87,7 +87,7 @@
 
                 <div class="admin-search">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="adminSearchInput" placeholder="Search students, messages, resources...">
+                    <input type="search" id="adminSearchInput" autocomplete="off" placeholder="Search students, messages, resources...">
                 </div>
 
                 <div class="admin-topbar-right">
@@ -210,6 +210,16 @@
                             </ul>
                         </div>
 
+                        <div class="admin-card recent-uploads-card">
+                            <div class="admin-card-header">
+                                <h3>Recent Uploads</h3>
+                                <a href="#courses" class="view-all-link" data-view="courses">View all</a>
+                            </div>
+                            <ul class="recent-list" id="recentUploadsList">
+                                <li class="empty-state">No resources uploaded yet.</li>
+                            </ul>
+                        </div>
+
                     </div>
 
                 </section>
@@ -286,15 +296,16 @@
                     <div class="admin-card">
 
                         <div class="admin-card-header">
-                            <h3>All Resources</h3>
+                            <h3>All Resources <span class="card-count" id="filesCount"></span></h3>
                             <div class="table-filters">
-                                <select id="filterType">
+                                <select id="filterType" aria-label="Filter by file type">
                                     <option value="all">All Types</option>
                                     <option value="pdf">PDF</option>
                                     <option value="doc">Word</option>
                                     <option value="ppt">Slides</option>
                                     <option value="audio">Audio</option>
                                     <option value="video">Video</option>
+                                    <option value="txt">Text / Image / Other</option>
                                 </select>
                             </div>
                         </div>

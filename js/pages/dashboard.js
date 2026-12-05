@@ -393,3 +393,101 @@ fetch("/api/dashboard", { credentials: "same-origin" })
         console.error("Dashboard load error:", error);
         showLoadError();
     });
+/*==========================
+    LATEST RESOURCES
+    Newest files the admin published (same
+    GET /api/materials the Resources page uses),
+    each with its upload date and time, a View
+    button for types the browser can open, and
+    Download.
+==========================*/
+
+(function () {
+
+    const list = document.getElementById("latestResourcesList");
+    if (!list) return;
+
+    const lang = () => localStorage.getItem("lang") || "en";
+
+    function t(key, vars) {
+        const dict = window[lang().toUpperCase() + "_STRINGS"] || {};
+        let s = dict[key] !== undefined ? dict[key] : (window.EN_STRINGS || {})[key];
+        if (s === undefined) return key;
+        if (vars) Object.keys(vars).forEach((k) => { s = s.replace(`{${k}}`, vars[k]); });
+        return s;
+    }
+
+    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+    function typeOf(mime) {
+        mime = mime || "";
+        if (mime === "application/pdf") return { icon: "fa-file-pdf", cls: "pdf", view: true };
+        if (mime === "application/epub+zip") return { icon: "fa-book", cls: "doc" };
+        if (mime === "application/msword" || mime.includes("wordprocessingml")) return { icon: "fa-file-word", cls: "doc" };
+        if (mime === "application/vnd.ms-powerpoint" || mime.includes("presentationml")) return { icon: "fa-file-powerpoint", cls: "ppt" };
+        if (mime === "text/plain") return { icon: "fa-file-lines", cls: "txt", view: true };
+        if (mime.startsWith("audio/")) return { icon: "fa-file-audio", cls: "audio", view: true };
+        if (mime.startsWith("video/")) return { icon: "fa-file-video", cls: "video", view: true };
+        if (mime.startsWith("image/")) return { icon: "fa-file-image", cls: "image", view: true };
+        if (mime.includes("zip")) return { icon: "fa-file-zipper", cls: "zip" };
+        return { icon: "fa-file-lines", cls: "txt" };
+    }
+
+    function formatSize(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    function formatDateTime(sqlDate) {
+        // SQLite datetime('now') is UTC without a zone marker.
+        const d = new Date(String(sqlDate).replace(" ", "T") + "Z");
+        if (isNaN(d)) return "";
+        const locale = { en: "en-US", bn: "bn-BD", ja: "ja-JP", ne: "ne-NP" }[lang()] || "en-US";
+        return d.toLocaleString(locale, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    }
+
+    let items = null;
+    let loaded = false;
+
+    function render() {
+        if (!loaded) return;
+        if (items === null) {
+            list.innerHTML = `<li class="dash-resources-empty">${esc(t("resources.loadError"))}</li>`;
+            return;
+        }
+        if (!items.length) {
+            list.innerHTML = `<li class="dash-resources-empty">${esc(t("dashboard.noResources"))}</li>`;
+            return;
+        }
+        list.innerHTML = items.slice(0, 5).map((m) => {
+            const type = typeOf(m.mime_type);
+            const title = m.title || m.original_name;
+            return `
+                <li class="dash-resource-row">
+                    <div class="resource-icon ${type.cls}"><i class="fa-solid ${type.icon}"></i></div>
+                    <div class="dash-resource-info">
+                        <strong title="${esc(title)}">${esc(title)}</strong>
+                        <div class="dash-resource-sub">
+                            <span class="resource-tag level">${esc(m.level)}</span>
+                            <span><i class="fa-regular fa-clock"></i> ${esc(t("resources.uploadedAt", { date: formatDateTime(m.created_at) }))}</span>
+                            <span class="dash-resource-size">${formatSize(m.size_bytes)}</span>
+                        </div>
+                    </div>
+                    <div class="dash-resource-actions">
+                        ${type.view ? `<a href="/api/materials/${m.id}/view" target="_blank" rel="noopener" title="${esc(t("resources.view"))}" aria-label="${esc(t("resources.view"))}"><i class="fa-solid fa-eye"></i></a>` : ""}
+                        <a class="primary" href="/api/materials/${m.id}/download" download title="${esc(t("resources.download"))}" aria-label="${esc(t("resources.download"))}"><i class="fa-solid fa-download"></i></a>
+                    </div>
+                </li>`;
+        }).join("");
+    }
+
+    fetch("/api/materials", { credentials: "same-origin", cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
+        .then((data) => { items = (data && data.materials) || []; })
+        .catch(() => { items = null; })
+        .then(() => { loaded = true; render(); });
+
+    document.addEventListener("i18n:change", render);
+
+})();

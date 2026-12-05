@@ -405,6 +405,7 @@ button {
     font-family: 'Poppins', sans-serif;
     font-size: 14px;
     width: 100%;
+    color: var(--admin-text);
 }
 
 .admin-topbar-right {
@@ -868,6 +869,58 @@ button {
     font-family: 'Poppins', sans-serif;
     font-size: 13px;
     background: var(--admin-bg);
+    color: var(--admin-text);
+    cursor: pointer;
+}
+
+/* The open dropdown list is drawn by the browser, not by the select's own
+   styles — give every option explicit colors so it stays readable in
+   dark mode too. */
+.table-filters select option,
+.inq-toolbar select option,
+.inq-manage select option,
+.form-group select option {
+    background: var(--admin-card-bg);
+    color: var(--admin-text);
+}
+
+.card-count {
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--admin-muted);
+}
+
+.uploaded-cell span,
+.uploaded-cell small {
+    display: block;
+    white-space: nowrap;
+}
+
+.uploaded-cell small {
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--admin-muted);
+}
+
+.recent-time.uploaded-cell {
+    text-align: right;
+}
+
+.recent-uploads-card {
+    grid-column: 1 / -1;
+}
+
+.btn-link {
+    border: none;
+    background: none;
+    padding: 0;
+    margin-left: 4px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--admin-primary);
+    cursor: pointer;
+    text-decoration: underline;
 }
 
 .table-wrapper {
@@ -1507,6 +1560,9 @@ button {
    what actually makes every var(--admin-*) rule pick up the dark value. */
 
 body.dark {
+    /* Native controls (dropdown lists, scrollbars, date pickers) render
+       in their dark variant instead of white-on-white. */
+    color-scheme: dark;
     --admin-bg: var(--bg);
     --admin-card-bg: var(--surface);
     --admin-text: var(--text);

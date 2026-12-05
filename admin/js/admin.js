@@ -186,6 +186,17 @@ document.addEventListener("DOMContentLoaded", function () {
         return d.toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
     }
 
+    // Upload time as two parts in the admin's local time zone:
+    // { date: "Dec 06, 2026", time: "02:45 AM" }.
+    function uploadedParts(sqliteDateTime) {
+        const d = new Date(String(sqliteDateTime || "").replace(" ", "T") + "Z");
+        if (isNaN(d)) return { date: "", time: "" };
+        return {
+            date: d.toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }),
+            time: d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
+        };
+    }
+
     function timeAgo(sqliteDateTime) {
         const d = new Date(sqliteDateTime.replace(" ", "T") + "Z");
         const minutes = Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
@@ -310,10 +321,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const filesTableBody = document.getElementById("filesTableBody");
     const filterType = document.getElementById("filterType");
+    const filesCount = document.getElementById("filesCount");
     let allMaterials = [];
+    let materialsLoadError = "";
+
+    function typeIcon(mime) {
+        return TYPE_ICON[mimeToType(mime || "")] || TYPE_ICON.txt;
+    }
 
     function renderFiles() {
+        renderRecentUploads();
         if (!filesTableBody) return;
+
+        if (materialsLoadError) {
+            if (filesCount) filesCount.textContent = "";
+            filesTableBody.innerHTML = `<tr><td colspan="8" class="empty-state">
+                Could not load resources (${escapeHtml(materialsLoadError)}).
+                <button type="button" class="btn-link" data-action="reload">Try again</button></td></tr>`;
+            return;
+        }
 
         const activeFilter = filterType ? filterType.value : "all";
         const rows = allMaterials.filter((f) => {
@@ -324,7 +350,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         filesTableBody.innerHTML = rows.map((f) => {
             const type = mimeToType(f.mime_type);
-            const t = TYPE_ICON[type];
+            const t = typeIcon(f.mime_type);
+            const up = uploadedParts(f.created_at);
             const statusBadge = f.status === "published"
                 ? '<span class="badge badge-published">Published</span>'
                 : '<span class="badge badge-draft">Draft</span>';
@@ -344,7 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <td>${escapeHtml(f.category)}</td>
                     <td>${type.toUpperCase()}</td>
                     <td>${formatSize(f.size_bytes)}</td>
-                    <td>${formatDate(f.created_at)}</td>
+                    <td class="uploaded-cell"><span>${up.date}</span><small>${up.time}</small></td>
                     <td>${statusBadge}</td>
                     <td>
                         <div class="row-actions">
@@ -358,16 +385,66 @@ document.addEventListener("DOMContentLoaded", function () {
                     </td>
                 </tr>
             `;
-        }).join("") || `<tr><td colspan="8" class="empty-state">No resources yet — upload one above.</td></tr>`;
+        }).join("");
+
+        if (filesCount) {
+            filesCount.textContent = rows.length === allMaterials.length
+                ? `${allMaterials.length} file(s)`
+                : `${rows.length} of ${allMaterials.length} file(s)`;
+        }
+
+        if (!rows.length) {
+            // Say WHY the table is empty: nothing uploaded, or everything
+            // hidden by the type filter / topbar search.
+            filesTableBody.innerHTML = allMaterials.length
+                ? `<tr><td colspan="8" class="empty-state">${allMaterials.length} file(s) uploaded, but none match the current
+                    ${adminSearchTerm ? `search “${escapeHtml(adminSearchTerm)}”` : ""}${adminSearchTerm && activeFilter !== "all" ? " and " : ""}${activeFilter !== "all" ? "type filter" : ""}.
+                    <button type="button" class="btn-link" data-action="clear-filters">Show all</button></td></tr>`
+                : `<tr><td colspan="8" class="empty-state">No resources yet — upload one above.</td></tr>`;
+        }
+    }
+
+    // Overview → "Recent Uploads": newest files with their exact upload time.
+    function renderRecentUploads() {
+        const list = document.getElementById("recentUploadsList");
+        if (!list) return;
+        if (materialsLoadError) {
+            list.innerHTML = `<li class="empty-state">Could not load resources.</li>`;
+            return;
+        }
+        const recent = allMaterials.slice(0, 6);
+        list.innerHTML = recent.length
+            ? recent.map((f) => {
+                const t = typeIcon(f.mime_type);
+                const up = uploadedParts(f.created_at);
+                return `
+                    <li>
+                        <div class="file-type-icon ${t.cls}"><i class="fa-solid ${t.icon}"></i></div>
+                        <div class="recent-info">
+                            <strong>${escapeHtml(f.title || f.original_name)}</strong>
+                            <p>${escapeHtml(f.level)} · ${escapeHtml(f.category)} · ${formatSize(f.size_bytes)} ·
+                               ${f.status === "published" ? "Published" : "Draft"}</p>
+                        </div>
+                        <span class="recent-time uploaded-cell"><span>${up.date}</span><small>${up.time}</small></span>
+                    </li>`;
+            }).join("")
+            : `<li class="empty-state">No resources uploaded yet.</li>`;
     }
 
     function loadMaterials() {
-        fetch("/api/admin/materials", { credentials: "same-origin" })
-            .then((res) => res.json())
-            .then((data) => {
+        return fetch("/api/admin/materials", { credentials: "same-origin", cache: "no-store" })
+            .then(async (res) => {
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !Array.isArray(data.materials)) {
+                    throw new Error(data.error || `HTTP ${res.status}`);
+                }
                 allMaterials = data.materials;
-                renderFiles();
-            });
+                materialsLoadError = "";
+            })
+            .catch((err) => {
+                materialsLoadError = err.message || "network error";
+            })
+            .then(renderFiles);
     }
 
     if (filterType) filterType.addEventListener("change", renderFiles);
@@ -378,6 +455,18 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!target) return;
 
             const id = target.dataset.id;
+
+            if (target.dataset.action === "reload") loadMaterials();
+
+            if (target.dataset.action === "clear-filters") {
+                if (filterType) filterType.value = "all";
+                adminSearchTerm = "";
+                const searchBox = document.getElementById("adminSearchInput");
+                if (searchBox) searchBox.value = "";
+                renderFiles();
+                renderStudents();
+                renderMessagesList();
+            }
 
             if (target.dataset.action === "preview") {
                 window.open(`/api/materials/${id}/view`, "_blank", "noopener");

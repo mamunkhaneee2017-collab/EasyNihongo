@@ -24,6 +24,7 @@ router.get("/", (req, res) => {
     query += ` ORDER BY created_at DESC`;
 
     const rows = db.prepare(query).all(...params);
+    res.set("Cache-Control", "no-store");
     res.json({ materials: rows });
 });
 

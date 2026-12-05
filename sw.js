@@ -14,7 +14,7 @@
    registration call.
 ========================================== */
 
-const CACHE_NAME = "easyjapanese-shell-v17";
+const CACHE_NAME = "easyjapanese-shell-v18";
 
 const APP_SHELL = [
     "index.html",
@@ -85,10 +85,12 @@ self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET") return;
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return;
-    // Resource files (books/PDFs/video, up to 50 MB each) go straight to
-    // the network: copying each one into the offline cache would fill the
-    // phone's storage, and video seeking (Range → 206) can't be cached.
-    if (url.pathname.startsWith("/api/materials/")) return;
+    // API calls always go straight to the network. Live data (resource
+    // lists, messages, progress) must never be answered from an older
+    // cached copy — that could make freshly uploaded files look missing.
+    // Resource files (books/PDFs/video, up to 50 MB each) would also fill
+    // the phone's storage, and video seeking (Range → 206) can't be cached.
+    if (url.pathname.startsWith("/api/")) return;
 
     event.respondWith(
         fetch(event.request)

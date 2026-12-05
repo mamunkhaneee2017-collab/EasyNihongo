@@ -73,6 +73,13 @@ app.use("/api/materials", materialsRoutes);
 app.use("/api/certificates", certificatesRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/stats", statsRoutes);
+// Admin data changes the moment an admin acts on it (upload, publish,
+// delete) — never let a browser, proxy or the service worker hand back an
+// older copy of these lists.
+app.use("/api/admin", (req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+});
 app.use("/api/admin/materials", adminMaterialsRoutes);
 app.use("/api/admin/messages", adminMessagesRoutes);
 app.use("/api/admin/students", adminStudentsRoutes);
