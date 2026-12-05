@@ -239,9 +239,13 @@ body{
 
 /* ==========================
         BUTTON
+   Scoped to .login-right: the shared navbar's
+   Login link also has class "login-btn", and an
+   unscoped rule stretched it (width:100%, bigger
+   padding/font) and squeezed the theme toggle.
 ========================== */
 
-.login-btn{
+.login-right .login-btn{
 
     width:100%;
 
@@ -263,18 +267,18 @@ body{
 
 }
 
-.login-btn:hover{
+.login-right .login-btn:hover{
 
     background:#dc2626;
 
 }
-.login-btn:active{
+.login-right .login-btn:active{
 
     transform:scale(.98);
 
 }
 
-.login-btn i{
+.login-right .login-btn i{
 
     margin-right:8px;
 
