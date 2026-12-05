@@ -16,7 +16,7 @@ const SITE_CONTENT_STATS = {
     "vocabulary": 9701,
     "vocabularyChapters": 343,
     "kana": 208,
-    "quizQuestions": 15773,
+    "quizQuestions": 16181,
     "perLevel": {
         "n5": {
             "lessons": 70,
