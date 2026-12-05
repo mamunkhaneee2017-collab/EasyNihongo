@@ -168,6 +168,143 @@
     border-radius:24px;
 }
 
+/* ===================================
+    HERO SHOWCASE (larger framed card)
+    Turned on by the "hero-showcase" class
+    on #heroImageContainer. Remove that one
+    class in index.html to go back to the
+    old 340px square carousel above.
+=================================== */
+
+.hero-caption,
+.hero-backdrop{
+    display:none;
+}
+
+.hero-image.has-carousel.hero-showcase{
+    flex:1.25;
+    min-height:0;
+    overflow:visible;
+    padding:18px 0;
+}
+
+/* tilted card peeking out behind the photo */
+.hero-image.hero-showcase::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:min(100%, 620px);
+    aspect-ratio:4 / 3;
+    border-radius:28px;
+    background:linear-gradient(135deg, #fecaca, #fed7aa);
+    transform:translate(-50%, -50%) rotate(-4deg);
+    z-index:0;
+}
+
+.hero-showcase .hero-frame{
+    position:relative;
+    z-index:1;
+    width:min(100%, 620px);
+    aspect-ratio:4 / 3;
+    border-radius:28px;
+    overflow:hidden;
+    background:#f1f5f9;
+    box-shadow:0 30px 60px -20px rgba(15,23,42,.35);
+}
+
+.hero-image.has-carousel.hero-showcase .hero-photo{
+    width:100%;
+    height:100%;
+    max-width:none;
+    border-radius:0;
+    box-shadow:none;
+}
+
+/* Portrait photos are shown whole (contain) instead of cropped;
+   a blurred copy of the same photo fills the space beside them. */
+.hero-image.has-carousel.hero-showcase .hero-photo.is-portrait{
+    object-fit:contain;
+}
+
+.hero-showcase .hero-backdrop{
+    display:block;
+    position:absolute;
+    inset:-40px;
+    background-size:cover;
+    background-position:center;
+    filter:blur(28px) brightness(.75);
+    opacity:0;
+    transition:opacity .9s ease;
+}
+
+.hero-showcase .hero-backdrop.show{
+    opacity:1;
+}
+
+.hero-showcase .hero-caption{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:48px 20px 18px;
+    background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0));
+    color:#fff;
+    pointer-events:none;
+}
+
+.hero-showcase .hero-place{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 14px;
+    border-radius:30px;
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    font-size:14px;
+    font-weight:600;
+}
+
+.hero-showcase .hero-place i{
+    color:#fca5a5;
+}
+
+.hero-showcase .hero-caption.no-place .hero-place{
+    visibility:hidden;
+}
+
+.hero-showcase .hero-counter{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.05em;
+    opacity:.9;
+    font-variant-numeric:tabular-nums;
+}
+
+.hero-showcase .hero-progress{
+    position:absolute;
+    left:20px;
+    right:20px;
+    bottom:8px;
+    height:3px;
+    border-radius:3px;
+    background:rgba(255,255,255,.3);
+    overflow:hidden;
+}
+
+.hero-showcase .hero-progress span{
+    display:block;
+    width:0;
+    height:100%;
+    background:#ef4444;
+}
+
 .shape-circle{
     border-radius:50%;
 }
@@ -652,6 +789,33 @@
 body.dark .hero{
 
     background:#111;
+
+}
+
+body.dark .hero-image.hero-showcase::before{
+    background:linear-gradient(135deg, #7f1d1d, #7c2d12);
+}
+
+body.dark .hero-showcase .hero-frame{
+    background:#1f2937;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.8);
+}
+
+@media (max-width:768px){
+
+.hero-image.hero-showcase::before{
+    width:min(96%, 500px);
+    transform:translate(-50%, -50%) rotate(-3deg);
+}
+
+.hero-showcase .hero-caption{
+    padding:40px 14px 16px;
+}
+
+.hero-showcase .hero-place{
+    font-size:13px;
+    padding:6px 12px;
+}
 
 }
 

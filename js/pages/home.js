@@ -22,6 +22,61 @@
     const SLIDE_INTERVAL_MS = 4000;
     const SLIDE_TRANSITION_MS = 900;
 
+    // Showcase style (class "hero-showcase" on the container): photos sit
+    // in a larger framed card with a place label, a counter and a progress
+    // bar. Removing that one class from index.html restores the old small
+    // square carousel; the caption is then hidden by CSS.
+    const stage = container.querySelector(".hero-frame") || container;
+    const placeText = document.getElementById("heroPlaceText");
+    const counter = document.getElementById("heroCounter");
+    const progressBar = document.getElementById("heroProgressBar");
+    const caption = container.querySelector(".hero-caption");
+    const backdrop = container.querySelector(".hero-backdrop");
+
+    // Tall photos get "is-portrait" (shown whole, not cropped) and the
+    // blurred backdrop behind them shows the same photo.
+    function markPortrait(img) {
+        if (isReady(img)) img.classList.toggle("is-portrait", img.naturalHeight > img.naturalWidth);
+    }
+
+    function showBackdrop(slide) {
+        if (!backdrop) return;
+        markPortrait(slide);
+        if (slide.classList.contains("is-portrait")) {
+            backdrop.style.backgroundImage = `url("${slide.currentSrc || slide.src}")`;
+            backdrop.classList.add("show");
+        } else {
+            backdrop.classList.remove("show");
+        }
+    }
+
+    function showCaption(slides, index) {
+        if (!caption) return;
+        const slide = slides[index];
+        showBackdrop(slide);
+        if (!isReady(slide)) {
+            slide.addEventListener("load", () => {
+                if (slide.classList.contains("active")) showBackdrop(slide);
+            }, { once: true });
+        }
+        const place = slide.dataset.place || "";
+        if (placeText) placeText.textContent = place;
+        caption.classList.toggle("no-place", !place);
+        if (counter) {
+            const pad = (n) => String(n).padStart(2, "0");
+            counter.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
+        }
+        if (progressBar) {
+            progressBar.style.transition = "none";
+            progressBar.style.width = "0%";
+            void progressBar.offsetWidth;
+            if (slides.length > 1) {
+                progressBar.style.transition = `width ${SLIDE_INTERVAL_MS}ms linear`;
+                progressBar.style.width = "100%";
+            }
+        }
+    }
+
     // Start fetching a slide's photo (no-op if already started).
     function load(img) {
         if (!img || img.getAttribute("src")) return;
@@ -42,6 +97,7 @@
             slides[0].classList.add("active");
         }
         load(slides[current]);
+        showCaption(slides, current);
         if (slides.length < 2) return;
 
         // Only the photo after the current one is fetched in advance.
@@ -82,6 +138,7 @@
             }, SLIDE_TRANSITION_MS);
 
             current = next;
+            showCaption(slides, current);
             preloadNext();
         }, SLIDE_INTERVAL_MS);
     }
@@ -125,7 +182,7 @@
                     img.classList.remove("active");
                     img.hidden = true;
                 });
-                adminSlides.forEach((img) => container.appendChild(img));
+                adminSlides.forEach((img) => stage.insertBefore(img, caption && caption.parentNode === stage ? caption : null));
                 first.classList.add("active");
                 startSlider(adminSlides.filter((img) => !img.dataset.failed));
             }, { once: true });
