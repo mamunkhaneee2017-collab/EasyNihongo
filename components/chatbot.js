@@ -396,6 +396,80 @@
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         send(input.value);
+        if (keyboardMode) input.focus();
     });
+
+    /* ---------------- phones: typing with the on-screen keyboard ----------------
+       The keyboard covers most of the screen, and mobile browsers scroll
+       the page so only the input stays visible — the messages end up
+       above the screen. While typing on a touch device the panel instead
+       fills exactly the visible area above the keyboard (like a messaging
+       app), and goes back into the page once the keyboard closes. */
+
+    const panel = mount.querySelector(".chatbot-panel");
+    const sendBtn = form.querySelector("button[type=submit]");
+    const vv = window.visualViewport;
+    const touchDevice = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+    let keyboardMode = false;
+    let fitFrame = 0;
+
+    function fitToViewport() {
+        fitFrame = 0;
+        if (!keyboardMode) return;
+        const top = vv ? vv.offsetTop : 0;
+        const height = vv ? vv.height : window.innerHeight;
+        panel.style.top = `${top}px`;
+        panel.style.height = `${height}px`;
+        scrollDown();
+    }
+
+    function scheduleFit() {
+        if (!fitFrame) fitFrame = requestAnimationFrame(fitToViewport);
+    }
+
+    function enterKeyboardMode() {
+        if (keyboardMode || !touchDevice) return;
+        keyboardMode = true;
+        // Keeps the page from jumping while the panel is lifted out of it.
+        mount.style.minHeight = `${panel.offsetHeight}px`;
+        panel.classList.add("chatbot-panel-keyboard");
+        document.documentElement.classList.add("chatbot-keyboard-open");
+        fitToViewport();
+        // iOS finishes its own scroll/zoom a moment later.
+        setTimeout(fitToViewport, 300);
+    }
+
+    function exitKeyboardMode() {
+        if (!keyboardMode) return;
+        keyboardMode = false;
+        panel.classList.remove("chatbot-panel-keyboard");
+        document.documentElement.classList.remove("chatbot-keyboard-open");
+        panel.style.top = "";
+        panel.style.height = "";
+        mount.style.minHeight = "";
+        mount.scrollIntoView({ block: "center" });
+        scrollDown();
+    }
+
+    input.addEventListener("focus", enterKeyboardMode);
+
+    // Tapping send must not close the keyboard (that would move the button
+    // away under the finger and lose the tap).
+    sendBtn.addEventListener("pointerdown", (e) => { if (keyboardMode) e.preventDefault(); });
+    sendBtn.addEventListener("mousedown", (e) => { if (keyboardMode) e.preventDefault(); });
+
+    // Leave once the input loses focus for good (keyboard "done", tapping
+    // outside the chat). Taps on chips/listen inside the panel don't count.
+    input.addEventListener("blur", () => {
+        setTimeout(() => {
+            if (keyboardMode && document.activeElement !== input) exitKeyboardMode();
+        }, 250);
+    });
+
+    if (vv) {
+        vv.addEventListener("resize", scheduleFit);
+        vv.addEventListener("scroll", scheduleFit);
+    }
+    window.addEventListener("orientationchange", () => setTimeout(fitToViewport, 400));
 
 })();

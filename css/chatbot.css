@@ -281,3 +281,37 @@
     background:var(--brand-dark);
 
 }
+
+/* Phones: while the on-screen keyboard is open the panel fills exactly
+   the visible area above it (top/height set from visualViewport in
+   components/chatbot.js). */
+.chatbot-panel-keyboard{
+
+    position:fixed;
+    left:0;
+    right:0;
+    top:0;
+    z-index:3000;
+    max-width:none;
+    margin:0;
+    border-radius:0;
+    border-width:0;
+
+}
+
+.chatbot-keyboard-open,
+.chatbot-keyboard-open body{
+
+    overflow:hidden;
+
+}
+
+@media (max-width:768px){
+
+    /* iOS zooms the whole page into any input under 16px — that zoom
+       is what threw the panel off screen. */
+    .chatbot-input-row input{ font-size:16px; }
+
+    .chatbot-bubble{ max-width:90%; }
+
+}

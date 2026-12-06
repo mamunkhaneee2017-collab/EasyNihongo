@@ -104,6 +104,20 @@ function learnerNote(req) {
     }
 }
 
+// Short, non-secret label for why Gemini refused, so a failure on the live
+// site can be diagnosed from the response alone (Render logs aren't always
+// at hand): quota = rate/daily limit hit, key = API key invalid/blocked,
+// model = model name not available to this key.
+function failureReason(err) {
+    const msg = String((err && err.message) || "");
+    const status = (err && err.status) || parseInt((/"code"s*:s*(d{3})/.exec(msg) || [])[1], 10) || 0;
+    if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(msg)) return "quota";
+    if (status === 401 || status === 403 || /API key|PERMISSION_DENIED|leaked/i.test(msg)) return "key";
+    if (status === 404 || /not found|is not supported/i.test(msg)) return "model";
+    if (/abort/i.test(msg)) return "timeout";
+    return status ? `http-${status}` : "unknown";
+}
+
 function sanitizeHistory(rawHistory) {
     if (!Array.isArray(rawHistory)) return [];
     return rawHistory
@@ -172,7 +186,7 @@ router.post("/message", chatLimiter, async (req, res) => {
                 // Only retry if nothing reached the visitor yet — otherwise the
                 // fallback's answer would be appended to a half-written reply.
                 if (wroteAny || i === models.length - 1) throw err;
-                console.warn(`Chatbot: ${models[i]} failed, retrying with ${models[i + 1]}:`, err.message);
+                console.warn(`Chatbot: ${models[i]} failed (${failureReason(err)}), retrying with ${models[i + 1]}:`, err.message);
             }
         }
         res.end();
@@ -182,7 +196,8 @@ router.post("/message", chatLimiter, async (req, res) => {
         // in that case just end the response; the client treats a response
         // with no recognizable content as a failure and shows its own fallback.
         if (!res.headersSent) {
-            res.status(502).json({ error: "The assistant is temporarily unavailable. Please try again shortly." });
+            res.removeHeader("Content-Type");
+            res.status(502).json({ error: "The assistant is temporarily unavailable. Please try again shortly.", reason: failureReason(err) });
         } else {
             res.end();
         }
@@ -190,3 +205,4 @@ router.post("/message", chatLimiter, async (req, res) => {
 });
 
 module.exports = router;
+module.exports.failureReason = failureReason;

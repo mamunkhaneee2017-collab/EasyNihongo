@@ -153,7 +153,7 @@ router.get("/", (req, res, next) => {
         send(res, await job);
     } catch (err) {
         console.warn("TTS failed:", err.message);
-        if (!res.headersSent) res.status(503).json({ error: "Server voice is unavailable right now." });
+        if (!res.headersSent) res.status(503).json({ error: "Server voice is unavailable right now.", reason: require("./chatbot").failureReason(err) });
     }
 });
 
