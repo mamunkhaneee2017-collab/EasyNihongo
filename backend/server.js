@@ -37,6 +37,17 @@ const chatbotRoutes = require("./routes/chatbot");
 const ttsRoutes = require("./routes/tts");
 
 const app = express();
+
+// Moved site: set REDIRECT_TO=https://new-address on the OLD Render service
+// and every visit (old links, bookmarks) is sent to the same page on the
+// new address. The health check still answers so Render keeps it running.
+const REDIRECT_TO = (process.env.REDIRECT_TO || "").replace(/\/+$/, "");
+if (REDIRECT_TO) {
+    app.use((req, res, next) => {
+        if (req.path === "/api/health") return next();
+        res.redirect(301, REDIRECT_TO + req.originalUrl);
+    });
+}
 const PORT = process.env.PORT || 3000;
 const ROOT_DIR = path.join(__dirname, "..");
 
@@ -161,3 +172,15 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
     console.log(`EasyJapanese server running at http://localhost:${PORT}`);
 });
+
+// Render's free plan stops the server after ~15 min without visitors, and
+// with no disk every stop wipes the database (contact messages, students).
+// The server therefore calls its own public address every 10 minutes.
+// Render sets RENDER_EXTERNAL_URL itself; KEEP_AWAKE=false turns this off.
+// (Not on a redirect-only old service: that one may sleep.)
+const SELF_URL = process.env.RENDER_EXTERNAL_URL;
+if (SELF_URL && !REDIRECT_TO && process.env.KEEP_AWAKE !== "false") {
+    setInterval(() => {
+        fetch(`${SELF_URL}/api/health`, { signal: AbortSignal.timeout(30000) }).catch(() => {});
+    }, 10 * 60 * 1000).unref();
+}

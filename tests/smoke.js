@@ -13,7 +13,7 @@
      npm run test:smoke            (in another)
 
    Or against any deployed instance:
-     BASE_URL=https://easynihongo.onrender.com npm run test:smoke
+     BASE_URL=https://easyjapanese.onrender.com npm run test:smoke
 
    No test framework — plain Node + Playwright,
    consistent with this project's no-build-tooling

@@ -1,10 +1,12 @@
 services:
   - type: web
-    name: easynihongo
+    name: easyjapanese
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
-    region: singapore
+    # Not singapore: Google refuses the Gemini API from Render's Singapore servers
+    # ("User location is not supported"), which broke the chatbot and server voice.
+    region: oregon
     healthCheckPath: /api/health
     envVars:
       - key: SESSION_SECRET
