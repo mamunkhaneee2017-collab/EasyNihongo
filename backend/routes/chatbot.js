@@ -119,10 +119,21 @@ function failureReason(err) {
     return status ? `http-${status}` : "unknown";
 }
 
-// The upstream message with anything key-like removed — Gemini's error
-// texts name the model/status, never the key, but be safe anyway.
-function failureDetail(err) {
-    return String((err && err.message) || "").replace(/AIza[0-9A-Za-z_-]{20,}/g, "[key]").replace(/s+/g, " ").slice(0, 300);
+// Where the outside world thinks this server is (country + Cloudflare
+// datacenter), looked up once — Google refuses the Gemini API to servers
+// in unsupported countries ("User location is not supported").
+let serverWhere = null;
+async function serverLocation() {
+    if (serverWhere) return serverWhere;
+    try {
+        const r = await fetch("https://www.cloudflare.com/cdn-cgi/trace", { signal: AbortSignal.timeout(4000) });
+        const t = await r.text();
+        const get = (k) => ((new RegExp(`^${k}=(.*)$`, "m").exec(t) || [])[1] || "?");
+        serverWhere = `${get("loc")}/${get("colo")}`;
+    } catch (e) {
+        return "unknown";
+    }
+    return serverWhere;
 }
 
 function sanitizeHistory(rawHistory) {
@@ -204,7 +215,10 @@ router.post("/message", chatLimiter, async (req, res) => {
         // with no recognizable content as a failure and shows its own fallback.
         if (!res.headersSent) {
             res.removeHeader("Content-Type");
-            res.status(502).json({ error: "The assistant is temporarily unavailable. Please try again shortly.", reason: failureReason(err), detail: failureDetail(err) });
+            const reason = failureReason(err);
+            const body = { error: "The assistant is temporarily unavailable. Please try again shortly.", reason };
+            if (reason === "location") body.server = await serverLocation();
+            res.status(502).json(body);
         } else {
             res.end();
         }
