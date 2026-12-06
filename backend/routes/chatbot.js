@@ -113,9 +113,16 @@ function failureReason(err) {
     const status = (err && err.status) || parseInt((/"code"s*:s*(d{3})/.exec(msg) || [])[1], 10) || 0;
     if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(msg)) return "quota";
     if (status === 401 || status === 403 || /API key|PERMISSION_DENIED|leaked/i.test(msg)) return "key";
+    if (/location is not supported/i.test(msg)) return "location";
     if (status === 404 || /not found|is not supported/i.test(msg)) return "model";
     if (/abort/i.test(msg)) return "timeout";
     return status ? `http-${status}` : "unknown";
+}
+
+// The upstream message with anything key-like removed — Gemini's error
+// texts name the model/status, never the key, but be safe anyway.
+function failureDetail(err) {
+    return String((err && err.message) || "").replace(/AIza[0-9A-Za-z_-]{20,}/g, "[key]").replace(/s+/g, " ").slice(0, 300);
 }
 
 function sanitizeHistory(rawHistory) {
@@ -197,7 +204,7 @@ router.post("/message", chatLimiter, async (req, res) => {
         // with no recognizable content as a failure and shows its own fallback.
         if (!res.headersSent) {
             res.removeHeader("Content-Type");
-            res.status(502).json({ error: "The assistant is temporarily unavailable. Please try again shortly.", reason: failureReason(err) });
+            res.status(502).json({ error: "The assistant is temporarily unavailable. Please try again shortly.", reason: failureReason(err), detail: failureDetail(err) });
         } else {
             res.end();
         }
