@@ -5,6 +5,7 @@ Thumbs.db
 *.log
 database/*.sqlite
 database/sessions/
+database/tts-cache/
 uploads/
 .claude/settings.local.json
 

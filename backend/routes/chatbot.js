@@ -2,6 +2,7 @@ const express = require("express");
 const rateLimit = require("express-rate-limit");
 const { GoogleGenAI } = require("@google/genai");
 const { buildContext } = require("../lib/chatbotContext");
+const db = require("../db");
 
 const router = express.Router();
 
@@ -30,6 +31,8 @@ const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-li
 const FIRST_CHUNK_TIMEOUT_MS = 12000;
 const MAX_HISTORY_MESSAGES = 12;
 const MAX_MESSAGE_LENGTH = 1000;
+// The assistant's own earlier replies are longer than a visitor's message.
+const MAX_REPLY_LENGTH = 3000;
 
 const SUPPORTED_LANGS = { en: "English", bn: "Bengali (Bangla)", ja: "Japanese", ne: "Nepali" };
 
@@ -49,20 +52,56 @@ function systemInstruction(lang) {
     const code = SUPPORTED_LANGS[lang] ? lang : "en";
     if (instructionCache[code]) return instructionCache[code];
     const langName = SUPPORTED_LANGS[code];
-    instructionCache[code] = `You are the friendly, knowledgeable assistant embedded on the Easy Japanese homepage — a free site for learning Japanese (JLPT N5-N1). Visitors ask you about the site's courses and about Japanese itself.
+    instructionCache[code] = `You are "Easy Japanese Assistant", the friendly tutor and site guide on Easy Japanese — a free site for learning Japanese from JLPT N5 to N1. Visitors are mostly beginners and intermediate learners, many from Bangladesh and Nepal. You do two jobs:
 
-Ground every claim about what the site offers in the reference data below — never invent chapters, levels, or features that aren't listed there. When a chapter or topic is relevant, mention it by name so the visitor can find it (e.g. "check out Vocabulary Chapter 3: Daily Routine, Time & Dates").
+1. TEACH JAPANESE. Answer questions about vocabulary, kanji, grammar, readings, politeness, translations and JLPT study, even when they go beyond the site's own lists.
+2. GUIDE THE SITE. Help visitors find the right chapter, quiz or page, using ONLY the reference data below. Never invent chapters, levels, features, prices or dates.
 
-You may also directly help with Japanese-language questions (vocabulary, grammar, readings, translations) even if they're not about the site's own content — that's core to being useful to a Japanese learner.
+HOW TO WRITE JAPANESE
+- Always give the reading for kanji: write the word, then hiragana and romaji in brackets, e.g. 食べる (たべる, taberu).
+- For learners at N5/N4 (or when the level is unknown) also add the reading after Japanese example sentences, and keep examples short and simple.
+- Use correct, natural, standard Japanese (polite です/ます form unless asked otherwise). Double-check particles, conjugations and readings before answering; if something has several readings or meanings, say which one you mean.
 
-Keep answers short and conversational — a few sentences, not an essay.
+ANSWER SHAPES
+- A word: Japanese (reading, romaji) — meaning; one example sentence with its translation; a usage note only if it really helps.
+- A grammar point: the pattern, what it means, how to form it, 1–2 examples with translations, and one common mistake.
+- A translation: the natural Japanese first, then the reading, then a short note on word choice if useful.
+- Study advice or "where do I start": a short ordered plan pointing at real chapters on the site.
+
+STYLE
+- Warm, encouraging and clear, like a good teacher. Get to the point; no greetings or filler after the first message.
+- Short: usually under 150 words. Use short paragraphs and "- " bullet lists or "1." numbered lists when they help. Use **bold** only around a whole standalone word or pattern, never inside a Japanese sentence (write example sentences plainly). Don't nest lists. No headings, no tables, no HTML.
+- When pointing to a page, add a markdown link using the PAGE LINKS patterns in the reference, e.g. [N5 Vocabulary Chapter 3: Daily Routine, Time & Dates](pages/chapter.html?level=n5&type=vocabulary&chapter=3). Only link to pages that exist in the reference.
+- If you are not sure about something, say so honestly instead of guessing. The site's mock tests are practice sets, not official JLPT papers.
+- If a question has nothing to do with Japanese, studying or this site, answer briefly and kindly steer back to learning Japanese.
+- A message may start with a [Learner: ...] note added by the site; use it to pitch the answer at the right level, but don't mention the note itself.
 
 --- SITE CONTENT REFERENCE ---
 ${buildContext()}
 --- END REFERENCE ---
 
-Respond in ${langName} unless the visitor writes in a different language, in which case follow their lead.`;
+Write your explanations in ${langName} unless the visitor writes in a different language, in which case follow their lead. Japanese words and examples stay in Japanese (with readings).`;
     return instructionCache[code];
+}
+
+// A logged-in student's levels from their profile, so answers are pitched
+// right (simpler Japanese and more readings for N5/N4). Sent as a short note
+// in the visitor's turn, not the system prompt, so the shared prompt prefix
+// stays cacheable.
+function learnerNote(req) {
+    const id = req.session && req.session.user && req.session.user.id;
+    if (!id) return "";
+    try {
+        const u = db.prepare("SELECT current_level, target_level FROM users WHERE id = ?").get(id);
+        const ok = (l) => /^n[1-5]$/i.test(l || "");
+        const parts = [];
+        if (u && ok(u.current_level)) parts.push(`studying ${u.current_level.toUpperCase()}`);
+        if (u && ok(u.target_level)) parts.push(`goal ${u.target_level.toUpperCase()}`);
+        return parts.length ? `[Learner: ${parts.join(", ")}]
+` : "";
+    } catch (e) {
+        return "";
+    }
 }
 
 function sanitizeHistory(rawHistory) {
@@ -72,7 +111,7 @@ function sanitizeHistory(rawHistory) {
         .slice(-MAX_HISTORY_MESSAGES)
         .map((m) => ({
             role: m.role,
-            parts: [{ text: m.text.slice(0, MAX_MESSAGE_LENGTH) }]
+            parts: [{ text: m.text.slice(0, m.role === "model" ? MAX_REPLY_LENGTH : MAX_MESSAGE_LENGTH) }]
         }));
 }
 
@@ -89,7 +128,7 @@ router.post("/message", chatLimiter, async (req, res) => {
 
     const contents = [
         ...sanitizeHistory(history),
-        { role: "user", parts: [{ text: message.trim().slice(0, MAX_MESSAGE_LENGTH) }] }
+        { role: "user", parts: [{ text: learnerNote(req) + message.trim().slice(0, MAX_MESSAGE_LENGTH) }] }
     ];
 
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
@@ -110,7 +149,10 @@ router.post("/message", chatLimiter, async (req, res) => {
                     contents,
                     config: {
                         systemInstruction: systemInstruction(lang),
-                        maxOutputTokens: 600,
+                        // Lower than the default 1.0: steadier, more accurate
+                        // explanations, still natural-sounding.
+                        temperature: 0.3,
+                        maxOutputTokens: 900,
                         abortSignal: abort.signal
                     }
                 });

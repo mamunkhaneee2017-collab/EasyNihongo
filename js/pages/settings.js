@@ -233,3 +233,69 @@ if (changePasswordBtn) {
     });
 
 }
+
+
+/* ==========================================
+   PRONUNCIATION VOICE (js/speech.js)
+   Lists the device's Japanese voices, best
+   first, and saves the chosen voice/speed in
+   localStorage for every listen button.
+========================================== */
+
+(function initVoiceSettings() {
+    const speech = window.EasyNihongoSpeech;
+    const select = document.getElementById("voiceSelect");
+    const rate = document.getElementById("voiceRate");
+    const rateValue = document.getElementById("voiceRateValue");
+    const status = document.getElementById("voiceStatus");
+    const testBtn = document.getElementById("voiceTestBtn");
+    if (!speech || !select) return;
+
+    function fillVoices() {
+        const voices = speech.voices();
+        const saved = speech.savedVoiceName();
+        while (select.options.length > 1) select.remove(1);
+        voices.forEach((v) => {
+            const opt = document.createElement("option");
+            opt.value = v.name;
+            const natural = speech.quality(v) === "high" ? ` ★ ${tr("settings.voiceNatural")}` : "";
+            opt.textContent = `${v.name.replace(/^Microsoft\s+/, "").replace(/\s*-\s*Japanese \(Japan\)/i, "")}${natural}`;
+            select.appendChild(opt);
+        });
+        select.value = voices.some((v) => v.name === saved) ? saved : "";
+
+        const current = speech.voices()[0];
+        if (!current) {
+            status.textContent = tr("settings.voiceNone");
+        } else if (speech.quality(current) === "high") {
+            status.textContent = tr("settings.voiceGood");
+        } else {
+            status.textContent = tr("settings.voiceBasic");
+        }
+    }
+
+    function showRate() {
+        rateValue.textContent = `${Number(rate.value).toFixed(2)}×`;
+    }
+
+    rate.value = speech.getRate();
+    showRate();
+    fillVoices();
+    speech.onReady(fillVoices);
+    if (window.speechSynthesis) window.speechSynthesis.addEventListener?.("voiceschanged", fillVoices);
+    document.addEventListener("i18n:change", fillVoices);
+
+    select.addEventListener("change", () => {
+        speech.setVoice(select.value);
+        fillVoices();
+        speech.speak("こんにちは。");
+    });
+
+    rate.addEventListener("input", showRate);
+    rate.addEventListener("change", () => speech.setRate(rate.value));
+
+    testBtn.addEventListener("click", () => {
+        speech.setRate(rate.value);
+        speech.speak("はじめまして。わたしは にほんごの せんせいです。どうぞ よろしく おねがいします。");
+    });
+})();

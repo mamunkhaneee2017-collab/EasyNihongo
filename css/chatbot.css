@@ -60,11 +60,48 @@
     padding:10px 14px;
     border-radius:var(--radius-md);
     font-size:14px;
-    line-height:1.5;
-    white-space:pre-wrap;
+    line-height:1.6;
     word-break:break-word;
 
 }
+
+/* Visitor's own text keeps their line breaks; replies are real
+   paragraphs/lists (rendered from markdown in components/chatbot.js). */
+.chatbot-bubble-user{ white-space:pre-wrap; }
+
+/* The site's global p/ul styles (muted text, no bullets) don't suit
+   a chat reply, so they're reset here. */
+.chatbot-text p{ margin:0 0 8px; color:inherit; font-size:inherit; line-height:inherit; }
+.chatbot-text p:last-child{ margin-bottom:0; }
+
+.chatbot-text ul,
+.chatbot-text ol{
+
+    margin:4px 0 8px;
+    padding-left:22px;
+    list-style:disc;
+
+}
+
+.chatbot-text ul:last-child,
+.chatbot-text ol:last-child{ margin-bottom:0; }
+
+.chatbot-text ol{ list-style:decimal; }
+
+.chatbot-text li{ margin:2px 0; padding-left:2px; }
+
+.chatbot-text li::marker{ color:var(--brand); }
+
+.chatbot-text a{
+
+    color:var(--brand-light-text);
+    font-weight:600;
+    text-decoration:underline;
+    text-underline-offset:2px;
+
+}
+
+.chatbot-text strong{ color:var(--ink); }
 
 .chatbot-bubble code{
 
@@ -93,6 +130,80 @@
     border-bottom-left-radius:4px;
 
 }
+
+/* Listen button under a reply that contains Japanese. */
+.chatbot-listen{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;
+    height:30px;
+    margin-top:8px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--brand);
+    cursor:pointer;
+    font-size:13px;
+    transition:var(--transition);
+
+}
+
+.chatbot-listen:hover,
+.chatbot-listen.is-speaking{
+
+    background:var(--brand);
+    border-color:var(--brand);
+    color:#fff;
+
+}
+
+/* Starter questions shown before the first message. */
+.chatbot-chips{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:4px;
+
+}
+
+.chatbot-chip{
+
+    padding:7px 14px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:13px;
+    cursor:pointer;
+    transition:var(--transition);
+
+}
+
+.chatbot-chip:hover{
+
+    border-color:var(--brand);
+    color:var(--brand-light-text);
+
+}
+
+.chatbot-reset{
+
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.5);
+    background:transparent;
+    color:#fff;
+    cursor:pointer;
+    transition:var(--transition);
+
+}
+
+.chatbot-reset:hover{ background:rgba(255,255,255,.18); }
 
 .chatbot-typing{
 

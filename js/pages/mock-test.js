@@ -278,16 +278,30 @@
 
     /* ---------------- audio ---------------- */
 
+    const Speech = () => window.EasyNihongoSpeech;
+
     function stopAudio() {
         if (currentAudio) { try { currentAudio.pause(); } catch (e) { /* ignore */ } currentAudio = null; }
-        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        if (Speech()) Speech().stop();
+        else if (window.speechSynthesis) window.speechSynthesis.cancel();
     }
 
-    // Plays the generated MP3 from each of AUDIO_BASES in turn; falls back
-    // to the browser's own Japanese voice reading the script if none loads.
-    function playItemAudio(q, onEnd, baseIndex) {
-        const bi = baseIndex || 0;
-        if (bi === 0) stopAudio();
+    // Best quality first. When the device has natural male AND female
+    // Japanese voices (e.g. Edge's Nanami + Keita), they read the script —
+    // they sound better than the pre-made MP3s. Otherwise the MP3 from each
+    // of AUDIO_BASES is tried in turn, and the device's best voice reads the
+    // script only if no MP3 loads.
+    function playItemAudio(q, onEnd) {
+        stopAudio();
+        const s = Speech();
+        if (s && s.hasNaturalDialogueVoices()) {
+            s.speakLines(scriptLines(q), onEnd, () => playMp3(q, onEnd, 0));
+            return;
+        }
+        playMp3(q, onEnd, 0);
+    }
+
+    function playMp3(q, onEnd, bi) {
         if (bi >= AUDIO_BASES.length) { speakLines(scriptLines(q), onEnd); return; }
         const audio = new Audio(AUDIO_BASES[bi] + q.audio + ".mp3");
         currentAudio = audio;
@@ -296,7 +310,7 @@
             if (failed || currentAudio !== audio) return;
             failed = true;
             currentAudio = null;
-            playItemAudio(q, onEnd, bi + 1);
+            playMp3(q, onEnd, bi + 1);
         };
         audio.addEventListener("ended", () => { if (currentAudio === audio) currentAudio = null; onEnd && onEnd(); });
         audio.addEventListener("error", next);
@@ -308,24 +322,12 @@
         });
     }
 
+    // Last resort: the device's own voices (ranked, male/female told apart
+    // by voice or pitch — see js/speech.js).
     function speakLines(lines, onEnd) {
-        const synth = window.speechSynthesis;
-        if (!synth) { onEnd && onEnd(); return; }
-        const voices = synth.getVoices().filter((v) => /^ja/i.test(v.lang));
-        let i = 0;
-        const next = () => {
-            if (i >= lines.length) { onEnd && onEnd(); return; }
-            const [spk, text] = lines[i++];
-            const u = new SpeechSynthesisUtterance(text);
-            u.lang = "ja-JP";
-            if (voices.length) u.voice = voices[(spk === "M" ? 1 : spk === "F" ? 0 : 0) % voices.length];
-            u.pitch = spk === "M" ? 0.7 : spk === "F" ? 1.2 : spk === "S" ? 1.05 : 1;
-            u.rate = 0.95;
-            u.onend = next;
-            u.onerror = next;
-            synth.speak(u);
-        };
-        next();
+        const s = Speech();
+        if (s) s.speakLines(lines, onEnd, () => onEnd && onEnd());
+        else if (onEnd) onEnd();
     }
 
     /* ==========================================
