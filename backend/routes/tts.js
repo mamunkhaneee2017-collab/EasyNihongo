@@ -16,6 +16,8 @@ const { DB_DIR } = require("../config/paths");
 const router = express.Router();
 
 const MODEL = process.env.GEMINI_TTS_MODEL || "gemini-2.5-flash-preview-tts";
+// Female voice, matching the device voice js/speech.js prefers.
+// (Male alternative: "Charon".)
 const VOICE = process.env.GEMINI_TTS_VOICE || "Kore";
 const MAX_TEXT = 200;
 const TIMEOUT_MS = 15000;
@@ -97,12 +99,30 @@ const generateLimiter = rateLimit({
     message: { error: "Too many new audio requests — please wait a few minutes." }
 });
 
-function send(res, wav) {
+// Answers byte ranges: iPhone/iPad Safari asks for "Range: bytes=0-1"
+// first and won't play audio from a server that ignores it.
+function send(req, res, wav) {
     res.set({
         "Content-Type": "audio/wav",
-        "Content-Length": wav.length,
+        "Accept-Ranges": "bytes",
         "Cache-Control": "public, max-age=2592000, immutable"
     });
+    const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || "").trim());
+    if (m && (m[1] || m[2])) {
+        const size = wav.length;
+        const start = m[1] ? parseInt(m[1], 10) : Math.max(0, size - parseInt(m[2], 10));
+        const end = m[1] && m[2] ? Math.min(parseInt(m[2], 10), size - 1) : size - 1;
+        if (start >= size || start > end) {
+            res.status(416).set("Content-Range", `bytes */${size}`);
+            return res.end();
+        }
+        res.status(206).set({
+            "Content-Range": `bytes ${start}-${end}/${size}`,
+            "Content-Length": end - start + 1
+        });
+        return res.end(wav.subarray(start, end + 1));
+    }
+    res.set("Content-Length", wav.length);
     res.end(wav);
 }
 
@@ -116,11 +136,11 @@ router.get("/", (req, res, next) => {
     req.tts = { text, slow, key };
 
     const hit = memory.get(key);
-    if (hit) { remember(key, hit); return send(res, hit); }
+    if (hit) { remember(key, hit); return send(req, res, hit); }
 
     const file = path.join(CACHE_DIR, `${key}.wav`);
     fs.readFile(file, (err, wav) => {
-        if (!err) { remember(key, wav); return send(res, wav); }
+        if (!err) { remember(key, wav); return send(req, res, wav); }
         next();
     });
 }, (req, res, next) => {
@@ -150,7 +170,7 @@ router.get("/", (req, res, next) => {
     }
 
     try {
-        send(res, await job);
+        send(req, res, await job);
     } catch (err) {
         console.warn("TTS failed:", err.message);
         if (!res.headersSent) res.status(503).json({ error: "Server voice is unavailable right now.", reason: require("./chatbot").failureReason(err) });

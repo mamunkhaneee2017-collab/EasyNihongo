@@ -45,6 +45,59 @@
     let currentAudio = null;
     const readyCallbacks = [];
 
+    /* ---------------- phone unlock ----------------
+       Phones (iOS above all) only let sound start
+       directly inside a tap. Anything started later
+       (after a timer, after a download, the next
+       mock-test question) is silently blocked. So on
+       the first touch/click we play a silent sound
+       on ONE shared <audio> element and speak an
+       empty utterance: both stay unlocked for the
+       rest of the visit and every later play reuses
+       them. */
+
+    const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+    const UNLOCK_EVENTS = ["touchend", "pointerdown", "click", "keydown"];
+    const player = typeof Audio === "function" ? new Audio() : null;
+    if (player) { player.preload = "auto"; player.setAttribute("playsinline", ""); }
+    let unlocked = false;
+
+    function unlock() {
+        if (unlocked) return;
+        unlocked = true;
+        UNLOCK_EVENTS.forEach((ev) => document.removeEventListener(ev, unlock, true));
+        if (player && !player.src) {
+            try {
+                player.src = SILENT_WAV;
+                const p = player.play();
+                if (p && p.catch) p.catch(() => { /* ignore */ });
+            } catch (e) { /* ignore */ }
+        }
+        if (synth && !synth.speaking && !synth.pending) {
+            try {
+                const u = new SpeechSynthesisUtterance(" ");
+                u.volume = 0;
+                synth.speak(u);
+            } catch (e) { /* ignore */ }
+        }
+    }
+    UNLOCK_EVENTS.forEach((ev) => document.addEventListener(ev, unlock, true));
+
+    // Plays url on the shared, unlocked element. Handlers are set per call
+    // (not added), so an old clip's events can never fire for a new one.
+    function playUrl(url, handlers) {
+        handlers = handlers || {};
+        const a = player || new Audio();
+        try { a.pause(); } catch (e) { /* ignore */ }
+        a.onended = handlers.ended || null;
+        a.onerror = handlers.error || null;
+        a.oncanplaythrough = handlers.canplaythrough || null;
+        a.src = url;
+        const p = a.play();
+        if (p && p.catch) p.catch((err) => handlers.reject && handlers.reject(err));
+        return a;
+    }
+
     /* ---------------- voice ranking ---------------- */
 
     const MALE_NAMES = /keita|ichiro|naoki|daichi|otoya|hattori|takumi|kenji|male/i;
@@ -65,6 +118,10 @@
         if (/haruka|ichiro|ayumi|sayaka/i.test(name) && !/natural|online/i.test(name)) s -= 5;
         if (v.localService === false) s += 3;
         if (/^ja-JP$/i.test(v.lang)) s += 2;
+        // Equal quality → the woman's voice (e.g. Edge's Nanami over Keita),
+        // so laptop and phone sound the same; phones mostly only have a
+        // female Japanese voice. A voice picked in Settings still wins.
+        if (MALE_NAMES.test(name)) s -= 1;
         return s;
     }
 
@@ -157,7 +214,8 @@
         const my = ++token;
         stopKeepAlive();
         if (currentAudio) { try { currentAudio.pause(); } catch (e) { /* ignore */ } currentAudio = null; }
-        synth.cancel();
+        const wasBusy = synth.speaking || synth.pending;
+        if (wasBusy) synth.cancel();
 
         // Chrome's network voices go silent after ~15 s unless nudged.
         if (items.some((it) => it.voice && it.voice.localService === false)) {
@@ -189,8 +247,10 @@
             };
             synth.speak(u);
         };
-        // Speaking in the same tick as cancel() is sometimes dropped (Chrome).
-        setTimeout(next, 30);
+        // Speaking in the same tick as cancel() is sometimes dropped (Chrome),
+        // but iOS only allows speech started inside the tap itself. So wait
+        // only when something was actually playing.
+        if (wasBusy) setTimeout(next, 30); else next();
         return my;
     }
 
@@ -206,8 +266,6 @@
         const key = (slow ? "s:" : "n:") + text;
         const url = audioCache.get(key) ||
             `${/\/(pages|admin)\//.test(location.pathname) ? "../" : ""}api/tts?${new URLSearchParams({ text, slow: slow ? "1" : "0" })}`;
-        const audio = new Audio(url);
-        currentAudio = audio;
         let done = false;
         const fail = () => {
             if (done || my !== token) return;
@@ -216,21 +274,44 @@
             audioCache.delete(key);
             onFail();
         };
-        audio.addEventListener("ended", () => { if (my === token) { currentAudio = null; onEnd && onEnd(); } });
-        audio.addEventListener("error", fail);
-        audio.addEventListener("canplaythrough", () => audioCache.set(key, url), { once: true });
-        const p = audio.play();
-        if (p && p.catch) p.catch(fail);
+        const audio = playUrl(url, {
+            ended: () => { done = true; if (my === token) { currentAudio = null; onEnd && onEnd(); } },
+            error: fail,
+            reject: fail,
+            canplaythrough: () => audioCache.set(key, url)
+        });
+        currentAudio = audio;
         // A slow first generation shouldn't leave the button dead forever.
-        setTimeout(() => { if (!done && audio.readyState < 2) fail(); }, 12000);
+        setTimeout(() => { if (!done && my === token && audio.readyState < 2) fail(); }, 12000);
     }
 
     /* ---------------- public API ---------------- */
 
-    function speakWithBrowser(text, rate, onEnd) {
-        if (!synth) { onEnd && onEnd(); return false; }
+    // onFail: the device voice can't speak at all. Many Android phones list
+    // a Japanese voice whose voice data was never downloaded: speaking then
+    // errors, or simply never starts, and nothing is heard.
+    function speakWithBrowser(text, rate, onEnd, onFail) {
+        if (!synth) { onFail ? onFail() : (onEnd && onEnd()); return false; }
         const voice = bestVoice();
-        playQueue(chunks(text).map((t) => ({ text: t, voice, rate })), onEnd);
+        let started = false;
+        let failed = false;
+        const failOnce = () => {
+            if (started || failed) return;
+            failed = true;
+            if (onFail) onFail(); else if (onEnd) onEnd();
+        };
+        const items = chunks(text).map((t) => ({ text: t, voice, rate }));
+        const my = playQueue(items, onEnd, failOnce);
+        const check = setInterval(() => {
+            if (my !== token) return clearInterval(check);
+            if (synth.speaking) started = true;
+        }, 200);
+        setTimeout(() => {
+            clearInterval(check);
+            if (my !== token || started || synth.speaking) return;
+            stop();
+            failOnce();
+        }, 3000);
         return true;
     }
 
@@ -242,7 +323,9 @@
         const base = userRate();
         const rate = Math.max(MIN_RATE, options.rate || (options.slow ? base * SLOW_FACTOR : base));
 
-        if (synth && bestVoice()) return speakWithBrowser(text, rate, options.onEnd);
+        // Device voice failed → server voice; if that fails too, just finish.
+        const server = () => playServer(text, options.slow, options.onEnd, () => options.onEnd && options.onEnd());
+        if (synth && bestVoice()) return speakWithBrowser(text, rate, options.onEnd, server);
 
         // No Japanese voice (yet). Voices may still be loading: if they
         // arrive within a moment, use them; otherwise ask the server.
@@ -251,7 +334,7 @@
             const timer = setTimeout(() => {
                 playServer(text, options.slow, options.onEnd, () => speakWithBrowser(text, rate, options.onEnd));
             }, 400);
-            readyCallbacks.push(() => { clearTimeout(timer); speakWithBrowser(text, rate, options.onEnd); });
+            readyCallbacks.push(() => { clearTimeout(timer); speakWithBrowser(text, rate, options.onEnd, server); });
             return true;
         }
         playServer(text, options.slow, options.onEnd, () => speakWithBrowser(text, rate, options.onEnd));
@@ -298,6 +381,7 @@
         speakSlow,
         speakLines,
         stop,
+        playUrl,
         isSupported: () => !!synth || canUseServer,
         hasJapaneseVoice: () => !!bestVoice(),
         voices: () => { if (!voices.length) loadVoices(); return voices.slice(); },

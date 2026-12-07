@@ -303,23 +303,41 @@
 
     function playMp3(q, onEnd, bi) {
         if (bi >= AUDIO_BASES.length) { speakLines(scriptLines(q), onEnd); return; }
-        const audio = new Audio(AUDIO_BASES[bi] + q.audio + ".mp3");
-        currentAudio = audio;
+        const src = AUDIO_BASES[bi] + q.audio + ".mp3";
         let failed = false;
+        let audio = null;
+        const mine = () => !failed && currentAudio === audio;
         const next = () => {
-            if (failed || currentAudio !== audio) return;
+            if (!mine()) return;
             failed = true;
             currentAudio = null;
             playMp3(q, onEnd, bi + 1);
         };
-        audio.addEventListener("ended", () => { if (currentAudio === audio) currentAudio = null; onEnd && onEnd(); });
-        audio.addEventListener("error", next);
-        const p = audio.play();
-        if (p && p.catch) p.catch((err) => {
-            // Autoplay refusal isn't a missing file: go straight to the voice.
-            if (err && err.name === "NotAllowedError") { failed = true; currentAudio = null; speakLines(scriptLines(q), onEnd); }
-            else next();
-        });
+        const handlers = {
+            ended: () => { if (!mine()) return; currentAudio = null; onEnd && onEnd(); },
+            error: next,
+            reject: (err) => {
+                if (!mine()) return;
+                // Autoplay refusal isn't a missing file: go straight to the voice.
+                if (err && err.name === "NotAllowedError") { failed = true; currentAudio = null; speakLines(scriptLines(q), onEnd); }
+                else if (!err || err.name !== "AbortError") next();
+            }
+        };
+        // Phones only allow sound that starts inside a tap. The shared player
+        // in js/speech.js was unlocked by the first tap, so later questions
+        // (started after the previous one ends) still play.
+        const s = Speech();
+        if (s && s.playUrl) {
+            audio = s.playUrl(src, handlers);
+            currentAudio = audio;
+        } else {
+            audio = new Audio(src);
+            currentAudio = audio;
+            audio.onended = handlers.ended;
+            audio.onerror = handlers.error;
+            const p = audio.play();
+            if (p && p.catch) p.catch(handlers.reject);
+        }
     }
 
     // Last resort: the device's own voices (ranked, male/female told apart

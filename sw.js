@@ -14,7 +14,7 @@
    registration call.
 ========================================== */
 
-const CACHE_NAME = "easyjapanese-shell-v23";
+const CACHE_NAME = "easyjapanese-shell-v24";
 
 const APP_SHELL = [
     "index.html",
@@ -95,8 +95,12 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
         fetch(event.request)
             .then((response) => {
-                const clone = response.clone();
-                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                // Only whole files: a phone playing audio asks for byte
+                // ranges (206), and those can't be stored in the cache.
+                if (response.status === 200) {
+                    const clone = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+                }
                 return response;
             })
             .catch(() => caches.match(event.request))
