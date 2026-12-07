@@ -282,20 +282,32 @@
 
 }
 
-/* Phones: while the on-screen keyboard is open the panel fills exactly
-   the visible area above it (top/height set from visualViewport in
-   components/chatbot.js). */
+.chatbot-header-actions{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+}
+
+/* ✕ only while the chat floats over the page on a phone. */
+.chatbot-close{ display:none; }
+.chatbot-panel-keyboard .chatbot-close{ display:inline-flex; align-items:center; justify-content:center; }
+
+/* Phones: while the on-screen keyboard is open the panel floats as the
+   same bordered card over the page, filling the visible area above the
+   keyboard with a small gap (top/height set from visualViewport in
+   components/chatbot.js). The huge spread shadow dims the page behind. */
 .chatbot-panel-keyboard{
 
     position:fixed;
-    left:0;
-    right:0;
-    top:0;
+    left:8px;
+    right:8px;
+    top:8px;
     z-index:3000;
-    max-width:none;
-    margin:0;
-    border-radius:0;
-    border-width:0;
+    width:auto;
+    margin:0 auto;
+    box-shadow:var(--shadow-lg), 0 0 0 100vmax rgba(0,0,0,.55);
 
 }
 

@@ -40,6 +40,7 @@
             listen: "Listen to the Japanese",
             stop: "Stop",
             reset: "New chat",
+            close: "Close chat",
             chips: ["What does 食べる mean?", "Explain は vs が", "Where should a beginner start?"]
         },
         bn: {
@@ -49,6 +50,7 @@
             listen: "জাপানি অংশ শুনুন",
             stop: "থামান",
             reset: "নতুন চ্যাট",
+            close: "চ্যাট বন্ধ করুন",
             chips: ["食べる মানে কী?", "は আর が এর পার্থক্য বুঝিয়ে দিন", "নতুনরা কোথা থেকে শুরু করবে?"]
         },
         ja: {
@@ -58,6 +60,7 @@
             listen: "日本語を聞く",
             stop: "停止",
             reset: "新しいチャット",
+            close: "チャットを閉じる",
             chips: ["「は」と「が」の違いは？", "N5の勉強はどこから始める？", "敬語の基本を教えて"]
         },
         ne: {
@@ -67,6 +70,7 @@
             listen: "जापानी भाग सुन्नुहोस्",
             stop: "रोक्नुहोस्",
             reset: "नयाँ च्याट",
+            close: "च्याट बन्द गर्नुहोस्",
             chips: ["食べる को अर्थ के हो?", "は र が को फरक बुझाउनुहोस्", "सुरुवातकर्ताले कहाँबाट सुरु गर्ने?"]
         }
     };
@@ -85,9 +89,14 @@
             <i class="fa-solid fa-robot"></i>
             <span data-i18n="chatbot.title">Easy Japanese Assistant</span>
         </div>
-        <button type="button" class="chatbot-reset" id="chatbotReset" hidden>
-            <i class="fa-solid fa-rotate-left"></i>
-        </button>
+        <div class="chatbot-header-actions">
+            <button type="button" class="chatbot-reset" id="chatbotReset" hidden>
+                <i class="fa-solid fa-rotate-left"></i>
+            </button>
+            <button type="button" class="chatbot-reset chatbot-close" id="chatbotClose">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
     </div>
 
     <div class="chatbot-messages" id="chatbotMessages" aria-live="polite"></div>
@@ -104,6 +113,7 @@
     const form = document.getElementById("chatbotForm");
     const input = document.getElementById("chatbotInput");
     const resetBtn = document.getElementById("chatbotReset");
+    const closeBtn = document.getElementById("chatbotClose");
 
     // role names ("user" / "model") match Gemini's own chat-history
     // convention so the array can be sent straight through.
@@ -293,6 +303,8 @@
         resetBtn.hidden = !history.length;
         resetBtn.title = t().reset;
         resetBtn.setAttribute("aria-label", t().reset);
+        closeBtn.title = t().close;
+        closeBtn.setAttribute("aria-label", t().close);
     }
 
     renderAll();
@@ -403,23 +415,53 @@
        The keyboard covers most of the screen, and mobile browsers scroll
        the page so only the input stays visible — the messages end up
        above the screen. While typing on a touch device the panel instead
-       fills exactly the visible area above the keyboard (like a messaging
-       app), and goes back into the page once the keyboard closes. */
+       floats over the page as a card (same green border) filling the
+       visible area above the keyboard, like a messaging app, and goes
+       back into the page when the chat is closed. It closes on:
+         - the phone's Back button / back swipe: a history step is added
+           while it's open, so Back closes the chat instead of leaving
+           the site
+         - the keyboard being hidden: Android's Back hides the keyboard
+           but leaves the input focused, so blur alone can't tell
+         - the ✕ button, or the input losing focus (tapping outside). */
 
     const panel = mount.querySelector(".chatbot-panel");
-    const sendBtn = form.querySelector("button[type=submit]");
     const vv = window.visualViewport;
     const touchDevice = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+    const INSET = 8;               // gap around the floating card, px
+    const KEYBOARD_MIN = 120;      // viewport shrink that means "keyboard is up", px
+    const STATE_KEY = "chatbotOpen";
     let keyboardMode = false;
     let fitFrame = 0;
+    let fullHeight = 0;            // visible height without the keyboard
+    let keyboardSeen = false;
+    let ownsHistoryStep = false;
+    let skipNextPop = false;
+
+    const viewportHeight = () => (vv ? vv.height : window.innerHeight);
+    const isChatState = (st) => !!(st && st[STATE_KEY]);
+
+    // A reload while the chat was open leaves our marker on the entry.
+    if (isChatState(window.history.state)) {
+        const rest = { ...window.history.state };
+        delete rest[STATE_KEY];
+        window.history.replaceState(Object.keys(rest).length ? rest : null, "");
+    }
 
     function fitToViewport() {
         fitFrame = 0;
         if (!keyboardMode) return;
+        const height = viewportHeight();
+        if (height < fullHeight - KEYBOARD_MIN) {
+            keyboardSeen = true;
+        } else if (keyboardSeen && height > fullHeight - KEYBOARD_MIN / 2) {
+            // The keyboard went away while the input kept focus.
+            closeChat();
+            return;
+        }
         const top = vv ? vv.offsetTop : 0;
-        const height = vv ? vv.height : window.innerHeight;
-        panel.style.top = `${top}px`;
-        panel.style.height = `${height}px`;
+        panel.style.top = `${top + INSET}px`;
+        panel.style.height = `${Math.max(height - INSET * 2, 220)}px`;
         scrollDown();
     }
 
@@ -430,46 +472,105 @@
     function enterKeyboardMode() {
         if (keyboardMode || !touchDevice) return;
         keyboardMode = true;
+        fullHeight = Math.max(viewportHeight(), window.innerHeight);
+        keyboardSeen = false;
         // Keeps the page from jumping while the panel is lifted out of it.
         mount.style.minHeight = `${panel.offsetHeight}px`;
         panel.classList.add("chatbot-panel-keyboard");
         document.documentElement.classList.add("chatbot-keyboard-open");
+        if (!isChatState(window.history.state)) {
+            window.history.pushState({ ...(window.history.state || {}), [STATE_KEY]: true }, "");
+            ownsHistoryStep = true;
+        }
         fitToViewport();
         // iOS finishes its own scroll/zoom a moment later.
         setTimeout(fitToViewport, 300);
     }
 
-    function exitKeyboardMode() {
+    function exitKeyboardMode(viaBack) {
         if (!keyboardMode) return;
         keyboardMode = false;
+        if (fitFrame) { cancelAnimationFrame(fitFrame); fitFrame = 0; }
         panel.classList.remove("chatbot-panel-keyboard");
         document.documentElement.classList.remove("chatbot-keyboard-open");
         panel.style.top = "";
         panel.style.height = "";
         mount.style.minHeight = "";
+        // Closed some other way than Back: take our history step off again,
+        // so the next Back behaves exactly as it would without the chat.
+        if (ownsHistoryStep && !viaBack) {
+            skipNextPop = true;
+            window.history.back();
+        }
+        ownsHistoryStep = false;
         mount.scrollIntoView({ block: "center" });
         scrollDown();
     }
 
-    input.addEventListener("focus", enterKeyboardMode);
+    function closeChat(viaBack) {
+        exitKeyboardMode(viaBack);
+        if (document.activeElement === input) input.blur();
+    }
 
-    // Tapping send must not close the keyboard (that would move the button
-    // away under the finger and lose the tap).
-    sendBtn.addEventListener("pointerdown", (e) => { if (keyboardMode) e.preventDefault(); });
-    sendBtn.addEventListener("mousedown", (e) => { if (keyboardMode) e.preventDefault(); });
+    input.addEventListener("focus", enterKeyboardMode);
+    // Focus can stay on the input after the chat closed (Android hides only
+    // the keyboard), so no new focus event comes — a tap must reopen it.
+    input.addEventListener("click", enterKeyboardMode);
+
+    closeBtn.addEventListener("click", () => closeChat());
+
+    // Tapping any button in the panel (send, suggestions, listen, new chat,
+    // close) must not take focus from the input: that would close the
+    // keyboard and move the button away under the finger, losing the tap.
+    const keepFocus = (e) => {
+        if (keyboardMode && e.target.closest && e.target.closest("button")) e.preventDefault();
+    };
+    panel.addEventListener("pointerdown", keepFocus);
+    panel.addEventListener("mousedown", keepFocus);
+
+    // A link in a reply replaces the chat's history step, so Back from the
+    // new page returns straight to this page.
+    messagesEl.addEventListener("click", (e) => {
+        const link = e.target.closest && e.target.closest("a[href]");
+        if (!link || !keyboardMode || !ownsHistoryStep) return;
+        e.preventDefault();
+        window.location.replace(link.href);
+    });
 
     // Leave once the input loses focus for good (keyboard "done", tapping
-    // outside the chat). Taps on chips/listen inside the panel don't count.
+    // outside the chat).
     input.addEventListener("blur", () => {
         setTimeout(() => {
             if (keyboardMode && document.activeElement !== input) exitKeyboardMode();
         }, 250);
     });
 
+    // Phone Back button / back swipe while the chat is open: close the chat
+    // and stay on the page.
+    window.addEventListener("popstate", (e) => {
+        if (skipNextPop) { skipNextPop = false; return; }
+        if (keyboardMode) {
+            ownsHistoryStep = false;
+            closeChat(true);
+        } else if (isChatState(e.state)) {
+            // Forward-navigated onto an old chat step: step over it.
+            skipNextPop = true;
+            window.history.back();
+        }
+    });
+
     if (vv) {
         vv.addEventListener("resize", scheduleFit);
         vv.addEventListener("scroll", scheduleFit);
     }
-    window.addEventListener("orientationchange", () => setTimeout(fitToViewport, 400));
+    window.addEventListener("orientationchange", () => {
+        setTimeout(() => {
+            if (!keyboardMode) return;
+            // New screen shape: measure again (the keyboard is still up).
+            fullHeight = Math.max(window.innerHeight, viewportHeight());
+            keyboardSeen = false;
+            fitToViewport();
+        }, 400);
+    });
 
 })();
