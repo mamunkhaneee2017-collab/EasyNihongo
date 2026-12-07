@@ -529,7 +529,7 @@
                     </div>
 
                     <div class="inq-toolbar">
-                        <input type="search" id="inqSearch" placeholder="Search name, email, subject, message, receipt no…" aria-label="Search inquiries">
+                        <input type="search" id="inqSearch" name="inquiry-filter" autocomplete="off" placeholder="Search name, email, subject, message, receipt no…" aria-label="Search inquiries">
                         <select id="inqStatusFilter" aria-label="Status">
                             <option value="">All statuses</option>
                             <option value="new">New</option>
@@ -715,15 +715,19 @@
                             <div class="settings-form">
                                 <div class="form-group">
                                     <label for="adminNameInput">Admin Name</label>
-                                    <input type="text" id="adminNameInput">
+                                    <input type="text" id="adminNameInput" autocomplete="name">
                                 </div>
                                 <div class="form-group">
                                     <label for="adminCurrentPasswordInput">Current Password</label>
-                                    <input type="password" id="adminCurrentPasswordInput" placeholder="Required only if changing password">
+                                    <!-- Tells password managers which field is the username, so they
+                                         stop auto-filling the saved login email into other boxes
+                                         (e.g. the Messages search, which then hid every inquiry). -->
+                                    <input type="email" class="autofill-username" autocomplete="username" tabindex="-1" aria-hidden="true">
+                                    <input type="password" id="adminCurrentPasswordInput" autocomplete="current-password" placeholder="Required only if changing password">
                                 </div>
                                 <div class="form-group">
                                     <label for="adminNewPasswordInput">New Password</label>
-                                    <input type="password" id="adminNewPasswordInput" placeholder="Leave blank to keep current password">
+                                    <input type="password" id="adminNewPasswordInput" autocomplete="new-password" placeholder="Leave blank to keep current password">
                                 </div>
                                 <button class="btn btn-primary" id="updateAccountBtn">Update Account</button>
                                 <p id="accountSettingsStatus" class="settings-save-status"></p>

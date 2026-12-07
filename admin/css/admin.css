@@ -1840,3 +1840,14 @@ body.dark .form-group select:focus {
         order: 5;
     }
 }
+
+/* Hidden username field next to the admin password fields — only for
+   password managers (see admin/index.html), never seen or focused. */
+.autofill-username{
+    position:absolute;
+    width:1px;
+    height:1px;
+    opacity:0;
+    pointer-events:none;
+    overflow:hidden;
+}

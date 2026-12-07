@@ -1127,6 +1127,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const messagesList = document.getElementById("messagesList");
     const messageDetail = document.getElementById("messageDetail");
     const inqSearch = document.getElementById("inqSearch");
+    // Only text the admin typed counts as a search: browsers sometimes
+    // auto-fill the saved login email here, which hid every message.
+    let inqSearchTyped = false;
+    if (inqSearch) {
+        ["keydown", "paste", "cut", "drop"].forEach((ev) => inqSearch.addEventListener(ev, () => { inqSearchTyped = true; }));
+        inqSearch.addEventListener("search", () => { inqSearchTyped = true; });
+    }
     const inqStatusFilter = document.getElementById("inqStatusFilter");
     const inqTypeFilter = document.getElementById("inqTypeFilter");
     const inqSort = document.getElementById("inqSort");
@@ -1158,7 +1165,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function getFilteredMessages() {
-        const keyword = (inqSearch?.value || "").trim().toLowerCase();
+        const keyword = inqSearchTyped ? (inqSearch?.value || "").trim().toLowerCase() : "";
         const list = allMessages.filter((m) => {
             if (inqStatusFilter?.value && m.status !== inqStatusFilter.value) return false;
             if (inqTypeFilter?.value && (m.contact_type || "individual") !== inqTypeFilter.value) return false;
