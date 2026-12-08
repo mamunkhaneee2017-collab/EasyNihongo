@@ -52,6 +52,13 @@
    price/shopping, weather/body, manners,
    nature, time/extent, and internet/safety/
    legal terms.
+   2026-12-08: +153 kanji appended to the ends
+   of those same 10 chapters — every jōyō kanji
+   that was still missing from the site (e.g.
+   誰 頃 鍵 畑 岡 阪 箸 椅 謎), so all 2,136
+   jōyō kanji are now taught. N2 = 443 kanji.
+   填/頬 use the everyday glyphs rather than the
+   2010 jōyō forms 塡/頰.
 ========================================== */
 
 const kanjiData = {
@@ -4343,7 +4350,124 @@ const kanjiData = {
                     { char: "皿", on: "ベイ", kun: "さら", meanings: { en: "plate, dish", bn: "প্লেট" }, strokes: 5, examples: [
                         { word: "灰皿", reading: "はいざら", meanings: { en: "ashtray", bn: "ছাইদানি" } },
                         { word: "皿", reading: "さら", meanings: { en: "plate", bn: "প্লেট" } }
-                    ], exampleSentence: { jp: "皿を洗ってください。", reading: "さらをあらってください。", meanings: { en: "Please wash the dishes.", bn: "প্লেটগুলো ধুয়ে দিন।" } } }
+                    ], exampleSentence: { jp: "皿を洗ってください。", reading: "さらをあらってください。", meanings: { en: "Please wash the dishes.", bn: "প্লেটগুলো ধুয়ে দিন।" } } },
+                    { char: "枕", on: "チン", kun: "まくら", meanings: { en: "pillow", bn: "বালিশ" }, strokes: 8, examples: [
+                        { word: "枕", reading: "まくら", meanings: { en: "pillow", bn: "বালিশ" } },
+                        { word: "枕元", reading: "まくらもと", meanings: { en: "bedside", bn: "বিছানার পাশে" } }
+                    ], exampleSentence: { jp: "新しい枕でよく眠れた。", reading: "あたらしいまくらでよくねむれた。", meanings: { en: "I slept well with my new pillow.", bn: "নতুন বালিশে ভালো ঘুম হয়েছে।" } } },
+                    { char: "箸", on: "", kun: "はし", meanings: { en: "chopsticks", bn: "চপস্টিক" }, strokes: 15, examples: [
+                        { word: "箸", reading: "はし", meanings: { en: "chopsticks", bn: "চপস্টিক" } },
+                        { word: "割り箸", reading: "わりばし", meanings: { en: "disposable chopsticks", bn: "একবার ব্যবহারের চপস্টিক" } }
+                    ], exampleSentence: { jp: "箸の使い方が上手ですね。", reading: "はしのつかいかたがじょうずですね。", meanings: { en: "You're good at using chopsticks.", bn: "আপনি চপস্টিক ভালোই ব্যবহার করতে পারেন।" } } },
+                    { char: "鍋", on: "カ", kun: "なべ", meanings: { en: "pot, pan", bn: "হাঁড়ি, পাতিল" }, strokes: 17, examples: [
+                        { word: "鍋", reading: "なべ", meanings: { en: "pot; hot-pot dish", bn: "হাঁড়ি; হটপট খাবার" } },
+                        { word: "土鍋", reading: "どなべ", meanings: { en: "earthenware pot", bn: "মাটির হাঁড়ি" } }
+                    ], exampleSentence: { jp: "寒い日は家族で鍋を食べます。", reading: "さむいひはかぞくでなべをたべます。", meanings: { en: "On cold days we eat hot pot as a family.", bn: "ঠান্ডার দিনে আমরা পরিবারের সবাই মিলে হটপট খাই।" } } },
+                    { char: "丼", on: "", kun: "どんぶり, どん", meanings: { en: "bowl; rice-bowl dish", bn: "বাটি; ভাতের বাটির খাবার" }, strokes: 5, examples: [
+                        { word: "丼", reading: "どんぶり", meanings: { en: "large bowl", bn: "বড় বাটি" } },
+                        { word: "牛丼", reading: "ぎゅうどん", meanings: { en: "beef rice bowl", bn: "গরুর মাংসের ভাতের বাটি" } },
+                        { word: "親子丼", reading: "おやこどん", meanings: { en: "chicken-and-egg rice bowl", bn: "মুরগি ও ডিমের ভাতের বাটি" } }
+                    ], exampleSentence: { jp: "昼ご飯に牛丼を食べた。", reading: "ひるごはんにぎゅうどんをたべた。", meanings: { en: "I had a beef bowl for lunch.", bn: "দুপুরে গরুর মাংসের ভাতের বাটি খেয়েছি।" } } },
+                    { char: "麺", on: "メン", kun: "", meanings: { en: "noodles", bn: "নুডলস" }, strokes: 16, examples: [
+                        { word: "麺", reading: "めん", meanings: { en: "noodles", bn: "নুডলস" } },
+                        { word: "麺類", reading: "めんるい", meanings: { en: "noodle dishes", bn: "নুডলস জাতীয় খাবার" } }
+                    ], exampleSentence: { jp: "この店の麺は太くておいしい。", reading: "このみせのめんはふとくておいしい。", meanings: { en: "This shop's noodles are thick and tasty.", bn: "এই দোকানের নুডলস মোটা এবং সুস্বাদু।" } } },
+                    { char: "餅", on: "ヘイ", kun: "もち", meanings: { en: "rice cake (mochi)", bn: "চালের পিঠা (মোচি)" }, strokes: 14, examples: [
+                        { word: "餅", reading: "もち", meanings: { en: "rice cake", bn: "চালের পিঠা" } },
+                        { word: "煎餅", reading: "せんべい", meanings: { en: "rice cracker", bn: "চালের ক্র্যাকার" } }
+                    ], exampleSentence: { jp: "お正月にお餅を食べます。", reading: "おしょうがつにおもちをたべます。", meanings: { en: "We eat rice cakes at New Year.", bn: "নববর্ষে আমরা চালের পিঠা খাই।" } } },
+                    { char: "串", on: "", kun: "くし", meanings: { en: "skewer", bn: "শিক" }, strokes: 7, examples: [
+                        { word: "串", reading: "くし", meanings: { en: "skewer", bn: "শিক" } },
+                        { word: "串焼き", reading: "くしやき", meanings: { en: "skewered grilled food", bn: "শিকে পোড়ানো খাবার" } }
+                    ], exampleSentence: { jp: "肉を串に刺して焼いた。", reading: "にくをくしにさしてやいた。", meanings: { en: "I put the meat on skewers and grilled it.", bn: "মাংস শিকে গেঁথে পুড়িয়েছি।" } } },
+                    { char: "釜", on: "", kun: "かま", meanings: { en: "iron pot, kettle", bn: "লোহার হাঁড়ি" }, strokes: 10, examples: [
+                        { word: "釜", reading: "かま", meanings: { en: "iron pot", bn: "লোহার হাঁড়ি" } },
+                        { word: "釜飯", reading: "かまめし", meanings: { en: "rice cooked in a small pot", bn: "ছোট হাঁড়িতে রান্না করা ভাত" } }
+                    ], exampleSentence: { jp: "釜でご飯を炊きました。", reading: "かまでごはんをたきました。", meanings: { en: "I cooked rice in an iron pot.", bn: "লোহার হাঁড়িতে ভাত রান্না করেছি।" } } },
+                    { char: "臼", on: "キュウ", kun: "うす", meanings: { en: "mortar", bn: "উখলি, হামানদিস্তা" }, strokes: 6, examples: [
+                        { word: "臼", reading: "うす", meanings: { en: "mortar (for pounding)", bn: "উখলি" } },
+                        { word: "脱臼", reading: "だっきゅう", meanings: { en: "dislocation (of a joint)", bn: "হাড় সরে যাওয়া" } }
+                    ], exampleSentence: { jp: "臼と杵で餅をつく。", reading: "うすときねでもちをつく。", meanings: { en: "We pound rice cakes with a mortar and pestle.", bn: "উখলি আর মুগুর দিয়ে চালের পিঠা কুটি।" } } },
+                    { char: "膳", on: "ゼン", kun: "", meanings: { en: "small dining tray; serving", bn: "খাবারের ছোট টেবিল; পরিবেশন" }, strokes: 16, examples: [
+                        { word: "お膳", reading: "おぜん", meanings: { en: "dining tray", bn: "খাবারের ট্রে" } },
+                        { word: "配膳", reading: "はいぜん", meanings: { en: "serving meals", bn: "খাবার পরিবেশন" } }
+                    ], exampleSentence: { jp: "母がお膳を運んでくれた。", reading: "ははがおぜんをはこんでくれた。", meanings: { en: "My mother brought the dining tray.", bn: "মা খাবারের ট্রে নিয়ে এলেন।" } } },
+                    { char: "煎", on: "セン", kun: "い(る)", meanings: { en: "to roast, to brew", bn: "ভাজা, সেদ্ধ করে নির্যাস বের করা" }, strokes: 13, examples: [
+                        { word: "煎茶", reading: "せんちゃ", meanings: { en: "green tea (sencha)", bn: "সবুজ চা (সেনচা)" } },
+                        { word: "煎る", reading: "いる", meanings: { en: "to roast (beans etc.)", bn: "ভাজা (দানা ইত্যাদি)" } }
+                    ], exampleSentence: { jp: "祖父は毎朝煎茶を飲む。", reading: "そふはまいあさせんちゃをのむ。", meanings: { en: "My grandfather drinks green tea every morning.", bn: "দাদা প্রতিদিন সকালে সবুজ চা পান করেন।" } } },
+                    { char: "酎", on: "チュウ", kun: "", meanings: { en: "distilled spirit (shochu)", bn: "পাতিত মদ (শোচু)" }, strokes: 10, examples: [
+                        { word: "焼酎", reading: "しょうちゅう", meanings: { en: "shochu (distilled liquor)", bn: "শোচু (পাতিত মদ)" } },
+                        { word: "酎ハイ", reading: "ちゅうはい", meanings: { en: "shochu highball", bn: "শোচু মিশ্রিত পানীয়" } }
+                    ], exampleSentence: { jp: "九州は焼酎が有名です。", reading: "きゅうしゅうはしょうちゅうがゆうめいです。", meanings: { en: "Kyushu is famous for shochu.", bn: "কিউশু শোচুর জন্য বিখ্যাত।" } } },
+                    { char: "蜜", on: "ミツ", kun: "", meanings: { en: "honey, nectar", bn: "মধু" }, strokes: 14, examples: [
+                        { word: "蜂蜜", reading: "はちみつ", meanings: { en: "honey", bn: "মধু" } },
+                        { word: "蜜", reading: "みつ", meanings: { en: "honey, nectar", bn: "মধু" } }
+                    ], exampleSentence: { jp: "紅茶に蜂蜜を入れて飲む。", reading: "こうちゃにはちみつをいれてのむ。", meanings: { en: "I drink black tea with honey in it.", bn: "আমি চায়ে মধু মিশিয়ে পান করি।" } } },
+                    { char: "柿", on: "", kun: "かき", meanings: { en: "persimmon", bn: "পার্সিমন ফল" }, strokes: 9, examples: [
+                        { word: "柿", reading: "かき", meanings: { en: "persimmon", bn: "পার্সিমন" } },
+                        { word: "干し柿", reading: "ほしがき", meanings: { en: "dried persimmon", bn: "শুকনো পার্সিমন" } }
+                    ], exampleSentence: { jp: "秋になると柿がおいしい。", reading: "あきになるとかきがおいしい。", meanings: { en: "Persimmons are delicious in autumn.", bn: "শরৎকালে পার্সিমন খুব সুস্বাদু।" } } },
+                    { char: "椅", on: "イ", kun: "", meanings: { en: "chair", bn: "চেয়ার" }, strokes: 12, examples: [
+                        { word: "椅子", reading: "いす", meanings: { en: "chair", bn: "চেয়ার" } },
+                        { word: "車椅子", reading: "くるまいす", meanings: { en: "wheelchair", bn: "হুইলচেয়ার" } }
+                    ], exampleSentence: { jp: "この椅子に座ってください。", reading: "このいすにすわってください。", meanings: { en: "Please sit on this chair.", bn: "দয়া করে এই চেয়ারে বসুন।" } } },
+                    { char: "巾", on: "キン", kun: "", meanings: { en: "cloth, width", bn: "কাপড়, প্রস্থ" }, strokes: 3, examples: [
+                        { word: "雑巾", reading: "ぞうきん", meanings: { en: "cleaning rag", bn: "মোছার ন্যাকড়া" } },
+                        { word: "布巾", reading: "ふきん", meanings: { en: "dish towel", bn: "থালা মোছার কাপড়" } }
+                    ], exampleSentence: { jp: "雑巾で床をふいた。", reading: "ぞうきんでゆかをふいた。", meanings: { en: "I wiped the floor with a rag.", bn: "ন্যাকড়া দিয়ে মেঝে মুছেছি।" } } },
+                    { char: "籠", on: "ロウ", kun: "かご, こ(もる)", meanings: { en: "basket; to shut oneself in", bn: "ঝুড়ি; নিজেকে আবদ্ধ রাখা" }, strokes: 22, examples: [
+                        { word: "籠", reading: "かご", meanings: { en: "basket, cage", bn: "ঝুড়ি, খাঁচা" } },
+                        { word: "籠もる", reading: "こもる", meanings: { en: "to shut oneself in", bn: "ঘরে আবদ্ধ থাকা" } }
+                    ], exampleSentence: { jp: "籠にりんごがたくさん入っている。", reading: "かごにりんごがたくさんはいっている。", meanings: { en: "There are many apples in the basket.", bn: "ঝুড়িতে অনেক আপেল আছে।" } } },
+                    { char: "蓋", on: "ガイ", kun: "ふた", meanings: { en: "lid, cover", bn: "ঢাকনা" }, strokes: 13, examples: [
+                        { word: "蓋", reading: "ふた", meanings: { en: "lid", bn: "ঢাকনা" } },
+                        { word: "火蓋", reading: "ひぶた", meanings: { en: "the start (of a battle)", bn: "(লড়াইয়ের) সূচনা" } }
+                    ], exampleSentence: { jp: "鍋に蓋をしてください。", reading: "なべにふたをしてください。", meanings: { en: "Please put a lid on the pot.", bn: "দয়া করে হাঁড়িতে ঢাকনা দিন।" } } },
+                    { char: "芯", on: "シン", kun: "", meanings: { en: "core, wick, lead (pencil)", bn: "শাঁস, সলতে, পেন্সিলের শিস" }, strokes: 7, examples: [
+                        { word: "芯", reading: "しん", meanings: { en: "core, lead", bn: "শাঁস, শিস" } },
+                        { word: "鉛筆の芯", reading: "えんぴつのしん", meanings: { en: "pencil lead", bn: "পেন্সিলের শিস" } }
+                    ], exampleSentence: { jp: "鉛筆の芯が折れた。", reading: "えんぴつのしんがおれた。", meanings: { en: "The pencil lead broke.", bn: "পেন্সিলের শিস ভেঙে গেল।" } } },
+                    { char: "匂", on: "", kun: "にお(う)", meanings: { en: "to smell (pleasantly)", bn: "গন্ধ বের হওয়া" }, strokes: 4, examples: [
+                        { word: "匂い", reading: "におい", meanings: { en: "smell, scent", bn: "গন্ধ, সুবাস" } },
+                        { word: "匂う", reading: "におう", meanings: { en: "to smell", bn: "গন্ধ ছড়ানো" } }
+                    ], exampleSentence: { jp: "台所からいい匂いがする。", reading: "だいどころからいいにおいがする。", meanings: { en: "A nice smell is coming from the kitchen.", bn: "রান্নাঘর থেকে সুন্দর গন্ধ আসছে।" } } },
+                    { char: "嗅", on: "キュウ", kun: "か(ぐ)", meanings: { en: "to sniff, to smell", bn: "শোঁকা" }, strokes: 13, examples: [
+                        { word: "嗅ぐ", reading: "かぐ", meanings: { en: "to sniff", bn: "শোঁকা" } },
+                        { word: "嗅覚", reading: "きゅうかく", meanings: { en: "sense of smell", bn: "ঘ্রাণশক্তি" } }
+                    ], exampleSentence: { jp: "犬は嗅覚がとても鋭い。", reading: "いぬはきゅうかくがとてもするどい。", meanings: { en: "Dogs have a very keen sense of smell.", bn: "কুকুরের ঘ্রাণশক্তি খুব প্রখর।" } } },
+                    { char: "剥", on: "ハク", kun: "は(がす), む(く)", meanings: { en: "to peel, to strip off", bn: "খোসা ছাড়ানো, তুলে ফেলা" }, strokes: 10, examples: [
+                        { word: "剥く", reading: "むく", meanings: { en: "to peel", bn: "খোসা ছাড়ানো" } },
+                        { word: "剥がす", reading: "はがす", meanings: { en: "to peel off", bn: "তুলে ফেলা" } }
+                    ], exampleSentence: { jp: "りんごの皮を剥いてください。", reading: "りんごのかわをむいてください。", meanings: { en: "Please peel the apple.", bn: "দয়া করে আপেলের খোসা ছাড়ান।" } } },
+                    { char: "鍵", on: "ケン", kun: "かぎ", meanings: { en: "key", bn: "চাবি" }, strokes: 17, examples: [
+                        { word: "鍵", reading: "かぎ", meanings: { en: "key, lock", bn: "চাবি, তালা" } },
+                        { word: "合い鍵", reading: "あいかぎ", meanings: { en: "duplicate key", bn: "ডুপ্লিকেট চাবি" } }
+                    ], exampleSentence: { jp: "出かける前に鍵をかけた。", reading: "でかけるまえにかぎをかけた。", meanings: { en: "I locked the door before going out.", bn: "বের হওয়ার আগে তালা দিয়েছি।" } } },
+                    { char: "袖", on: "シュウ", kun: "そで", meanings: { en: "sleeve", bn: "হাতা" }, strokes: 10, examples: [
+                        { word: "袖", reading: "そで", meanings: { en: "sleeve", bn: "হাতা" } },
+                        { word: "半袖", reading: "はんそで", meanings: { en: "short sleeves", bn: "হাফ হাতা" } }
+                    ], exampleSentence: { jp: "夏は半袖のシャツを着る。", reading: "なつははんそでのシャツをきる。", meanings: { en: "In summer I wear short-sleeved shirts.", bn: "গ্রীষ্মে আমি হাফ হাতা শার্ট পরি।" } } },
+                    { char: "裾", on: "", kun: "すそ", meanings: { en: "hem; foot (of a mountain)", bn: "কাপড়ের প্রান্ত; পাদদেশ" }, strokes: 13, examples: [
+                        { word: "裾", reading: "すそ", meanings: { en: "hem", bn: "কাপড়ের নিচের প্রান্ত" } },
+                        { word: "山裾", reading: "やますそ", meanings: { en: "foot of a mountain", bn: "পাহাড়ের পাদদেশ" } }
+                    ], exampleSentence: { jp: "ズボンの裾が長すぎる。", reading: "ズボンのすそがながすぎる。", meanings: { en: "The hem of my trousers is too long.", bn: "প্যান্টের নিচের অংশ খুব লম্বা।" } } },
+                    { char: "瓦", on: "ガ", kun: "かわら", meanings: { en: "roof tile", bn: "টালি" }, strokes: 5, examples: [
+                        { word: "瓦", reading: "かわら", meanings: { en: "roof tile", bn: "ছাদের টালি" } },
+                        { word: "瓦屋根", reading: "かわらやね", meanings: { en: "tiled roof", bn: "টালির ছাদ" } }
+                    ], exampleSentence: { jp: "古い家の屋根は瓦でできている。", reading: "ふるいいえのやねはかわらでできている。", meanings: { en: "The old house's roof is made of tiles.", bn: "পুরনো বাড়ির ছাদ টালি দিয়ে তৈরি।" } } },
+                    { char: "痩", on: "ソウ", kun: "や(せる)", meanings: { en: "to become thin", bn: "রোগা হওয়া" }, strokes: 12, examples: [
+                        { word: "痩せる", reading: "やせる", meanings: { en: "to lose weight", bn: "ওজন কমা, রোগা হওয়া" } },
+                        { word: "痩身", reading: "そうしん", meanings: { en: "slim figure", bn: "পাতলা শরীর" } }
+                    ], exampleSentence: { jp: "運動して五キロ痩せた。", reading: "うんどうしてごキロやせた。", meanings: { en: "I lost five kilos by exercising.", bn: "ব্যায়াম করে পাঁচ কেজি ওজন কমিয়েছি।" } } },
+                    { char: "貼", on: "チョウ", kun: "は(る)", meanings: { en: "to stick, to paste", bn: "লাগানো, সাঁটা" }, strokes: 12, examples: [
+                        { word: "貼る", reading: "はる", meanings: { en: "to stick, to paste", bn: "লাগানো, সাঁটা" } },
+                        { word: "貼り紙", reading: "はりがみ", meanings: { en: "posted notice", bn: "দেয়ালে লাগানো নোটিশ" } }
+                    ], exampleSentence: { jp: "封筒に切手を貼ってください。", reading: "ふうとうにきってをはってください。", meanings: { en: "Please stick a stamp on the envelope.", bn: "খামে একটি ডাকটিকিট লাগান।" } } },
+                    { char: "粧", on: "ショウ", kun: "", meanings: { en: "to adorn, cosmetics", bn: "সাজসজ্জা, প্রসাধনী" }, strokes: 12, examples: [
+                        { word: "化粧", reading: "けしょう", meanings: { en: "makeup", bn: "মেকআপ, প্রসাধন" } },
+                        { word: "化粧品", reading: "けしょうひん", meanings: { en: "cosmetics", bn: "প্রসাধনী সামগ্রী" } }
+                    ], exampleSentence: { jp: "姉は毎朝化粧に三十分かかる。", reading: "あねはまいあさけしょうにさんじゅっぷんかかる。", meanings: { en: "My older sister takes thirty minutes to do her makeup every morning.", bn: "বড় বোনের প্রতিদিন সকালে মেকআপ করতে ত্রিশ মিনিট লাগে।" } } }
                 ]
             },
             {
@@ -4444,7 +4568,98 @@ const kanjiData = {
                     { char: "憎", on: "ゾウ", kun: "にく(む), にく(い), にく(らしい), にく(しみ)", meanings: { en: "hate", bn: "ঘৃণা" }, strokes: 14, examples: [
                         { word: "憎悪", reading: "ぞうお", meanings: { en: "hatred", bn: "ঘৃণা" } },
                         { word: "憎い", reading: "にくい", meanings: { en: "hateful", bn: "ঘৃণ্য" } }
-                    ], exampleSentence: { jp: "戦争を憎んでいます。", reading: "せんそうをにくんでいます。", meanings: { en: "I hate war.", bn: "আমি যুদ্ধ ঘৃণা করি।" } } }
+                    ], exampleSentence: { jp: "戦争を憎んでいます。", reading: "せんそうをにくんでいます。", meanings: { en: "I hate war.", bn: "আমি যুদ্ধ ঘৃণা করি।" } } },
+                    { char: "慌", on: "コウ", kun: "あわ(てる)", meanings: { en: "to panic, to be flustered", bn: "তাড়াহুড়ো করা, ঘাবড়ে যাওয়া" }, strokes: 12, examples: [
+                        { word: "慌てる", reading: "あわてる", meanings: { en: "to panic", bn: "ঘাবড়ে যাওয়া" } },
+                        { word: "慌ただしい", reading: "あわただしい", meanings: { en: "hectic, busy", bn: "ব্যস্ত, হুড়োহুড়ি" } }
+                    ], exampleSentence: { jp: "慌てて家を出たので、財布を忘れた。", reading: "あわててうちをでたので、さいふをわすれた。", meanings: { en: "I left home in a rush and forgot my wallet.", bn: "তাড়াহুড়ো করে বের হওয়ায় মানিব্যাগ ভুলে গেছি।" } } },
+                    { char: "嫉", on: "シツ", kun: "", meanings: { en: "jealousy", bn: "হিংসা" }, strokes: 13, examples: [
+                        { word: "嫉妬", reading: "しっと", meanings: { en: "jealousy", bn: "হিংসা, ঈর্ষা" } }
+                    ], exampleSentence: { jp: "同僚の成功に嫉妬してしまった。", reading: "どうりょうのせいこうにしっとしてしまった。", meanings: { en: "I felt jealous of my colleague's success.", bn: "সহকর্মীর সাফল্যে আমার হিংসা হলো।" } } },
+                    { char: "妬", on: "ト", kun: "ねた(む)", meanings: { en: "to envy", bn: "ঈর্ষা করা" }, strokes: 8, examples: [
+                        { word: "妬む", reading: "ねたむ", meanings: { en: "to be envious", bn: "ঈর্ষা করা" } },
+                        { word: "嫉妬", reading: "しっと", meanings: { en: "jealousy", bn: "হিংসা" } }
+                    ], exampleSentence: { jp: "人の幸せを妬んではいけない。", reading: "ひとのしあわせをねたんではいけない。", meanings: { en: "You shouldn't envy other people's happiness.", bn: "অন্যের সুখে ঈর্ষা করা উচিত নয়।" } } },
+                    { char: "羨", on: "セン", kun: "うらや(む), うらや(ましい)", meanings: { en: "to envy", bn: "হিংসা করা, ঈর্ষা" }, strokes: 13, examples: [
+                        { word: "羨ましい", reading: "うらやましい", meanings: { en: "envious", bn: "ঈর্ষণীয়" } },
+                        { word: "羨望", reading: "せんぼう", meanings: { en: "envy", bn: "ঈর্ষা" } }
+                    ], exampleSentence: { jp: "海外に住めるなんて羨ましい。", reading: "かいがいにすめるなんてうらやましい。", meanings: { en: "I envy you being able to live abroad.", bn: "বিদেশে থাকতে পারছেন, আপনাকে ঈর্ষা হয়।" } } },
+                    { char: "憬", on: "ケイ", kun: "", meanings: { en: "to yearn for", bn: "আকাঙ্ক্ষা করা" }, strokes: 15, examples: [
+                        { word: "憧憬", reading: "しょうけい", meanings: { en: "longing, yearning", bn: "আকুল আকাঙ্ক্ষা" } }
+                    ], exampleSentence: { jp: "彼は都会への憧憬を持っていた。", reading: "かれはとかいへのしょうけいをもっていた。", meanings: { en: "He had a longing for city life.", bn: "শহুরে জীবনের প্রতি তার আকুল আকাঙ্ক্ষা ছিল।" } } },
+                    { char: "諦", on: "テイ", kun: "あきら(める)", meanings: { en: "to give up", bn: "হাল ছেড়ে দেওয়া" }, strokes: 16, examples: [
+                        { word: "諦める", reading: "あきらめる", meanings: { en: "to give up", bn: "হাল ছেড়ে দেওয়া" } },
+                        { word: "諦め", reading: "あきらめ", meanings: { en: "resignation", bn: "হতাশা নিয়ে মেনে নেওয়া" } }
+                    ], exampleSentence: { jp: "最後まで諦めないでください。", reading: "さいごまであきらめないでください。", meanings: { en: "Please don't give up until the end.", bn: "শেষ পর্যন্ত হাল ছাড়বেন না।" } } },
+                    { char: "萎", on: "イ", kun: "な(える), しお(れる)", meanings: { en: "to wither, to lose heart", bn: "নেতিয়ে পড়া, মনোবল হারানো" }, strokes: 11, examples: [
+                        { word: "萎縮", reading: "いしゅく", meanings: { en: "shrinking back, intimidation", bn: "সংকুচিত হয়ে পড়া" } },
+                        { word: "萎える", reading: "なえる", meanings: { en: "to wither, to lose energy", bn: "নেতিয়ে পড়া" } }
+                    ], exampleSentence: { jp: "上司の前で萎縮してしまう。", reading: "じょうしのまえでいしゅくしてしまう。", meanings: { en: "I shrink back in front of my boss.", bn: "বসের সামনে আমি সংকুচিত হয়ে যাই।" } } },
+                    { char: "臆", on: "オク", kun: "", meanings: { en: "timidity", bn: "ভীরুতা" }, strokes: 17, examples: [
+                        { word: "臆病", reading: "おくびょう", meanings: { en: "cowardly, timid", bn: "ভীতু" } },
+                        { word: "臆測", reading: "おくそく", meanings: { en: "guess, speculation", bn: "অনুমান" } }
+                    ], exampleSentence: { jp: "弟は臆病で暗い所が嫌いだ。", reading: "おとうとはおくびょうでくらいところがきらいだ。", meanings: { en: "My little brother is timid and hates dark places.", bn: "ছোট ভাই ভীতু, অন্ধকার জায়গা পছন্দ করে না।" } } },
+                    { char: "慄", on: "リツ", kun: "", meanings: { en: "to shudder with fear", bn: "ভয়ে কাঁপা" }, strokes: 13, examples: [
+                        { word: "戦慄", reading: "せんりつ", meanings: { en: "shudder, horror", bn: "শিহরণ, আতঙ্ক" } }
+                    ], exampleSentence: { jp: "その事件に世間は戦慄した。", reading: "そのじけんにせけんはせんりつした。", meanings: { en: "The public shuddered at the incident.", bn: "ঘটনাটিতে সবাই আতঙ্কে শিউরে উঠল।" } } },
+                    { char: "怨", on: "エン, オン", kun: "うら(む)", meanings: { en: "grudge", bn: "বিদ্বেষ, ক্ষোভ" }, strokes: 9, examples: [
+                        { word: "怨恨", reading: "えんこん", meanings: { en: "grudge, enmity", bn: "শত্রুতা, ক্ষোভ" } },
+                        { word: "怨念", reading: "おんねん", meanings: { en: "deep-seated grudge", bn: "গভীর বিদ্বেষ" } }
+                    ], exampleSentence: { jp: "警察は怨恨による犯行と見ている。", reading: "けいさつはえんこんによるはんこうとみている。", meanings: { en: "Police believe the crime was motivated by a grudge.", bn: "পুলিশ মনে করছে অপরাধটি শত্রুতার কারণে।" } } },
+                    { char: "羞", on: "シュウ", kun: "", meanings: { en: "shame", bn: "লজ্জা" }, strokes: 11, examples: [
+                        { word: "羞恥心", reading: "しゅうちしん", meanings: { en: "sense of shame", bn: "লজ্জাবোধ" } }
+                    ], exampleSentence: { jp: "彼女は羞恥心で顔が赤くなった。", reading: "かのじょはしゅうちしんでかおがあかくなった。", meanings: { en: "Her face turned red with shame.", bn: "লজ্জায় তার মুখ লাল হয়ে গেল।" } } },
+                    { char: "惧", on: "グ", kun: "", meanings: { en: "fear, apprehension", bn: "আশঙ্কা" }, strokes: 11, examples: [
+                        { word: "危惧", reading: "きぐ", meanings: { en: "apprehension, fear", bn: "আশঙ্কা" } }
+                    ], exampleSentence: { jp: "専門家は環境への影響を危惧している。", reading: "せんもんかはかんきょうへのえいきょうをきぐしている。", meanings: { en: "Experts fear the impact on the environment.", bn: "বিশেষজ্ঞরা পরিবেশের ওপর প্রভাব নিয়ে আশঙ্কিত।" } } },
+                    { char: "畏", on: "イ", kun: "おそ(れる)", meanings: { en: "awe, reverence", bn: "ভয়মিশ্রিত শ্রদ্ধা" }, strokes: 9, examples: [
+                        { word: "畏敬", reading: "いけい", meanings: { en: "reverence, awe", bn: "ভক্তি, শ্রদ্ধা" } },
+                        { word: "畏まる", reading: "かしこまる", meanings: { en: "to be respectful, to sit formally", bn: "বিনীতভাবে থাকা" } }
+                    ], exampleSentence: { jp: "自然に対して畏敬の念を持つ。", reading: "しぜんにたいしていけいのねんをもつ。", meanings: { en: "I hold nature in awe.", bn: "প্রকৃতির প্রতি আমার শ্রদ্ধামিশ্রিত ভয় আছে।" } } },
+                    { char: "凄", on: "セイ", kun: "すご(い)", meanings: { en: "amazing, terrible", bn: "দারুণ, ভয়ংকর" }, strokes: 10, examples: [
+                        { word: "凄い", reading: "すごい", meanings: { en: "amazing, terrible", bn: "দারুণ, সাংঘাতিক" } },
+                        { word: "凄まじい", reading: "すさまじい", meanings: { en: "tremendous, fierce", bn: "প্রচণ্ড" } }
+                    ], exampleSentence: { jp: "彼の日本語は本当に凄い。", reading: "かれのにほんごはほんとうにすごい。", meanings: { en: "His Japanese is really amazing.", bn: "তার জাপানি ভাষা সত্যিই দারুণ।" } } },
+                    { char: "醒", on: "セイ", kun: "さ(める), さ(ます)", meanings: { en: "to awaken, to sober up", bn: "জেগে ওঠা, নেশা কাটা" }, strokes: 16, examples: [
+                        { word: "覚醒", reading: "かくせい", meanings: { en: "awakening", bn: "জাগরণ" } },
+                        { word: "醒める", reading: "さめる", meanings: { en: "to sober up", bn: "নেশা কাটা" } }
+                    ], exampleSentence: { jp: "コーヒーを飲んで眠気を醒ました。", reading: "コーヒーをのんでねむけをさました。", meanings: { en: "I drank coffee to wake myself up.", bn: "কফি খেয়ে ঘুম তাড়ালাম।" } } },
+                    { char: "叱", on: "シツ", kun: "しか(る)", meanings: { en: "to scold", bn: "বকা দেওয়া" }, strokes: 5, examples: [
+                        { word: "叱る", reading: "しかる", meanings: { en: "to scold", bn: "বকা দেওয়া" } },
+                        { word: "叱責", reading: "しっせき", meanings: { en: "reprimand", bn: "তিরস্কার" } }
+                    ], exampleSentence: { jp: "遅刻して部長に叱られた。", reading: "ちこくしてぶちょうにしかられた。", meanings: { en: "I was scolded by the manager for being late.", bn: "দেরি করায় ম্যানেজার আমাকে বকা দিলেন।" } } },
+                    { char: "罵", on: "バ", kun: "ののし(る)", meanings: { en: "to abuse verbally", bn: "গালি দেওয়া" }, strokes: 15, examples: [
+                        { word: "罵る", reading: "ののしる", meanings: { en: "to curse, to revile", bn: "গালাগালি করা" } },
+                        { word: "罵声", reading: "ばせい", meanings: { en: "jeers, abusive shouting", bn: "গালাগালির চিৎকার" } }
+                    ], exampleSentence: { jp: "人を罵るのはよくない。", reading: "ひとをののしるのはよくない。", meanings: { en: "It's not good to curse at people.", bn: "মানুষকে গালাগালি করা ভালো নয়।" } } },
+                    { char: "嘲", on: "チョウ", kun: "あざけ(る)", meanings: { en: "to ridicule", bn: "উপহাস করা" }, strokes: 15, examples: [
+                        { word: "嘲笑", reading: "ちょうしょう", meanings: { en: "ridicule, sneer", bn: "উপহাস" } },
+                        { word: "嘲る", reading: "あざける", meanings: { en: "to mock", bn: "বিদ্রূপ করা" } }
+                    ], exampleSentence: { jp: "失敗した人を嘲笑してはいけない。", reading: "しっぱいしたひとをちょうしょうしてはいけない。", meanings: { en: "You must not sneer at people who fail.", bn: "ব্যর্থ মানুষকে উপহাস করা উচিত নয়।" } } },
+                    { char: "苛", on: "カ", kun: "いじ(める)", meanings: { en: "harsh; to torment", bn: "কঠোর; জ্বালাতন করা" }, strokes: 8, examples: [
+                        { word: "苛立つ", reading: "いらだつ", meanings: { en: "to get irritated", bn: "বিরক্ত হওয়া" } },
+                        { word: "苛酷", reading: "かこく", meanings: { en: "harsh, severe", bn: "কঠোর, নির্মম" } }
+                    ], exampleSentence: { jp: "渋滞で運転手が苛立っている。", reading: "じゅうたいでうんてんしゅがいらだっている。", meanings: { en: "The drivers are getting irritated by the traffic jam.", bn: "যানজটে চালকেরা বিরক্ত হয়ে উঠছে।" } } },
+                    { char: "貪", on: "ドン", kun: "むさぼ(る)", meanings: { en: "to covet, greedy", bn: "লোভ করা" }, strokes: 11, examples: [
+                        { word: "貪欲", reading: "どんよく", meanings: { en: "greedy, avid", bn: "লোভী, আগ্রহী" } },
+                        { word: "貪る", reading: "むさぼる", meanings: { en: "to devour, to covet", bn: "গোগ্রাসে খাওয়া, লোভ করা" } }
+                    ], exampleSentence: { jp: "彼は知識に貪欲だ。", reading: "かれはちしきにどんよくだ。", meanings: { en: "He is hungry for knowledge.", bn: "জ্ঞানের প্রতি তার প্রবল আগ্রহ।" } } },
+                    { char: "呪", on: "ジュ", kun: "のろ(う)", meanings: { en: "to curse", bn: "অভিশাপ দেওয়া" }, strokes: 8, examples: [
+                        { word: "呪い", reading: "のろい", meanings: { en: "curse", bn: "অভিশাপ" } },
+                        { word: "呪文", reading: "じゅもん", meanings: { en: "spell, incantation", bn: "মন্ত্র" } }
+                    ], exampleSentence: { jp: "魔法使いが呪文を唱えた。", reading: "まほうつかいがじゅもんをとなえた。", meanings: { en: "The wizard chanted a spell.", bn: "জাদুকর মন্ত্র উচ্চারণ করল।" } } },
+                    { char: "冥", on: "メイ, ミョウ", kun: "", meanings: { en: "dark; the afterlife", bn: "অন্ধকার; পরলোক" }, strokes: 10, examples: [
+                        { word: "冥福", reading: "めいふく", meanings: { en: "happiness in the next world", bn: "পরলোকে শান্তি" } },
+                        { word: "冥土", reading: "めいど", meanings: { en: "the underworld", bn: "পরলোক" } }
+                    ], exampleSentence: { jp: "故人のご冥福をお祈りします。", reading: "こじんのごめいふくをおいのりします。", meanings: { en: "I pray for the repose of the deceased's soul.", bn: "প্রয়াতের আত্মার শান্তি কামনা করি।" } } },
+                    { char: "妖", on: "ヨウ", kun: "あや(しい)", meanings: { en: "bewitching; supernatural", bn: "মোহনীয়; অতিপ্রাকৃত" }, strokes: 7, examples: [
+                        { word: "妖怪", reading: "ようかい", meanings: { en: "monster, spirit", bn: "ভূত, অপদেবতা" } },
+                        { word: "妖精", reading: "ようせい", meanings: { en: "fairy", bn: "পরী" } }
+                    ], exampleSentence: { jp: "日本には妖怪の話がたくさんある。", reading: "にほんにはようかいのはなしがたくさんある。", meanings: { en: "Japan has many stories about yokai.", bn: "জাপানে অপদেবতার অনেক গল্প আছে।" } } },
+                    { char: "闇", on: "アン", kun: "やみ", meanings: { en: "darkness", bn: "অন্ধকার" }, strokes: 17, examples: [
+                        { word: "闇", reading: "やみ", meanings: { en: "darkness", bn: "অন্ধকার" } },
+                        { word: "暗闇", reading: "くらやみ", meanings: { en: "darkness", bn: "ঘন অন্ধকার" } }
+                    ], exampleSentence: { jp: "暗闇の中で何かが動いた。", reading: "くらやみのなかでなにかがうごいた。", meanings: { en: "Something moved in the darkness.", bn: "অন্ধকারের মধ্যে কিছু একটা নড়ে উঠল।" } } }
                 ]
             },
             {
@@ -4555,7 +4770,68 @@ const kanjiData = {
                     ], exampleSentence: { jp: "彼はその意見を肯定しました。", reading: "かれはそのいけんをこうていしました。", meanings: { en: "He affirmed that opinion.", bn: "সে ওই মতটিকে সমর্থন করল।" } } },
                     { char: "伺", on: "シ", kun: "うかが(う)", meanings: { en: "visit, ask (humble)", bn: "জিজ্ঞেস/দেখা করা (বিনয়ী)" }, strokes: 7, examples: [
                         { word: "伺う", reading: "うかがう", meanings: { en: "to visit, ask (humble)", bn: "জিজ্ঞেস করা, যাওয়া (বিনয়ী)" } }
-                    ], exampleSentence: { jp: "明日、お宅に伺います。", reading: "あした、おたくにうかがいます。", meanings: { en: "I will visit your home tomorrow.", bn: "কাল আপনার বাসায় যাব।" } } }
+                    ], exampleSentence: { jp: "明日、お宅に伺います。", reading: "あした、おたくにうかがいます。", meanings: { en: "I will visit your home tomorrow.", bn: "কাল আপনার বাসায় যাব।" } } },
+                    { char: "挨", on: "アイ", kun: "", meanings: { en: "to push open (used in 挨拶)", bn: "কাছে যাওয়া (挨拶-এ ব্যবহৃত)" }, strokes: 10, examples: [
+                        { word: "挨拶", reading: "あいさつ", meanings: { en: "greeting", bn: "অভিবাদন, শুভেচ্ছা" } }
+                    ], exampleSentence: { jp: "朝、会社で挨拶をする。", reading: "あさ、かいしゃであいさつをする。", meanings: { en: "In the morning I greet people at the office.", bn: "সকালে অফিসে সবাইকে অভিবাদন জানাই।" } } },
+                    { char: "拶", on: "サツ", kun: "", meanings: { en: "to draw near (used in 挨拶)", bn: "কাছে আসা (挨拶-এ ব্যবহৃত)" }, strokes: 9, examples: [
+                        { word: "挨拶", reading: "あいさつ", meanings: { en: "greeting; speech", bn: "অভিবাদন; বক্তৃতা" } }
+                    ], exampleSentence: { jp: "社長が新年の挨拶をした。", reading: "しゃちょうがしんねんのあいさつをした。", meanings: { en: "The president gave a New Year's address.", bn: "প্রেসিডেন্ট নববর্ষের শুভেচ্ছা বক্তব্য দিলেন।" } } },
+                    { char: "宛", on: "", kun: "あ(てる), あて", meanings: { en: "to address (a letter)", bn: "ঠিকানায় পাঠানো" }, strokes: 8, examples: [
+                        { word: "宛先", reading: "あてさき", meanings: { en: "address, recipient", bn: "প্রাপকের ঠিকানা" } },
+                        { word: "宛名", reading: "あてな", meanings: { en: "addressee's name", bn: "প্রাপকের নাম" } }
+                    ], exampleSentence: { jp: "メールの宛先を確認してください。", reading: "メールのあてさきをかくにんしてください。", meanings: { en: "Please check the email's recipient.", bn: "ইমেইলের প্রাপক ঠিক আছে কিনা দেখুন।" } } },
+                    { char: "戴", on: "タイ", kun: "いただ(く)", meanings: { en: "to receive humbly; to be crowned", bn: "বিনয়ের সাথে গ্রহণ করা; মুকুট পরা" }, strokes: 17, examples: [
+                        { word: "頂戴", reading: "ちょうだい", meanings: { en: "receiving; please give me", bn: "গ্রহণ; দাও" } },
+                        { word: "戴冠式", reading: "たいかんしき", meanings: { en: "coronation", bn: "রাজ্যাভিষেক" } }
+                    ], exampleSentence: { jp: "お手紙を頂戴しました。", reading: "おてがみをちょうだいしました。", meanings: { en: "I have received your letter.", bn: "আপনার চিঠি পেয়েছি।" } } },
+                    { char: "乞", on: "", kun: "こ(う)", meanings: { en: "to beg, to ask for", bn: "প্রার্থনা করা, চাওয়া" }, strokes: 3, examples: [
+                        { word: "乞う", reading: "こう", meanings: { en: "to beg, to request", bn: "অনুরোধ করা" } },
+                        { word: "命乞い", reading: "いのちごい", meanings: { en: "begging for one's life", bn: "প্রাণভিক্ষা" } }
+                    ], exampleSentence: { jp: "彼は泣いて許しを乞うた。", reading: "かれはないてゆるしをこうた。", meanings: { en: "He tearfully begged for forgiveness.", bn: "সে কেঁদে কেঁদে ক্ষমা প্রার্থনা করল।" } } },
+                    { char: "箋", on: "セン", kun: "", meanings: { en: "slip of paper, note", bn: "চিরকুট" }, strokes: 14, examples: [
+                        { word: "便箋", reading: "びんせん", meanings: { en: "letter paper", bn: "চিঠির কাগজ" } },
+                        { word: "処方箋", reading: "しょほうせん", meanings: { en: "prescription", bn: "প্রেসক্রিপশন" } }
+                    ], exampleSentence: { jp: "便箋に手紙を書いた。", reading: "びんせんにてがみをかいた。", meanings: { en: "I wrote a letter on letter paper.", bn: "চিঠির কাগজে চিঠি লিখলাম।" } } },
+                    { char: "捗", on: "チョク", kun: "はかど(る)", meanings: { en: "to make progress", bn: "অগ্রগতি হওয়া" }, strokes: 10, examples: [
+                        { word: "進捗", reading: "しんちょく", meanings: { en: "progress", bn: "অগ্রগতি" } },
+                        { word: "捗る", reading: "はかどる", meanings: { en: "to go well, to progress", bn: "কাজ এগোনো" } }
+                    ], exampleSentence: { jp: "プロジェクトの進捗を報告してください。", reading: "プロジェクトのしんちょくをほうこくしてください。", meanings: { en: "Please report the project's progress.", bn: "প্রকল্পের অগ্রগতি জানান।" } } },
+                    { char: "詮", on: "セン", kun: "", meanings: { en: "to examine; after all", bn: "বিচার করা; শেষ পর্যন্ত" }, strokes: 13, examples: [
+                        { word: "所詮", reading: "しょせん", meanings: { en: "after all, in the end", bn: "শেষ পর্যন্ত" } },
+                        { word: "詮索", reading: "せんさく", meanings: { en: "prying, inquiry", bn: "খোঁজখবর, নাক গলানো" } }
+                    ], exampleSentence: { jp: "他人の私生活を詮索しないでください。", reading: "たにんのしせいかつをせんさくしないでください。", meanings: { en: "Please don't pry into other people's private lives.", bn: "অন্যের ব্যক্তিগত জীবনে নাক গলাবেন না।" } } },
+                    { char: "遜", on: "ソン", kun: "", meanings: { en: "humble; inferior", bn: "বিনয়ী; পিছিয়ে থাকা" }, strokes: 13, examples: [
+                        { word: "謙遜", reading: "けんそん", meanings: { en: "modesty, humility", bn: "বিনয়" } },
+                        { word: "遜色", reading: "そんしょく", meanings: { en: "inferiority", bn: "পিছিয়ে থাকা" } }
+                    ], exampleSentence: { jp: "彼はいつも謙遜して話す。", reading: "かれはいつもけんそんしてはなす。", meanings: { en: "He always speaks modestly.", bn: "তিনি সবসময় বিনয়ের সাথে কথা বলেন।" } } },
+                    { char: "摯", on: "シ", kun: "", meanings: { en: "sincere, earnest", bn: "আন্তরিক" }, strokes: 15, examples: [
+                        { word: "真摯", reading: "しんし", meanings: { en: "sincere, earnest", bn: "আন্তরিক" } }
+                    ], exampleSentence: { jp: "お客様の意見に真摯に向き合います。", reading: "おきゃくさまのいけんにしんしにむきあいます。", meanings: { en: "We sincerely address our customers' opinions.", bn: "গ্রাহকদের মতামত আমরা আন্তরিকভাবে বিবেচনা করি।" } } },
+                    { char: "恣", on: "シ", kun: "", meanings: { en: "arbitrary, selfish", bn: "খেয়ালখুশি" }, strokes: 10, examples: [
+                        { word: "恣意的", reading: "しいてき", meanings: { en: "arbitrary", bn: "খেয়ালখুশিমতো" } }
+                    ], exampleSentence: { jp: "データを恣意的に選んではいけない。", reading: "データをしいてきにえらんではいけない。", meanings: { en: "You must not pick data arbitrarily.", bn: "ইচ্ছামতো তথ্য বাছাই করা উচিত নয়।" } } },
+                    { char: "喩", on: "ユ", kun: "たと(える)", meanings: { en: "metaphor, to compare", bn: "উপমা, তুলনা করা" }, strokes: 12, examples: [
+                        { word: "比喩", reading: "ひゆ", meanings: { en: "metaphor, figure of speech", bn: "উপমা, রূপক" } },
+                        { word: "喩える", reading: "たとえる", meanings: { en: "to compare, to liken", bn: "তুলনা করা" } }
+                    ], exampleSentence: { jp: "人生を旅に喩えることがある。", reading: "じんせいをたびにたとえることがある。", meanings: { en: "Life is sometimes compared to a journey.", bn: "জীবনকে কখনো কখনো যাত্রার সাথে তুলনা করা হয়।" } } },
+                    { char: "彙", on: "イ", kun: "", meanings: { en: "collection, category", bn: "সংগ্রহ, শ্রেণি" }, strokes: 13, examples: [
+                        { word: "語彙", reading: "ごい", meanings: { en: "vocabulary", bn: "শব্দভান্ডার" } }
+                    ], exampleSentence: { jp: "毎日少しずつ語彙を増やしている。", reading: "まいにちすこしずつごいをふやしている。", meanings: { en: "I'm growing my vocabulary a little every day.", bn: "প্রতিদিন একটু একটু করে শব্দভান্ডার বাড়াচ্ছি।" } } },
+                    { char: "楷", on: "カイ", kun: "", meanings: { en: "standard (block) script", bn: "মানক লিপি" }, strokes: 13, examples: [
+                        { word: "楷書", reading: "かいしょ", meanings: { en: "block-style writing", bn: "স্পষ্ট ছাপা হাতের লেখা" } }
+                    ], exampleSentence: { jp: "申込書は楷書で書いてください。", reading: "もうしこみしょはかいしょでかいてください。", meanings: { en: "Please fill in the application in block letters.", bn: "আবেদনপত্রটি স্পষ্ট অক্ষরে লিখুন।" } } },
+                    { char: "諧", on: "カイ", kun: "", meanings: { en: "harmony", bn: "সামঞ্জস্য" }, strokes: 16, examples: [
+                        { word: "諧謔", reading: "かいぎゃく", meanings: { en: "humor, jest", bn: "রসিকতা" } },
+                        { word: "俳諧", reading: "はいかい", meanings: { en: "haikai (comic verse)", bn: "হাইকাই (হাস্যরসাত্মক কবিতা)" } }
+                    ], exampleSentence: { jp: "彼の話には諧謔がある。", reading: "かれのはなしにはかいぎゃくがある。", meanings: { en: "His talk has a touch of humor.", bn: "তার কথায় রসিকতা আছে।" } } },
+                    { char: "稽", on: "ケイ", kun: "", meanings: { en: "to think; practice", bn: "চিন্তা করা; অনুশীলন" }, strokes: 16, examples: [
+                        { word: "稽古", reading: "けいこ", meanings: { en: "practice, training", bn: "অনুশীলন" } },
+                        { word: "滑稽", reading: "こっけい", meanings: { en: "funny, comical", bn: "হাস্যকর" } }
+                    ], exampleSentence: { jp: "毎週土曜日に剣道の稽古がある。", reading: "まいしゅうどようびにけんどうのけいこがある。", meanings: { en: "There is kendo practice every Saturday.", bn: "প্রতি শনিবার কেনদো অনুশীলন হয়।" } } },
+                    { char: "訃", on: "フ", kun: "", meanings: { en: "news of a death", bn: "মৃত্যুসংবাদ" }, strokes: 9, examples: [
+                        { word: "訃報", reading: "ふほう", meanings: { en: "obituary, news of death", bn: "মৃত্যুসংবাদ" } }
+                    ], exampleSentence: { jp: "恩師の訃報を聞いて驚いた。", reading: "おんしのふほうをきいておどろいた。", meanings: { en: "I was shocked to hear of my teacher's death.", bn: "প্রিয় শিক্ষকের মৃত্যুসংবাদে স্তম্ভিত হলাম।" } } }
                 ]
             },
             {
@@ -4665,7 +4941,19 @@ const kanjiData = {
                     ], exampleSentence: { jp: "昔、この山には鉱山がありました。", reading: "むかし、このやまにはこうざんがありました。", meanings: { en: "There used to be a mine in this mountain.", bn: "একসময় এই পাহাড়ে খনি ছিল।" } } },
                     { char: "銅", on: "ドウ", kun: "あかがね", meanings: { en: "copper, bronze", bn: "তামা" }, strokes: 14, examples: [
                         { word: "銅メダル", reading: "どうメダル", meanings: { en: "bronze medal", bn: "ব্রোঞ্জ পদক" } }
-                    ], exampleSentence: { jp: "彼は大会で銅メダルを取りました。", reading: "かれはたいかいでどうメダルをとりました。", meanings: { en: "He won a bronze medal at the tournament.", bn: "সে প্রতিযোগিতায় ব্রোঞ্জ পদক জিতেছে।" } } }
+                    ], exampleSentence: { jp: "彼は大会で銅メダルを取りました。", reading: "かれはたいかいでどうメダルをとりました。", meanings: { en: "He won a bronze medal at the tournament.", bn: "সে প্রতিযোগিতায় ব্রোঞ্জ পদক জিতেছে।" } } },
+                    { char: "汎", on: "ハン", kun: "", meanings: { en: "pan-, general, wide", bn: "সর্বজনীন, ব্যাপক" }, strokes: 6, examples: [
+                        { word: "汎用", reading: "はんよう", meanings: { en: "general purpose", bn: "বহুমুখী ব্যবহার" } },
+                        { word: "汎用性", reading: "はんようせい", meanings: { en: "versatility", bn: "বহুমুখিতা" } }
+                    ], exampleSentence: { jp: "この道具は汎用性が高い。", reading: "このどうぐははんようせいがたかい。", meanings: { en: "This tool is highly versatile.", bn: "এই যন্ত্রটি খুবই বহুমুখী।" } } },
+                    { char: "桁", on: "", kun: "けた", meanings: { en: "digit; beam", bn: "অঙ্কের ঘর; কড়িকাঠ" }, strokes: 10, examples: [
+                        { word: "桁", reading: "けた", meanings: { en: "digit, place value", bn: "অঙ্কের ঘর" } },
+                        { word: "一桁", reading: "ひとけた", meanings: { en: "single digit", bn: "এক অঙ্কের সংখ্যা" } }
+                    ], exampleSentence: { jp: "金額の桁を間違えないでください。", reading: "きんがくのけたをまちがえないでください。", meanings: { en: "Please don't get the number of digits wrong in the amount.", bn: "টাকার অঙ্কের ঘর ভুল করবেন না।" } } },
+                    { char: "填", on: "テン", kun: "", meanings: { en: "to fill in", bn: "পূরণ করা" }, strokes: 13, examples: [
+                        { word: "補填", reading: "ほてん", meanings: { en: "compensation, filling a gap", bn: "ঘাটতি পূরণ" } },
+                        { word: "装填", reading: "そうてん", meanings: { en: "loading (a cartridge etc.)", bn: "ভরা, লোড করা" } }
+                    ], exampleSentence: { jp: "会社が損失を補填した。", reading: "かいしゃがそんしつをほてんした。", meanings: { en: "The company made up for the loss.", bn: "কোম্পানি ক্ষতি পূরণ করে দিল।" } } }
                 ]
             },
             {
@@ -4793,7 +5081,23 @@ const kanjiData = {
                     ], exampleSentence: { jp: "ご飯を一粒も残さず食べました。", reading: "ごはんをひとつぶものこさずたべました。", meanings: { en: "I ate every last grain of rice.", bn: "একটা ভাতও না রেখে খেয়েছি।" } } },
                     { char: "菓", on: "カ", kun: "", meanings: { en: "sweets, cake", bn: "মিষ্টান্ন" }, strokes: 11, examples: [
                         { word: "菓子", reading: "かし", meanings: { en: "sweets, snacks", bn: "মিষ্টি, স্ন্যাকস" } }
-                    ], exampleSentence: { jp: "お土産にお菓子を買いました。", reading: "おみやげにおかしをかいました。", meanings: { en: "I bought sweets as a souvenir.", bn: "উপহার হিসেবে মিষ্টি কিনেছি।" } } }
+                    ], exampleSentence: { jp: "お土産にお菓子を買いました。", reading: "おみやげにおかしをかいました。", meanings: { en: "I bought sweets as a souvenir.", bn: "উপহার হিসেবে মিষ্টি কিনেছি।" } } },
+                    { char: "賭", on: "ト", kun: "か(ける)", meanings: { en: "to bet, to gamble", bn: "বাজি ধরা" }, strokes: 15, examples: [
+                        { word: "賭ける", reading: "かける", meanings: { en: "to bet", bn: "বাজি ধরা" } },
+                        { word: "賭博", reading: "とばく", meanings: { en: "gambling", bn: "জুয়া" } }
+                    ], exampleSentence: { jp: "お金を賭けるのはやめなさい。", reading: "おかねをかけるのはやめなさい。", meanings: { en: "Stop betting money.", bn: "টাকা দিয়ে বাজি ধরা বন্ধ করো।" } } },
+                    { char: "寿", on: "ジュ", kun: "ことぶき", meanings: { en: "longevity; congratulations", bn: "দীর্ঘায়ু; অভিনন্দন" }, strokes: 7, examples: [
+                        { word: "寿司", reading: "すし", meanings: { en: "sushi", bn: "সুশি" } },
+                        { word: "長寿", reading: "ちょうじゅ", meanings: { en: "long life", bn: "দীর্ঘায়ু" } }
+                    ], exampleSentence: { jp: "回転寿司は安くて人気がある。", reading: "かいてんずしはやすくてにんきがある。", meanings: { en: "Conveyor-belt sushi is cheap and popular.", bn: "ঘূর্ণায়মান সুশি সস্তা এবং জনপ্রিয়।" } } },
+                    { char: "玩", on: "ガン", kun: "", meanings: { en: "to play with, toy", bn: "খেলা করা, খেলনা" }, strokes: 8, examples: [
+                        { word: "玩具", reading: "がんぐ", meanings: { en: "toy", bn: "খেলনা" } },
+                        { word: "愛玩", reading: "あいがん", meanings: { en: "keeping as a pet", bn: "শখ করে পোষা" } }
+                    ], exampleSentence: { jp: "この店では玩具を売っている。", reading: "このみせではがんぐをうっている。", meanings: { en: "This store sells toys.", bn: "এই দোকানে খেলনা বিক্রি হয়।" } } },
+                    { char: "唐", on: "トウ", kun: "から", meanings: { en: "Tang China; foreign", bn: "তাং চীন; বিদেশি" }, strokes: 10, examples: [
+                        { word: "唐揚げ", reading: "からあげ", meanings: { en: "fried chicken (karaage)", bn: "ভাজা মুরগি (কারাআগে)" } },
+                        { word: "唐辛子", reading: "とうがらし", meanings: { en: "chili pepper", bn: "মরিচ" } }
+                    ], exampleSentence: { jp: "お弁当に唐揚げを入れた。", reading: "おべんとうにからあげをいれた。", meanings: { en: "I put fried chicken in the lunch box.", bn: "টিফিন বাক্সে ভাজা মুরগি দিলাম।" } } }
                 ]
             },
             {
@@ -4919,7 +5223,107 @@ const kanjiData = {
                     { char: "滴", on: "テキ", kun: "しずく, したた(る)", meanings: { en: "drop, drip", bn: "ফোঁটা" }, strokes: 14, examples: [
                         { word: "水滴", reading: "すいてき", meanings: { en: "water droplet", bn: "পানির ফোঁটা" } },
                         { word: "滴", reading: "しずく", meanings: { en: "drop", bn: "ফোঁটা" } }
-                    ], exampleSentence: { jp: "窓に水滴がついています。", reading: "まどにすいてきがついています。", meanings: { en: "There are water droplets on the window.", bn: "জানালায় পানির ফোঁটা লেগে আছে।" } } }
+                    ], exampleSentence: { jp: "窓に水滴がついています。", reading: "まどにすいてきがついています。", meanings: { en: "There are water droplets on the window.", bn: "জানালায় পানির ফোঁটা লেগে আছে।" } } },
+                    { char: "尻", on: "", kun: "しり", meanings: { en: "buttocks, bottom", bn: "নিতম্ব, পেছন" }, strokes: 5, examples: [
+                        { word: "尻", reading: "しり", meanings: { en: "buttocks", bn: "নিতম্ব" } },
+                        { word: "尻尾", reading: "しっぽ", meanings: { en: "tail", bn: "লেজ" } }
+                    ], exampleSentence: { jp: "猫が尻尾を振っている。", reading: "ねこがしっぽをふっている。", meanings: { en: "The cat is swishing its tail.", bn: "বিড়ালটি লেজ নাড়ছে।" } } },
+                    { char: "脇", on: "", kun: "わき", meanings: { en: "armpit; side", bn: "বগল; পাশ" }, strokes: 10, examples: [
+                        { word: "脇", reading: "わき", meanings: { en: "armpit, side", bn: "বগল, পাশ" } },
+                        { word: "脇道", reading: "わきみち", meanings: { en: "side road", bn: "পাশের রাস্তা" } }
+                    ], exampleSentence: { jp: "本を脇に抱えて歩いた。", reading: "ほんをわきにかかえてあるいた。", meanings: { en: "I walked with a book under my arm.", bn: "বগলে বই নিয়ে হাঁটলাম।" } } },
+                    { char: "爪", on: "", kun: "つめ", meanings: { en: "nail, claw", bn: "নখ" }, strokes: 4, examples: [
+                        { word: "爪", reading: "つめ", meanings: { en: "nail, claw", bn: "নখ" } },
+                        { word: "爪切り", reading: "つめきり", meanings: { en: "nail clippers", bn: "নখ কাটার যন্ত্র" } }
+                    ], exampleSentence: { jp: "週に一回爪を切る。", reading: "しゅうにいっかいつめをきる。", meanings: { en: "I cut my nails once a week.", bn: "সপ্তাহে একবার নখ কাটি।" } } },
+                    { char: "膝", on: "シツ", kun: "ひざ", meanings: { en: "knee, lap", bn: "হাঁটু, কোল" }, strokes: 15, examples: [
+                        { word: "膝", reading: "ひざ", meanings: { en: "knee, lap", bn: "হাঁটু, কোল" } },
+                        { word: "膝枕", reading: "ひざまくら", meanings: { en: "resting one's head on someone's lap", bn: "কোলে মাথা রাখা" } }
+                    ], exampleSentence: { jp: "階段を上ると膝が痛い。", reading: "かいだんをのぼるとひざがいたい。", meanings: { en: "My knees hurt when I climb stairs.", bn: "সিঁড়ি দিয়ে উঠলে হাঁটুতে ব্যথা হয়।" } } },
+                    { char: "肘", on: "", kun: "ひじ", meanings: { en: "elbow", bn: "কনুই" }, strokes: 7, examples: [
+                        { word: "肘", reading: "ひじ", meanings: { en: "elbow", bn: "কনুই" } },
+                        { word: "肘掛け", reading: "ひじかけ", meanings: { en: "armrest", bn: "হাতল" } }
+                    ], exampleSentence: { jp: "机に肘をついて食べてはいけない。", reading: "つくえにひじをついてたべてはいけない。", meanings: { en: "Don't eat with your elbows on the table.", bn: "টেবিলে কনুই রেখে খাওয়া উচিত নয়।" } } },
+                    { char: "股", on: "コ", kun: "また, もも", meanings: { en: "thigh, crotch", bn: "ঊরু, দুই পায়ের সংযোগস্থল" }, strokes: 8, examples: [
+                        { word: "股", reading: "また", meanings: { en: "crotch", bn: "দুই পায়ের সংযোগস্থল" } },
+                        { word: "大股", reading: "おおまた", meanings: { en: "long strides", bn: "লম্বা পা ফেলে" } }
+                    ], exampleSentence: { jp: "彼は大股で歩いて行った。", reading: "かれはおおまたであるいていった。", meanings: { en: "He walked off with long strides.", bn: "সে লম্বা পা ফেলে হেঁটে চলে গেল।" } } },
+                    { char: "顎", on: "ガク", kun: "あご", meanings: { en: "jaw, chin", bn: "চোয়াল, থুতনি" }, strokes: 18, examples: [
+                        { word: "顎", reading: "あご", meanings: { en: "jaw, chin", bn: "চোয়াল, থুতনি" } },
+                        { word: "顎関節", reading: "がくかんせつ", meanings: { en: "jaw joint", bn: "চোয়ালের জোড়া" } }
+                    ], exampleSentence: { jp: "硬い物を食べて顎が疲れた。", reading: "かたいものをたべてあごがつかれた。", meanings: { en: "My jaw got tired from eating hard food.", bn: "শক্ত জিনিস খেয়ে চোয়াল ক্লান্ত হয়ে গেছে।" } } },
+                    { char: "頬", on: "", kun: "ほお", meanings: { en: "cheek", bn: "গাল" }, strokes: 15, examples: [
+                        { word: "頬", reading: "ほお", meanings: { en: "cheek", bn: "গাল" } },
+                        { word: "頬杖", reading: "ほおづえ", meanings: { en: "resting one's chin in one's hand", bn: "গালে হাত দিয়ে বসা" } }
+                    ], exampleSentence: { jp: "寒さで子どもの頬が赤くなった。", reading: "さむさでこどものほおがあかくなった。", meanings: { en: "The child's cheeks turned red from the cold.", bn: "ঠান্ডায় বাচ্চার গাল লাল হয়ে গেল।" } } },
+                    { char: "喉", on: "コウ", kun: "のど", meanings: { en: "throat", bn: "গলা" }, strokes: 12, examples: [
+                        { word: "喉", reading: "のど", meanings: { en: "throat", bn: "গলা" } },
+                        { word: "喉が渇く", reading: "のどがかわく", meanings: { en: "to be thirsty", bn: "তেষ্টা পাওয়া" } }
+                    ], exampleSentence: { jp: "風邪で喉が痛い。", reading: "かぜでのどがいたい。", meanings: { en: "My throat hurts because of a cold.", bn: "সর্দিতে গলা ব্যথা করছে।" } } },
+                    { char: "咽", on: "イン", kun: "", meanings: { en: "throat; to choke", bn: "গলা; দম আটকানো" }, strokes: 9, examples: [
+                        { word: "咽喉", reading: "いんこう", meanings: { en: "throat", bn: "কণ্ঠনালী" } },
+                        { word: "咽頭", reading: "いんとう", meanings: { en: "pharynx", bn: "গলবিল" } }
+                    ], exampleSentence: { jp: "耳鼻咽喉科で診てもらった。", reading: "じびいんこうかでみてもらった。", meanings: { en: "I was examined at an ear, nose and throat clinic.", bn: "নাক-কান-গলা বিভাগে দেখিয়েছি।" } } },
+                    { char: "唾", on: "ダ", kun: "つば", meanings: { en: "saliva", bn: "থুতু, লালা" }, strokes: 11, examples: [
+                        { word: "唾", reading: "つば", meanings: { en: "saliva, spit", bn: "থুতু" } },
+                        { word: "唾液", reading: "だえき", meanings: { en: "saliva", bn: "লালা" } }
+                    ], exampleSentence: { jp: "道に唾を吐いてはいけない。", reading: "みちにつばをはいてはいけない。", meanings: { en: "Don't spit on the street.", bn: "রাস্তায় থুতু ফেলা উচিত নয়।" } } },
+                    { char: "腫", on: "シュ", kun: "は(れる)", meanings: { en: "to swell; tumor", bn: "ফুলে যাওয়া; টিউমার" }, strokes: 13, examples: [
+                        { word: "腫れる", reading: "はれる", meanings: { en: "to swell", bn: "ফুলে যাওয়া" } },
+                        { word: "腫瘍", reading: "しゅよう", meanings: { en: "tumor", bn: "টিউমার" } }
+                    ], exampleSentence: { jp: "転んで足首が腫れた。", reading: "ころんであしくびがはれた。", meanings: { en: "I fell and my ankle swelled up.", bn: "পড়ে গিয়ে গোড়ালি ফুলে গেছে।" } } },
+                    { char: "瘍", on: "ヨウ", kun: "", meanings: { en: "boil, ulcer", bn: "ফোঁড়া, ঘা" }, strokes: 14, examples: [
+                        { word: "潰瘍", reading: "かいよう", meanings: { en: "ulcer", bn: "আলসার" } },
+                        { word: "腫瘍", reading: "しゅよう", meanings: { en: "tumor", bn: "টিউমার" } }
+                    ], exampleSentence: { jp: "ストレスで胃潰瘍になった。", reading: "ストレスでいかいようになった。", meanings: { en: "I got a stomach ulcer from stress.", bn: "মানসিক চাপে পাকস্থলীতে আলসার হয়েছে।" } } },
+                    { char: "腎", on: "ジン", kun: "", meanings: { en: "kidney", bn: "কিডনি" }, strokes: 13, examples: [
+                        { word: "腎臓", reading: "じんぞう", meanings: { en: "kidney", bn: "কিডনি" } },
+                        { word: "肝腎", reading: "かんじん", meanings: { en: "essential, vital", bn: "অত্যন্ত জরুরি" } }
+                    ], exampleSentence: { jp: "水をたくさん飲むと腎臓にいい。", reading: "みずをたくさんのむとじんぞうにいい。", meanings: { en: "Drinking lots of water is good for the kidneys.", bn: "বেশি পানি খেলে কিডনির জন্য ভালো।" } } },
+                    { char: "腺", on: "セン", kun: "", meanings: { en: "gland", bn: "গ্রন্থি" }, strokes: 13, examples: [
+                        { word: "涙腺", reading: "るいせん", meanings: { en: "tear gland", bn: "অশ্রুগ্রন্থি" } },
+                        { word: "甲状腺", reading: "こうじょうせん", meanings: { en: "thyroid gland", bn: "থাইরয়েড গ্রন্থি" } }
+                    ], exampleSentence: { jp: "年を取って涙腺が弱くなった。", reading: "としをとってるいせんがよわくなった。", meanings: { en: "As I got older I started to cry more easily.", bn: "বয়স হওয়ায় সহজেই চোখে পানি আসে।" } } },
+                    { char: "脊", on: "セキ", kun: "", meanings: { en: "spine", bn: "মেরুদণ্ড" }, strokes: 10, examples: [
+                        { word: "脊髄", reading: "せきずい", meanings: { en: "spinal cord", bn: "সুষুম্নাকাণ্ড" } },
+                        { word: "脊椎", reading: "せきつい", meanings: { en: "spine, vertebra", bn: "মেরুদণ্ড" } }
+                    ], exampleSentence: { jp: "事故で脊椎を痛めた。", reading: "じこでせきついをいためた。", meanings: { en: "I injured my spine in an accident.", bn: "দুর্ঘটনায় মেরুদণ্ডে আঘাত পেয়েছি।" } } },
+                    { char: "骸", on: "ガイ", kun: "", meanings: { en: "bones, corpse", bn: "কঙ্কাল, মৃতদেহ" }, strokes: 16, examples: [
+                        { word: "骸骨", reading: "がいこつ", meanings: { en: "skeleton", bn: "কঙ্কাল" } },
+                        { word: "残骸", reading: "ざんがい", meanings: { en: "wreckage", bn: "ধ্বংসাবশেষ" } }
+                    ], exampleSentence: { jp: "理科室に骸骨の模型がある。", reading: "りかしつにがいこつのもけいがある。", meanings: { en: "There is a model skeleton in the science room.", bn: "বিজ্ঞান কক্ষে একটি কঙ্কালের মডেল আছে।" } } },
+                    { char: "梗", on: "コウ", kun: "", meanings: { en: "blockage; outline", bn: "বাধা; সারাংশ" }, strokes: 11, examples: [
+                        { word: "心筋梗塞", reading: "しんきんこうそく", meanings: { en: "heart attack", bn: "হার্ট অ্যাটাক" } },
+                        { word: "脳梗塞", reading: "のうこうそく", meanings: { en: "cerebral infarction (stroke)", bn: "মস্তিষ্কে স্ট্রোক" } }
+                    ], exampleSentence: { jp: "祖父は脳梗塞で入院した。", reading: "そふはのうこうそくでにゅういんした。", meanings: { en: "My grandfather was hospitalized with a stroke.", bn: "দাদা স্ট্রোক করে হাসপাতালে ভর্তি হয়েছেন।" } } },
+                    { char: "塞", on: "ソク, サイ", kun: "ふさ(ぐ)", meanings: { en: "to block; fortress", bn: "বন্ধ করা; দুর্গ" }, strokes: 13, examples: [
+                        { word: "塞ぐ", reading: "ふさぐ", meanings: { en: "to block, to close", bn: "বন্ধ করা, আটকানো" } },
+                        { word: "閉塞", reading: "へいそく", meanings: { en: "blockage", bn: "অবরোধ" } }
+                    ], exampleSentence: { jp: "大きな石が道を塞いでいる。", reading: "おおきないしがみちをふさいでいる。", meanings: { en: "A big rock is blocking the road.", bn: "একটি বড় পাথর রাস্তা আটকে রেখেছে।" } } },
+                    { char: "哺", on: "ホ", kun: "", meanings: { en: "to nurse, to suckle", bn: "দুধ খাওয়ানো" }, strokes: 10, examples: [
+                        { word: "哺乳類", reading: "ほにゅうるい", meanings: { en: "mammals", bn: "স্তন্যপায়ী প্রাণী" } },
+                        { word: "哺乳瓶", reading: "ほにゅうびん", meanings: { en: "baby bottle", bn: "শিশুর দুধের বোতল" } }
+                    ], exampleSentence: { jp: "クジラは魚ではなく哺乳類だ。", reading: "クジラはさかなではなくほにゅうるいだ。", meanings: { en: "Whales are mammals, not fish.", bn: "তিমি মাছ নয়, স্তন্যপায়ী প্রাণী।" } } },
+                    { char: "痕", on: "コン", kun: "あと", meanings: { en: "mark, scar", bn: "দাগ, ক্ষতচিহ্ন" }, strokes: 11, examples: [
+                        { word: "痕", reading: "あと", meanings: { en: "mark, scar", bn: "দাগ" } },
+                        { word: "痕跡", reading: "こんせき", meanings: { en: "trace, vestige", bn: "চিহ্ন, ছাপ" } }
+                    ], exampleSentence: { jp: "腕に手術の痕が残っている。", reading: "うでにしゅじゅつのあとがのこっている。", meanings: { en: "There is a surgery scar on my arm.", bn: "হাতে অস্ত্রোপচারের দাগ রয়ে গেছে।" } } },
+                    { char: "牙", on: "ガ, ゲ", kun: "きば", meanings: { en: "fang, tusk", bn: "দাঁত (শ্বদন্ত), গজদন্ত" }, strokes: 5, examples: [
+                        { word: "牙", reading: "きば", meanings: { en: "fang, tusk", bn: "শ্বদন্ত" } },
+                        { word: "象牙", reading: "ぞうげ", meanings: { en: "ivory", bn: "হাতির দাঁত" } }
+                    ], exampleSentence: { jp: "ライオンは鋭い牙を持っている。", reading: "ライオンはするどいきばをもっている。", meanings: { en: "Lions have sharp fangs.", bn: "সিংহের ধারালো শ্বদন্ত আছে।" } } },
+                    { char: "挫", on: "ザ", kun: "くじ(く)", meanings: { en: "to sprain; to be discouraged", bn: "মচকানো; ভেঙে পড়া" }, strokes: 10, examples: [
+                        { word: "捻挫", reading: "ねんざ", meanings: { en: "sprain", bn: "মচকানো" } },
+                        { word: "挫折", reading: "ざせつ", meanings: { en: "setback, frustration", bn: "ব্যর্থতা, হতাশা" } }
+                    ], exampleSentence: { jp: "サッカーで足を捻挫した。", reading: "サッカーであしをねんざした。", meanings: { en: "I sprained my ankle playing soccer.", bn: "ফুটবল খেলতে গিয়ে পা মচকে গেছে।" } } },
+                    { char: "捻", on: "ネン", kun: "ひね(る)", meanings: { en: "to twist", bn: "মোচড়ানো" }, strokes: 11, examples: [
+                        { word: "捻る", reading: "ひねる", meanings: { en: "to twist", bn: "মোচড়ানো" } },
+                        { word: "捻出", reading: "ねんしゅつ", meanings: { en: "managing to find (money, time)", bn: "কষ্ট করে জোগাড় করা" } }
+                    ], exampleSentence: { jp: "蛇口を捻って水を出した。", reading: "じゃぐちをひねってみずをだした。", meanings: { en: "I turned the tap to let the water out.", bn: "কল ঘুরিয়ে পানি ছাড়লাম।" } } },
+                    { char: "蹴", on: "シュウ", kun: "け(る)", meanings: { en: "to kick", bn: "লাথি মারা" }, strokes: 19, examples: [
+                        { word: "蹴る", reading: "ける", meanings: { en: "to kick", bn: "লাথি মারা" } },
+                        { word: "一蹴", reading: "いっしゅう", meanings: { en: "flat rejection", bn: "এক কথায় প্রত্যাখ্যান" } }
+                    ], exampleSentence: { jp: "子どもがボールを蹴って遊んでいる。", reading: "こどもがボールをけってあそんでいる。", meanings: { en: "The children are playing, kicking a ball.", bn: "বাচ্চারা বলে লাথি মেরে খেলছে।" } } }
                 ]
             },
             {
@@ -5036,7 +5440,42 @@ const kanjiData = {
                     ], exampleSentence: { jp: "家族の健康を祈っています。", reading: "かぞくのけんこうをいのっています。", meanings: { en: "I pray for my family's health.", bn: "পরিবারের সুস্বাস্থ্যের জন্য প্রার্থনা করি।" } } },
                     { char: "姓", on: "セイ, ショウ", kun: "", meanings: { en: "surname", bn: "পদবি" }, strokes: 8, examples: [
                         { word: "姓名", reading: "せいめい", meanings: { en: "full name", bn: "পুরো নাম" } }
-                    ], exampleSentence: { jp: "ここに姓名を書いてください。", reading: "ここにせいめいをかいてください。", meanings: { en: "Please write your full name here.", bn: "এখানে আপনার পুরো নাম লিখুন।" } } }
+                    ], exampleSentence: { jp: "ここに姓名を書いてください。", reading: "ここにせいめいをかいてください。", meanings: { en: "Please write your full name here.", bn: "এখানে আপনার পুরো নাম লিখুন।" } } },
+                    { char: "俺", on: "", kun: "おれ", meanings: { en: "I, me (casual, male)", bn: "আমি (পুরুষদের অনানুষ্ঠানিক)" }, strokes: 10, examples: [
+                        { word: "俺", reading: "おれ", meanings: { en: "I (casual)", bn: "আমি (অনানুষ্ঠানিক)" } },
+                        { word: "俺たち", reading: "おれたち", meanings: { en: "we (casual)", bn: "আমরা (অনানুষ্ঠানিক)" } }
+                    ], exampleSentence: { jp: "俺は明日早く起きる。", reading: "おれはあしたはやくおきる。", meanings: { en: "I'm getting up early tomorrow.", bn: "আমি কাল তাড়াতাড়ি উঠব।" } } },
+                    { char: "誰", on: "", kun: "だれ", meanings: { en: "who", bn: "কে" }, strokes: 15, examples: [
+                        { word: "誰", reading: "だれ", meanings: { en: "who", bn: "কে" } },
+                        { word: "誰か", reading: "だれか", meanings: { en: "someone", bn: "কেউ" } }
+                    ], exampleSentence: { jp: "誰か手伝ってくれませんか。", reading: "だれかてつだってくれませんか。", meanings: { en: "Could someone help me?", bn: "কেউ কি আমাকে সাহায্য করবেন?" } } },
+                    { char: "孝", on: "コウ", kun: "", meanings: { en: "filial piety", bn: "পিতামাতার প্রতি ভক্তি" }, strokes: 7, examples: [
+                        { word: "親孝行", reading: "おやこうこう", meanings: { en: "being good to one's parents", bn: "বাবা-মায়ের সেবা" } },
+                        { word: "孝行", reading: "こうこう", meanings: { en: "filial devotion", bn: "পিতৃমাতৃ ভক্তি" } }
+                    ], exampleSentence: { jp: "初めての給料で親孝行をしたい。", reading: "はじめてのきゅうりょうでおやこうこうをしたい。", meanings: { en: "I want to treat my parents with my first salary.", bn: "প্রথম বেতন দিয়ে বাবা-মায়ের জন্য কিছু করতে চাই।" } } },
+                    { char: "謎", on: "", kun: "なぞ", meanings: { en: "riddle, mystery", bn: "ধাঁধা, রহস্য" }, strokes: 16, examples: [
+                        { word: "謎", reading: "なぞ", meanings: { en: "mystery", bn: "রহস্য" } },
+                        { word: "謎々", reading: "なぞなぞ", meanings: { en: "riddle", bn: "ধাঁধা" } }
+                    ], exampleSentence: { jp: "この事件はまだ謎のままだ。", reading: "このじけんはまだなぞのままだ。", meanings: { en: "This case is still a mystery.", bn: "এই ঘটনা এখনো রহস্যই রয়ে গেছে।" } } },
+                    { char: "弄", on: "ロウ", kun: "いじ(る), もてあそ(ぶ)", meanings: { en: "to play with, to tamper", bn: "নাড়াচাড়া করা, খেলা করা" }, strokes: 7, examples: [
+                        { word: "弄る", reading: "いじる", meanings: { en: "to fiddle with", bn: "নাড়াচাড়া করা" } },
+                        { word: "翻弄", reading: "ほんろう", meanings: { en: "toying with, tossing about", bn: "নাকানিচোবানি খাওয়ানো" } }
+                    ], exampleSentence: { jp: "授業中にスマホを弄ってはいけない。", reading: "じゅぎょうちゅうにスマホをいじってはいけない。", meanings: { en: "Don't fiddle with your phone during class.", bn: "ক্লাসের সময় মোবাইল নাড়াচাড়া করা উচিত নয়।" } } },
+                    { char: "侶", on: "リョ", kun: "", meanings: { en: "companion", bn: "সঙ্গী" }, strokes: 9, examples: [
+                        { word: "伴侶", reading: "はんりょ", meanings: { en: "partner, spouse", bn: "জীবনসঙ্গী" } },
+                        { word: "僧侶", reading: "そうりょ", meanings: { en: "Buddhist priest", bn: "বৌদ্ধ ভিক্ষু" } }
+                    ], exampleSentence: { jp: "彼は人生の伴侶を見つけた。", reading: "かれはじんせいのはんりょをみつけた。", meanings: { en: "He found his life partner.", bn: "সে তার জীবনসঙ্গী খুঁজে পেয়েছে।" } } },
+                    { char: "戚", on: "セキ", kun: "", meanings: { en: "relatives", bn: "আত্মীয়" }, strokes: 11, examples: [
+                        { word: "親戚", reading: "しんせき", meanings: { en: "relatives", bn: "আত্মীয়স্বজন" } }
+                    ], exampleSentence: { jp: "お正月に親戚が集まった。", reading: "おしょうがつにしんせきがあつまった。", meanings: { en: "Relatives gathered at New Year.", bn: "নববর্ষে আত্মীয়স্বজন একত্র হয়েছিল।" } } },
+                    { char: "貌", on: "ボウ", kun: "", meanings: { en: "appearance, form", bn: "চেহারা, রূপ" }, strokes: 14, examples: [
+                        { word: "容貌", reading: "ようぼう", meanings: { en: "looks, appearance", bn: "চেহারা" } },
+                        { word: "変貌", reading: "へんぼう", meanings: { en: "transformation", bn: "রূপান্তর" } }
+                    ], exampleSentence: { jp: "この町は十年で大きく変貌した。", reading: "このまちはじゅうねんでおおきくへんぼうした。", meanings: { en: "This town has changed dramatically in ten years.", bn: "দশ বছরে এই শহর অনেক বদলে গেছে।" } } },
+                    { char: "曽", on: "ソ, ソウ", kun: "", meanings: { en: "formerly; great- (generation)", bn: "পূর্বে; প্র- (প্রজন্ম)" }, strokes: 11, examples: [
+                        { word: "曽祖父", reading: "そうそふ", meanings: { en: "great-grandfather", bn: "প্রপিতামহ" } },
+                        { word: "未曽有", reading: "みぞう", meanings: { en: "unprecedented", bn: "নজিরবিহীন" } }
+                    ], exampleSentence: { jp: "曽祖父は百歳まで生きた。", reading: "そうそふはひゃくさいまでいきた。", meanings: { en: "My great-grandfather lived to a hundred.", bn: "প্রপিতামহ একশ বছর বেঁচে ছিলেন।" } } }
                 ]
             },
             {
@@ -5202,7 +5641,95 @@ const kanjiData = {
                     ], exampleSentence: { jp: "海で貝を拾いました。", reading: "うみでかいをひろいました。", meanings: { en: "I picked up shells at the beach.", bn: "সমুদ্রতীরে ঝিনুক কুড়িয়েছি।" } } },
                     { char: "畜", on: "チク", kun: "", meanings: { en: "livestock", bn: "পশুপালন" }, strokes: 10, examples: [
                         { word: "家畜", reading: "かちく", meanings: { en: "livestock", bn: "গৃহপালিত পশু" } }
-                    ], exampleSentence: { jp: "祖父は家畜を育てています。", reading: "そふはかちくをそだてています。", meanings: { en: "My grandfather raises livestock.", bn: "দাদা গৃহপালিত পশু পালেন।" } } }
+                    ], exampleSentence: { jp: "祖父は家畜を育てています。", reading: "そふはかちくをそだてています。", meanings: { en: "My grandfather raises livestock.", bn: "দাদা গৃহপালিত পশু পালেন।" } } },
+                    { char: "韓", on: "カン", kun: "", meanings: { en: "Korea", bn: "কোরিয়া" }, strokes: 18, examples: [
+                        { word: "韓国", reading: "かんこく", meanings: { en: "South Korea", bn: "দক্ষিণ কোরিয়া" } },
+                        { word: "日韓", reading: "にっかん", meanings: { en: "Japan and Korea", bn: "জাপান ও কোরিয়া" } }
+                    ], exampleSentence: { jp: "夏休みに韓国へ旅行した。", reading: "なつやすみにかんこくへりょこうした。", meanings: { en: "I traveled to South Korea during summer vacation.", bn: "গ্রীষ্মের ছুটিতে দক্ষিণ কোরিয়া ভ্রমণে গিয়েছিলাম।" } } },
+                    { char: "岡", on: "", kun: "おか", meanings: { en: "hill", bn: "টিলা" }, strokes: 8, examples: [
+                        { word: "静岡", reading: "しずおか", meanings: { en: "Shizuoka", bn: "শিজুওকা" } },
+                        { word: "福岡", reading: "ふくおか", meanings: { en: "Fukuoka", bn: "ফুকুওকা" } },
+                        { word: "岡山", reading: "おかやま", meanings: { en: "Okayama", bn: "ওকায়ামা" } }
+                    ], exampleSentence: { jp: "静岡はお茶で有名だ。", reading: "しずおかはおちゃでゆうめいだ。", meanings: { en: "Shizuoka is famous for tea.", bn: "শিজুওকা চায়ের জন্য বিখ্যাত।" } } },
+                    { char: "阪", on: "ハン", kun: "さか", meanings: { en: "slope; Osaka", bn: "ঢাল; ওসাকা" }, strokes: 7, examples: [
+                        { word: "大阪", reading: "おおさか", meanings: { en: "Osaka", bn: "ওসাকা" } },
+                        { word: "阪神", reading: "はんしん", meanings: { en: "Osaka–Kobe area", bn: "ওসাকা-কোবে অঞ্চল" } }
+                    ], exampleSentence: { jp: "大阪の人はとても親切だ。", reading: "おおさかのひとはとてもしんせつだ。", meanings: { en: "People in Osaka are very kind.", bn: "ওসাকার মানুষ খুব সদয়।" } } },
+                    { char: "埼", on: "", kun: "さい", meanings: { en: "cape, promontory", bn: "অন্তরীপ" }, strokes: 11, examples: [
+                        { word: "埼玉", reading: "さいたま", meanings: { en: "Saitama", bn: "সাইতামা" } }
+                    ], exampleSentence: { jp: "私は埼玉から東京に通勤している。", reading: "わたしはさいたまからとうきょうにつうきんしている。", meanings: { en: "I commute to Tokyo from Saitama.", bn: "আমি সাইতামা থেকে টোকিওতে অফিসে যাতায়াত করি।" } } },
+                    { char: "茨", on: "", kun: "いばら", meanings: { en: "thorn, briar", bn: "কাঁটাঝোপ" }, strokes: 9, examples: [
+                        { word: "茨城", reading: "いばらき", meanings: { en: "Ibaraki", bn: "ইবারাকি" } },
+                        { word: "茨", reading: "いばら", meanings: { en: "thorny bush", bn: "কাঁটাঝোপ" } }
+                    ], exampleSentence: { jp: "茨城は納豆が有名だ。", reading: "いばらきはなっとうがゆうめいだ。", meanings: { en: "Ibaraki is famous for natto.", bn: "ইবারাকি নাত্তোর জন্য বিখ্যাত।" } } },
+                    { char: "栃", on: "", kun: "とち", meanings: { en: "horse chestnut", bn: "হর্স চেস্টনাট গাছ" }, strokes: 9, examples: [
+                        { word: "栃木", reading: "とちぎ", meanings: { en: "Tochigi", bn: "তোচিগি" } },
+                        { word: "栃", reading: "とち", meanings: { en: "horse chestnut", bn: "হর্স চেস্টনাট" } }
+                    ], exampleSentence: { jp: "栃木には日光という観光地がある。", reading: "とちぎにはにっこうというかんこうちがある。", meanings: { en: "Tochigi has a tourist spot called Nikko.", bn: "তোচিগিতে নিক্কো নামে একটি পর্যটনকেন্দ্র আছে।" } } },
+                    { char: "阜", on: "フ", kun: "", meanings: { en: "mound, hill", bn: "ঢিবি" }, strokes: 8, examples: [
+                        { word: "岐阜", reading: "ぎふ", meanings: { en: "Gifu", bn: "গিফু" } }
+                    ], exampleSentence: { jp: "岐阜は名古屋の近くにある。", reading: "ぎふはなごやのちかくにある。", meanings: { en: "Gifu is near Nagoya.", bn: "গিফু নাগোয়ার কাছে অবস্থিত।" } } },
+                    { char: "畿", on: "キ", kun: "", meanings: { en: "capital region", bn: "রাজধানী অঞ্চল" }, strokes: 15, examples: [
+                        { word: "近畿", reading: "きんき", meanings: { en: "Kinki region (Kansai)", bn: "কিনকি অঞ্চল (কানসাই)" } }
+                    ], exampleSentence: { jp: "京都と大阪は近畿地方にある。", reading: "きょうととおおさかはきんきちほうにある。", meanings: { en: "Kyoto and Osaka are in the Kinki region.", bn: "কিয়োতো ও ওসাকা কিনকি অঞ্চলে অবস্থিত।" } } },
+                    { char: "里", on: "リ", kun: "さと", meanings: { en: "village; hometown", bn: "গ্রাম; জন্মস্থান" }, strokes: 7, examples: [
+                        { word: "里", reading: "さと", meanings: { en: "village, hometown", bn: "গ্রাম, জন্মভূমি" } },
+                        { word: "里帰り", reading: "さとがえり", meanings: { en: "visiting one's parents' home", bn: "বাবা-মায়ের বাড়ি বেড়াতে যাওয়া" } }
+                    ], exampleSentence: { jp: "お盆に里帰りする人が多い。", reading: "おぼんにさとがえりするひとがおおい。", meanings: { en: "Many people go back to their hometowns for Obon.", bn: "ওবোনে অনেকে নিজের গ্রামে ফিরে যায়।" } } },
+                    { char: "畑", on: "", kun: "はたけ, はた", meanings: { en: "field (for crops)", bn: "খেত" }, strokes: 9, examples: [
+                        { word: "畑", reading: "はたけ", meanings: { en: "field, farm", bn: "খেত" } },
+                        { word: "田畑", reading: "たはた", meanings: { en: "fields (rice and crop)", bn: "ধানখেত ও শস্যখেত" } }
+                    ], exampleSentence: { jp: "祖母は畑で野菜を作っている。", reading: "そぼははたけでやさいをつくっている。", meanings: { en: "My grandmother grows vegetables in her field.", bn: "দাদি খেতে সবজি চাষ করেন।" } } },
+                    { char: "葛", on: "カツ", kun: "くず", meanings: { en: "arrowroot, kudzu", bn: "কুডজু লতা" }, strokes: 11, examples: [
+                        { word: "葛藤", reading: "かっとう", meanings: { en: "inner conflict", bn: "মানসিক দ্বন্দ্ব" } },
+                        { word: "葛", reading: "くず", meanings: { en: "kudzu", bn: "কুডজু লতা" } }
+                    ], exampleSentence: { jp: "夢と現実の間で葛藤している。", reading: "ゆめとげんじつのあいだでかっとうしている。", meanings: { en: "I'm torn between my dream and reality.", bn: "স্বপ্ন আর বাস্তবতার মধ্যে দ্বন্দ্বে আছি।" } } },
+                    { char: "崖", on: "ガイ", kun: "がけ", meanings: { en: "cliff", bn: "খাড়া পাহাড়, খাদ" }, strokes: 11, examples: [
+                        { word: "崖", reading: "がけ", meanings: { en: "cliff", bn: "খাড়া পাহাড়" } },
+                        { word: "断崖", reading: "だんがい", meanings: { en: "precipice", bn: "খাড়া খাদ" } }
+                    ], exampleSentence: { jp: "崖の近くは危ないから行かないで。", reading: "がけのちかくはあぶないからいかないで。", meanings: { en: "Don't go near the cliff; it's dangerous.", bn: "খাদের কাছে যেও না, বিপজ্জনক।" } } },
+                    { char: "麓", on: "ロク", kun: "ふもと", meanings: { en: "foot of a mountain", bn: "পাহাড়ের পাদদেশ" }, strokes: 19, examples: [
+                        { word: "麓", reading: "ふもと", meanings: { en: "foot of a mountain", bn: "পাদদেশ" } },
+                        { word: "山麓", reading: "さんろく", meanings: { en: "foot of a mountain", bn: "পর্বতের পাদদেশ" } }
+                    ], exampleSentence: { jp: "山の麓に小さな村がある。", reading: "やまのふもとにちいさなむらがある。", meanings: { en: "There is a small village at the foot of the mountain.", bn: "পাহাড়ের পাদদেশে একটি ছোট গ্রাম আছে।" } } },
+                    { char: "窟", on: "クツ", kun: "", meanings: { en: "cave", bn: "গুহা" }, strokes: 13, examples: [
+                        { word: "洞窟", reading: "どうくつ", meanings: { en: "cave", bn: "গুহা" } },
+                        { word: "巣窟", reading: "そうくつ", meanings: { en: "den, lair", bn: "আস্তানা" } }
+                    ], exampleSentence: { jp: "洞窟の中はとても寒かった。", reading: "どうくつのなかはとてもさむかった。", meanings: { en: "It was very cold inside the cave.", bn: "গুহার ভেতরে খুব ঠান্ডা ছিল।" } } },
+                    { char: "蜂", on: "ホウ", kun: "はち", meanings: { en: "bee, wasp", bn: "মৌমাছি, বোলতা" }, strokes: 13, examples: [
+                        { word: "蜂", reading: "はち", meanings: { en: "bee, wasp", bn: "মৌমাছি, বোলতা" } },
+                        { word: "蜂蜜", reading: "はちみつ", meanings: { en: "honey", bn: "মধু" } }
+                    ], exampleSentence: { jp: "庭で蜂に刺された。", reading: "にわではちにさされた。", meanings: { en: "I got stung by a bee in the garden.", bn: "বাগানে মৌমাছি হুল ফুটিয়েছে।" } } },
+                    { char: "餌", on: "ジ", kun: "えさ", meanings: { en: "feed, bait", bn: "খাবার (প্রাণীর), টোপ" }, strokes: 14, examples: [
+                        { word: "餌", reading: "えさ", meanings: { en: "animal feed, bait", bn: "প্রাণীর খাবার, টোপ" } },
+                        { word: "餌食", reading: "えじき", meanings: { en: "prey, victim", bn: "শিকার" } }
+                    ], exampleSentence: { jp: "毎朝金魚に餌をやる。", reading: "まいあさきんぎょにえさをやる。", meanings: { en: "I feed the goldfish every morning.", bn: "প্রতিদিন সকালে গোল্ডফিশকে খাবার দিই।" } } },
+                    { char: "斑", on: "ハン", kun: "まだら", meanings: { en: "spot, speck", bn: "ছোপ, দাগ" }, strokes: 12, examples: [
+                        { word: "斑点", reading: "はんてん", meanings: { en: "spot, speckle", bn: "ছোপ" } },
+                        { word: "斑", reading: "まだら", meanings: { en: "spots, mottled", bn: "ছোপছোপ" } }
+                    ], exampleSentence: { jp: "葉に白い斑点ができた。", reading: "はにしろいはんてんができた。", meanings: { en: "White spots appeared on the leaves.", bn: "পাতায় সাদা ছোপ দেখা দিয়েছে।" } } },
+                    { char: "堆", on: "タイ", kun: "", meanings: { en: "to pile up", bn: "স্তূপ করা" }, strokes: 11, examples: [
+                        { word: "堆肥", reading: "たいひ", meanings: { en: "compost", bn: "জৈব সার" } },
+                        { word: "堆積", reading: "たいせき", meanings: { en: "accumulation, sediment", bn: "জমা হওয়া, পলি" } }
+                    ], exampleSentence: { jp: "生ごみから堆肥を作る。", reading: "なまごみからたいひをつくる。", meanings: { en: "We make compost from kitchen scraps.", bn: "রান্নাঘরের আবর্জনা থেকে জৈব সার তৈরি করি।" } } },
+                    { char: "沃", on: "ヨク", kun: "", meanings: { en: "fertile", bn: "উর্বর" }, strokes: 7, examples: [
+                        { word: "肥沃", reading: "ひよく", meanings: { en: "fertile", bn: "উর্বর" } }
+                    ], exampleSentence: { jp: "この地方は土地が肥沃だ。", reading: "このちほうはとちがひよくだ。", meanings: { en: "The land in this region is fertile.", bn: "এই অঞ্চলের মাটি উর্বর।" } } },
+                    { char: "氾", on: "ハン", kun: "", meanings: { en: "to spread, to overflow", bn: "ছড়িয়ে পড়া, প্লাবিত হওয়া" }, strokes: 5, examples: [
+                        { word: "氾濫", reading: "はんらん", meanings: { en: "flooding; flood (of information)", bn: "বন্যা; তথ্যের প্লাবন" } }
+                    ], exampleSentence: { jp: "大雨で川が氾濫した。", reading: "おおあめでかわがはんらんした。", meanings: { en: "The river flooded due to heavy rain.", bn: "ভারী বৃষ্টিতে নদী উপচে পড়েছে।" } } },
+                    { char: "溺", on: "デキ", kun: "おぼ(れる)", meanings: { en: "to drown; to indulge", bn: "ডুবে যাওয়া; মত্ত হওয়া" }, strokes: 13, examples: [
+                        { word: "溺れる", reading: "おぼれる", meanings: { en: "to drown", bn: "ডুবে যাওয়া" } },
+                        { word: "溺愛", reading: "できあい", meanings: { en: "doting love", bn: "অন্ধ স্নেহ" } }
+                    ], exampleSentence: { jp: "川で溺れている子どもを助けた。", reading: "かわでおぼれているこどもをたすけた。", meanings: { en: "I saved a child who was drowning in the river.", bn: "নদীতে ডুবতে থাকা একটি শিশুকে বাঁচিয়েছি।" } } },
+                    { char: "遡", on: "ソ", kun: "さかのぼ(る)", meanings: { en: "to go upstream; to go back in time", bn: "উজানে যাওয়া; অতীতে ফেরা" }, strokes: 13, examples: [
+                        { word: "遡る", reading: "さかのぼる", meanings: { en: "to go back (in time), upstream", bn: "অতীতে ফেরা, উজানে যাওয়া" } },
+                        { word: "遡及", reading: "そきゅう", meanings: { en: "retroactivity", bn: "পূর্ববর্তী কার্যকারিতা" } }
+                    ], exampleSentence: { jp: "この寺の歴史は千年前に遡る。", reading: "このてらのれきしはせんねんまえにさかのぼる。", meanings: { en: "This temple's history goes back a thousand years.", bn: "এই মন্দিরের ইতিহাস হাজার বছর আগের।" } } },
+                    { char: "潰", on: "カイ", kun: "つぶ(す), つぶ(れる)", meanings: { en: "to crush; to collapse", bn: "চূর্ণ করা; ভেঙে পড়া" }, strokes: 15, examples: [
+                        { word: "潰す", reading: "つぶす", meanings: { en: "to crush; to kill (time)", bn: "চূর্ণ করা; সময় কাটানো" } },
+                        { word: "潰れる", reading: "つぶれる", meanings: { en: "to be crushed; to go bankrupt", bn: "চেপে যাওয়া; দেউলিয়া হওয়া" } }
+                    ], exampleSentence: { jp: "駅前の店が潰れてしまった。", reading: "えきまえのみせがつぶれてしまった。", meanings: { en: "The shop in front of the station went out of business.", bn: "স্টেশনের সামনের দোকানটি বন্ধ হয়ে গেছে।" } } }
                 ]
             },
             {
@@ -5331,7 +5858,32 @@ const kanjiData = {
                     ], exampleSentence: { jp: "春の兆しが見えてきました。", reading: "はるのきざしがみえてきました。", meanings: { en: "Signs of spring have begun to appear.", bn: "বসন্তের লক্ষণ দেখা দিচ্ছে।" } } },
                     { char: "郊", on: "コウ", kun: "", meanings: { en: "suburbs", bn: "শহরতলি" }, strokes: 9, examples: [
                         { word: "郊外", reading: "こうがい", meanings: { en: "suburbs", bn: "শহরতলি" } }
-                    ], exampleSentence: { jp: "郊外に家を買いました。", reading: "こうがいにいえをかいました。", meanings: { en: "I bought a house in the suburbs.", bn: "শহরতলিতে বাড়ি কিনেছি।" } } }
+                    ], exampleSentence: { jp: "郊外に家を買いました。", reading: "こうがいにいえをかいました。", meanings: { en: "I bought a house in the suburbs.", bn: "শহরতলিতে বাড়ি কিনেছি।" } } },
+                    { char: "頃", on: "", kun: "ころ, ごろ", meanings: { en: "about (time), when", bn: "প্রায় (সময়), যখন" }, strokes: 11, examples: [
+                        { word: "頃", reading: "ころ", meanings: { en: "time, when", bn: "সময়, যখন" } },
+                        { word: "日頃", reading: "ひごろ", meanings: { en: "usually, everyday", bn: "সাধারণত, প্রতিদিন" } },
+                        { word: "近頃", reading: "ちかごろ", meanings: { en: "recently", bn: "ইদানীং" } }
+                    ], exampleSentence: { jp: "子どもの頃、よくこの公園で遊んだ。", reading: "こどものころ、よくこのこうえんであそんだ。", meanings: { en: "When I was a child, I often played in this park.", bn: "ছোটবেলায় প্রায়ই এই পার্কে খেলতাম।" } } },
+                    { char: "丈", on: "ジョウ", kun: "たけ", meanings: { en: "length; strong", bn: "দৈর্ঘ্য; শক্ত" }, strokes: 3, examples: [
+                        { word: "丈夫", reading: "じょうぶ", meanings: { en: "sturdy, healthy", bn: "মজবুত, সুস্থ" } },
+                        { word: "大丈夫", reading: "だいじょうぶ", meanings: { en: "all right, okay", bn: "ঠিক আছে" } },
+                        { word: "背丈", reading: "せたけ", meanings: { en: "height (of a person)", bn: "উচ্চতা" } }
+                    ], exampleSentence: { jp: "このかばんは丈夫で長く使える。", reading: "このかばんはじょうぶでながくつかえる。", meanings: { en: "This bag is sturdy and lasts a long time.", bn: "এই ব্যাগটি মজবুত, অনেকদিন ব্যবহার করা যায়।" } } },
+                    { char: "僅", on: "キン", kun: "わず(か)", meanings: { en: "a little, slight", bn: "সামান্য" }, strokes: 12, examples: [
+                        { word: "僅か", reading: "わずか", meanings: { en: "only, a little", bn: "মাত্র, সামান্য" } },
+                        { word: "僅差", reading: "きんさ", meanings: { en: "narrow margin", bn: "সামান্য ব্যবধান" } }
+                    ], exampleSentence: { jp: "試合は僅差で負けた。", reading: "しあいはきんさでまけた。", meanings: { en: "We lost the match by a narrow margin.", bn: "খেলায় সামান্য ব্যবধানে হেরেছি।" } } },
+                    { char: "隙", on: "ゲキ", kun: "すき", meanings: { en: "gap; unguarded moment", bn: "ফাঁক; অসতর্ক মুহূর্ত" }, strokes: 13, examples: [
+                        { word: "隙", reading: "すき", meanings: { en: "opening, chance", bn: "ফাঁক, সুযোগ" } },
+                        { word: "隙間", reading: "すきま", meanings: { en: "gap, crack", bn: "ফাঁক, ফাটল" } }
+                    ], exampleSentence: { jp: "窓の隙間から風が入ってくる。", reading: "まどのすきまからかぜがはいってくる。", meanings: { en: "Wind comes in through the gap in the window.", bn: "জানালার ফাঁক দিয়ে বাতাস ঢুকছে।" } } },
+                    { char: "刹", on: "セツ, サツ", kun: "", meanings: { en: "instant; temple", bn: "মুহূর্ত; মন্দির" }, strokes: 8, examples: [
+                        { word: "刹那", reading: "せつな", meanings: { en: "moment, instant", bn: "মুহূর্ত" } },
+                        { word: "古刹", reading: "こさつ", meanings: { en: "old temple", bn: "প্রাচীন মন্দির" } }
+                    ], exampleSentence: { jp: "その刹那、電気が消えた。", reading: "そのせつな、でんきがきえた。", meanings: { en: "At that instant, the lights went out.", bn: "ঠিক সেই মুহূর্তে বাতি নিভে গেল।" } } },
+                    { char: "璧", on: "ヘキ", kun: "", meanings: { en: "jewel (round, perfect)", bn: "মণি (নিখুঁত গোল)" }, strokes: 18, examples: [
+                        { word: "完璧", reading: "かんぺき", meanings: { en: "perfect", bn: "নিখুঁত" } }
+                    ], exampleSentence: { jp: "彼女の発表は完璧だった。", reading: "かのじょのはっぴょうはかんぺきだった。", meanings: { en: "Her presentation was perfect.", bn: "তার উপস্থাপনা নিখুঁত ছিল।" } } }
                 ]
             },
             {
@@ -5433,7 +5985,55 @@ const kanjiData = {
                     ], exampleSentence: { jp: "大臣が記者会見をしました。", reading: "だいじんがきしゃかいけんをしました。", meanings: { en: "The minister held a press conference.", bn: "মন্ত্রী সংবাদ সম্মেলন করেছেন।" } } },
                     { char: "毒", on: "ドク", kun: "", meanings: { en: "poison", bn: "বিষ" }, strokes: 8, examples: [
                         { word: "中毒", reading: "ちゅうどく", meanings: { en: "poisoning, addiction", bn: "বিষক্রিয়া, আসক্তি" } }
-                    ], exampleSentence: { jp: "このきのこには毒があります。", reading: "このきのこにはどくがあります。", meanings: { en: "This mushroom is poisonous.", bn: "এই মাশরুমে বিষ আছে।" } } }
+                    ], exampleSentence: { jp: "このきのこには毒があります。", reading: "このきのこにはどくがあります。", meanings: { en: "This mushroom is poisonous.", bn: "এই মাশরুমে বিষ আছে।" } } },
+                    { char: "狙", on: "ソ", kun: "ねら(う)", meanings: { en: "to aim at, to target", bn: "লক্ষ্য করা" }, strokes: 8, examples: [
+                        { word: "狙う", reading: "ねらう", meanings: { en: "to aim at", bn: "লক্ষ্য করা" } },
+                        { word: "狙い", reading: "ねらい", meanings: { en: "aim, objective", bn: "লক্ষ্য, উদ্দেশ্য" } }
+                    ], exampleSentence: { jp: "高齢者を狙った詐欺が増えている。", reading: "こうれいしゃをねらったさぎがふえている。", meanings: { en: "Scams targeting elderly people are increasing.", bn: "বয়স্কদের লক্ষ্য করে প্রতারণা বাড়ছে।" } } },
+                    { char: "捉", on: "ソク", kun: "とら(える)", meanings: { en: "to catch, to grasp", bn: "ধরা, বোঝা" }, strokes: 10, examples: [
+                        { word: "捉える", reading: "とらえる", meanings: { en: "to capture, to grasp", bn: "ধরা, উপলব্ধি করা" } },
+                        { word: "捕捉", reading: "ほそく", meanings: { en: "capture, catching", bn: "আটক, ধরা" } }
+                    ], exampleSentence: { jp: "防犯カメラが犯人の姿を捉えた。", reading: "ぼうはんカメラがはんにんのすがたをとらえた。", meanings: { en: "The security camera captured the criminal's image.", bn: "নিরাপত্তা ক্যামেরায় অপরাধীর ছবি ধরা পড়েছে।" } } },
+                    { char: "賂", on: "ロ", kun: "", meanings: { en: "bribe", bn: "ঘুষ" }, strokes: 13, examples: [
+                        { word: "賄賂", reading: "わいろ", meanings: { en: "bribe", bn: "ঘুষ" } }
+                    ], exampleSentence: { jp: "その政治家は賄賂を受け取った。", reading: "そのせいじかはわいろをうけとった。", meanings: { en: "The politician accepted a bribe.", bn: "সেই রাজনীতিবিদ ঘুষ নিয়েছিলেন।" } } },
+                    { char: "拉", on: "ラ", kun: "", meanings: { en: "to take away, to kidnap", bn: "অপহরণ করা" }, strokes: 8, examples: [
+                        { word: "拉致", reading: "らち", meanings: { en: "abduction", bn: "অপহরণ" } }
+                    ], exampleSentence: { jp: "拉致された人の帰国を求めている。", reading: "らちされたひとのきこくをもとめている。", meanings: { en: "They are demanding the return of the abducted people.", bn: "অপহৃত মানুষদের দেশে ফেরানোর দাবি জানানো হচ্ছে।" } } },
+                    { char: "錮", on: "コ", kun: "", meanings: { en: "confinement", bn: "কারাবন্দি করা" }, strokes: 16, examples: [
+                        { word: "禁錮", reading: "きんこ", meanings: { en: "imprisonment (without labor)", bn: "বিনাশ্রম কারাদণ্ড" } }
+                    ], exampleSentence: { jp: "被告は禁錮三年の判決を受けた。", reading: "ひこくはきんこさんねんのはんけつをうけた。", meanings: { en: "The defendant was sentenced to three years' imprisonment.", bn: "আসামিকে তিন বছরের কারাদণ্ড দেওয়া হয়েছে।" } } },
+                    { char: "毀", on: "キ", kun: "", meanings: { en: "to break, to damage", bn: "ভাঙা, ক্ষতি করা" }, strokes: 13, examples: [
+                        { word: "毀損", reading: "きそん", meanings: { en: "damage, defamation", bn: "ক্ষতি, মানহানি" } },
+                        { word: "名誉毀損", reading: "めいよきそん", meanings: { en: "defamation", bn: "মানহানি" } }
+                    ], exampleSentence: { jp: "ネットの書き込みで名誉毀損になることがある。", reading: "ネットのかきこみでめいよきそんになることがある。", meanings: { en: "Online posts can amount to defamation.", bn: "অনলাইন পোস্ট মানহানির কারণ হতে পারে।" } } },
+                    { char: "璽", on: "ジ", kun: "", meanings: { en: "imperial seal", bn: "রাজকীয় সিলমোহর" }, strokes: 19, examples: [
+                        { word: "御璽", reading: "ぎょじ", meanings: { en: "Privy Seal (of the emperor)", bn: "সম্রাটের সিলমোহর" } },
+                        { word: "国璽", reading: "こくじ", meanings: { en: "Great Seal of State", bn: "রাষ্ট্রীয় সিলমোহর" } }
+                    ], exampleSentence: { jp: "法律の公布には御璽が押される。", reading: "ほうりつのこうふにはぎょじがおされる。", meanings: { en: "The emperor's seal is stamped when a law is promulgated.", bn: "আইন জারির সময় সম্রাটের সিলমোহর দেওয়া হয়।" } } },
+                    { char: "柵", on: "サク", kun: "", meanings: { en: "fence", bn: "বেড়া" }, strokes: 9, examples: [
+                        { word: "柵", reading: "さく", meanings: { en: "fence, railing", bn: "বেড়া" } },
+                        { word: "鉄柵", reading: "てっさく", meanings: { en: "iron fence", bn: "লোহার বেড়া" } }
+                    ], exampleSentence: { jp: "危ないので柵の中に入らないでください。", reading: "あぶないのでさくのなかにはいらないでください。", meanings: { en: "It's dangerous, so please don't go inside the fence.", bn: "বিপজ্জনক, তাই বেড়ার ভেতরে ঢুকবেন না।" } } },
+                    { char: "踪", on: "ソウ", kun: "", meanings: { en: "footprints, traces", bn: "পদচিহ্ন" }, strokes: 15, examples: [
+                        { word: "失踪", reading: "しっそう", meanings: { en: "disappearance", bn: "নিখোঁজ হওয়া" } }
+                    ], exampleSentence: { jp: "男性が先月から失踪している。", reading: "だんせいがせんげつからしっそうしている。", meanings: { en: "A man has been missing since last month.", bn: "গত মাস থেকে একজন পুরুষ নিখোঁজ।" } } },
+                    { char: "淫", on: "イン", kun: "みだ(ら)", meanings: { en: "lewd, indecent", bn: "অশ্লীল" }, strokes: 11, examples: [
+                        { word: "淫ら", reading: "みだら", meanings: { en: "indecent, lewd", bn: "অশ্লীল" } },
+                        { word: "淫行", reading: "いんこう", meanings: { en: "indecent conduct", bn: "অশ্লীল আচরণ" } }
+                    ], exampleSentence: { jp: "淫らな画像の投稿は禁止されている。", reading: "みだらながぞうのとうこうはきんしされている。", meanings: { en: "Posting indecent images is prohibited.", bn: "অশ্লীল ছবি পোস্ট করা নিষিদ্ধ।" } } },
+                    { char: "舷", on: "ゲン", kun: "", meanings: { en: "side of a ship", bn: "জাহাজের পাশ" }, strokes: 11, examples: [
+                        { word: "舷側", reading: "げんそく", meanings: { en: "side of a ship", bn: "জাহাজের পার্শ্ব" } },
+                        { word: "右舷", reading: "うげん", meanings: { en: "starboard", bn: "জাহাজের ডান দিক" } }
+                    ], exampleSentence: { jp: "救命ボートが右舷に用意されている。", reading: "きゅうめいボートがうげんによういされている。", meanings: { en: "Lifeboats are ready on the starboard side.", bn: "জাহাজের ডান দিকে লাইফবোট প্রস্তুত রাখা আছে।" } } },
+                    { char: "勾", on: "コウ", kun: "", meanings: { en: "to bend; to detain", bn: "বাঁকানো; আটক করা" }, strokes: 4, examples: [
+                        { word: "勾配", reading: "こうばい", meanings: { en: "slope, gradient", bn: "ঢাল" } },
+                        { word: "勾留", reading: "こうりゅう", meanings: { en: "detention (pending trial)", bn: "বিচারাধীন আটক" } }
+                    ], exampleSentence: { jp: "容疑者は勾留されている。", reading: "ようぎしゃはこうりゅうされている。", meanings: { en: "The suspect is being held in detention.", bn: "সন্দেহভাজনকে আটক রাখা হয়েছে।" } } },
+                    { char: "蔽", on: "ヘイ", kun: "", meanings: { en: "to cover, to conceal", bn: "ঢেকে রাখা, লুকানো" }, strokes: 15, examples: [
+                        { word: "隠蔽", reading: "いんぺい", meanings: { en: "concealment, cover-up", bn: "গোপন করা" } },
+                        { word: "遮蔽", reading: "しゃへい", meanings: { en: "shielding", bn: "আড়াল করা" } }
+                    ], exampleSentence: { jp: "会社は事故を隠蔽しようとした。", reading: "かいしゃはじこをいんぺいしようとした。", meanings: { en: "The company tried to cover up the accident.", bn: "কোম্পানি দুর্ঘটনাটি গোপন করতে চেয়েছিল।" } } }
                 ]
             }
         ]
