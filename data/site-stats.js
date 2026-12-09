@@ -8,9 +8,9 @@
 
 const SITE_CONTENT_STATS = {
     "levels": 5,
-    "lessons": 567,
+    "lessons": 573,
     "kanji": 2410,
-    "kanjiExampleWords": 5118,
+    "kanjiExampleWords": 6278,
     "grammar": 465,
     "grammarExamples": 1395,
     "vocabulary": 9701,
@@ -43,7 +43,7 @@ const SITE_CONTENT_STATS = {
             "vocabulary": 2215
         },
         "n1": {
-            "lessons": 161,
+            "lessons": 167,
             "kanji": 1219,
             "grammar": 90,
             "vocabulary": 2688
