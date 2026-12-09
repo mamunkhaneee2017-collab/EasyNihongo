@@ -43,7 +43,13 @@ function computeContentStats() {
         // Every lesson item feeds the generated chapter/practice quizzes.
         quizQuestions += k.length + g.length + v.length;
 
-        perLevel[level] = { lessons: levelChapters, kanji: k.length, grammar: g.length, vocabulary: v.length };
+        // Study-time estimate from the real content, so it grows with the
+        // level instead of being a hand-typed number: ~1 min per word,
+        // ~3 min per kanji, ~10 min per grammar point; rounded to 5 h.
+        const minutes = v.length * 1 + k.length * 3 + g.length * 10;
+        const hours = Math.max(5, Math.round(minutes / 60 / 5) * 5);
+
+        perLevel[level] = { lessons: levelChapters, hours, kanji: k.length, grammar: g.length, vocabulary: v.length };
     });
 
     const topicWords = content.vocabularyTopicsData.reduce((s, t) => s + (t.items || []).length, 0);

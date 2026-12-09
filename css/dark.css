@@ -601,3 +601,94 @@ body.dark .progress-ring .bg{
 /* .btn-secondary / .secondary-btn now read colors from
    css/variables.css (border/color: var(--brand)), so no
    dark-mode override is needed here anymore. */
+body.dark .grammar-notes{
+
+    background:#14291d;
+
+}
+
+body.dark .grammar-notes ul{
+
+    color:#e5e7eb;
+
+}
+
+body.dark .grammar-notes .section-label{
+
+    color:#4ade80;
+
+}
+
+body.dark .grammar-connection{
+
+    background:#2d1a1d;
+
+}
+
+body.dark .grammar-connection ul{
+
+    color:#e5e7eb;
+
+}
+
+body.dark .grammar-practice{
+
+    border-color:#374151;
+
+}
+
+body.dark .gp-ex{
+
+    border-top-color:#374151;
+
+}
+
+body.dark .gp-choice,
+body.dark .gp-piece{
+
+    background:#1f2937;
+    border-color:#4b5563;
+    color:#f9fafb;
+
+}
+
+body.dark .gp-choice.is-ok{
+
+    background:#14532d;
+    border-color:#22c55e;
+    color:#dcfce7;
+
+}
+
+body.dark .gp-choice.is-wrong{
+
+    background:#7f1d1d;
+    border-color:#ef4444;
+    color:#fee2e2;
+
+}
+
+body.dark .gp-chip{
+
+    background:#374151;
+    color:#f9fafb;
+
+}
+
+body.dark .gp-line{
+
+    border-bottom-color:#4b5563;
+
+}
+
+body.dark .gp-answer{
+
+    background:#1f2937;
+
+}
+
+body.dark .gp-q{
+
+    color:#f9fafb;
+
+}

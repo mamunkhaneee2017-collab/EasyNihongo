@@ -71,12 +71,21 @@
                 <ul>${item.connection.map((rule) => `<li>${rule}</li>`).join("")}</ul>
             </div>` : "";
 
+        // Teacher's notes: usage nuance, common mistakes and comparisons
+        // with similar patterns — each one bilingual like `meanings`.
+        const notesHtml = (item.notes || []).length
+            ? `
+            <div class="grammar-notes">
+                <span class="section-label">ポイント &middot; Notes</span>
+                <ul>${item.notes.map((n) => `<li class="grammar-note" data-i18n-en="${escapeAttr(n.en)}" data-i18n-bn="${escapeAttr(n.bn)}">${n.en}</li>`).join("")}</ul>
+            </div>` : "";
+
         const examplesHtml = (item.examples || []).map((ex) => `
             <div class="lesson-example">
                 <div class="lesson-example-text">
                     <p class="example-jp">${ex.jp}</p>
                     ${ex.reading ? `<p class="example-reading">${ex.reading}</p>` : ""}
-                    <p class="example-translation">${ex.en}</p>
+                    <p class="example-translation" data-i18n-en="${escapeAttr(ex.en)}" data-i18n-bn="${escapeAttr(ex.bn || ex.en)}">${ex.en}</p>
                 </div>
                 <button class="audio-btn" data-speak="${escapeAttr(ex.jp)}" title="Listen" data-i18n-title="learn.listen"><i class="fa-solid fa-volume-high"></i></button>
             </div>`).join("");
@@ -88,7 +97,135 @@
             </div>
             <p class="meaning" data-i18n-en="${escapeAttr(item.meanings.en)}" data-i18n-bn="${escapeAttr(item.meanings.bn)}">${item.meanings.en}</p>
             ${connectionHtml}
-            ${examplesHtml}`;
+            ${notesHtml}
+            ${examplesHtml}
+            ${renderPractice(item.exercises)}`;
+    }
+
+    /* ---------------- GRAMMAR PRACTICE ----------------
+       Each grammar point carries hand-written exercises with NEW
+       sentences (not the examples above):
+         { type: "fill",  jp (with ＿＿), reading?, choices[], answer, en, bn }
+         { type: "order", parts[] (correct order), reading?, en, bn }
+       The same data feeds the printed textbook, so the choice order
+       is fixed in the data; only the order pieces are scrambled here. */
+
+    function scramble(parts) {
+        // Deterministic, and never the correct order: rotate by one,
+        // then swap the first two. Pieces keep their correct index.
+        const idx = parts.map((_, i) => i);
+        const rotated = idx.slice(1).concat(idx[0]);
+        if (rotated.length > 2) [rotated[0], rotated[1]] = [rotated[1], rotated[0]];
+        return rotated;
+    }
+
+    function practiceAnswerHtml(ex, fullJp) {
+        return `
+            <div class="gp-answer" hidden>
+                <p class="example-jp">${fullJp}</p>
+                ${ex.reading ? `<p class="example-reading">${ex.reading.replace("＿＿", ex.type === "fill" ? ex.choices[ex.answer] : "")}</p>` : ""}
+                <p class="example-translation" data-i18n-en="${escapeAttr(ex.en)}" data-i18n-bn="${escapeAttr(ex.bn || ex.en)}">${ex.en}</p>
+            </div>`;
+    }
+
+    function renderPractice(exercises) {
+        if (!(exercises || []).length) return "";
+        const body = exercises.map((ex, n) => {
+            if (ex.type === "fill") {
+                const fullJp = ex.jp.replace("＿＿", ex.choices[ex.answer]);
+                return `
+                <div class="gp-ex" data-kind="fill">
+                    <p class="gp-instr"><span class="gp-num">${n + 1}</span> <span data-i18n="practice.fill">Choose the correct answer.</span></p>
+                    <p class="gp-q">${ex.jp.replace("＿＿", '<span class="gp-blank">＿＿</span>')}</p>
+                    <div class="gp-choices">${ex.choices.map((c, i) => `<button type="button" class="gp-choice" data-ok="${i === ex.answer ? 1 : 0}">${c}</button>`).join("")}</div>
+                    <p class="gp-feedback" aria-live="polite"></p>
+                    ${practiceAnswerHtml(ex, fullJp)}
+                </div>`;
+            }
+            if (ex.type === "order") {
+                const fullJp = ex.parts.join("") + "。";
+                return `
+                <div class="gp-ex" data-kind="order" data-count="${ex.parts.length}" data-answers="${escapeAttr([ex.parts.join("")].concat(ex.alts || []).join("|"))}">
+                    <p class="gp-instr"><span class="gp-num">${n + 1}</span> <span data-i18n="practice.order">Put the words in the correct order.</span></p>
+                    <div class="gp-line" aria-live="polite"></div>
+                    <div class="gp-pieces">${scramble(ex.parts).map((i) => `<button type="button" class="gp-piece" data-pos="${i}">${ex.parts[i]}</button>`).join("")}</div>
+                    <button type="button" class="gp-reset" hidden><i class="fa-solid fa-rotate-left"></i> <span data-i18n="practice.reset">Try again</span></button>
+                    <p class="gp-feedback" aria-live="polite"></p>
+                    ${practiceAnswerHtml(ex, fullJp)}
+                </div>`;
+            }
+            return "";
+        }).join("");
+        return `
+            <details class="grammar-practice">
+                <summary><i class="fa-solid fa-pen-to-square"></i> <span data-i18n="practice.title">練習 · Practice</span> <span class="gp-count">(${exercises.length})</span></summary>
+                ${body}
+            </details>`;
+    }
+
+    function practiceT(key, fallback) {
+        const s = window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key) : "";
+        return s && s !== key ? s : fallback;
+    }
+
+    function revealPractice(box, ok) {
+        const fb = box.querySelector(".gp-feedback");
+        fb.textContent = ok ? practiceT("practice.correct", "Correct!") : practiceT("practice.wrong", "Not quite — here is the answer.");
+        fb.className = "gp-feedback " + (ok ? "is-ok" : "is-wrong");
+        box.querySelector(".gp-answer").hidden = false;
+    }
+
+    function initPractice(root) {
+        if (!root) return;
+        root.addEventListener("click", (e) => {
+            const choice = e.target.closest(".gp-choice");
+            if (choice) {
+                const box = choice.closest(".gp-ex");
+                if (box.dataset.done) return;
+                box.dataset.done = "1";
+                box.querySelectorAll(".gp-choice").forEach((b) => {
+                    b.disabled = true;
+                    if (b.dataset.ok === "1") b.classList.add("is-ok");
+                });
+                if (choice.dataset.ok !== "1") choice.classList.add("is-wrong");
+                revealPractice(box, choice.dataset.ok === "1");
+                return;
+            }
+            const piece = e.target.closest(".gp-piece");
+            if (piece && !piece.disabled) {
+                const box = piece.closest(".gp-ex");
+                const line = box.querySelector(".gp-line");
+                piece.disabled = true;
+                const chip = document.createElement("span");
+                chip.className = "gp-chip";
+                chip.dataset.pos = piece.dataset.pos;
+                chip.textContent = piece.textContent;
+                line.appendChild(chip);
+                box.querySelector(".gp-reset").hidden = false;
+                const chips = [...line.querySelectorAll(".gp-chip")];
+                if (chips.length === Number(box.dataset.count)) {
+                    // Japanese word order is flexible: accept the main answer or any listed alternative.
+                    const built = chips.map((c) => c.textContent).join("");
+                    const ok = box.dataset.answers.split("|").includes(built);
+                    line.classList.add(ok ? "is-ok" : "is-wrong");
+                    revealPractice(box, ok);
+                }
+                return;
+            }
+            const reset = e.target.closest(".gp-reset");
+            if (reset) {
+                const box = reset.closest(".gp-ex");
+                const line = box.querySelector(".gp-line");
+                line.innerHTML = "";
+                line.className = "gp-line";
+                box.querySelectorAll(".gp-piece").forEach((b) => { b.disabled = false; });
+                box.querySelector(".gp-answer").hidden = true;
+                const fb = box.querySelector(".gp-feedback");
+                fb.textContent = "";
+                fb.className = "gp-feedback";
+                reset.hidden = true;
+            }
+        });
     }
 
     function renderKanjiItem(item) {
@@ -167,6 +304,7 @@
                     </div>`;
             })
             .join("");
+        if (type === "grammar") initPractice(grid);
     }
 
     /* ---------------- AUDIO (Web Speech API) ---------------- */
@@ -332,7 +470,7 @@
         langToggleBtn.hidden = false;
 
         const LABELS = { en: "EN", bn: "বাং" };
-        const TOGGLE_SELECTOR = ".meaning[data-i18n-en], .example-translation[data-i18n-en], .conversation-translation[data-i18n-en], .story-translation[data-i18n-en], .kanji-example-meaning[data-i18n-en]";
+        const TOGGLE_SELECTOR = ".meaning[data-i18n-en], .grammar-note[data-i18n-en], .example-translation[data-i18n-en], .conversation-translation[data-i18n-en], .story-translation[data-i18n-en], .kanji-example-meaning[data-i18n-en]";
 
         // Deliberately its own storage key, not the site-wide "lang" key —
         // this toggle only swaps this page's EN/BN *content* (word

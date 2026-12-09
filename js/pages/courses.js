@@ -54,7 +54,7 @@
 
         <div class="info">
             <span><i class="fa-solid fa-book"></i> <span data-stat="perLevel.${c.level}.lessons">—</span> <span data-i18n="courses.stat.lessons">Lessons</span></span>
-            <span><i class="fa-regular fa-clock"></i> ${c.hours} <span data-i18n="courses.hoursUnit">Hours</span></span>
+            <span><i class="fa-regular fa-clock"></i> <span data-stat="perLevel.${c.level}.hours">${c.hours}</span> <span data-i18n="courses.hoursUnit">Hours</span></span>
         </div>
 
         <div class="progress">

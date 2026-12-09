@@ -206,6 +206,175 @@
     margin-bottom:0;
 }
 
+/* Teacher's notes — same shape as the connection box, green tint */
+.grammar-notes{
+    background:#f0fdf4;
+    border-radius:12px;
+    padding:12px 16px;
+    margin-bottom:14px;
+}
+
+.grammar-notes .section-label{
+    color:#15803d;
+}
+
+.grammar-notes ul{
+    margin:0;
+    padding-left:18px;
+    font-size:14px;
+    line-height:1.55;
+    color:#374151;
+}
+
+.grammar-notes li + li{
+    margin-top:6px;
+}
+
+/* Grammar practice — collapsible, reuses the example/answer styles */
+.grammar-practice{
+    margin-top:14px;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:0 16px;
+}
+
+.grammar-practice > summary{
+    cursor:pointer;
+    list-style:none;
+    padding:12px 0;
+    font-weight:700;
+    font-size:14px;
+    color:#dc2626;
+}
+
+.grammar-practice > summary::-webkit-details-marker{ display:none; }
+
+.grammar-practice > summary::after{
+    content:"\f078";
+    font-family:"Font Awesome 6 Free";
+    font-weight:900;
+    float:right;
+    font-size:12px;
+    transition:transform .2s;
+}
+
+.grammar-practice[open] > summary::after{ transform:rotate(180deg); }
+
+.gp-count{ color:#6b7280; font-weight:500; }
+
+.gp-ex{
+    border-top:1px dashed #e5e7eb;
+    padding:14px 0;
+}
+
+.gp-instr{
+    font-size:13px;
+    color:#6b7280;
+    margin:0 0 8px;
+}
+
+.gp-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#fee2e2;
+    color:#dc2626;
+    font-weight:700;
+    font-size:12px;
+}
+
+.gp-q{
+    font-size:18px;
+    margin:0 0 10px;
+    line-height:1.6;
+}
+
+.gp-blank{ color:#dc2626; font-weight:700; }
+
+.gp-choices,
+.gp-pieces{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.gp-choice,
+.gp-piece{
+    border:1px solid #d1d5db;
+    background:#fff;
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:16px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+}
+
+.gp-choice:hover:not(:disabled),
+.gp-piece:hover:not(:disabled){ border-color:#dc2626; }
+
+.gp-piece:disabled{ opacity:.35; cursor:default; }
+
+.gp-choice:disabled{ cursor:default; }
+
+.gp-choice.is-ok{ background:#dcfce7; border-color:#16a34a; color:#166534; }
+
+.gp-choice.is-wrong{ background:#fee2e2; border-color:#dc2626; color:#991b1b; }
+
+.gp-line{
+    min-height:44px;
+    border-bottom:2px solid #e5e7eb;
+    margin-bottom:10px;
+    padding:6px 0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    font-size:18px;
+}
+
+.gp-line.is-ok{ border-bottom-color:#16a34a; }
+
+.gp-line.is-wrong{ border-bottom-color:#dc2626; }
+
+.gp-chip{
+    background:#f3f4f6;
+    border-radius:8px;
+    padding:4px 10px;
+}
+
+.gp-reset{
+    margin-top:10px;
+    background:none;
+    border:none;
+    color:#6b7280;
+    font-size:13px;
+    cursor:pointer;
+    padding:0;
+}
+
+.gp-feedback{
+    margin:10px 0 0;
+    font-size:14px;
+    font-weight:600;
+}
+
+.gp-feedback:empty{ display:none; }
+
+.gp-feedback.is-ok{ color:#16a34a; }
+
+.gp-feedback.is-wrong{ color:#dc2626; }
+
+.gp-answer{
+    margin-top:8px;
+    background:#f9fafb;
+    border-radius:10px;
+    padding:10px 14px;
+}
+
+.gp-answer .example-jp{ margin:0; }
+
 .lesson-example + .lesson-example{
     margin-top:-6px;
 }

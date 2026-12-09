@@ -43,9 +43,9 @@ const conversationsData = {
                         { speaker: "ラキブ", jp: "はじめまして。わたしはラキブです。よろしくおねがいします。", en: "Nice to meet you. I'm Rakib. Pleased to meet you.", bn: "পরিচিত হয়ে ভালো লাগলো। আমি রাকিব। আপনার সাথে কাজ করতে পেরে ভালো লাগবে।" },
                         { speaker: "田中", jp: "ラキブさんはがくせいですか。", en: "Are you a student, Rakib?", bn: "রাকিব, তুমি কি ছাত্র?" },
                         { speaker: "ラキブ", jp: "はい、がくせいです。", en: "Yes, I'm a student.", bn: "হ্যাঁ, আমি ছাত্র।" },
-                        { speaker: "田中", jp: "わたしもがくせいです。きょう、としょかんにいきますか。", en: "I'm a student too. Are you going to the library today?", bn: "আমিও ছাত্র। আজ কি তুমি লাইব্রেরিতে যাচ্ছো?" },
-                        { speaker: "ラキブ", jp: "はい、いきます。としょかんでにほんごをべんきょうします。", en: "Yes, I am. I'll study Japanese at the library.", bn: "হ্যাঁ, যাচ্ছি। লাইব্রেরিতে জাপানি ভাষা পড়ব।" },
-                        { speaker: "田中", jp: "わたしもとしょかんでべんきょうします。", en: "I'll study at the library too.", bn: "আমিও লাইব্রেরিতে পড়ব।" },
+                        { speaker: "田中", jp: "わたしもがくせいです。ラキブさんはなんさいですか。", en: "I'm a student too. How old are you, Rakib?", bn: "আমিও ছাত্র। রাকিব, তোমার বয়স কত?" },
+                        { speaker: "ラキブ", jp: "じゅうきゅうさいです。たなかさんもじゅうきゅうさいですか。", en: "I'm nineteen. Are you nineteen too, Tanaka?", bn: "উনিশ। তানাকা, তোমারও কি উনিশ?" },
+                        { speaker: "田中", jp: "いいえ、じゅうきゅうさいじゃありません。はたちです。", en: "No, I'm not nineteen. I'm twenty.", bn: "না, উনিশ না। আমার বিশ।" },
                         { speaker: "ラキブ", jp: "よろしくおねがいします、たなかさん。", en: "Pleased to meet you, Tanaka.", bn: "আপনার সাথে দেখা হয়ে ভালো লাগলো, তানাকা সান।" }
                     ]
                 }
@@ -60,10 +60,10 @@ const conversationsData = {
                         { speaker: "田中", jp: "ラキブさん、これはかぞくのしゃしんですか。", en: "Rakib, is this a photo of your family?", bn: "রাকিব, এটা কি তোমার পরিবারের ছবি?" },
                         { speaker: "ラキブ", jp: "はい、そうです。ちちとははとあにです。", en: "Yes, that's right. This is my father, mother, and older brother.", bn: "হ্যাঁ, ঠিক। এখানে আমার বাবা, মা আর বড় ভাই।" },
                         { speaker: "田中", jp: "おとうさんとおかあさんはげんきですか。", en: "Are your father and mother well?", bn: "তোমার বাবা-মা কি ভালো আছেন?" },
-                        { speaker: "ラキブ", jp: "はい、げんきです。でも、いそがしくないです。いまはやすみです。", en: "Yes, they're well. But they're not busy — it's a holiday now.", bn: "হ্যাঁ, ভালো আছেন। তবে ব্যস্ত না, এখন ছুটি।" },
-                        { speaker: "田中", jp: "このへやはしずかじゃないですね。", en: "This room isn't quiet, is it?", bn: "এই ঘরটা তো শান্ত না, তাই না?" },
-                        { speaker: "ラキブ", jp: "はい。きょうだいがおおいですから。でも、きのうはしずかでした。", en: "Right — I have a lot of siblings. But yesterday it was quiet.", bn: "হ্যাঁ, ভাইবোন অনেক তো তাই। কিন্তু গতকাল শান্ত ছিল।" },
-                        { speaker: "田中", jp: "いいですね。やすくて、おおきいいえですね。", en: "That's nice. It's an affordable, big house, isn't it?", bn: "সুন্দর তো। সস্তা আর বড় বাড়ি, তাই না?" },
+                        { speaker: "ラキブ", jp: "はい、げんきです。ちちはかいしゃいんです。ははもかいしゃいんです。", en: "Yes, they're well. My father is a company employee. My mother is a company employee too.", bn: "হ্যাঁ, ভালো আছেন। বাবা চাকরি করেন। মা-ও চাকরি করেন।" },
+                        { speaker: "田中", jp: "このひとはおにいさんですか。", en: "Is this person your older brother?", bn: "এই মানুষটা কি তোমার বড় ভাই?" },
+                        { speaker: "ラキブ", jp: "はい、そうです。あにはだいがくのせんせいです。", en: "Yes, that's right. My brother is a university teacher.", bn: "হ্যাঁ, ঠিক। আমার বড় ভাই বিশ্ববিদ্যালয়ের শিক্ষক।" },
+                        { speaker: "田中", jp: "そうですか。いいしゃしんですね。", en: "I see. It's a nice photo.", bn: "আচ্ছা। খুব সুন্দর ছবি তো।" },
                         { speaker: "ラキブ", jp: "ありがとうございます。", en: "Thank you.", bn: "ধন্যবাদ।" }
                     ]
                 }
@@ -76,7 +76,7 @@ const conversationsData = {
                     participants: ["田中", "ラキブ"],
                     lines: [
                         { speaker: "田中", jp: "ラキブさん、まいにちなんじにおきますか。", en: "Rakib, what time do you get up every day?", bn: "রাকিব, তুমি প্রতিদিন কয়টায় ওঠো?" },
-                        { speaker: "ラキブ", jp: "ろくじはんにおきます。それから、かおをあらって、はをみがきます。", en: "I get up at six thirty. After that, I wash my face and brush my teeth.", bn: "ছয়টা ত্রিশে উঠি। এরপর মুখ ধুই আর দাঁত মাজি।" },
+                        { speaker: "ラキブ", jp: "ろくじはんにおきます。それから、かおをあらいます。", en: "I get up at six thirty. Then I wash my face.", bn: "ছয়টা ত্রিশে উঠি। তারপর মুখ ধুই।" },
                         { speaker: "田中", jp: "あさごはんをたべますか。", en: "Do you eat breakfast?", bn: "সকালের নাস্তা খাও?" },
                         { speaker: "ラキブ", jp: "はい、たべます。それから、がっこうにいきます。", en: "Yes, I do. After that, I go to school.", bn: "হ্যাঁ, খাই। এরপর স্কুলে যাই।" },
                         { speaker: "田中", jp: "こんしゅうのどようび、ひまですか。", en: "Are you free this Saturday?", bn: "এই সপ্তাহের শনিবার তুমি কি ফ্রি?" },
@@ -99,7 +99,7 @@ const conversationsData = {
                         { speaker: "ラキブ", jp: "はい、あついです。でも、さむいよりあついほうがいいです。", en: "Yes, it's hot. But hot is better than cold.", bn: "হ্যাঁ, গরম। কিন্তু ঠান্ডার চেয়ে গরম ভালো।" },
                         { speaker: "田中", jp: "わたしはふゆがすきです。ふゆのやまはとてもきれいです。", en: "I like winter. The mountains are very beautiful in winter.", bn: "আমি শীতকাল পছন্দ করি। শীতে পাহাড় খুব সুন্দর।" },
                         { speaker: "ラキブ", jp: "このまちのたべもののなかでなにがいちばんおいしいですか。", en: "Among this town's food, what's the most delicious?", bn: "এই শহরের খাবারের মধ্যে সবচেয়ে সুস্বাদু কোনটা?" },
-                        { speaker: "田中", jp: "えきのちかくのみせがいちばんおいしいです。やすくて、おいしいです。", en: "The shop near the station is the most delicious. It's cheap and good.", bn: "স্টেশনের কাছের দোকানটা সবচেয়ে ভালো। সস্তা আর সুস্বাদু।" },
+                        { speaker: "田中", jp: "えきのちかくのみせがいちばんおいしいです。そして、やすいです。", en: "The shop near the station is the most delicious. And it's cheap.", bn: "স্টেশনের কাছের দোকানটা সবচেয়ে মজার। আর দামও কম।" },
                         { speaker: "ラキブ", jp: "いいですね。こんど、いっしょにいきましょう。", en: "Sounds good. Let's go together sometime.", bn: "বেশ ভালো। এবার একসাথে যাই।" }
                     ]
                 }
@@ -113,11 +113,11 @@ const conversationsData = {
                     lines: [
                         { speaker: "山田先生", jp: "ここになまえをかいてください。", en: "Please write your name here.", bn: "এখানে নাম লিখুন।" },
                         { speaker: "ラキブ", jp: "はい、わかりました。せんせい、えんぴつをかしてください。", en: "Yes, understood. Teacher, please lend me a pencil.", bn: "জি, বুঝলাম। স্যার, একটা পেন্সিল ধার দিন।" },
-                        { speaker: "山田先生", jp: "はい、どうぞ。きょうはじしょをつかわなくてもいいです。", en: "Here you go. You don't have to use a dictionary today.", bn: "এই নিন। আজ অভিধান ব্যবহার করতে হবে না।" },
+                        { speaker: "山田先生", jp: "はい、どうぞ。きょうはじしょをつかってもいいです。", en: "Here you go. You may use a dictionary today.", bn: "এই নাও। আজ অভিধান ব্যবহার করতে পারো।" },
                         { speaker: "田中", jp: "せんせい、きょうしつでしゃしんをとってはいけませんか。", en: "Teacher, are we not allowed to take photos in the classroom?", bn: "স্যার, ক্লাসরুমে কি ছবি তোলা যাবে না?" },
                         { speaker: "山田先生", jp: "はい、いけません。しけんのまえですから、しずかにしてください。", en: "That's right, you can't. It's before an exam, so please be quiet.", bn: "হ্যাঁ, পারবে না। পরীক্ষার আগে বলে চুপ থাকুন।" },
-                        { speaker: "ラキブ", jp: "しゅくだいはきょうまでにださなければなりませんか。", en: "Do we have to submit the homework by today?", bn: "হোমওয়ার্ক কি আজকের মধ্যে জমা দিতেই হবে?" },
-                        { speaker: "山田先生", jp: "いいえ、きんようびまでにだしてください。", en: "No, please submit it by Friday.", bn: "না, শুক্রবারের মধ্যে জমা দিন।" },
+                        { speaker: "ラキブ", jp: "しゅくだいはきょうだしてもいいですか。", en: "May I hand in the homework today?", bn: "হোমওয়ার্ক কি আজ জমা দিতে পারি?" },
+                        { speaker: "山田先生", jp: "いいえ、きんようびにだしてください。", en: "No, please hand it in on Friday.", bn: "না, শুক্রবারে জমা দাও।" },
                         { speaker: "田中", jp: "わかりました。ありがとうございます。", en: "Understood. Thank you.", bn: "বুঝলাম। ধন্যবাদ।" }
                     ]
                 }
@@ -135,8 +135,8 @@ const conversationsData = {
                         { speaker: "ラキブ", jp: "はい、じょうずです。でも、ダンスはへたです。たなかさんのしゅみはなんですか。", en: "Yes, I'm good. But I'm bad at dancing. What's your hobby, Tanaka?", bn: "হ্যাঁ, ভালো গাই। কিন্তু নাচে খারাপ। তানাকা, তোমার শখ কী?" },
                         { speaker: "田中", jp: "わたしはスポーツがすきです。かんじをよむこともできます。", en: "I like sports. I can also read kanji.", bn: "আমি খেলাধুলা পছন্দ করি। কাঞ্জিও পড়তে পারি।" },
                         { speaker: "ラキブ", jp: "すごいですね。にほんごがよくわかりますか。", en: "That's amazing. Do you understand Japanese well?", bn: "দারুণ তো। জাপানি ভাষা ভালো বোঝো?" },
-                        { speaker: "田中", jp: "すこしわかります。でも、べんきょうしすぎるとつかれます。", en: "I understand a little. But if I study too much I get tired.", bn: "একটু বুঝি। কিন্তু বেশি পড়লে ক্লান্ত হয়ে যাই।" },
-                        { speaker: "ラキブ", jp: "おんがくをききながらべんきょうしますか。", en: "Do you study while listening to music?", bn: "গান শুনতে শুনতে পড়ো?" }
+                        { speaker: "田中", jp: "すこしわかります。まいにちべんきょうしています。", en: "I understand a little. I'm studying every day.", bn: "একটু বুঝি। প্রতিদিন পড়াশোনা করছি।" },
+                        { speaker: "ラキブ", jp: "いっしょにべんきょうしませんか。", en: "Would you like to study together?", bn: "একসাথে পড়বে?" }
                     ]
                 }
             },
@@ -152,7 +152,7 @@ const conversationsData = {
                         { speaker: "田中", jp: "テレビもありますか。", en: "Is there a TV too?", bn: "টিভিও আছে?" },
                         { speaker: "ラキブ", jp: "いいえ、テレビはありません。でも、まどのちかくにれいぞうこがあります。", en: "No, there's no TV. But there's a fridge near the window.", bn: "না, টিভি নেই। তবে জানালার কাছে একটা ফ্রিজ আছে।" },
                         { speaker: "田中", jp: "ほんだなにはなにがありますか。", en: "What's on the bookshelf?", bn: "বইয়ের তাকে কী আছে?" },
-                        { speaker: "ラキブ", jp: "ほんやノートなどがあります。まどをあけると、こうえんがみえます。", en: "There are books, notebooks, and things like that. If you open the window, you can see a park.", bn: "বই, নোটবুক এসবই আছে। জানালা খুললে পার্ক দেখা যায়।" },
+                        { speaker: "ラキブ", jp: "ほんやノートなどがあります。まどのそとにこうえんがあります。", en: "There are books, notebooks and so on. There's a park outside the window.", bn: "বই, নোটবুক এসব আছে। জানালার বাইরে একটা পার্ক আছে।" },
                         { speaker: "田中", jp: "いいへやですね。てつだいましょうか。", en: "It's a nice room. Shall I help you?", bn: "সুন্দর ঘর। সাহায্য করি?" },
                         { speaker: "ラキブ", jp: "はい、おねがいします。まどのそばにつくえをおきましょう。", en: "Yes, please. Let's put the desk by the window.", bn: "হ্যাঁ, দয়া করে। জানালার পাশে টেবিলটা রাখি।" }
                     ]
@@ -185,7 +185,7 @@ const conversationsData = {
                     lines: [
                         { speaker: "ラキブ", jp: "すみません、そのシャツはいくらですか。", en: "Excuse me, how much is that shirt?", bn: "মাফ করবেন, ওই শার্টটার দাম কত?" },
                         { speaker: "店員", jp: "さんぜんえんです。とてもにんきがあります。", en: "It's three thousand yen. It's very popular.", bn: "তিন হাজার ইয়েন। খুব জনপ্রিয়।" },
-                        { speaker: "ラキブ", jp: "コートもみたいです。コーヒーですか、こうちゃですか、ときかれましたが、いまはいりません。", en: "I'd like to see a coat too. They asked coffee or tea, but I don't need any right now.", bn: "একটা কোটও দেখতে চাই। কফি না চা জিজ্ঞেস করা হলো, কিন্তু এখন লাগবে না।" },
+                        { speaker: "ラキブ", jp: "コートもありますか。", en: "Do you have coats too?", bn: "কোটও আছে?" },
                         { speaker: "店員", jp: "コートはこちらです。ぜんぶでよんせんえんです。", en: "The coats are this way. It's four thousand yen in total.", bn: "কোট এদিকে। সব মিলিয়ে চার হাজার ইয়েন।" },
                         { speaker: "ラキブ", jp: "すこしたかいですが、かわいいですね。これをください。", en: "It's a bit expensive, but it's cute. I'll take this one.", bn: "একটু দাম বেশি, কিন্তু সুন্দর। এটাই নেব।" },
                         { speaker: "店員", jp: "カードではらいますか、げんきんではらいますか。", en: "Will you pay by card or cash?", bn: "কার্ডে দেবেন, নাকি নগদ?" },
@@ -204,11 +204,11 @@ const conversationsData = {
                         { speaker: "ラキブ", jp: "いま、なんじですか。", en: "What time is it now?", bn: "এখন কয়টা বাজে?" },
                         { speaker: "田中", jp: "しちじじゅっぷんです。もういきましょう。", en: "It's seven ten. Let's go now.", bn: "সাতটা দশ। এবার চলি।" },
                         { speaker: "ラキブ", jp: "えきまでどうやっていきますか。", en: "How do we get to the station?", bn: "স্টেশন পর্যন্ত কীভাবে যাব?" },
-                        { speaker: "田中", jp: "こうえんをあるいて、こうさてんをみぎへまがると、えきがあります。", en: "Walk through the park, and if you turn right at the intersection, the station is there.", bn: "পার্কের ভেতর দিয়ে হেঁটে, মোড়ে ডানে ঘুরলেই স্টেশন পাওয়া যাবে।" },
-                        { speaker: "ラキブ", jp: "でんしゃがこんでいるとき、たいへんですね。", en: "It must be hard when the train is crowded.", bn: "ট্রেন ভিড় থাকলে তো কষ্ট হয়, তাই না?" },
-                        { speaker: "田中", jp: "そうですね。でも、このとけいをみると、まだじかんがありますよ。", en: "Right. But if you look at this clock, we still have time.", bn: "হ্যাঁ। তবে এই ঘড়ি দেখলে বোঝা যায় এখনো সময় আছে।" },
+                        { speaker: "田中", jp: "こうえんをあるいて、こうさてんをみぎへまがってください。えきはそこにあります。", en: "Walk through the park and turn right at the intersection. The station is there.", bn: "পার্কের ভেতর দিয়ে হেঁটে মোড়ে ডানে ঘুরবে। স্টেশনটা ওখানেই।" },
+                        { speaker: "ラキブ", jp: "あさのでんしゃはたいへんですね。", en: "Morning trains are tough, aren't they?", bn: "সকালের ট্রেনে তো খুব কষ্ট, তাই না?" },
+                        { speaker: "田中", jp: "そうですね。でも、まだじかんがありますよ。", en: "Right. But we still have time.", bn: "ঠিক। তবে এখনো সময় আছে।" },
                         { speaker: "ラキブ", jp: "ほんとうですか。よかったです。", en: "Really? That's a relief.", bn: "সত্যি? ভালো হলো তাহলে।" },
-                        { speaker: "田中", jp: "えきについたら、でんわしてください。", en: "When you arrive at the station, please call me.", bn: "স্টেশনে পৌঁছালে ফোন কোরো।" }
+                        { speaker: "田中", jp: "えきから、でんわしてください。", en: "Please call me from the station.", bn: "স্টেশন থেকে ফোন কোরো।" }
                     ]
                 }
             },
@@ -221,11 +221,11 @@ const conversationsData = {
                     lines: [
                         { speaker: "ラキブ", jp: "たなかさん、こうえんまでどうやっていきますか。", en: "Tanaka, how do I get to the park?", bn: "তানাকা, পার্ক পর্যন্ত কীভাবে যাব?" },
                         { speaker: "田中", jp: "でんしゃでいきます。それから、バスにのりかえます。", en: "You go by train. After that, you change to a bus.", bn: "ট্রেনে যাও। এরপর বাসে বদলাও।" },
-                        { speaker: "ラキブ", jp: "ともだちといっしょにいきます。ひとりでいくのはたいへんですから。", en: "I'll go together with a friend, since going alone is hard.", bn: "বন্ধুর সাথেই যাব, একা যাওয়া কঠিন তো তাই।" },
+                        { speaker: "ラキブ", jp: "ともだちといっしょにいきます。", en: "I'll go together with a friend.", bn: "বন্ধুর সাথে যাব।" },
                         { speaker: "田中", jp: "そうですね。タクシーでいってもいいですよ。", en: "That's true. You could also go by taxi.", bn: "ঠিক আছে। ট্যাক্সিতেও যেতে পারো।" },
                         { speaker: "ラキブ", jp: "こうえんでサッカーをします。しゃしんもとります。", en: "We'll play soccer at the park. We'll take photos too.", bn: "পার্কে ফুটবল খেলব। ছবিও তুলব।" },
                         { speaker: "田中", jp: "きをつけていってください。しんごうにちゅういしてください。", en: "Please go carefully. Watch out for the traffic light.", bn: "সাবধানে যেয়ো। ট্রাফিক সিগন্যালে খেয়াল রেখো।" },
-                        { speaker: "ラキブ", jp: "はい、みちをわたるとき、きをつけます。", en: "Yes, I'll be careful when crossing the road.", bn: "হ্যাঁ, রাস্তা পার হওয়ার সময় খেয়াল রাখব।" }
+                        { speaker: "ラキブ", jp: "はい、きをつけます。", en: "Yes, I'll be careful.", bn: "হ্যাঁ, সাবধানে থাকব।" }
                     ]
                 }
             },
@@ -241,7 +241,7 @@ const conversationsData = {
                         { speaker: "ラキブ", jp: "「ありがとう」はえいごでなんですか。", en: "What is 'arigatou' in English?", bn: "\"আরিগাতো\" ইংরেজিতে কী?" },
                         { speaker: "田中", jp: "「Thank you」です。もうおぼえましたか。", en: "It's 'Thank you.' Have you already memorized it?", bn: "\"থ্যাঙ্ক ইউ\"। ইতিমধ্যে মনে রেখেছো?" },
                         { speaker: "ラキブ", jp: "はい、おぼえました。もうごはんをたべましたか。", en: "Yes, I've memorized it. Have you already eaten?", bn: "হ্যাঁ, মনে রেখেছি। ভাত খেয়েছো?" },
-                        { speaker: "田中", jp: "いいえ、まだです。あのみせのたべものはとてもおいしいとおもいます。", en: "No, not yet. I think that shop's food is very delicious.", bn: "না, এখনো না। ওই দোকানের খাবার খুব সুস্বাদু মনে হয়।" },
+                        { speaker: "田中", jp: "いいえ、まだです。あのみせのたべものはとてもおいしいですよ。", en: "No, not yet. The food at that shop is really good.", bn: "না, এখনো না। ওই দোকানের খাবার খুব মজার।" },
                         { speaker: "ラキブ", jp: "どのみせですか。", en: "Which shop?", bn: "কোন দোকান?" },
                         { speaker: "田中", jp: "あのあたらしいみせです。いっしょにいきましょう。", en: "That new shop. Let's go together.", bn: "ওই নতুন দোকানটা। চলো একসাথে যাই।" }
                     ]
@@ -277,8 +277,8 @@ const conversationsData = {
                         { speaker: "田中", jp: "はい、もってきました。どうしてかさがいりますか。", en: "Yes, I brought one. Why do we need an umbrella?", bn: "হ্যাঁ, এনেছি। ছাতা কেন লাগবে?" },
                         { speaker: "ラキブ", jp: "あめがふりますから。いまはあきですが、もうすぐふゆですね。", en: "Because it's going to rain. It's autumn now, but winter is coming soon.", bn: "কারণ বৃষ্টি হবে। এখন শরৎকাল, তবে শীঘ্রই শীত আসবে।" },
                         { speaker: "田中", jp: "ふゆはゆきがたくさんふります。なつよりふゆのほうがすきですか。", en: "It snows a lot in winter. Do you like winter more than summer?", bn: "শীতে অনেক তুষারপাত হয়। গ্রীষ্মের চেয়ে শীত বেশি পছন্দ?" },
-                        { speaker: "ラキブ", jp: "ぜんぜんすきじゃないです。ふゆはさむすぎますから。", en: "Not at all. Because winter is too cold.", bn: "একদমই না। শীতে অনেক বেশি ঠান্ডা তো তাই।" },
-                        { speaker: "田中", jp: "でも、あたたかいふくがあれば、だいじょうぶですよ。", en: "But if you have warm clothes, it'll be fine.", bn: "তবে গরম কাপড় থাকলে ঠিক আছে।" }
+                        { speaker: "ラキブ", jp: "ぜんぜんすきじゃないです。ふゆはとてもさむいですから。", en: "Not at all. Because winter is very cold.", bn: "একদমই না। কারণ শীতে খুব ঠান্ডা।" },
+                        { speaker: "田中", jp: "でも、あたたかいふくがありますから、だいじょうぶですよ。", en: "But we have warm clothes, so it'll be fine.", bn: "তবে গরম কাপড় আছে, তাই সমস্যা নেই।" }
                     ]
                 }
             },
@@ -313,7 +313,7 @@ const conversationsData = {
                         { speaker: "ラキブ", jp: "お菓子もいいです。それから、フォークとスプーンも欲しいです。", reading: "おかしもいいです。それから、フォークとスプーンもほしいです。", en: "Candy would also be nice. And I'd also like a fork and spoon.", bn: "মিষ্টিও ভালো হয়। আর কাঁটাচামচ আর চামচও চাই।" },
                         { speaker: "田中", jp: "分かりました。友達を紹介してもいいですか。", reading: "わかりました。ともだちをしょうかいしてもいいですか。", en: "Got it. May I introduce a friend?", bn: "বুঝেছি। একজন বন্ধুর সাথে পরিচয় করিয়ে দিই?" },
                         { speaker: "ラキブ", jp: "はい、ぜひ。案内してください。", reading: "はい、ぜひ。あんないしてください。", en: "Yes, please do. Please show me around.", bn: "হ্যাঁ, অবশ্যই। নিয়ে যেয়ো।" },
-                        { speaker: "田中", jp: "意味が分からない言葉があったら、説明します。", reading: "いみがわからないことばがあったら、せつめいします。", en: "If there's a word whose meaning you don't understand, I'll explain it.", bn: "কোনো শব্দের অর্থ না বুঝলে ব্যাখ্যা করে দেব।" }
+                        { speaker: "田中", jp: "難しい言葉がありますか。説明しますよ。", reading: "むずかしいことばがありますか。せつめいしますよ。", en: "Are there any difficult words? I'll explain them.", bn: "কঠিন কোনো শব্দ আছে? আমি বুঝিয়ে দেব।" }
                     ]
                 }
             },
@@ -342,7 +342,7 @@ const conversationsData = {
                     participants: ["田中", "ラキブ"],
                     lines: [
                         { speaker: "田中", jp: "ラキブさん、顔色が悪いですよ。大丈夫ですか。", reading: "ラキブさん、かおいろがわるいですよ。だいじょうぶですか。", en: "Rakib, you don't look well. Are you okay?", bn: "রাকিব, তোমার মুখটা ফ্যাকাশে দেখাচ্ছে। ঠিক আছো তো?" },
-                        { speaker: "ラキブ", jp: "熱があります。頭も痛いです。風邪だと思います。", reading: "ねつがあります。あたまもいたいです。かぜだとおもいます。", en: "I have a fever. My head hurts too. I think it's a cold.", bn: "জ্বর আছে। মাথাও ব্যথা করছে। মনে হয় ঠান্ডা লেগেছে।" },
+                        { speaker: "ラキブ", jp: "熱があります。頭も痛いです。のども痛いです。", reading: "ねつがあります。あたまもいたいです。のどもいたいです。", en: "I have a fever. My head hurts too. My throat hurts too.", bn: "জ্বর আছে। মাথাও ব্যথা। গলাও ব্যথা।" },
                         { speaker: "田中", jp: "薬を飲みましたか。", reading: "くすりをのみましたか。", en: "Did you take medicine?", bn: "ওষুধ খেয়েছো?" },
                         { speaker: "ラキブ", jp: "いいえ、まだです。薬の名前を知りません。", reading: "いいえ、まだです。くすりのなまえをしりません。", en: "No, not yet. I don't know the name of the medicine.", bn: "না, এখনো না। ওষুধের নাম জানি না।" },
                         { speaker: "田中", jp: "危ないですよ。お風呂に入らないで、早く寝てください。", reading: "あぶないですよ。おふろにはいらないで、はやくねてください。", en: "That's risky. Don't take a bath — please go to sleep early.", bn: "এটা ঠিক না। গোসল না করে তাড়াতাড়ি ঘুমাও।" },
@@ -488,7 +488,7 @@ const conversationsData = {
                         { speaker: "田中", jp: "テストのとき、辞書を使ってもいいですか。", reading: "テストのとき、じしょをつかってもいいですか。", en: "May I use a dictionary during the test?", bn: "পরীক্ষার সময় অভিধান ব্যবহার করা যাবে কি?" },
                         { speaker: "ラキブ", jp: "いいえ、テストのときは辞書を使ってはいけませんよ。", reading: "いいえ、テストのときはじしょをつかってはいけませんよ。", en: "No, you must not use a dictionary during the test.", bn: "না, পরীক্ষার সময় অভিধান ব্যবহার করা যাবে না।" },
                         { speaker: "田中", jp: "そうですか。じゃ、単語を全部覚えなければなりませんね。", reading: "そうですか。じゃ、たんごをぜんぶおぼえなければなりませんね。", en: "I see. Then I have to memorize all the words.", bn: "আচ্ছা। তাহলে তো সব শব্দ মুখস্থ করতেই হবে।" },
-                        { speaker: "ラキブ", jp: "でも、漢字は全部書けなくてもいいですよ。読めれば大丈夫です。", reading: "でも、かんじはぜんぶかけなくてもいいですよ。よめればだいじょうぶです。", en: "But you don't have to be able to write all the kanji. It's fine if you can read them.", bn: "তবে সব কাঞ্জি লিখতে না পারলেও চলবে। পড়তে পারলেই হবে।" },
+                        { speaker: "ラキブ", jp: "でも、漢字は全部書かなくてもいいですよ。読むことが大切です。", reading: "でも、かんじはぜんぶかかなくてもいいですよ。よむことがたいせつです。", en: "But you don't have to write all the kanji. Reading them is what matters.", bn: "তবে সব কাঞ্জি লিখতে হবে না। পড়তে পারাটাই আসল।" },
                         { speaker: "田中", jp: "良かったです。少し安心しました。一緒に勉強しませんか。", reading: "よかったです。すこしあんしんしました。いっしょにべんきょうしませんか。", en: "That's a relief. I feel a bit more at ease. Shall we study together?", bn: "যাক, একটু স্বস্তি পেলাম। একসাথে পড়ব কি?" },
                         { speaker: "ラキブ", jp: "いいですね。図書館へ行きましょう。", reading: "いいですね。としょかんへいきましょう。", en: "Sounds good. Let's go to the library.", bn: "বেশ ভালো। লাইব্রেরিতে যাই চলো।" }
                     ]
@@ -503,7 +503,7 @@ const conversationsData = {
                     lines: [
                         { speaker: "田中", jp: "ラキブさん、週末、暇だったら、何をしますか。", reading: "ラキブさん、しゅうまつ、ひまだったら、なにをしますか。", en: "Rakib, if you're free this weekend, what will you do?", bn: "রাকিব, সপ্তাহান্তে ফ্রি থাকলে কী করবে?" },
                         { speaker: "ラキブ", jp: "天気が良かったら、山に登りたいです。", reading: "てんきがよかったら、やまにのぼりたいです。", en: "If the weather's good, I want to climb a mountain.", bn: "আবহাওয়া ভালো থাকলে পাহাড়ে উঠতে চাই।" },
-                        { speaker: "田中", jp: "いいですね。疲れているなら、家で休んだらどうですか。", reading: "いいですね。つかれているなら、いえでやすんだらどうですか。", en: "That's nice. But if you're tired, why don't you rest at home instead?", bn: "বেশ ভালো। ক্লান্ত থাকলে বাসায় বিশ্রাম নিলে কেমন হয়?" },
+                        { speaker: "田中", jp: "いいですね。疲れたら、家で休んだらどうですか。", reading: "いいですね。つかれたら、いえでやすんだらどうですか。", en: "That's nice. But if you get tired, why don't you rest at home?", bn: "বেশ ভালো। ক্লান্ত লাগলে বাসায় বিশ্রাম নিলে কেমন হয়?" },
                         { speaker: "ラキブ", jp: "大丈夫です。この道をまっすぐ行くと、山の入り口がありますよね。", reading: "だいじょうぶです。このみちをまっすぐいくと、やまのいりぐちがありますよね。", en: "I'm fine. If you go straight down this road, there's the mountain entrance, right?", bn: "ঠিক আছি। এই রাস্তা ধরে সোজা গেলেই পাহাড়ের প্রবেশপথ পাওয়া যায়, তাই না?" },
                         { speaker: "田中", jp: "はい、そうです。去年、もっと早く準備すればよかったと思いました。", reading: "はい、そうです。きょねん、もっとはやくじゅんびすればよかったとおもいました。", en: "Yes, that's right. Last year I thought I should have prepared earlier.", bn: "হ্যাঁ, ঠিক। গত বছর মনে হয়েছিল আরও আগে প্রস্তুতি নিলে ভালো হতো।" },
                         { speaker: "ラキブ", jp: "どうしてですか。", reading: "どうしてですか。", en: "Why is that?", bn: "কেন?" },
@@ -539,7 +539,7 @@ const conversationsData = {
                     lines: [
                         { speaker: "田中", jp: "あの新しい店、行ってみましたか。", reading: "あのあたらしいみせ、いってみましたか。", en: "Have you tried going to that new shop?", bn: "ওই নতুন দোকানটায় গিয়েছিলে নাকি?" },
                         { speaker: "ラキブ", jp: "いいえ、まだです。今度、行ってみたいです。", reading: "いいえ、まだです。こんど、いってみたいです。", en: "No, not yet. I'd like to try going sometime.", bn: "না, এখনো যাইনি। এবার গিয়ে দেখতে চাই।" },
-                        { speaker: "田中", jp: "人気がありますから、予約しておいたほうがいいですよ。", reading: "にんきがありますから、よやくしておいたほうがいいですよ。", en: "Since it's popular, you should make a reservation in advance.", bn: "ওটা জনপ্রিয় তো, তাই আগে থেকে বুকিং করে রাখাই ভালো।" },
+                        { speaker: "田中", jp: "人気がありますから、予約しておきましょう。", reading: "にんきがありますから、よやくしておきましょう。", en: "Since it's popular, let's make a reservation in advance.", bn: "ওটা জনপ্রিয়, তাই আগে থেকে বুকিং করে রাখি।" },
                         { speaker: "ラキブ", jp: "分かりました。今、電話しておきます。", reading: "わかりました。いま、でんわしておきます。", en: "Got it. I'll call now, in advance.", bn: "বুঝেছি। এখনই ফোন করে রাখছি।" },
                         { speaker: "田中", jp: "すみません、さっき晩ご飯を全部食べてしまいました。", reading: "すみません、さっきばんごはんをぜんぶたべてしまいました。", en: "Sorry, I already ate up all of dinner earlier.", bn: "দুঃখিত, একটু আগে রাতের খাবার পুরোটাই খেয়ে ফেলেছি।" },
                         { speaker: "ラキブ", jp: "大丈夫です。デザートだけ食べ終わったら、出かけましょう。", reading: "だいじょうぶです。デザートだけたべおわったら、でかけましょう。", en: "It's fine. Once you finish eating just the dessert, let's head out.", bn: "কোনো ব্যাপার না। শুধু ডেজার্টটা খাওয়া শেষ হলেই বেরিয়ে পড়ি।" },
@@ -560,7 +560,7 @@ const conversationsData = {
                         { speaker: "ラキブ", jp: "本当ですか。傘を持ってきて良かったです。", reading: "ほんとうですか。かさをもってきてよかったです。", en: "Really? I'm glad I brought an umbrella.", bn: "সত্যি? ছাতা নিয়ে আসা ভালোই হলো তাহলে।" },
                         { speaker: "田中", jp: "このケーキ、美味しそうですね。一つどうですか。", reading: "このケーキ、おいしそうですね。ひとつどうですか。", en: "This cake looks delicious. Would you like one?", bn: "এই কেকটা তো দেখতে সুস্বাদু লাগছে। একটা নেবে?" },
                         { speaker: "ラキブ", jp: "ありがとうございます。あ、外で誰かが急に歌い出しましたよ。", reading: "ありがとうございます。あ、そとでだれかがきゅうにうたいだしましたよ。", en: "Thank you. Oh, someone outside suddenly started singing.", bn: "ধন্যবাদ। আরে, বাইরে কেউ হঠাৎ গান গাইতে শুরু করল দেখো।" },
-                        { speaker: "田中", jp: "本当ですね。あの人は歌手らしいですよ。", reading: "ほんとうですね。あのひとはかしゅらしいですよ。", en: "True. I hear that person is a singer.", bn: "তাই তো। শুনেছি ওই লোকটা নাকি একজন গায়ক।" },
+                        { speaker: "田中", jp: "本当ですね。あの人は歌手だそうですよ。", reading: "ほんとうですね。あのひとはかしゅだそうですよ。", en: "True. I hear that person is a singer.", bn: "তাই তো। শুনেছি ওই লোকটা নাকি একজন গায়ক।" },
                         { speaker: "ラキブ", jp: "そうなんですか。じゃ、雨が降り出す前に、聞きましょう。", reading: "そうなんですか。じゃ、あめがふりだすまえに、ききましょう。", en: "Is that so? Then let's listen before the rain starts.", bn: "তাই নাকি? তাহলে বৃষ্টি শুরু হওয়ার আগেই শুনে নিই চলো।" },
                         { speaker: "田中", jp: "いいですね。", reading: "いいですね。", en: "Sounds good.", bn: "বেশ ভালো।" }
                     ]
@@ -612,7 +612,7 @@ const conversationsData = {
                         { speaker: "田中", jp: "ラキブさんは何キロ走れますか。", reading: "ラキブさんはなんキロはしれますか。", en: "How many kilometers can you run, Rakib?", bn: "রাকিব, তুমি কত কিলোমিটার দৌড়াতে পারো?" },
                         { speaker: "ラキブ", jp: "十キロぐらいなら走れます。フルマラソンはまだ走ることができません。", reading: "じゅっキロぐらいならはしれます。フルマラソンはまだはしることができません。", en: "I can run about ten kilometers. I still can't run a full marathon.", bn: "প্রায় দশ কিলোমিটার দৌড়াতে পারি। পুরো ম্যারাথন এখনো দৌড়াতে পারি না।" },
                         { speaker: "田中", jp: "すごいですね。私は五キロしか走れません。", reading: "すごいですね。わたしはごキロしかはしれません。", en: "That's amazing. I can only run five kilometers.", bn: "দারুণ তো। আমি মাত্র পাঁচ কিলোমিটার দৌড়াতে পারি।" },
-                        { speaker: "ラキブ", jp: "練習すれば、もっと長く走れるようになりますよ。", reading: "れんしゅうすれば、もっとながくはしれるようになりますよ。", en: "If you practice, you'll become able to run longer.", bn: "অনুশীলন করলে আরও বেশি দূরত্ব দৌড়াতে পারবে।" },
+                        { speaker: "ラキブ", jp: "練習すれば、もっと長く走れますよ。", reading: "れんしゅうすれば、もっとながくはしれますよ。", en: "If you practice, you'll be able to run longer.", bn: "অনুশীলন করলে আরও বেশি দূর দৌড়াতে পারবে।" },
                         { speaker: "田中", jp: "この公園から海が見えますね。", reading: "このこうえんからうみがみえますね。", en: "You can see the ocean from this park.", bn: "এই পার্ক থেকে সমুদ্র দেখা যায় দেখো।" },
                         { speaker: "ラキブ", jp: "はい、鳥の声も聞こえます。走るのに気持ちがいい場所です。", reading: "はい、とりのこえもきこえます。はしるのにきもちがいいばしょです。", en: "Yes, you can hear the birds too. It's a nice place to run.", bn: "হ্যাঁ, পাখির ডাকও শোনা যায়। দৌড়ানোর জন্য বেশ আরামদায়ক জায়গা।" },
                         { speaker: "田中", jp: "来月のマラソン大会に参加することができますか。", reading: "らいげつのマラソンたいかいにさんかすることができますか。", en: "Can you participate in next month's marathon race?", bn: "আগামী মাসের ম্যারাথন প্রতিযোগিতায় অংশ নিতে পারবে?" },
@@ -651,7 +651,7 @@ const conversationsData = {
                         { speaker: "ラキブ", jp: "いいですね。あ、ちょっとこの資料を確認させてください。", reading: "いいですね。あ、ちょっとこのしりょうをかくにんさせてください。", en: "That's nice. Oh, please let me check this document for a moment.", bn: "ভালোই তো। ও, একটু এই কাগজটা দেখে নিতে দাও।" },
                         { speaker: "田中", jp: "どうぞ。今日は早く帰らせてもらいます。子供が熱を出しましたから。", reading: "どうぞ。きょうははやくかえらせてもらいます。こどもがねつをだしましたから。", en: "Go ahead. I'll go home early today, if that's okay — my child came down with a fever.", bn: "নাও। আজ একটু তাড়াতাড়ি বাসায় ফিরতে হবে, বাচ্চার জ্বর এসেছে তো।" },
                         { speaker: "ラキブ", jp: "それは心配ですね。お大事に。", reading: "それはしんぱいですね。おだいじに。", en: "That's worrying. Take care.", bn: "চিন্তার বিষয় তো। যত্ন নিও।" },
-                        { speaker: "田中", jp: "ありがとうございます。明日、また休ませていただくかもしれません。", reading: "ありがとうございます。あした、またやすませていただくかもしれません。", en: "Thank you. I might need to take tomorrow off as well.", bn: "ধন্যবাদ। আগামীকালও হয়তো ছুটি নিতে হতে পারে।" },
+                        { speaker: "田中", jp: "ありがとうございます。明日も休ませていただけませんか。", reading: "ありがとうございます。あしたもやすませていただけませんか。", en: "Thank you. Could you let me take tomorrow off as well?", bn: "ধন্যবাদ। আগামীকালও কি ছুটি নিতে দেবেন?" },
                         { speaker: "ラキブ", jp: "大丈夫ですよ。子供のことを優先してください。", reading: "だいじょうぶですよ。こどものことをゆうせんしてください。", en: "That's fine. Please prioritize your child.", bn: "কোনো ব্যাপার না। বাচ্চার দিকেই আগে খেয়াল রেখো।" }
                     ]
                 }
@@ -740,7 +740,7 @@ const conversationsData = {
                         { speaker: "田中", jp: "私は大学院に進学するつもりです。", reading: "わたしはだいがくいんにしんがくするつもりです。", en: "I intend to go on to graduate school.", bn: "আমি গ্র্যাজুয়েট স্কুলে পড়াশোনা চালিয়ে যাওয়ার ইচ্ছা করছি।" },
                         { speaker: "ラキブ", jp: "いいですね。いつごろ卒業する予定ですか。", reading: "いいですね。いつごろそつぎょうするよていですか。", en: "That's nice. When are you scheduled to graduate?", bn: "ভালো তো। কখন গ্র্যাজুয়েট হওয়ার পরিকল্পনা?" },
                         { speaker: "田中", jp: "来年の三月に卒業する予定です。そのあと、少し休もうと思います。", reading: "らいねんのさんがつにそつぎょうするよていです。そのあと、すこしやすもうとおもいます。", en: "I'm scheduled to graduate next March. After that, I'm thinking of resting a bit.", bn: "আগামী বছরের মার্চে গ্র্যাজুয়েট হওয়ার কথা। তারপর একটু বিশ্রাম নেব বলে ভাবছি।" },
-                        { speaker: "ラキブ", jp: "いいですね。私は今年中に準備を始めるつもりです。", reading: "いいですね。わたしはことしじゅうにじゅんびをはじめるつもりです。", en: "That's good. I intend to start preparing by the end of this year.", bn: "ভালো তো। আমি এই বছরের মধ্যেই প্রস্তুতি শুরু করার ইচ্ছা করছি।" },
+                        { speaker: "ラキブ", jp: "いいですね。私は今年中に準備をするつもりです。", reading: "いいですね。わたしはことしじゅうにじゅんびをするつもりです。", en: "That's good. I intend to get ready within this year.", bn: "ভালো তো। আমি এই বছরের মধ্যেই প্রস্তুতি নেওয়ার ইচ্ছা রাখি।" },
                         { speaker: "田中", jp: "応援しています。困ったことがあれば、いつでも相談しに行こうと思っています。", reading: "おうえんしています。こまったことがあれば、いつでもそうだんしにいこうとおもっています。", en: "I'm rooting for you. If you have any trouble, I'm thinking of coming to you for advice anytime.", bn: "পাশে আছি। কোনো সমস্যা হলে যেকোনো সময় পরামর্শ নিতে যাব বলে ভাবছি।" },
                         { speaker: "ラキブ", jp: "ありがとうございます。頑張りましょう。", reading: "ありがとうございます。がんばりましょう。", en: "Thank you. Let's do our best.", bn: "ধন্যবাদ। একসাথে চেষ্টা করি চলো।" }
                     ]
@@ -814,7 +814,7 @@ const conversationsData = {
                         { speaker: "田中", jp: "駅まで十分くらい歩けますか。", reading: "えきまでじゅっぷんくらいあるけますか。", en: "Can you walk about ten minutes to the station?", bn: "স্টেশন পর্যন্ত মিনিট দশেক হাঁটতে পারবে?" },
                         { speaker: "ラキブ", jp: "はい、大丈夫です。もう水をたくさん飲みましたから。", reading: "はい、だいじょうぶです。もうみずをたくさんのみましたから。", en: "Yes, I'm fine. I've already drunk a lot of water.", bn: "হ্যাঁ, পারব। ইতিমধ্যে অনেক পানি খেয়ে নিয়েছি তো।" },
                         { speaker: "田中", jp: "それはいいですね。彼ほどお酒に強い人はいませんね。", reading: "それはいいですね。かれほどおさけにつよいひとはいませんね。", en: "That's good. There's no one who can hold their liquor as well as he can, huh.", bn: "ভালো তো। তার মতো মদ সহ্য করার ক্ষমতা কারো নেই, তাই না।" },
-                        { speaker: "ラキブ", jp: "本当ですね。次は飲みすぎないように気をつけます。", reading: "ほんとうですね。つぎはのみすぎないようにきをつけます。", en: "True. Next time I'll be careful not to drink too much.", bn: "সত্যিই তাই। পরের বার বেশি না খাওয়ার ব্যাপারে সতর্ক থাকব।" }
+                        { speaker: "ラキブ", jp: "本当ですね。次はあまり飲まないつもりです。", reading: "ほんとうですね。つぎはあまりのまないつもりです。", en: "True. Next time I don't plan to drink much.", bn: "সত্যিই তাই। পরের বার বেশি না খাওয়ার ইচ্ছা আছে।" }
                     ]
                 }
             },
@@ -849,7 +849,7 @@ const conversationsData = {
                         { speaker: "ラキブ", jp: "寂しくなりますね。でも、日本語がとても上手になりましたね。", reading: "さびしくなりますね。でも、にほんごがとてもじょうずになりましたね。", en: "It'll be lonely. But you've become really good at Japanese, haven't you.", bn: "মন খারাপ হয়ে যাবে তো। তবে জাপানি ভাষায় তো খুব ভালো হয়ে গেছ, তাই না।" },
                         { speaker: "田中", jp: "ありがとうございます。最近、敬語も上手に使えるようになりました。", reading: "ありがとうございます。さいきん、けいごもじょうずにつかえるようになりました。", en: "Thank you. Lately I've also become able to use keigo well.", bn: "ধন্যবাদ। সম্প্রতি কেইগোও ভালোভাবে ব্যবহার করতে পারি এখন।" },
                         { speaker: "ラキブ", jp: "素晴らしいです。福岡でも、時々連絡することにしましょう。", reading: "すばらしいです。ふくおかでも、ときどきれんらくすることにしましょう。", en: "That's wonderful. Let's make sure to keep in touch sometimes even from Fukuoka.", bn: "চমৎকার। ফুকুওকা থেকেও মাঝেমধ্যে যোগাযোগ করার চেষ্টা কোরো।" },
-                        { speaker: "田中", jp: "はい、ぜひ。新しい生活にも、すぐ慣れるようになると思います。", reading: "はい、ぜひ。あたらしいせいかつにも、すぐなれるようになるとおもいます。", en: "Yes, definitely. I think I'll quickly get used to the new life too.", bn: "হ্যাঁ, অবশ্যই। নতুন জীবনেও শীঘ্রই অভ্যস্ত হয়ে যাব মনে হয়।" },
+                        { speaker: "田中", jp: "はい、ぜひ。新しい生活にも、すぐ慣れると思います。", reading: "はい、ぜひ。あたらしいせいかつにも、すぐなれるとおもいます。", en: "Yes, definitely. I think I'll get used to the new life quickly too.", bn: "হ্যাঁ, অবশ্যই। নতুন জীবনেও শীঘ্রই অভ্যস্ত হয়ে যাব মনে হয়।" },
                         { speaker: "ラキブ", jp: "きっとそうですね。応援しています。", reading: "きっとそうですね。おうえんしています。", en: "I'm sure you will. I'm rooting for you.", bn: "নিশ্চয়ই তাই হবে। পাশে আছি।" }
                     ]
                 }
@@ -884,7 +884,7 @@ const conversationsData = {
                         { speaker: "ラキブ", jp: "そうですね。ハイキングの予定なのに、心配です。", reading: "そうですね。ハイキングのよていなのに、しんぱいです。", en: "That's right. I'm worried since we have a hike planned.", bn: "ঠিক তাই। হাইকিংয়ের পরিকল্পনা আছে, তাই চিন্তা হচ্ছে।" },
                         { speaker: "田中", jp: "大丈夫ですよ。天気予報によると、午後は晴れるはずです。", reading: "だいじょうぶですよ。てんきよほうによると、ごごははれるはずです。", en: "It's fine. According to the forecast, it should clear up in the afternoon.", bn: "চিন্তা কোরো না। পূর্বাভাস অনুযায়ী বিকেলে রোদ ওঠার কথা।" },
                         { speaker: "ラキブ", jp: "それを聞いて安心しました。朝は少し寒いでしょうね。", reading: "それをきいてあんしんしました。あさはすこしさむいでしょうね。", en: "That's a relief to hear. It'll probably be a bit cold in the morning, right?", bn: "শুনে স্বস্তি পেলাম। সকালে একটু ঠান্ডা থাকবে, তাই না?" },
-                        { speaker: "田中", jp: "そうでしょう。上着を持って行ったほうがいいかもしれません。", reading: "そうでしょう。うわぎをもっていったほうがいいかもしれません。", en: "Probably. It might be better to bring a jacket.", bn: "হয়তো তাই। একটা জ্যাকেট নিয়ে যাওয়াই ভালো হবে হয়তো।" },
+                        { speaker: "田中", jp: "そうでしょう。上着が要るかもしれません。", reading: "そうでしょう。うわぎがいるかもしれません。", en: "Probably. You might need a jacket.", bn: "হয়তো তাই। একটা জ্যাকেট লাগতে পারে।" },
                         { speaker: "ラキブ", jp: "はい、そうします。田中さんも来られるかどうか、まだ分かりませんか。", reading: "はい、そうします。たなかさんもこられるかどうか、まだわかりませんか。", en: "Yes, I'll do that. Do you still not know whether you can come too, Tanaka?", bn: "হ্যাঁ, তাই করব। তানাকা, তুমি আসতে পারবে কিনা এখনো জানো না?" },
                         { speaker: "田中", jp: "いいえ、もう決まりました。私も行けるはずです。", reading: "いいえ、もうきまりました。わたしもいけるはずです。", en: "No, it's already decided. I should be able to go too.", bn: "না, এখন ঠিক হয়ে গেছে। আমারও যাওয়া হয়ে যাবে মনে হয়।" }
                     ]
