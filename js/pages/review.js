@@ -54,12 +54,8 @@
         return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    // Word meanings / example translations follow the EN / বাং content
-    // toggle (same "contentLang" key as the chapter pages).
-    let contentLang = "en";
-    try {
-        contentLang = localStorage.getItem("contentLang") || (localStorage.getItem("lang") === "bn" ? "bn" : "en");
-    } catch (e) { /* storage blocked */ }
+    // Follows the navbar language only: bn → Bangla, everything else → English.
+    let contentLang = uiLang === "bn" ? "bn" : "en";
 
     function mean(m) {
         if (!m) return "";
@@ -452,19 +448,11 @@
 
     document.addEventListener("i18n:change", (e) => {
         uiLang = (e.detail && e.detail.lang) || uiLang;
+        contentLang = uiLang === "bn" ? "bn" : "en";
         rerender();
     });
 
-    const langToggleBtn = document.getElementById("langToggleBtn");
-    const langToggleLabel = document.getElementById("langToggleLabel");
-    const paintToggle = () => { if (langToggleLabel) langToggleLabel.textContent = contentLang === "bn" ? "বাং" : "EN"; };
-    paintToggle();
-    langToggleBtn?.addEventListener("click", () => {
-        contentLang = contentLang === "bn" ? "en" : "bn";
-        try { localStorage.setItem("contentLang", contentLang); } catch (e) { /* storage blocked */ }
-        paintToggle();
-        rerender();
-    });
+    document.getElementById("langToggleBtn")?.remove();
 
     /* ---------------- start ---------------- */
 

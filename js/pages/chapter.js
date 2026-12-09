@@ -506,42 +506,24 @@
         })
         .catch(() => {});
 
-    /* ---------------- LANGUAGE TOGGLE (vocabulary only) ---------------- */
+    /* ---------------- CONTENT LANGUAGE ---------------- */
 
-    const langToggleBtn = document.getElementById("langToggleBtn");
-    const langToggleLabel = document.getElementById("langToggleLabel");
-
-    // Vocabulary, grammar, and kanji all carry bilingual meaning fields
-    // now — the toggle is always available regardless of content type.
-    const hasToggleableContent = type === "vocabulary" || type === "grammar" || type === "kanji";
-
-    if (hasToggleableContent && langToggleBtn) {
-        langToggleBtn.hidden = false;
-
-        const LABELS = { en: "EN", bn: "বাং" };
-        const TOGGLE_SELECTOR = ".meaning[data-i18n-en], .grammar-note[data-i18n-en], .example-translation[data-i18n-en], .conversation-translation[data-i18n-en], .story-translation[data-i18n-en], .kanji-example-meaning[data-i18n-en]";
-
-        // Deliberately its own storage key, not the site-wide "lang" key —
-        // this toggle only swaps this page's EN/BN *content* (word
-        // meanings, example/conversation/story translations), independent
-        // of which UI language (en/bn/ja) the navbar switcher has picked.
-        function applyLang(lang) {
-            if (langToggleLabel) langToggleLabel.textContent = LABELS[lang] || "EN";
-            document.querySelectorAll(TOGGLE_SELECTOR).forEach((el) => {
-                el.textContent = lang === "bn" ? el.dataset.i18nBn : el.dataset.i18nEn;
-            });
-        }
-
-        let currentLang = localStorage.getItem("contentLang") ||
-            (localStorage.getItem("lang") === "bn" ? "bn" : "en");
-        applyLang(currentLang);
-
-        langToggleBtn.addEventListener("click", () => {
-            currentLang = currentLang === "bn" ? "en" : "bn";
-            localStorage.setItem("contentLang", currentLang);
-            applyLang(currentLang);
+    // Content language follows the navbar language only (the in-page
+    // EN/বাং toggle was removed): bn → Bangla; en, ja and ne → English
+    // (Japanese UI keeps English meanings; Nepali content comes later).
+    const contentLangFor = (lang) => (lang === "bn" ? "bn" : "en");
+    function applyContentLang(event) {
+        let lang = event && event.detail && event.detail.lang;
+        if (!lang) { try { lang = localStorage.getItem("lang") || "en"; } catch (e) { lang = "en"; } }
+        const cl = contentLangFor(lang);
+        document.querySelectorAll(".meaning[data-i18n-en], .grammar-note[data-i18n-en], .example-translation[data-i18n-en], .conversation-translation[data-i18n-en], .story-translation[data-i18n-en], .kanji-example-meaning[data-i18n-en]").forEach((el) => {
+            el.textContent = cl === "bn" ? el.dataset.i18nBn : el.dataset.i18nEn;
         });
     }
+    try { localStorage.removeItem("contentLang"); } catch (e) { /* storage blocked */ }
+    document.getElementById("langToggleBtn")?.remove();
+    applyContentLang();
+    document.addEventListener("i18n:change", applyContentLang);
 
     /* ---------------- PREV / NEXT CHAPTER ---------------- */
 

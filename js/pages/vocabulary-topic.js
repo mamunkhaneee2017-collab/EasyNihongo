@@ -208,36 +208,24 @@
         })
         .catch(() => {});
 
-    /* ---------------- LANGUAGE TOGGLE (EN / BN) ---------------- */
+    /* ---------------- CONTENT LANGUAGE ---------------- */
 
-    const langToggleBtn = document.getElementById("langToggleBtn");
-    const langToggleLabel = document.getElementById("langToggleLabel");
-    const LABELS = { en: "EN", bn: "বাং" };
-    const TOGGLE_SELECTOR = ".meaning[data-i18n-en], .example-translation[data-i18n-en], .topic-group-label[data-i18n-en]";
-
-    function applyLang(lang) {
-        if (langToggleLabel) langToggleLabel.textContent = LABELS[lang] || "EN";
-        document.querySelectorAll(TOGGLE_SELECTOR).forEach((el) => {
-            el.textContent = lang === "bn" ? el.dataset.i18nBn : el.dataset.i18nEn;
+    // Content language follows the navbar language only (the in-page
+    // EN/বাং toggle was removed): bn → Bangla; en, ja and ne → English
+    // (Japanese UI keeps English meanings; Nepali content comes later).
+    const contentLangFor = (lang) => (lang === "bn" ? "bn" : "en");
+    function applyContentLang(event) {
+        let lang = event && event.detail && event.detail.lang;
+        if (!lang) { try { lang = localStorage.getItem("lang") || "en"; } catch (e) { lang = "en"; } }
+        const cl = contentLangFor(lang);
+        document.querySelectorAll(".meaning[data-i18n-en], .example-translation[data-i18n-en], .topic-group-label[data-i18n-en]").forEach((el) => {
+            el.textContent = cl === "bn" ? el.dataset.i18nBn : el.dataset.i18nEn;
         });
     }
-
-    // Same "contentLang" key as chapter.js, separate from the site-wide
-    // UI "lang" — it only swaps word meanings / example translations.
-    let currentLang = "en";
-    try {
-        currentLang = localStorage.getItem("contentLang") ||
-            (localStorage.getItem("lang") === "bn" ? "bn" : "en");
-    } catch { /* storage blocked */ }
-    applyLang(currentLang);
-
-    if (langToggleBtn) {
-        langToggleBtn.addEventListener("click", () => {
-            currentLang = currentLang === "bn" ? "en" : "bn";
-            try { localStorage.setItem("contentLang", currentLang); } catch { /* storage blocked */ }
-            applyLang(currentLang);
-        });
-    }
+    try { localStorage.removeItem("contentLang"); } catch (e) { /* storage blocked */ }
+    document.getElementById("langToggleBtn")?.remove();
+    applyContentLang();
+    document.addEventListener("i18n:change", applyContentLang);
 
     /* ---------------- TOPIC QUIZ (js/quiz-engine.js) ---------------- */
 
