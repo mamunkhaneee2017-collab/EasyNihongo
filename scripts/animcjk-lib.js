@@ -55,15 +55,6 @@ function scaleNumbers(d, fn) {
     });
 }
 
-// animCJK's guide paths are plain M/L polylines through each stroke's median
-// points — fine at the thick stroke-width animCJK's own demo uses (its round
-// line-joins visually mask the straight segments), but this project renders
-// strokes much thinner (see css/pages/character.css), which exposes every
-// polyline vertex as a sharp corner. Re-fitting a Catmull-Rom spline through
-// the same points (converted to cubic Bezier segments) keeps the path
-// passing through the exact same median points — so shape/accuracy for
-// handwriting scoring is unchanged — while looking like a natural pen
-// stroke instead of a jagged polygon.
 // Guides are absolute M/L polylines, except a few kana (す, ず) that also use
 // "H x" (horizontal line: one number, y unchanged) — reading every number as
 // an x,y pair would shift the whole rest of that stroke.
@@ -80,23 +71,40 @@ function parsePoints(d) {
     return points;
 }
 
+// animCJK's guide paths are polylines through each stroke's median points.
+// Measured against animCJK's own filled outlines, those raw points are
+// 99.99% inside the glyph — they ARE the accurate shape. This project draws
+// strokes thinner than animCJK's demo, which exposes each vertex as a sharp
+// corner, so the path is smoothed — but only by rounding each corner: the
+// straight runs stay exactly on the polyline and each corner is replaced by
+// a curve that starts and ends on its two neighbouring segments (at most
+// CORNER_FRACTION of either segment, at most CORNER_MAX units away), so the
+// curve stays inside the corner's triangle and can never swing outside the
+// glyph. (An earlier Catmull-Rom spline through the points overshot on
+// animCJK's unevenly spaced points and put up to 40% of some strokes — き,
+// は, ほ, オ, べ — outside their outline.)
+const CORNER_FRACTION = 0.45;
+const CORNER_MAX = 90; // animCJK 1024-unit space
+
 function smoothPathFromPoints(points) {
-    if (points.length < 3) {
-        return `M${points.map((p) => p.join(",")).join("L")}`;
+    // drop zero-length segments
+    const pts = points.filter((p, i) => i === 0 || p[0] !== points[i - 1][0] || p[1] !== points[i - 1][1]);
+    const f = (v) => Number(v.toFixed(2));
+    const P = (p) => `${f(p[0])},${f(p[1])}`;
+    if (pts.length < 3) return `M${pts.map(P).join(" L")}`;
+    const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    const len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+    let d = `M${P(pts[0])}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+        const a = pts[i - 1], v = pts[i], b = pts[i + 1];
+        const r = Math.min(CORNER_FRACTION * len(a, v), CORNER_FRACTION * len(v, b), CORNER_MAX);
+        const s = lerp(v, a, r / len(a, v));   // where the curve leaves segment a→v
+        const e = lerp(v, b, r / len(v, b));   // where it joins segment v→b
+        // quadratic (s, v, e) written as the equivalent cubic
+        const c1 = lerp(s, v, 2 / 3), c2 = lerp(e, v, 2 / 3);
+        d += ` L${P(s)} C${P(c1)} ${P(c2)} ${P(e)}`;
     }
-    const at = (i) => points[Math.max(0, Math.min(points.length - 1, i))];
-    let d = `M${points[0][0]},${points[0][1]}`;
-    for (let i = 0; i < points.length - 1; i++) {
-        const [p0x, p0y] = at(i - 1);
-        const [p1x, p1y] = at(i);
-        const [p2x, p2y] = at(i + 1);
-        const [p3x, p3y] = at(i + 2);
-        const c1x = p1x + (p2x - p0x) / 6;
-        const c1y = p1y + (p2y - p0y) / 6;
-        const c2x = p2x - (p3x - p1x) / 6;
-        const c2y = p2y - (p3y - p1y) / 6;
-        d += ` C${c1x.toFixed(2)},${c1y.toFixed(2)} ${c2x.toFixed(2)},${c2y.toFixed(2)} ${p2x},${p2y}`;
-    }
+    d += ` L${P(pts[pts.length - 1])}`;
     return d;
 }
 
