@@ -14,7 +14,7 @@
    registration call.
 ========================================== */
 
-const CACHE_NAME = "easyjapanese-shell-v24";
+const CACHE_NAME = "easyjapanese-shell-v25";
 
 const APP_SHELL = [
     "index.html",
@@ -23,6 +23,7 @@ const APP_SHELL = [
     "pages/grammar.html",
     "pages/kanji.html",
     "pages/quiz.html",
+    "pages/review.html",
     "pages/hiragana.html",
     "pages/katakana.html",
     "pages/contact.html",
@@ -37,6 +38,7 @@ const APP_SHELL = [
     "css/pages/grammar.css",
     "css/pages/kanji.css",
     "css/pages/quiz.css",
+    "css/pages/review.css",
     "css/quiz-engine.css",
     "css/pages/hiragana.css",
     "css/pages/contact.css",
@@ -44,6 +46,8 @@ const APP_SHELL = [
     "components/footer.js",
     "js/utils.js",
     "js/quiz-engine.js",
+    "js/srs.js",
+    "js/pages/review.js",
     "js/site-stats.js",
     "data/site-stats.js",
     "js/i18n.js",

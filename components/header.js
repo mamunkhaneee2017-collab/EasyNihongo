@@ -65,7 +65,21 @@
 
     const dropdownItemsHtml = courseOverviewHtml + hiraganaHtml + katakanaHtml + n5Html + gatedLevelsHtml;
 
-    const otherLinksHtml = `<li><a href="${toPages}quiz.html"${currentPage === "quiz" ? ' class="active"' : ""} data-i18n="nav.quiz">JLPT Test</a></li>
+    // Flashcard review (pages/review.js). The badge counts cards due
+    // today straight from js/srs.js's localStorage key ("enSrs": id →
+    // [interval, ease, reps, lapses, dueDay]) — read here directly so
+    // header.js doesn't have to load srs.js or any content data.
+    const srsDueCount = (() => {
+        try {
+            const cards = JSON.parse(localStorage.getItem("enSrs")) || {};
+            const d = new Date();
+            const today = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+            return Object.values(cards).filter((c) => Array.isArray(c) && c[4] <= today).length;
+        } catch (e) { return 0; }
+    })();
+    const reviewLinkHtml = `<li><a href="${toPages}review.html"${currentPage === "review" ? ' class="active"' : ""}><span data-i18n="nav.review">Review</span>${srsDueCount ? ` <span class="nav-due-badge" title="${srsDueCount}">${srsDueCount > 99 ? "99+" : srsDueCount}</span>` : ""}</a></li>`;
+
+    const otherLinksHtml = reviewLinkHtml + `<li><a href="${toPages}quiz.html"${currentPage === "quiz" ? ' class="active"' : ""} data-i18n="nav.quiz">JLPT Test</a></li>
                 <li><a href="${toPages}contact.html"${currentPage === "contact" ? ' class="active"' : ""} data-i18n="nav.contact">Contact</a></li>`;
 
     const mount = document.getElementById("site-header");

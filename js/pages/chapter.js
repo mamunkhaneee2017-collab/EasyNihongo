@@ -417,6 +417,40 @@
         });
     }
 
+    /* ---------------- FLASHCARD REVIEW (js/srs.js) ---------------- */
+
+    // Same call-to-action box as the quiz above; links into the review
+    // page preset to this chapter. Counts come from the browser-stored
+    // schedule (localStorage), so they show for guests too.
+    const reviewSection = document.getElementById("chapterReviewSection");
+    if (reviewSection && window.EasyNihongoSRS && chapter.itemCount > 0) {
+        const SRS = window.EasyNihongoSRS;
+        const ids = flat.items.slice(chapter.startIndex, chapter.endIndex + 1).map((item) => SRS.cardId(type, level, item));
+        const tr = (key, vars) => (window.EasyNihongoQuiz ? window.EasyNihongoQuiz.t(key, vars) : key);
+        const paintReview = () => {
+            const st = SRS.stats(ids);
+            reviewSection.innerHTML = `
+                <div class="qz-cta">
+                    <div class="qz-cta-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="qz-cta-text">
+                        <h2>${tr("srs.cta.title")}</h2>
+                        <p>${tr("srs.cta.desc")}</p>
+                        <p class="qz-cta-best"><i class="fa-solid fa-chart-simple"></i> ${tr("srs.cta.stats", { seen: st.seen, total: st.total, due: st.due })}</p>
+                    </div>
+                    <a class="btn btn-primary qz-cta-btn" href="review.html?level=${level}&type=${type}&chapter=${chapterNum}"><i class="fa-solid fa-layer-group"></i> ${tr("srs.cta.button")}</a>
+                </div>`;
+        };
+        paintReview();
+        reviewSection.hidden = false;
+        document.addEventListener("i18n:change", paintReview);
+    }
+
+    /* ---------------- CARDS / LIST VIEW (vocabulary only) ---------------- */
+
+    if (type === "vocabulary" && window.EasyNihongoVocabView) {
+        window.EasyNihongoVocabView.init(grid, document.querySelector(".chapter-hero-top"));
+    }
+
     /* ---------------- MARK AS LEARNED ---------------- */
 
     function setLearnedButtonState(button, learned) {

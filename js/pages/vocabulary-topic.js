@@ -116,6 +116,12 @@
             .join("");
     }
 
+    /* ---------------- CARDS / LIST VIEW (js/vocab-view.js) ---------------- */
+
+    if (window.EasyNihongoVocabView) {
+        window.EasyNihongoVocabView.init(grid, document.querySelector(".chapter-hero-top"));
+    }
+
     /* ---------------- AUDIO (Web Speech API) ---------------- */
 
     const speechSupported = window.EasyNihongoSpeech && window.EasyNihongoSpeech.isSupported();

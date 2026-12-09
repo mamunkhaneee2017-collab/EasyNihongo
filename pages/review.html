@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ef4444">
+
+<meta name="description" content="Flashcard review with spaced repetition for Japanese vocabulary, kanji and grammar (JLPT N5–N1) on Easy Japanese.">
+<meta name="author" content="Md Mamun Khan">
+
+<title>Flashcard Review | Easy Japanese</title>
+
+<link rel="icon" type="image/jpeg" href="../assets/icons/logo1.jpg">
+<link rel="manifest" href="../manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/reset.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/footer.css">
+<link rel="stylesheet" href="../css/pages/chapter.css">
+<link rel="stylesheet" href="../css/pages/review.css">
+<link rel="stylesheet" href="../css/dark.css">
+
+</head>
+
+<body data-page="review">
+
+<a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
+
+<div id="site-header"></div>
+<script src="../components/header.js"></script>
+
+<main id="main-content">
+
+<section class="chapter-hero">
+    <div class="container chapter-hero-top">
+        <div>
+            <span class="hero-eyebrow" data-i18n="srs.eyebrow">復習 &middot; Review</span>
+            <h1 data-i18n="srs.title">Flashcard Review</h1>
+            <p class="rv-intro" data-i18n="srs.intro">Spaced repetition: cards you find hard come back sooner, easy ones later. A few minutes a day is enough.</p>
+        </div>
+        <button type="button" id="langToggleBtn" class="lang-toggle-btn">
+            <i class="fa-solid fa-language"></i> <span id="langToggleLabel">EN</span>
+        </button>
+    </div>
+</section>
+
+<section class="chapter-content-section">
+    <div class="container">
+        <div id="reviewApp">
+            <!-- Deck setup, flashcards and the session summary are injected by js/pages/review.js -->
+        </div>
+    </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+<script src="../components/footer.js"></script>
+
+<script src="../data/content-helpers.js"></script>
+<script src="../data/vocabulary/vocabulary-data.js"></script>
+<script src="../data/grammar/grammar-data.js"></script>
+<script src="../data/kanji/kanji-data.js"></script>
+<script src="../js/speech.js"></script>
+<script src="../js/srs.js"></script>
+<script src="../locales/en.js"></script>
+<script src="../locales/bn.js"></script>
+<script src="../locales/ja.js"></script>
+<script src="../locales/ne.js"></script>
+<script src="../js/pages/review.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/utils.js"></script>
+
+</body>
+
+</html>
