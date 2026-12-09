@@ -64,10 +64,19 @@ function scaleNumbers(d, fn) {
 // passing through the exact same median points — so shape/accuracy for
 // handwriting scoring is unchanged — while looking like a natural pen
 // stroke instead of a jagged polygon.
+// Guides are absolute M/L polylines, except a few kana (す, ず) that also use
+// "H x" (horizontal line: one number, y unchanged) — reading every number as
+// an x,y pair would shift the whole rest of that stroke.
 function parsePoints(d) {
-    const nums = (d.match(/-?\d+(\.\d+)?/g) || []).map(Number);
     const points = [];
-    for (let i = 0; i < nums.length; i += 2) points.push([nums[i], nums[i + 1]]);
+    for (const seg of d.match(/[MLHV][^MLHV]*/g) || []) {
+        const cmd = seg[0];
+        const nums = (seg.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+        const last = points[points.length - 1] || [0, 0];
+        if (cmd === "H") nums.forEach((x) => points.push([x, last[1]]));
+        else if (cmd === "V") nums.forEach((y) => points.push([last[0], y]));
+        else for (let i = 0; i + 1 < nums.length; i += 2) points.push([nums[i], nums[i + 1]]);
+    }
     return points;
 }
 
@@ -115,29 +124,23 @@ function extractStrokes(svgText) {
         );
     }
 
-    // Merge consecutive entries that share the same leading stroke number
-    // (e.g. "3a"/"3b" -> "3") into one logical stroke. A single SVG `d`
-    // attribute can hold multiple "M...L..." subpaths — both
-    // getTotalLength()/stroke-dashoffset animation and getPointAtLength()
-    // sampling treat that as one continuous path, which is exactly the
-    // effect wanted for a stroke that had to be split upstream only because
-    // it visually self-intersects.
-    const smoothedGuideDs = guideDs.map(smoothGuideD);
-
+    // animCJK splits a self-crossing stroke (あ/お/す/よ/ょ …) into pieces
+    // "3a", "3b" that share one stroke number. Verified against the vendored
+    // files: the "a" guide is always the complete, real stroke median; the
+    // "b" guide is only a helper for animCJK's own clip-path trick — it
+    // starts off-canvas (e.g. y=1473 in ょ) or is mirrored (す). Merging the
+    // pieces made our animation draw an extra stray line and retrace the
+    // stroke, so only the first piece of each stroke number is kept.
     const groups = [];
     strokeIds.forEach((id, i) => {
         const num = id.match(/^\d+/)[0];
         const last = groups[groups.length - 1];
-        if (last && last.num === num) {
-            last.ds.push(smoothedGuideDs[i]);
-        } else {
-            groups.push({ num, ds: [smoothedGuideDs[i]] });
-        }
+        if (!(last && last.num === num)) groups.push({ num, d: smoothGuideD(guideDs[i]) });
     });
 
     return {
         strokeCount: groups.length,
-        strokes: groups.map((g) => g.ds.join(" "))
+        strokes: groups.map((g) => g.d)
     };
 }
 
@@ -155,20 +158,76 @@ function rescaleStrokeInfo(info, from = VIEWBOX_SIZE, to = TARGET_SIZE) {
     };
 }
 
+// Ink bounds of a stroke set, from the on-curve anchor points only (each
+// "M x,y" and the end point of each "C"/"L" segment). The Catmull-Rom control
+// points can overshoot the visible ink, so they must not count.
+function inkBounds(strokes) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const d of strokes) {
+        for (const seg of d.match(/[MLC][^MLC]*/g) || []) {
+            const n = (seg.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+            if (n.length < 2) continue;
+            const x = n[n.length - 2], y = n[n.length - 1];
+            x0 = Math.min(x0, x); x1 = Math.max(x1, x);
+            y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        }
+    }
+    return { x0, y0, x1, y1 };
+}
+
+// Applies x' = x*s + dx, y' = y*s + dy to every coordinate pair of a path.
+function transformPath(d, s, dx, dy) {
+    let i = 0;
+    return d.replace(/-?\d+(?:\.\d+)?/g, (m) => {
+        const v = parseFloat(m) * s + (i++ % 2 === 0 ? dx : dy);
+        return String(Math.round(v * 100) / 100);
+    });
+}
+
+// Size of the small kana em box relative to the base kana, as in print.
+const SMALL_RATIO = 0.7;
+
 /**
  * Composes a two-character yōon combo (e.g. "きゃ") from two already-
  * extracted single-character stroke sets, in native 1024-space (before the
- * one final rescale). The full-size kana's strokes are kept unchanged; the
- * small kana's strokes are scaled down and translated into the bottom-right
- * corner (standard yōon typography), then appended in natural writing order.
+ * one final rescale).
+ *
+ * The glyphs are laid out side by side like printed text, never on top of
+ * each other. Each glyph keeps its own position inside its em box
+ * vertically; the small kana's whole em box is drawn at SMALL_RATIO size
+ * and sits on the same baseline as the base kana (so short glyphs like ニ
+ * don't shrink the ャ next to them). Horizontally the two are packed by
+ * real ink with a small gap, then the pair is fitted and centred in the
+ * square box. Writing order is kept: base strokes first, then the small
+ * kana. (The old version left the base full-size and shrank the small kana
+ * into the bottom-right corner, so the two glyphs overlapped.)
  */
-function composeYoon(baseInfo, smallInfo, smallScale = 0.62, viewboxSize = VIEWBOX_SIZE) {
-    const offset = viewboxSize * (1 - smallScale);
+function composeYoon(baseInfo, smallInfo, viewboxSize = VIEWBOX_SIZE) {
+    const em = VIEWBOX_SIZE;
+    const b = inkBounds(baseInfo.strokes);
+    const sm = inkBounds(smallInfo.strokes);
+    const k = SMALL_RATIO;
+    const gap = em * 0.05;
+    // small glyph in pair space: x' = x*k + sx, y' = y*k + em*(1-k)
+    const sy = em * (1 - k);
+    const sx = b.x1 + gap - sm.x0 * k;
+    const pair = {
+        x0: b.x0,
+        x1: sm.x1 * k + sx,
+        y0: Math.min(b.y0, sm.y0 * k + sy),
+        y1: Math.max(b.y1, sm.y1 * k + sy)
+    };
+    const margin = viewboxSize * 0.08;
+    const avail = viewboxSize - 2 * margin;
+    const pw = pair.x1 - pair.x0, ph = pair.y1 - pair.y0;
+    const s = Math.min(avail / pw, avail / ph);
+    const ox = (viewboxSize - pw * s) / 2 - pair.x0 * s;
+    const oy = (viewboxSize - ph * s) / 2 - pair.y0 * s;
     return {
         strokeCount: baseInfo.strokeCount + smallInfo.strokeCount,
         strokes: [
-            ...baseInfo.strokes,
-            ...smallInfo.strokes.map((d) => scaleNumbers(d, (n) => n * smallScale + offset))
+            ...baseInfo.strokes.map((d) => transformPath(d, s, ox, oy)),
+            ...smallInfo.strokes.map((d) => transformPath(d, s * k, sx * s + ox, sy * s + oy))
         ]
     };
 }
