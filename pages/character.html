@@ -128,6 +128,22 @@
     </div>
 </section>
 
+<!-- Kanji only: every other word / sentence in the course that uses this kanji (GET /api/related/kanji/:char) -->
+<section class="related-section-wrap" id="relatedSection" hidden>
+    <div class="container">
+        <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> <span data-i18n="character.relatedWords">Related Words</span> <span class="related-total" id="relatedWordsTotal"></span></h2>
+        <p class="related-hint" data-i18n="character.relatedWordsHint">Other words in our course that use this kanji, grouped by reading.</p>
+        <div id="relatedWordsList"></div>
+        <p class="no-results" id="relatedWordsEmpty" hidden data-i18n="character.relatedNone">No other words use this kanji yet.</p>
+        <button type="button" class="btn btn-outline related-more-btn" id="relatedWordsMore" hidden><span data-i18n="character.seeMore">See more</span> <span class="related-more-count"></span></button>
+
+        <h2 class="section-title related-sentences-title"><i class="fa-solid fa-quote-left"></i> <span data-i18n="character.relatedSentences">Sentences with this kanji</span> <span class="related-total" id="relatedSentencesTotal"></span></h2>
+        <div class="related-sentences" id="relatedSentencesList"></div>
+        <p class="no-results" id="relatedSentencesEmpty" hidden data-i18n="character.relatedSentencesNone">No other sentences use this kanji yet.</p>
+        <button type="button" class="btn btn-outline related-more-btn" id="relatedSentencesMore" hidden><span data-i18n="character.seeMore">See more</span> <span class="related-more-count"></span></button>
+    </div>
+</section>
+
 <section class="practice-section-wrap">
     <div class="container">
         <h2 class="section-title"><i class="fa-solid fa-pen-nib"></i> <span data-i18n="character.practiceWriting">Practice Writing</span></h2>

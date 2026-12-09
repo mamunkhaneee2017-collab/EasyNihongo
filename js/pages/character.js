@@ -151,6 +151,131 @@
         btn.addEventListener("click", () => window.EasyNihongoSpeech.speak(text));
     }
 
+    /* ---------------- RELATED WORDS + SENTENCES ----------------
+       Every other word / sentence in the course that uses this kanji,
+       from GET /api/related/kanji/:char (backend/lib/relatedIndex.js).
+       Words arrive sorted by reading group, so a group header is drawn
+       whenever the group changes; "See more" fetches the next page. */
+
+    const RELATED_WORDS_PAGE = 24;
+    const RELATED_SENTENCES_PAGE = 8;
+    const escapeHtml = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    const SOURCE_KEYS = { vocabulary: "character.srcVocabulary", topic: "character.srcTopic", kanji: "character.srcKanji", grammar: "character.srcGrammar", conversation: "character.srcConversation", story: "character.srcStory" };
+    const SOURCE_EN = { vocabulary: "Vocabulary", topic: "Topic words", kanji: "Kanji", grammar: "Grammar", conversation: "Conversation", story: "Story" };
+
+    function relatedSourceHtml(x) {
+        const lvl = x.level ? `<span class="related-level">${escapeHtml(x.level)}</span>` : "";
+        const label = `<span data-i18n="${SOURCE_KEYS[x.source] || ""}">${SOURCE_EN[x.source] || ""}</span>`;
+        return x.link
+            ? `<a class="related-source" href="${escapeHtml(x.link)}">${lvl}${label} <i class="fa-solid fa-arrow-right"></i></a>`
+            : `<span class="related-source">${lvl}${label}</span>`;
+    }
+
+    function renderRelated(char) {
+        const section = document.getElementById("relatedSection");
+        if (!section || !char) return;
+        const wordsList = document.getElementById("relatedWordsList");
+        const sentencesList = document.getElementById("relatedSentencesList");
+        const wordsMore = document.getElementById("relatedWordsMore");
+        const sentencesMore = document.getElementById("relatedSentencesMore");
+        let groups = [];
+        let lastGroup = -1;
+        let currentGrid = null;
+        let audioSeq = 0;
+
+        const fetchPage = (q) =>
+            fetch(`/api/related/kanji/${encodeURIComponent(char)}?${q}`, { credentials: "same-origin" })
+                .then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+
+        function groupHeadHtml(g) {
+            if (g.type === "other") {
+                return `<div class="related-group-head"><span class="related-group-reading kun" data-i18n="character.readingOther">Other / special readings</span><span class="related-group-count">(${g.count})</span></div>`;
+            }
+            const typeKey = g.type === "on" ? "character.readingOn" : "character.readingKun";
+            const typeEn = g.type === "on" ? "On reading" : "Kun reading";
+            return `<div class="related-group-head"><span class="related-group-reading ${g.type}">${escapeHtml(g.label)}</span><span class="related-group-type" data-i18n="${typeKey}">${typeEn}</span><span class="related-group-count">(${g.count})</span></div>`;
+        }
+
+        function appendWords(items) {
+            for (const w of items) {
+                if (w.group !== lastGroup) {
+                    lastGroup = w.group;
+                    wordsList.insertAdjacentHTML("beforeend", groupHeadHtml(groups[w.group] || { type: "other", count: 0 }));
+                    currentGrid = document.createElement("div");
+                    currentGrid.className = "example-words-grid";
+                    wordsList.appendChild(currentGrid);
+                }
+                const id = `relatedAudio${audioSeq++}`;
+                currentGrid.insertAdjacentHTML("beforeend", `
+                    <div class="example-word-card">
+                        <div class="example-word-jp">${escapeHtml(w.word)}</div>
+                        ${w.reading ? `<div class="example-word-reading">${escapeHtml(w.reading)}</div>` : ""}
+                        <div class="example-word-meaning-en">${escapeHtml(w.meanings.en)}</div>
+                        <div class="example-word-meaning-bn">${escapeHtml(w.meanings.bn)}</div>
+                        ${relatedSourceHtml(w)}
+                        <button class="audio-btn" id="${id}" title="Listen" data-i18n-title="learn.listen"><i class="fa-solid fa-volume-high"></i></button>
+                    </div>`);
+                wireAudioBtn(document.getElementById(id), w.word);
+            }
+        }
+
+        function appendSentences(items) {
+            for (const s of items) {
+                const id = `relatedAudio${audioSeq++}`;
+                const tr = [s.meanings.en, s.meanings.bn].filter(Boolean).map(escapeHtml).join(" — ");
+                sentencesList.insertAdjacentHTML("beforeend", `
+                    <div class="example-sentence-card">
+                        <p class="example-jp">${escapeHtml(s.jp)}</p>
+                        ${s.reading ? `<p class="example-reading">${escapeHtml(s.reading)}</p>` : ""}
+                        <p class="example-translation">${tr}</p>
+                        ${relatedSourceHtml(s)}
+                        <button class="audio-btn" id="${id}" title="Listen" data-i18n-title="learn.listen"><i class="fa-solid fa-volume-high"></i></button>
+                    </div>`);
+                wireAudioBtn(document.getElementById(id), s.jp);
+            }
+        }
+
+        function updateMore(btn, list) {
+            const left = list.total - (list.offset + list.items.length);
+            btn.hidden = left <= 0;
+            btn.dataset.next = String(list.offset + list.items.length);
+            btn.querySelector(".related-more-count").textContent = left > 0 ? `(${left})` : "";
+        }
+
+        const refreshI18n = () => { if (window.EasyNihongoI18n) window.EasyNihongoI18n.refresh(); };
+
+        fetchPage(`wordsLimit=${RELATED_WORDS_PAGE}&sentencesLimit=${RELATED_SENTENCES_PAGE}`)
+            .then((data) => {
+                groups = data.groups || [];
+                document.getElementById("relatedWordsTotal").textContent = data.words.total ? `(${data.words.total})` : "";
+                document.getElementById("relatedSentencesTotal").textContent = data.sentences.total ? `(${data.sentences.total})` : "";
+                document.getElementById("relatedWordsEmpty").hidden = data.words.total > 0;
+                document.getElementById("relatedSentencesEmpty").hidden = data.sentences.total > 0;
+                appendWords(data.words.items);
+                appendSentences(data.sentences.items);
+                updateMore(wordsMore, data.words);
+                updateMore(sentencesMore, data.sentences);
+                section.hidden = false;
+                refreshI18n();
+            })
+            .catch(() => { section.hidden = true; }); // offline / server down: just leave it out
+
+        wordsMore.addEventListener("click", () => {
+            wordsMore.disabled = true;
+            fetchPage(`wordsOffset=${wordsMore.dataset.next}&wordsLimit=${RELATED_WORDS_PAGE}&sentencesLimit=0`)
+                .then((data) => { appendWords(data.words.items); updateMore(wordsMore, data.words); refreshI18n(); })
+                .catch(() => {})
+                .finally(() => { wordsMore.disabled = false; });
+        });
+        sentencesMore.addEventListener("click", () => {
+            sentencesMore.disabled = true;
+            fetchPage(`wordsLimit=0&sentencesOffset=${sentencesMore.dataset.next}&sentencesLimit=${RELATED_SENTENCES_PAGE}`)
+                .then((data) => { appendSentences(data.sentences.items); updateMore(sentencesMore, data.sentences); refreshI18n(); })
+                .catch(() => {})
+                .finally(() => { sentencesMore.disabled = false; });
+        });
+    }
+
     /* ---------------- FAVORITE (STAR) ---------------- */
 
     const favoriteBtn = document.getElementById("favoriteBtn");
@@ -529,6 +654,10 @@
             wireAudioBtn(document.getElementById("exampleSentenceAudioBtn"), detail.exampleSentence.jp);
             sentenceCard.hidden = false;
         }
+
+        /* ---------------- RELATED WORDS + SENTENCES (kanji only) ---------------- */
+
+        if (type === "kanji") renderRelated(charOf(item));
 
         /* ---------------- PRACTICE WRITING + HANDWRITING CHECK ---------------- */
 

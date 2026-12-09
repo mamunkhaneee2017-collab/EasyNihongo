@@ -35,6 +35,7 @@ const heroPhotosRoutes = require("./routes/heroPhotos");
 const adminHeroPhotosRoutes = require("./routes/admin/heroPhotos");
 const chatbotRoutes = require("./routes/chatbot");
 const ttsRoutes = require("./routes/tts");
+const relatedRoutes = require("./routes/related");
 
 const app = express();
 
@@ -122,6 +123,7 @@ app.use("/api/hero-photos", heroPhotosRoutes);
 app.use("/api/admin/hero-photos", adminHeroPhotosRoutes);
 app.use("/api/chatbot", chatbotRoutes);
 app.use("/api/tts", ttsRoutes);
+app.use("/api/related", relatedRoutes);
 
 // Only the folders and files the website itself needs are public. Serving
 // the whole project root used to expose backend source, package.json,

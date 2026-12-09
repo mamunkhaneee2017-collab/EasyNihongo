@@ -437,6 +437,145 @@
     border-radius:8px;
 }
 
+/* ---------------- RELATED WORDS + SENTENCES (kanji only) ----------------
+   Reuses .example-word-card / .example-sentence-card from above; only the
+   group headers, source line and "See more" button are new. Colors come
+   from tokens so dark mode needs no extra rules. */
+
+.related-section-wrap{
+    padding:0 0 40px;
+}
+
+.related-total{
+    font-size:15px;
+    font-weight:500;
+    color:var(--text-muted);
+}
+
+.related-hint{
+    color:var(--text-muted);
+    font-size:14px;
+    margin:-8px 0 18px;
+}
+
+.related-group-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:18px 0 10px;
+}
+
+.related-group-reading{
+    display:inline-block;
+    padding:4px 12px;
+    border-radius:999px;
+    background:var(--brand-light);
+    color:var(--brand-light-text);
+    font-weight:600;
+    font-size:15px;
+}
+
+.related-group-reading.kun{
+    background:var(--surface-2);
+    color:var(--ink);
+}
+
+.related-group-type,
+.related-group-count{
+    font-size:13px;
+    color:var(--text-muted);
+}
+
+.related-section-wrap .example-words-grid{
+    margin-bottom:8px;
+}
+
+.related-section-wrap .example-word-card{
+    padding-bottom:48px;
+}
+
+.related-source{
+    position:absolute;
+    left:18px;
+    bottom:16px;
+    font-size:12px;
+    color:var(--text-muted);
+    text-decoration:none;
+}
+
+.related-source:hover{
+    color:var(--brand);
+}
+
+.related-level{
+    display:inline-block;
+    padding:1px 7px;
+    margin-right:4px;
+    border-radius:6px;
+    background:var(--surface-2);
+    color:var(--ink);
+    font-weight:600;
+    text-transform:uppercase;
+}
+
+.related-sentences-title{
+    margin-top:36px;
+}
+
+.related-sentences{
+    display:grid;
+    gap:14px;
+}
+
+.related-sentences .example-sentence-card{
+    padding-right:72px;
+}
+
+.related-sentences .related-source{
+    position:static;
+    display:inline-block;
+    margin-top:8px;
+}
+
+.related-more-btn{
+    display:block;
+    margin:18px auto 0;
+}
+
+.related-more-btn[hidden]{
+    display:none;
+}
+
+/* Phones: two compact columns, so 24 words aren't one very long scroll. */
+@media (max-width:600px){
+    .related-section-wrap .example-words-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+    .related-section-wrap .example-word-card{
+        padding:12px 12px 44px;
+    }
+    .related-section-wrap .example-word-jp{
+        font-size:19px;
+        word-break:break-all;
+    }
+    .related-section-wrap .example-word-meaning-en,
+    .related-section-wrap .example-word-meaning-bn{
+        font-size:12px;
+    }
+    .related-section-wrap .related-source{
+        left:12px;
+        bottom:14px;
+        font-size:11px;
+    }
+    .related-section-wrap .example-word-card .audio-btn{
+        width:30px;
+        height:30px;
+        right:10px;
+        bottom:10px;
+    }
+}
+
 /* ---------------- PRACTICE WRITING ---------------- */
 
 .practice-section-wrap{
