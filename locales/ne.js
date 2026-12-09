@@ -287,6 +287,8 @@ window.NE_STRINGS = {
     "topics.nextTopic": "अर्को विषय",
     "topics.chapterRef": "यी शब्दहरू अध्याय {n}: {title} को संवाद र कथाहरूमा पनि प्रयोग भएका छन्",
     "chapter.backToChapters": "अध्यायहरूमा फर्कनुहोस्",
+    "chapter.numberLabel": "अध्याय {n}",
+    "view.label": "दृश्य",
     "chapter.prevChapter": "अघिल्लो अध्याय",
     "chapter.nextChapter": "अर्को अध्याय",
 

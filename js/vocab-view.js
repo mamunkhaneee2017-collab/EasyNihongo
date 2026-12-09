@@ -1,6 +1,6 @@
 /* ==========================================
-   VOCABULARY VIEW TOGGLE (shared)
-   "Cards / List" switch for a level's vocabulary
+   VOCABULARY VIEW MENU (shared)
+   A "View" button whose menu offers List / Cards, for a level's vocabulary
    chapter (js/pages/chapter.js) and a vocabulary
    topic (js/pages/vocabulary-topic.js).
 
@@ -30,13 +30,19 @@ window.EasyNihongoVocabView = (function () {
 
         let view = saved() || (window.matchMedia("(max-width:600px)").matches ? "list" : "cards");
 
-        // Group the toggle with the existing EN/বাং button on the right.
+        // A single "View" button on the right (next to EN/বাং); its menu
+        // drops down with the two choices, the current one ticked.
         const actions = document.createElement("div");
         actions.className = "hero-actions";
         actions.innerHTML = `
-            <div class="view-toggle" role="group">
-                <button type="button" data-view="cards" title="Cards" data-i18n-title="view.cards"><i class="fa-solid fa-table-cells-large"></i> <span data-i18n="view.cards">Cards</span></button>
-                <button type="button" data-view="list" title="List" data-i18n-title="view.list"><i class="fa-solid fa-list"></i> <span data-i18n="view.list">List</span></button>
+            <div class="view-menu">
+                <button type="button" class="view-menu-btn" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa-solid fa-eye"></i> <span data-i18n="view.label">View</span> <i class="fa-solid fa-chevron-down view-menu-caret"></i>
+                </button>
+                <div class="view-menu-list" role="menu" hidden>
+                    <button type="button" role="menuitemradio" data-view="list"><i class="fa-solid fa-list"></i> <span data-i18n="view.list">List</span> <i class="fa-solid fa-check view-check"></i></button>
+                    <button type="button" role="menuitemradio" data-view="cards"><i class="fa-solid fa-table-cells-large"></i> <span data-i18n="view.cards">Cards</span> <i class="fa-solid fa-check view-check"></i></button>
+                </div>
             </div>`;
         const langBtn = heroTop.querySelector(".lang-toggle-btn");
         if (langBtn) {
@@ -46,22 +52,43 @@ window.EasyNihongoVocabView = (function () {
             heroTop.appendChild(actions);
         }
 
-        const buttons = actions.querySelectorAll(".view-toggle button");
+        const menuBtn = actions.querySelector(".view-menu-btn");
+        const menu = actions.querySelector(".view-menu-list");
+        const buttons = menu.querySelectorAll("button[data-view]");
+
+        function setOpen(open) {
+            menu.hidden = !open;
+            menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            menuBtn.classList.toggle("open", open);
+        }
 
         function apply() {
             grid.classList.toggle("compact-list", view === "list");
             buttons.forEach((b) => {
                 const on = b.dataset.view === view;
                 b.classList.toggle("active", on);
-                b.setAttribute("aria-pressed", on ? "true" : "false");
+                b.setAttribute("aria-checked", on ? "true" : "false");
             });
         }
+
+        menuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            setOpen(menu.hidden);
+        });
 
         buttons.forEach((b) => b.addEventListener("click", () => {
             view = b.dataset.view;
             try { localStorage.setItem(KEY, view); } catch (e) { /* storage blocked */ }
             apply();
+            setOpen(false);
         }));
+
+        document.addEventListener("click", (e) => {
+            if (!menu.hidden && !e.target.closest(".view-menu")) setOpen(false);
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !menu.hidden) { setOpen(false); menuBtn.focus(); }
+        });
 
         // In List view, tapping a row (anywhere but its buttons/links)
         // unfolds its example sentence.

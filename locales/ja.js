@@ -287,6 +287,8 @@ window.JA_STRINGS = {
     "topics.nextTopic": "次のトピック",
     "topics.chapterRef": "これらの単語は第{n}章「{title}」の会話とストーリーにも出てきます",
     "chapter.backToChapters": "課の一覧に戻る",
+    "chapter.numberLabel": "第{n}章",
+    "view.label": "表示",
     "chapter.prevChapter": "前の課",
     "chapter.nextChapter": "次の課",
 

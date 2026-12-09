@@ -290,6 +290,8 @@ window.EN_STRINGS = {
     "topics.nextTopic": "Next Topic",
     "topics.chapterRef": "These words also appear in the conversation and stories of Chapter {n}: {title}",
     "chapter.backToChapters": "Back to chapters",
+    "chapter.numberLabel": "Chapter {n}",
+    "view.label": "View",
     "chapter.prevChapter": "Previous Chapter",
     "chapter.nextChapter": "Next Chapter",
 

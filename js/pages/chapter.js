@@ -45,7 +45,22 @@
         return;
     }
 
-    if (title) title.textContent = chapter.title;
+    // Chapter number shown as a pill beside the title ("Chapter 3",
+    // "অধ্যায় ৩"…), following the site language (locales "chapter.numberLabel").
+    function paintTitle(event) {
+        if (!title) return;
+        let lang = event && event.detail && event.detail.lang;
+        if (!lang) {
+            try { lang = localStorage.getItem("lang") || "en"; } catch (e) { lang = "en"; }
+        }
+        const dict = window[lang.toUpperCase() + "_STRINGS"] || {};
+        const template = dict["chapter.numberLabel"] || (window.EN_STRINGS || {})["chapter.numberLabel"] || "Chapter {n}";
+        title.innerHTML = `<span class="chapter-num-pill"></span><span class="chapter-title-text"></span>`;
+        title.querySelector(".chapter-num-pill").textContent = template.split("{n}").join(chapterNum);
+        title.querySelector(".chapter-title-text").textContent = chapter.title;
+    }
+    paintTitle();
+    document.addEventListener("i18n:change", paintTitle);
     document.title = `${chapter.title} | Easy Japanese`;
 
     /* ---------------- RENDERERS ---------------- */

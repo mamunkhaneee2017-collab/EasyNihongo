@@ -287,6 +287,8 @@ window.BN_STRINGS = {
     "topics.nextTopic": "পরের বিষয়",
     "topics.chapterRef": "এই শব্দগুলো Chapter {n}: {title}-এর কথোপকথন ও গল্পেও ব্যবহৃত হয়েছে",
     "chapter.backToChapters": "চ্যাপ্টারে ফিরে যান",
+    "chapter.numberLabel": "অধ্যায় {n}",
+    "view.label": "ভিউ",
     "chapter.prevChapter": "পূর্ববর্তী চ্যাপ্টার",
     "chapter.nextChapter": "পরবর্তী চ্যাপ্টার",
 
