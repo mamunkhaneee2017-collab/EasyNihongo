@@ -41,18 +41,22 @@ function applyFilters(){
 
 const value = search.value.toLowerCase();
 
+// While searching, the chart collapses to just the matches (no empty
+// slots / row labels) — see .kana-chart.searching in hiragana.css.
+document.getElementById("hiraganaGrid")?.classList.toggle("searching", value.trim() !== "");
+
 document.querySelectorAll(".card").forEach(card=>{
 
 const matchesSearch = card.innerText.toLowerCase().includes(value);
 const matchesCategory = currentCategory === "all" || card.dataset.category === currentCategory;
 
-card.style.display = (matchesSearch && matchesCategory) ? "block" : "none";
+card.style.display = (matchesSearch && matchesCategory) ? "" : "none";
 
 });
 
-document.querySelectorAll("#hiraganaGrid .kana-section-title").forEach(title=>{
+document.querySelectorAll("#hiraganaGrid .kana-section-title, #hiraganaGrid .kana-table").forEach(title=>{
 
-title.style.display = (currentCategory === "all" || title.dataset.category === currentCategory) ? "block" : "none";
+title.style.display = (currentCategory === "all" || title.dataset.category === currentCategory) ? "" : "none";
 
 });
 
@@ -85,20 +89,9 @@ if(categoryTabs){
 const grid=document.getElementById("hiraganaGrid");
 if(!grid || typeof hiraganaData==="undefined") return;
 
-grid.innerHTML="";
-
-let lastCategory = null;
-
-hiraganaData.forEach((item, index)=>{
-
-const category = categoryForIndex(index);
-
-if(category !== lastCategory){
-    grid.innerHTML += `<h2 class="kana-section-title" data-category="${category}">${CATEGORY_TITLES[category]}</h2>`;
-    lastCategory = category;
-}
-
-grid.innerHTML += `
+// Textbook 五十音図 layout (js/kana-table.js): 5 columns a-i-u-e-o, や/わ
+// rows aligned under their vowels, yōon in 3 columns (ya-yu-yo).
+const cardHtml = (item, index, category) => `
 
 <div class="card" data-category="${category}" data-href="character.html?type=hiragana&char=${encodeURIComponent(item.character)}">
 
@@ -125,7 +118,9 @@ grid.innerHTML += `
 
 `;
 
-});
+if(!(window.EasyNihongoKanaTable && window.EasyNihongoKanaTable.render(grid, hiraganaData, { type: "hiragana", titles: CATEGORY_TITLES, cardHtml }))){
+    grid.innerHTML = hiraganaData.map((item, index) => cardHtml(item, index, categoryForIndex(index))).join("");
+}
 
 initializeButtons();
 loadFavorites();

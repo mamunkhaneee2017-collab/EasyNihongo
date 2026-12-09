@@ -626,3 +626,143 @@ color:white;
     color:white;
 
 }
+/*====================================
+        五十音図 CHART LAYOUT
+        (js/kana-table.js) — 5 columns
+        a/i/u/e/o, yōon 3 columns, with
+        a row label (あ行…) on the left.
+====================================*/
+
+.hiragana-grid.kana-chart{
+display:block;
+}
+
+.kana-table{
+display:grid;
+grid-template-columns:56px repeat(5,minmax(0,1fr));
+gap:14px;
+align-items:stretch;
+margin-bottom:10px;
+}
+
+.kana-table-3{
+grid-template-columns:56px repeat(3,minmax(0,1fr));
+max-width:720px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.kana-col-head{
+text-align:center;
+font-size:13px;
+font-weight:700;
+letter-spacing:.05em;
+text-transform:uppercase;
+color:var(--text-muted);
+}
+
+.kana-row-label{
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:15px;
+font-weight:700;
+color:var(--brand-dark);
+background:var(--brand-light);
+border-radius:12px;
+writing-mode:vertical-rl;
+text-orientation:upright;
+letter-spacing:.1em;
+padding:6px 0;
+}
+
+body.dark .kana-row-label{
+color:var(--brand-light-text);
+}
+
+.kana-empty{
+border:2px dashed var(--border);
+border-radius:16px;
+opacity:.5;
+}
+
+@media(max-width:600px){
+
+.hiragana-grid.kana-chart{
+width:96%;
+}
+
+.kana-table,
+.kana-table-3{
+grid-template-columns:26px repeat(5,minmax(0,1fr));
+gap:6px;
+}
+
+.kana-table-3{
+grid-template-columns:26px repeat(3,minmax(0,1fr));
+}
+
+.kana-row-label{
+font-size:11px;
+border-radius:8px;
+letter-spacing:0;
+}
+
+.kana-chart .card{
+padding:18px 2px 8px;
+border-radius:10px;
+}
+
+.kana-chart .card h2{
+font-size:26px;
+margin-bottom:2px;
+}
+
+.kana-table-3 .card h2{
+font-size:24px;
+}
+
+.kana-chart .card h3{
+font-size:11px;
+margin-bottom:6px;
+}
+
+.kana-chart .play-btn{
+width:26px;
+height:26px;
+font-size:11px;
+}
+
+.kana-chart .favorite{
+top:3px;
+right:3px;
+width:20px;
+height:20px;
+font-size:10px;
+}
+
+.kana-empty{
+border-radius:10px;
+}
+
+}
+
+/* Searching: show only the matching cards, packed (js/pages/hiragana.js). */
+.kana-chart.searching .kana-table{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+max-width:none;
+}
+
+.kana-chart.searching .kana-empty,
+.kana-chart.searching .kana-row-label,
+.kana-chart.searching .kana-col-head,
+.kana-chart.searching .kana-corner{
+display:none;
+}
+
+@media(max-width:600px){
+.kana-chart.searching .kana-table{
+grid-template-columns:repeat(auto-fill,minmax(64px,1fr));
+}
+}
