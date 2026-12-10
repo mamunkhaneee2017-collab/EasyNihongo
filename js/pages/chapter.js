@@ -125,6 +125,58 @@
         document.addEventListener("i18n:change", paintParts);
     }
 
+    /* ---------------- "IN THIS LESSON" SUMMARY ----------------
+       A short box on part 1: how many words / grammar points / kanji and
+       what they are, plus links to the other parts of the same lesson
+       (vocabulary, grammar and kanji chapters share ids). Built from the
+       data, so it stays right when content changes. */
+
+    function summaryHtml() {
+        const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const items = flat.items.slice(chapter.startIndex, chapter.endIndex + 1);
+        const n = chapter.itemCount;
+        let lead = "";
+        let chips = [];
+        if (type === "vocabulary") {
+            lead = uiText("chapter.summaryWords", "{n} new words, for example:", { n });
+            chips = items.slice(0, 6).map((it) => it.word);
+        } else if (type === "grammar") {
+            lead = uiText("chapter.summaryGrammar", "{n} grammar points:", { n });
+            chips = items.map((it) => it.pattern);
+        } else if (type === "kanji") {
+            lead = uiText("chapter.summaryKanji", "{n} kanji:", { n });
+            chips = items.slice(0, 15).map((it) => it.char);
+        }
+        const more = chips.length < n && type !== "grammar" ? " …" : "";
+        let html = `<h2 class="lesson-summary-title"><i class="fa-solid fa-list-check"></i> ${esc(uiText("chapter.summaryTitle", "In this lesson you will learn"))}</h2>
+            <p class="lesson-summary-lead">${esc(lead)}</p>
+            <div class="lesson-summary-chips" lang="ja">${chips.map((c) => `<span class="lesson-summary-chip">${esc(c)}</span>`).join("")}${more}</div>`;
+        if (partCount > 1) {
+            html += `<p class="lesson-summary-note">${esc(uiText("chapter.summaryParts", "Shown in {n} short parts — take them one at a time.", { n: partCount }))}</p>`;
+        }
+        const links = Object.keys(TYPE_DATA).filter((t) => t !== type && TYPE_DATA[t] && TYPE_DATA[t][level]).map((t) => {
+            const other = flattenLevel(TYPE_DATA[t][level]);
+            const pos = other.chapters.findIndex((c) => c.id === chapter.id);
+            if (pos < 0) return "";
+            const key = "chapter.summaryLink" + t.charAt(0).toUpperCase() + t.slice(1);
+            return `<a class="lesson-summary-link" href="chapter.html?level=${level}&type=${t}&chapter=${pos + 1}">${esc(uiText(key, t + " ({n})", { n: other.chapters[pos].itemCount }))} <i class="fa-solid fa-arrow-right"></i></a>`;
+        }).filter(Boolean);
+        if (links.length) {
+            html += `<p class="lesson-summary-also">${esc(uiText("chapter.summaryAlso", "Same lesson:"))} ${links.join(" ")}</p>`;
+        }
+        return html;
+    }
+
+    const lessonGrid = document.getElementById("lessonItemsGrid");
+    if (partNum === 1 && lessonGrid) {
+        const box = document.createElement("section");
+        box.className = "lesson-summary";
+        lessonGrid.insertAdjacentElement("beforebegin", box);
+        const paintSummary = () => { box.innerHTML = summaryHtml(); };
+        paintSummary();
+        document.addEventListener("i18n:change", paintSummary);
+    }
+
     /* ---------------- RENDERERS ---------------- */
 
     // Furigana convention: "reading" fields hold HIRAGANA, not romaji.
@@ -383,6 +435,18 @@
             .join("");
         if (type === "grammar") initPractice(grid);
         markReviewItems();
+    }
+
+    // ?item=<flat index> (from the grammar contents page or a kanji's
+    // stroke page): bring that card into view and mark it briefly.
+    if (grid && itemParam >= partStart && itemParam <= partEnd) {
+        const target = grid.querySelector(`.learned-btn[data-index="${itemParam}"]`);
+        const card = target && target.closest(".lesson-item-card");
+        if (card) {
+            card.classList.add("is-target");
+            setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+            setTimeout(() => card.classList.remove("is-target"), 3500);
+        }
     }
 
     /* ---------------- REVIEW BADGE ----------------
@@ -711,9 +775,9 @@
         if (shownPos < order.length - 1) {
             nextBtn.href = chapterUrl(shownPos + 1);
         } else {
-            nextBtn.classList.add("disabled");
-            nextBtn.setAttribute("aria-disabled", "true");
-            nextBtn.addEventListener("click", (e) => e.preventDefault());
+            // Last chapter of the level: point to the JLPT mock tests.
+            nextBtn.href = "quiz.html#mock";
+            relabel(nextBtn, "chapter.nextMock", "Now take the mock test");
         }
     }
 

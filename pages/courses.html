@@ -247,40 +247,58 @@
         <div class="section-title reveal" data-anim="fade-up">
             <span class="section-eyebrow" data-i18n="courses.path.eyebrow">Your Roadmap</span>
             <h2 data-i18n="courses.path.title">The Learning Path</h2>
-            <p data-i18n="courses.path.desc">Every level unlocks the next. Here's how the journey to N1 fits together.</p>
+            <p data-i18n="courses.path.desc">Not sure where to start? Follow these steps in order — tap any step to open it.</p>
         </div>
 
         <div class="path-track">
 
-            <div class="path-step reveal done" data-anim="fade-up" data-delay="0">
-                <div class="path-dot"><i class="fa-solid fa-check"></i></div>
-                <h3>N5</h3>
-                <span data-i18n="courses.path.n5">Foundations</span>
-            </div>
+            <a class="path-step reveal start" href="hiragana.html" data-anim="fade-up" data-delay="0">
+                <div class="path-dot">あ</div>
+                <h3><span lang="ja">ひらがな</span></h3>
+                <span data-i18n="courses.path.hiragana">Step 1 — the basic alphabet</span>
+            </a>
 
-            <div class="path-step reveal current" data-anim="fade-up" data-delay="80">
-                <div class="path-dot">2</div>
+            <a class="path-step reveal" href="katakana.html" data-anim="fade-up" data-delay="60">
+                <div class="path-dot">ア</div>
+                <h3><span lang="ja">カタカナ</span></h3>
+                <span data-i18n="courses.path.katakana">Step 2 — for foreign words</span>
+            </a>
+
+            <a class="path-step reveal" href="level-hub.html?level=n5" data-anim="fade-up" data-delay="120">
+                <div class="path-dot">N5</div>
+                <h3>N5</h3>
+                <span data-i18n="courses.path.n5lessons">Step 3 — 25 beginner lessons</span>
+            </a>
+
+            <a class="path-step reveal" href="quiz.html#mock" data-anim="fade-up" data-delay="180">
+                <div class="path-dot"><i class="fa-solid fa-clipboard-check"></i></div>
+                <h3><span data-i18n="courses.path.mockTitle">N5 Mock Test</span></h3>
+                <span data-i18n="courses.path.mock">Step 4 — check yourself</span>
+            </a>
+
+            <a class="path-step reveal" href="level-hub.html?level=n4" data-anim="fade-up" data-delay="240">
+                <div class="path-dot">N4</div>
                 <h3>N4</h3>
                 <span data-i18n="courses.path.n4">Everyday Conversation</span>
-            </div>
+            </a>
 
-            <div class="path-step reveal" data-anim="fade-up" data-delay="160">
-                <div class="path-dot">3</div>
+            <a class="path-step reveal" href="level-hub.html?level=n3" data-anim="fade-up" data-delay="300">
+                <div class="path-dot">N3</div>
                 <h3>N3</h3>
                 <span data-i18n="courses.path.n3">Intermediate Fluency</span>
-            </div>
+            </a>
 
-            <div class="path-step reveal" data-anim="fade-up" data-delay="240">
-                <div class="path-dot">4</div>
+            <a class="path-step reveal" href="level-hub.html?level=n2" data-anim="fade-up" data-delay="360">
+                <div class="path-dot">N2</div>
                 <h3>N2</h3>
                 <span data-i18n="courses.path.n2">Business &amp; News</span>
-            </div>
+            </a>
 
-            <div class="path-step reveal" data-anim="fade-up" data-delay="320">
-                <div class="path-dot">5</div>
+            <a class="path-step reveal" href="level-hub.html?level=n1" data-anim="fade-up" data-delay="420">
+                <div class="path-dot">N1</div>
                 <h3>N1</h3>
                 <span data-i18n="courses.path.n1">Native Mastery</span>
-            </div>
+            </a>
 
         </div>
 

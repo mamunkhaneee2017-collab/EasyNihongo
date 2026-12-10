@@ -172,7 +172,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "今〜時〜分です",
+                        pattern: "今〜時〜分です", reading: "いま〜じ〜ふん／ぷんです",
                         meanings: { en: "State the current time using hour and minute counters.", bn: "ঘণ্টা ও মিনিটের কাউন্টার ব্যবহার করে বর্তমান সময় বলে।", ne: "घण्टा र मिनेटका गन्ती शब्द प्रयोग गरेर अहिलेको समय बताउने।" },
                         connection: ["今 + 数字時 + 数字分 + です"],
                         notes: [
@@ -268,7 +268,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "何（なん and なに）",
+                        pattern: "何（なん and なに）", reading: "なん／なに",
                         meanings: { en: "Both mean 'what' — use なん before だ/な/た/だ行 sounds or before a counter, and なに in most other cases.", bn: "দুটোরই অর্থ \"কী\" — だ/な/た/だ行 ধ্বনির আগে বা কাউন্টারের আগে なん ব্যবহার করুন, বাকি বেশিরভাগ ক্ষেত্রে なに।", ne: "दुवैको अर्थ 'के' हो — だ/な/た/だ-पङ्क्तिका ध्वनि वा गन्ती शब्दअघि なん, अरू धेरैजसो अवस्थामा なに।" },
                         connection: ["なん + です／の／と 等（た・だ・な行の前、助数詞の前）", "なに + を／が 等"],
                         notes: [
@@ -569,7 +569,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "N1[の中]で何/どこ/だれ/いつがいちばん〜ですか",
+                        pattern: "N1[の中]で何/どこ/だれ/いつがいちばん〜ですか", reading: "N1[のなか]でなに/どこ/だれ/いつがいちばん〜ですか",
                         meanings: { en: "Ask which one in a group is the most [adjective]; answer with 'N2がいちばん〜です'.", bn: "একটা দলের মধ্যে কোনটা সবচেয়ে বেশি [বিশেষণ] তা জিজ্ঞেস করে; উত্তরে বলা হয় \"N2がいちばん〜です\"।", ne: "समूहमध्ये कुन सबैभन्दा [विशेषण] छ भनेर सोध्ने; उत्तर 'N2がいちばん〜です' ले दिने।" },
                         connection: ["N1[の中]で + 何／どこ／だれ／いつ + が + いちばん + 形容詞 + ですか"],
                         notes: [
@@ -593,7 +593,7 @@ const grammarData = {
                 title: "School, Requests & Rules",
                 items: [
                     {
-                        pattern: "動詞のグループ（I・II・III）",
+                        pattern: "動詞のグループ（I・II・III）", reading: "どうしのグループ（I・II・III）",
                         meanings: { en: "Japanese verbs fall into three conjugation groups based on their ます-form ending, which determines how to build the て-form, ない-form, dictionary form and た-form.", bn: "জাপানি ক্রিয়াপদ তাদের ます-রূপের শেষ ধ্বনির ভিত্তিতে তিনটি রূপান্তর গ্রুপে বিভক্ত, যা て-রূপ, ない-রূপ, অভিধান রূপ ও た-রূপ কীভাবে তৈরি হবে তা নির্ধারণ করে।", ne: "जापानी क्रियाहरू ます-रूपको अन्त्यअनुसार तीन समूहमा पर्छन्, जसले て-रूप, ない-रूप, शब्दकोश रूप र た-रूप कसरी बन्छन् भन्ने निर्धारण गर्छ।" },
                         connection: ["グループI：ます形の最後がい段（例：書きます）", "グループII：ます形の最後がえ段が多い（例：食べます）", "グループIII：します・来ます"],
                         notes: [
@@ -779,7 +779,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "わたしの趣味は{N／Vdictionary formこと}です",
+                        pattern: "わたしの趣味は{N／Vdictionary formこと}です", reading: "わたしのしゅみは{N／Vdictionary formこと}です",
                         meanings: { en: "State a hobby, optionally describing it more concretely with a nominalized verb phrase.", bn: "একটি শখ বলা, চাইলে একটি বিশেষ্যীভূত ক্রিয়া-বাক্যাংশ দিয়ে আরও সুনির্দিষ্টভাবে বর্ণনা করা যায়।", ne: "शोख बताउने; चाहे भने नाममा बदलिएको क्रियावाक्यले अझ स्पष्ट पार्ने।" },
                         connection: ["わたしの趣味は + 名詞 + です", "わたしの趣味は + 動詞（辞書形）+ こと + です"],
                         notes: [
@@ -807,6 +807,7 @@ const grammarData = {
                         meanings: { en: "State what exists at a place: に marks the place and が the thing or person — あります for things, います for people and animals.", bn: "কোনো স্থানে কী আছে তা বলে: に স্থান আর が জিনিস বা ব্যক্তি চিহ্নিত করে — জিনিসের জন্য あります, মানুষ ও প্রাণীর জন্য います।", ne: "कुनै ठाउँमा के छ भनेर बताउने: に ले ठाउँ र が ले वस्तु वा व्यक्ति चिनाउँछ — वस्तुका लागि あります, मानिस र जनावरका लागि います।" },
                         connection: ["場所 + に + 名詞 + が + あります／います"],
                         notes: [
+                            { en: "Common mistake for Bengali speakers — は or が? Use が when you tell something new (つくえの上に本があります — 'there is a book'). Use は when the thing is already known and you say where it is (本はつくえの上にあります — 'the book is on the desk'). Bengali has no such particle, so learn the two sentence shapes as a pair.", bn: "বাংলাভাষীদের সাধারণ ভুল — は নাকি が? নতুন তথ্য দিলে が: つくえの上に本があります (টেবিলের ওপর একটা বই আছে)। জিনিসটা আগে থেকে জানা, শুধু কোথায় আছে বললে は: 本はつくえの上にあります (বইটা টেবিলের ওপর আছে)। বাংলায় এমন কোনো particle নেই, তাই দুটো বাক্যের ধরন জোড়া হিসেবে মুখস্থ করুন।", ne: "बंगाली भाषीहरूको सामान्य गल्ती — は कि が? नयाँ कुरा बताउँदा が: つくえの上に本があります (टेबलमाथि एउटा किताब छ)। कुरा पहिल्यै थाहा छ र कहाँ छ भन्दा は: 本はつくえの上にあります (किताब टेबलमाथि छ)। दुवै वाक्य ढाँचा जोडी बनाएर सिक्नुहोस्।" },
                             { en: "あります = things and plants; います = people and animals (anything that moves by itself).", bn: "あります = জিনিস ও গাছপালা; います = মানুষ ও প্রাণী (যা নিজে নড়তে পারে)।", ne: "あります = वस्तु र बोटबिरुवा; います = मानिस र जनावर (आफैं चल्ने कुनै पनि)।" },
                             { en: "Start with the place to tell the listener something new: 公園に猫がいます.", bn: "নতুন তথ্য জানাতে জায়গা দিয়ে শুরু করুন: 公園に猫がいます।", ne: "सुन्नेलाई नयाँ कुरा बताउन ठाउँबाट सुरु गर्नुहोस्: 公園に猫がいます।" }
                         ],
@@ -839,7 +840,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "N1(位置)のN2",
+                        pattern: "N1(位置)のN2", reading: "N1(いち)のN2",
                         meanings: { en: "Use position nouns (上/下/前/後ろ/中/隣 etc.) with の to locate something relative to another.", bn: "অবস্থান-বাচক বিশেষ্য (上/下/前/後ろ/中/隣 ইত্যাদি) の সহ ব্যবহার করে একটি জিনিসের সাপেক্ষে অন্যটির অবস্থান বলে।", ne: "स्थानसूचक नाम (上/下/前/後ろ/中/隣 आदि) लाई の सँग प्रयोग गरेर कुनै कुराको स्थान अर्कोको आधारमा बताउने।" },
                         connection: ["名詞 + の + 上／下／前／後ろ／右／左／中／外／隣／近く／間"],
                         notes: [
@@ -1013,7 +1014,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "Word(s)ですか（確認）",
+                        pattern: "Word(s)ですか（確認）", reading: "Word(s)ですか（かくにん）",
                         meanings: { en: "Confirm a word or phrase by repeating it back with か.", bn: "কোনো শব্দ বা বাক্যাংশ か যোগ করে পুনরাবৃত্তি করে নিশ্চিত করা।", ne: "शब्द वा वाक्यांशलाई か सँग दोहोर्याएर पुष्टि गर्ने।" },
                         connection: ["確認したい言葉 + ですか"],
                         notes: [
@@ -1092,7 +1093,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "N(place)をV(移動動詞)",
+                        pattern: "N(place)をV(移動動詞)", reading: "N(place)をV(いどうどうし)",
                         meanings: { en: "Use を to mark the place a person or thing passes through, with a verb of movement.", bn: "গতিবাচক ক্রিয়ার সাথে を ব্যবহার করে সেই স্থান চিহ্নিত করে যার মধ্য দিয়ে কেউ বা কিছু অতিক্রম করে।", ne: "गतिबोधक क्रियासँग कोही वा केही पार गर्ने ठाउँ を ले चिनाउने।" },
                         connection: ["場所 + を + 歩きます／渡ります／散歩します 等"],
                         notes: [
@@ -1170,7 +1171,7 @@ const grammarData = {
                 title: "Transportation, Directions & Movement",
                 items: [
                     {
-                        pattern: "N(place)へVます-form／Nに行きます",
+                        pattern: "N(place)へVます-form／Nに行きます", reading: "N(place)へVます-form／Nにいきます",
                         meanings: { en: "Express the purpose of going somewhere with に.", bn: "に দিয়ে কোথাও যাওয়ার উদ্দেশ্য প্রকাশ করে।", ne: "कतै जानुको उद्देश्य に ले बताउने।" },
                         connection: ["場所へ + Vます形（語幹）／名詞 + に + 行きます／来ます／帰ります"],
                         notes: [
@@ -1188,7 +1189,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "N(乗り物)で行きます",
+                        pattern: "N(乗り物)で行きます", reading: "N(のりもの)でいきます",
                         meanings: { en: "Mark the means of transportation with で.", bn: "で দিয়ে যাতায়াতের মাধ্যম চিহ্নিত করে।", ne: "यातायातको साधन で ले चिनाउने।" },
                         connection: ["乗り物 + で + 行きます／来ます／帰ります"],
                         notes: [
@@ -1206,7 +1207,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "N(人・動物)とV",
+                        pattern: "N(人・動物)とV", reading: "N(ひと・どうぶつ)とV",
                         meanings: { en: "Mark a companion (person or animal) with と when doing something together.", bn: "একসাথে কিছু করার সময় সঙ্গী (মানুষ বা প্রাণী) কে と দিয়ে চিহ্নিত করা।", ne: "सँगै केही गर्दा साथी (व्यक्ति वा जनावर) लाई と ले चिनाउने।" },
                         connection: ["人／動物 + と + 動詞", "一人で（一人の場合、とは使わない）"],
                         notes: [
@@ -1266,7 +1267,7 @@ const grammarData = {
                 title: "Everyday Actions & How-To",
                 items: [
                     {
-                        pattern: "N(道具・手段)でV",
+                        pattern: "N(道具・手段)でV", reading: "N(どうぐ・しゅだん)でV",
                         meanings: { en: "Mark the tool or means used for an action with で.", bn: "で দিয়ে একটি কাজে ব্যবহৃত যন্ত্র বা উপায় চিহ্নিত করে।", ne: "कुनै काममा प्रयोग गरिने औजार वा साधनलाई で ले चिनाउने।" },
                         connection: ["道具／手段 + で + 動詞"],
                         notes: [
@@ -1284,7 +1285,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "「言葉」は〜語で何ですか",
+                        pattern: "「言葉」は〜語で何ですか", reading: "「ことば」は〜ごでなんですか",
                         meanings: { en: "Ask how to say a word or sentence in another language.", bn: "একটি শব্দ বা বাক্য অন্য ভাষায় কীভাবে বলতে হয় তা জিজ্ঞাসা করা।", ne: "कुनै शब्द वा वाक्य अर्को भाषामा कसरी भनिन्छ भनेर सोध्ने।" },
                         connection: ["「言葉」は + 言語 + で + 何ですか"],
                         notes: [
@@ -1366,6 +1367,7 @@ const grammarData = {
                         meanings: { en: "Describe an attribute of N1 — N1 is the topic (は), N2 is the subject of the description (が).", bn: "N1-এর একটি বৈশিষ্ট্য বর্ণনা করে — N1 বাক্যের বিষয় (は), N2 বর্ণনার কর্তা (が)।", ne: "N1 को विशेषता बताउने — N1 विषय (は) हो, N2 वर्णनको कर्ता (が) हो।" },
                         connection: ["N1（話題）+ は + N2（属性）+ が + 形容詞"],
                         notes: [
+                            { en: "Common mistake for Bengali speakers: は gives the topic (the whole person or thing), が marks the part the adjective describes. ゾウは鼻が長いです = 'As for the elephant, its trunk is long'. (We are talking about the elephant.) Do not use は twice here.", bn: "বাংলাভাষীদের সাধারণ ভুল: は দিয়ে পুরো বিষয়টা (মানুষ বা জিনিস) বলা হয়, আর が দিয়ে সেই অংশটা, যার বর্ণনা adjective দেয়। ゾウは鼻が長いです = হাতির শুঁড় লম্বা (হাতি সম্পর্কে বলছি)। এখানে দুইবার は ব্যবহার করবেন না।", ne: "बंगाली भाषीहरूको सामान्य गल्ती: は ले पूरा विषय (मान्छे वा चीज) जनाउँछ, が ले विशेषणले वर्णन गर्ने भाग जनाउँछ। ゾウは鼻が長いです = हात्तीको सुँड लामो छ। यहाँ दुई पटक は प्रयोग नगर्नुहोस्।" },
                             { en: "Describes body parts and features: 象は鼻が長いです — 'Elephants have long trunks'.", bn: "শরীরের অংশ বা বৈশিষ্ট্য বোঝায়: 象は鼻が長いです — 'হাতির শুঁড় লম্বা'।", ne: "शरीरका अङ्ग र विशेषता बताउँछ: 象は鼻が長いです — 'हात्तीको सुँड लामो हुन्छ'।" },
                             { en: "マリアさんの髪は長いです is also correct, but it talks about the hair; マリアさんは髪が長いです talks about Maria.", bn: "マリアさんの髪は長いです-ও সঠিক, তবে এটা চুল নিয়ে বলে; マリアさんは髪が長いです বলে মারিয়াকে নিয়ে।", ne: "マリアさんの髪は長いです पनि सही हो, तर त्यसले कपालको कुरा गर्छ; マリアさんは髪が長いです ले मारियाको कुरा गर्छ।" }
                         ],
@@ -1422,7 +1424,7 @@ const grammarData = {
                 title: "Weather, Seasons & Reasons",
                 items: [
                     {
-                        pattern: "よく／だいたい／たくさん／少し／全然",
+                        pattern: "よく／だいたい／たくさん／少し／全然", reading: "よく／だいたい／たくさん／すこし／ぜんぜん",
                         meanings: { en: "Adverbs of degree/amount placed before the verb they modify.", bn: "মাত্রা/পরিমাণবাচক ক্রিয়াবিশেষণ, যে ক্রিয়াকে বিশেষায়িত করে তার আগে বসে।", ne: "मात्रा वा परिमाण बुझाउने क्रियाविशेषण, जुन क्रियाअघि राखिन्छ।" },
                         connection: ["よく／だいたい／たくさん／少し + Vます（肯定）", "あまり／全然 + Vません（否定）"],
                         notes: [
@@ -1440,7 +1442,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "Nが V（自然現象・状態）",
+                        pattern: "Nが V（自然現象・状態）", reading: "Nが V（しぜんげんしょう・じょうたい）",
                         meanings: { en: "When describing a natural phenomenon or a state/scene as it is, the subject is marked with が.", bn: "প্রাকৃতিক ঘটনা বা কোনো অবস্থা/দৃশ্য যেমন আছে তেমন বর্ণনা করার সময় কর্তা が দিয়ে চিহ্নিত করা হয়।", ne: "प्राकृतिक घटना वा देखिएको अवस्था/दृश्य जस्ताको तस्तै बताउँदा कर्तालाई が ले चिनाइन्छ।" },
                         connection: ["名詞（自然現象・状態）+ が + 動詞／形容詞"],
                         notes: [
@@ -1500,7 +1502,7 @@ const grammarData = {
                 title: "Food, Drink & Frequency",
                 items: [
                     {
-                        pattern: "Quantifier(期間)に〜回V",
+                        pattern: "Quantifier(期間)に〜回V", reading: "Quantifier(きかん)に〜かいV",
                         meanings: { en: "Say how often you do something, per a given period.", bn: "নির্দিষ্ট সময়ের মধ্যে কতবার কিছু করা হয় তা বলা।", ne: "निश्चित अवधिमा कुनै काम कति पटक गरिन्छ भनेर बताउने।" },
                         connection: ["期間 + に + 数量 + 回 + 動詞"],
                         notes: [
@@ -1578,7 +1580,7 @@ const grammarData = {
                 title: "Gifts, Presents & Wants",
                 items: [
                     {
-                        pattern: "Nが欲しいです",
+                        pattern: "Nが欲しいです", reading: "Nがほしいです",
                         meanings: { en: "Express the speaker's desire to have something.", bn: "বক্তার কিছু পাওয়ার ইচ্ছা প্রকাশ করে।", ne: "वक्ताको केही पाउने इच्छा व्यक्त गर्ने।" },
                         connection: ["名詞 + が + 欲しいです"],
                         notes: [
@@ -1632,7 +1634,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "どこか／何か",
+                        pattern: "どこか／何か", reading: "どこか／なにか",
                         meanings: { en: "Indefinite pronouns meaning 'somewhere/anywhere' and 'something/anything'.", bn: "\"কোথাও\" এবং \"কিছু একটা\" অর্থবোধক অনির্দিষ্ট সর্বনাম।", ne: "'कतै' र 'केही' अर्थ दिने अनिश्चयवाचक सर्वनाम।" },
                         connection: ["どこか[へ] + 動詞", "何か[を] + 動詞"],
                         notes: [
@@ -1752,7 +1754,7 @@ const grammarData = {
                 title: "Body, Health & Resultant States",
                 items: [
                     {
-                        pattern: "Vて-formいます（結果の状態）",
+                        pattern: "Vて-formいます（結果の状態）", reading: "Vて-formいます（けっかのじょうたい）",
                         meanings: { en: "In addition to 'be doing', て-formいます also describes a continuing state resulting from a past action — knowing, living, being married.", bn: "\"করছি\" বোঝানো ছাড়াও, て-form + います একটি অতীত কাজের ফলে সৃষ্ট চলমান অবস্থাও বর্ণনা করে — যেমন জানা, বসবাস করা, বিবাহিত হওয়া।", ne: "'गर्दै छ' बाहेक て-रूपいます ले बितेको कामबाट जारी रहेको अवस्था पनि बताउँछ — थाहा हुनु, बस्नु, विवाहित हुनु।" },
                         connection: ["動詞（て形）+ います"],
                         notes: [
@@ -1770,7 +1772,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "知りません",
+                        pattern: "知りません", reading: "しりません",
                         meanings: { en: "The negative of 知っています is 知りません, not 知っていません.", bn: "知っています-এর নেতিবাচক রূপ 知りません, 知っていません নয়।", ne: "知っています को नकारात्मक 知りません हो, 知っていません होइन।" },
                         connection: ["知りません（「知っていません」は使わない）"],
                         notes: [
@@ -1872,7 +1874,7 @@ const grammarData = {
                 title: "Position, Adverbs, Ability & Emphasis",
                 items: [
                     {
-                        pattern: "V1dictionary形／Nの／Quantifier(期間)＋まえに、V2",
+                        pattern: "V1dictionary形／Nの／Quantifier(期間)＋まえに、V2", reading: "V1dictionaryけい／Nの／Quantifier(きかん)＋まえに、V2",
                         meanings: { en: "State that V2 happens before V1 — the first verb stays in dictionary form regardless of tense.", bn: "V1-এর আগে V2 ঘটে তা বলা — কালনির্বিশেষে প্রথম ক্রিয়াটি অভিধান রূপেই থাকে।", ne: "V2, V1 भन्दा अघि हुन्छ भनेर बताउने — पहिलो क्रिया कालजेसुकै भए पनि शब्दकोश रूपमै रहन्छ।" },
                         connection: ["動詞（辞書形）+ まえに、〜", "名詞 + の + まえに、〜", "期間 + まえに、〜"],
                         notes: [
@@ -1890,7 +1892,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "V辞書形／ない形＋と、〜",
+                        pattern: "V辞書形／ない形＋と、〜", reading: "Vじしょけい／ないけい＋と、〜",
                         meanings: { en: "と connects two sentences to show that S2 inevitably happens as a result of S1 — cannot be used with will/hope/invitation/request in S2.", bn: "と দুটি বাক্যকে যুক্ত করে দেখায় যে S1-এর ফলে S2 অনিবার্যভাবে ঘটে — S2-তে ইচ্ছা/আশা/আমন্ত্রণ/অনুরোধ ব্যবহার করা যায় না।", ne: "と ले दुई वाक्य जोडेर S1 को परिणामस्वरूप S2 अवश्य हुन्छ भनेर देखाउँछ — S2 मा इच्छा, आशा, निम्तो वा अनुरोध प्रयोग गर्न मिल्दैन।" },
                         connection: ["動詞（辞書形／ない形）+ と、〜"],
                         notes: [
@@ -1986,7 +1988,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "V辞書形／ない形／い-adj／な-adjな／Nの＋とき、〜",
+                        pattern: "V辞書形／ない形／い-adj／な-adjな／Nの＋とき、〜", reading: "Vじしょけい／ないけい／い-adj／な-adjな／Nの＋とき、〜",
                         meanings: { en: "とき connects two clauses to say when the state/action of the main clause happens — the form before とき matches noun-modification rules.", bn: "とき দুটি বাক্যাংশকে যুক্ত করে বলে যে মূল বাক্যাংশের অবস্থা/কাজ কখন ঘটে — とき-এর আগের রূপ বিশেষ্য-পরিবর্তনের নিয়ম অনুসরণ করে।", ne: "とき ले दुई उपवाक्य जोडेर मुख्य उपवाक्यको अवस्था वा काम कहिले हुन्छ भनेर बताउँछ — とき अघिको रूप नाम-विशेषणका नियमअनुसार हुन्छ।" },
                         connection: ["動詞（辞書形／ない形／た形）+ とき、〜", "い形容詞（〜い）+ とき、〜", "な形容詞 + な + とき、〜", "名詞 + の + とき、〜"],
                         notes: [
@@ -2010,7 +2012,7 @@ const grammarData = {
                 title: "Opinions, Society & Politeness",
                 items: [
                     {
-                        pattern: "丁寧体／普通体",
+                        pattern: "丁寧体／普通体", reading: "ていねいたい／ふつうたい",
                         meanings: { en: "Japanese has two speech styles: polite (です／ます) and plain (だ／辞書形). Polite style suits most conversation; plain style suits close friends, family and writing.", bn: "জাপানি ভাষায় দুটি কথন-শৈলী আছে: নম্র (です／ます) এবং সাধারণ (だ／辞書形)। নম্র শৈলী বেশিরভাগ কথোপকথনের জন্য উপযুক্ত; সাধারণ শৈলী ঘনিষ্ঠ বন্ধু, পরিবার ও লেখার জন্য উপযুক্ত।", ne: "जापानीमा बोल्ने दुई शैली छन्: नम्र (です／ます) र सामान्य (だ／辞書形)। धेरैजसो कुराकानीमा नम्र शैली उपयुक्त हुन्छ; सामान्य शैली नजिकका साथी, परिवार र लेखनमा उपयुक्त हुन्छ।" },
                         connection: ["丁寧体：あした東京へ行きます。", "普通体：あした東京へ行く。"],
                         notes: [
@@ -2028,7 +2030,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "普通体の会話",
+                        pattern: "普通体の会話", reading: "ふつうたいのかいわ",
                         meanings: { en: "In plain-style conversation, the question particle か and many other particles are often dropped, and です becomes だ (often also dropped).", bn: "সাধারণ শৈলীর কথোপকথনে প্রশ্নবাচক অব্যয় か এবং আরও অনেক অব্যয় প্রায়ই বাদ পড়ে, এবং です হয়ে যায় だ (যা প্রায়ই বাদও দেওয়া হয়)।", ne: "सामान्य शैलीको कुराकानीमा प्रश्नवाचक कण か र अरू धेरै कण प्रायः हटाइन्छन्, र です चाहिँ だ हुन्छ (जुन पनि प्रायः हटाइन्छ)।" },
                         connection: ["Vる？（かを省略、上昇イントネーション）", "N／な形＋だ／だよ／よ（女性はだを省略しがち）"],
                         notes: [
@@ -2046,7 +2048,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "文＋N（名詞修飾）",
+                        pattern: "文＋N（名詞修飾）", reading: "ぶん＋N（めいししゅうしょく）",
                         meanings: { en: "A whole sentence can modify a noun, with its predicate in the plain form (な for な-adjectives, の for nouns) — placed directly before the noun.", bn: "একটি সম্পূর্ণ বাক্য একটি বিশেষ্যকে বিশেষায়িত করতে পারে, যার predicate সাধারণ রূপে থাকে (な-বিশেষণের জন্য な, বিশেষ্যের জন্য の) — বিশেষ্যের ঠিক আগে বসে।", ne: "पूरै वाक्यले नामको विशेषता बताउन सक्छ, जसको विधेय सामान्य रूपमा हुन्छ (な-विशेषणमा な, नाममा の) — नामको ठीक अघि राखिन्छ।" },
                         connection: ["動詞（普通形）+ 名詞", "い形容詞（普通形）+ 名詞", "な形容詞 + な + 名詞", "名詞1 + の + 名詞2"],
                         notes: [
@@ -2064,7 +2066,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "N(従属節の主語)が",
+                        pattern: "N(従属節の主語)が", reading: "N(じゅうぞくせつのしゅご)が",
                         meanings: { en: "In a clause that modifies a noun, the subject of that clause is marked with が, not は.", bn: "বিশেষ্য-বিশেষায়ণকারী বাক্যাংশে সেই বাক্যাংশের কর্তা は নয়, が দিয়ে চিহ্নিত করা হয়।", ne: "नामको विशेषता बताउने उपवाक्यमा त्यस उपवाक्यको कर्तालाई は होइन が ले चिनाइन्छ।" },
                         connection: ["N1（従属節の主語）+ が + 動詞／形容詞 + N2"],
                         notes: [
@@ -2202,7 +2204,7 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "疑問詞が V",
+                        pattern: "疑問詞が V", reading: "ぎもんしが V",
                         meanings: { en: "When the subject itself is being asked about, the interrogative is marked with が.", bn: "কর্তা সম্পর্কে যখন প্রশ্ন করা হয়, তখন প্রশ্নবাচক শব্দটি が দিয়ে চিহ্নিত করা হয়।", ne: "कर्ताबारे नै सोधिँदा प्रश्नवाचक शब्दलाई が ले चिनाइन्छ।" },
                         connection: ["だれ／なに／どの人 + が + 動詞"],
                         notes: [

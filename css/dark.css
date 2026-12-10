@@ -704,3 +704,8 @@ body.dark .features .feature-card > i{
     background:rgba(239,68,68,.18);
 
 }
+
+body.dark .lesson-summary-link,
+body.dark a.path-step:hover h3{
+color:#fca5a5;
+}

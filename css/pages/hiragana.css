@@ -766,3 +766,12 @@ display:none;
 grid-template-columns:repeat(auto-fill,minmax(64px,1fr));
 }
 }
+
+.kana-mistake-note{
+border-left:4px solid var(--brand);
+text-align:left;
+}
+
+.kana-mistake-note .kana-note-chars{
+font-size:28px;
+}

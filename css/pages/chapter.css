@@ -911,3 +911,60 @@ body.dark .view-menu-list button.active{
     color:var(--brand);
     font-weight:600;
 }
+
+/* "In this lesson" summary box (js/pages/chapter.js summaryHtml) */
+.lesson-summary{
+background:var(--surface);
+border-left:4px solid var(--brand);
+border-radius:14px;
+box-shadow:0 6px 18px rgba(0,0,0,.05);
+padding:20px 24px;
+margin:0 0 28px;
+}
+.lesson-summary-title{
+font-size:20px;
+margin:0 0 8px;
+}
+.lesson-summary-title i{
+color:var(--brand);
+margin-right:6px;
+}
+.lesson-summary-lead,
+.lesson-summary-note,
+.lesson-summary-also{
+color:var(--text-muted);
+margin:6px 0;
+line-height:1.6;
+}
+.lesson-summary-chips{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+align-items:center;
+margin:8px 0;
+}
+.lesson-summary-chip{
+background:var(--brand-light);
+color:var(--brand-light-text);
+border-radius:999px;
+padding:4px 12px;
+font-size:15px;
+font-weight:600;
+}
+.lesson-summary-link{
+display:inline-block;
+margin:4px 10px 0 0;
+font-weight:600;
+color:var(--brand-dark);
+text-decoration:none;
+}
+.lesson-summary-link:hover{
+text-decoration:underline;
+}
+
+/* Card opened from the grammar contents page (?item=) */
+.lesson-item-card.is-target{
+outline:3px solid var(--brand);
+outline-offset:3px;
+transition:outline-color .6s;
+}

@@ -1009,7 +1009,7 @@ body.dark #darkModeBtn{
 
 }
 
-.path-step span{
+.path-step > span{
 
     font-size:13px;
     color:var(--text-muted);
@@ -1113,4 +1113,29 @@ body.dark #darkModeBtn{
     .explore-grid{
         grid-template-columns:1fr;
     }
+}
+
+/* Roadmap steps are links (pages/courses.html .path-track) */
+a.path-step{
+    text-decoration:none;
+    color:inherit;
+}
+a.path-step:hover h3{
+    color:var(--brand-dark);
+}
+.path-step.start .path-dot{
+    background:var(--brand);
+    border-color:var(--brand);
+    color:white;
+    box-shadow:0 0 0 6px var(--brand-light);
+}
+.path-dot{
+    font-size:18px;
+}
+.path-track{
+    max-width:1100px;
+    gap:16px;
+}
+.path-step{
+    min-width:100px;
 }
