@@ -840,3 +840,74 @@ body.dark .view-menu-list button.active{
     font-size:26px;
 }
 }
+
+/* Parts of a long chapter (js/pages/chapter.js) */
+.chapter-parts{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+}
+
+.chapter-part-label{
+    font-size:14px;
+    font-weight:600;
+    color:#6b7280;
+    margin-right:4px;
+}
+
+.chapter-part-chip{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:34px;
+    height:34px;
+    padding:0 8px;
+    border-radius:30px;
+    border:2px solid var(--brand);
+    color:var(--brand);
+    font-size:14px;
+    font-weight:700;
+    text-decoration:none;
+}
+
+.chapter-part-chip:hover{
+    background:rgba(239,68,68,.08);
+}
+
+.chapter-part-chip.is-current{
+    background:var(--brand);
+    color:white;
+}
+
+.chapter-part-hint{
+    text-align:center;
+    color:#6b7280;
+    font-size:15px;
+    padding:8px 0 24px;
+}
+
+/* Word / grammar point already taught at a lower level */
+.review-badge{
+    align-self:center;
+    padding:2px 10px;
+    border-radius:30px;
+    background:#eef2ff;
+    color:#4338ca;
+    font-size:12px;
+    font-weight:600;
+    white-space:nowrap;
+}
+
+/* Guest: one quiet line under the title */
+.guest-save-hint{
+    margin-top:10px;
+    font-size:14px;
+    color:#6b7280;
+}
+
+.guest-save-hint a{
+    color:var(--brand);
+    font-weight:600;
+}

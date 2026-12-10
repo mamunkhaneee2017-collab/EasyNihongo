@@ -50,13 +50,16 @@
     }
 
     function render(completedIndexes) {
-        grid.innerHTML = flat.chapters.map((chapter, i) => {
+        // Shown in teaching order (chapterOrder); links keep the data position.
+        const order = typeof chapterOrder === "function" ? chapterOrder(dataSource[level]) : flat.chapters.map((_, n) => n);
+        grid.innerHTML = order.map((i, shown) => {
+            const chapter = flat.chapters[i];
             const completed = completedIndexes.filter((idx) => idx >= chapter.startIndex && idx <= chapter.endIndex).length;
             const percent = chapter.itemCount ? Math.round((completed / chapter.itemCount) * 100) : 0;
 
             return `
                 <a href="chapter.html?level=${level}&type=${type}&chapter=${i + 1}" class="chapter-card">
-                    <div class="chapter-card-number">${i + 1}</div>
+                    <div class="chapter-card-number">${shown + 1}</div>
                     <div class="chapter-card-body">
                         <h3>${chapter.title}</h3>
                         <p>${chapter.itemCount} <span data-i18n="lv.items">items</span></p>

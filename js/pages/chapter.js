@@ -28,6 +28,11 @@
     const dataSource = TYPE_DATA[type];
     const flat = dataSource && dataSource[level] ? flattenLevel(dataSource[level]) : { chapters: [], items: [] };
     const chapter = flat.chapters[chapterNum - 1];
+    // ?chapter=N is the DATA position; the number shown and prev/next follow
+    // the teaching order (data/content-helpers.js chapterOrder).
+    const order = typeof chapterOrder === "function" && dataSource ? chapterOrder(dataSource[level]) : flat.chapters.map((_, n) => n);
+    const shownPos = order.indexOf(chapterNum - 1);
+    const chapterUrl = (pos) => `chapter.html?level=${level}&type=${type}&chapter=${order[pos] + 1}`;
 
     const badge = document.getElementById("chapterBadge");
     const title = document.getElementById("chapterTitle");
@@ -56,12 +61,69 @@
         const dict = window[lang.toUpperCase() + "_STRINGS"] || {};
         const template = dict["chapter.numberLabel"] || (window.EN_STRINGS || {})["chapter.numberLabel"] || "Chapter {n}";
         title.innerHTML = `<span class="chapter-num-pill"></span><span class="chapter-title-text"></span>`;
-        title.querySelector(".chapter-num-pill").textContent = template.split("{n}").join(chapterNum);
+        title.querySelector(".chapter-num-pill").textContent = template.split("{n}").join(shownPos + 1);
         title.querySelector(".chapter-title-text").textContent = chapter.title;
     }
     paintTitle();
     document.addEventListener("i18n:change", paintTitle);
     document.title = `${chapter.title} | Easy Japanese`;
+
+    /* ---------------- PARTS (long chapters) ----------------
+       A beginner shouldn't face 85 words or 60 kanji at once, so a long
+       vocabulary/kanji chapter is SHOWN in parts of ~20 words / ~12 kanji
+       (?part=2). Display only: the data, chapter ids and the flat
+       item_index used for saved progress are untouched. Short chapters
+       (and grammar, max ~8 points) stay one page. The chapter quiz,
+       flashcards and conversation/story sit on the last part, after the
+       student has seen every item. */
+
+    const PART_SIZE = { vocabulary: 20, kanji: 12 }[type] || 0;
+    const SPLIT_OVER = { vocabulary: 30, kanji: 15 }[type] || Infinity;
+    const partCount = PART_SIZE && chapter.itemCount > SPLIT_OVER ? Math.ceil(chapter.itemCount / PART_SIZE) : 1;
+    const perPart = Math.ceil(chapter.itemCount / partCount);
+    // ?item=<flat index> (e.g. coming back from a kanji's stroke-order page)
+    // opens the part that holds that item.
+    const itemParam = parseInt(params.get("item"), 10);
+    let partNum = parseInt(params.get("part"), 10);
+    if (!partNum && itemParam >= chapter.startIndex && itemParam <= chapter.endIndex) {
+        partNum = Math.floor((itemParam - chapter.startIndex) / perPart) + 1;
+    }
+    partNum = Math.min(Math.max(partNum || 1, 1), partCount);
+    const partStart = chapter.startIndex + (partNum - 1) * perPart;
+    const partEnd = Math.min(chapter.endIndex, partStart + perPart - 1);
+    const isLastPart = partNum === partCount;
+    const partUrl = (n) => `chapter.html?level=${level}&type=${type}&chapter=${chapterNum}&part=${n}`;
+
+    // Registered before the painters below, so they see the new language.
+    let uiLang = null;
+    document.addEventListener("i18n:change", (e) => { uiLang = (e.detail && e.detail.lang) || uiLang; });
+
+    function uiText(key, fallback, vars) {
+        let lang = uiLang || "en";
+        if (!uiLang) { try { lang = localStorage.getItem("lang") || "en"; } catch (e) { /* storage blocked */ } }
+        const dict = window[lang.toUpperCase() + "_STRINGS"] || {};
+        let s = dict[key] || (window.EN_STRINGS || {})[key] || fallback;
+        Object.keys(vars || {}).forEach((k) => { s = s.split(`{${k}}`).join(vars[k]); });
+        return s;
+    }
+
+    if (partCount > 1 && title) {
+        const partsNav = document.createElement("nav");
+        partsNav.className = "chapter-parts";
+        title.insertAdjacentElement("afterend", partsNav);
+        const paintParts = () => {
+            const chips = Array.from({ length: partCount }, (_, i) => {
+                const n = i + 1;
+                return n === partNum
+                    ? `<span class="chapter-part-chip is-current" aria-current="page">${n}</span>`
+                    : `<a class="chapter-part-chip" href="${partUrl(n)}">${n}</a>`;
+            }).join("");
+            partsNav.setAttribute("aria-label", uiText("chapter.partsAria", "Parts of this chapter"));
+            partsNav.innerHTML = `<span class="chapter-part-label">${uiText("chapter.partLabel", "Part {n} of {total}", { n: partNum, total: partCount })}</span>${chips}`;
+        };
+        paintParts();
+        document.addEventListener("i18n:change", paintParts);
+    }
 
     /* ---------------- RENDERERS ---------------- */
 
@@ -299,9 +361,9 @@
 
     if (grid) {
         grid.innerHTML = flat.items
-            .slice(chapter.startIndex, chapter.endIndex + 1)
+            .slice(partStart, partEnd + 1)
             .map((item, i) => {
-                const globalIndex = chapter.startIndex + i;
+                const globalIndex = partStart + i;
                 return `
                     <div class="lesson-item-card">
                         <button class="favorite-btn" data-index="${globalIndex}" title="Favorite" data-i18n-title="learn.favorite">
@@ -320,6 +382,46 @@
             })
             .join("");
         if (type === "grammar") initPractice(grid);
+        markReviewItems();
+    }
+
+    /* ---------------- REVIEW BADGE ----------------
+       A word or grammar point already taught at a LOWER level gets a small
+       "Review · first taught in N5" badge, so the student knows it's a
+       refresher, not new material. Found at render time (no data field),
+       so it stays right when content is added. Grammar patterns compare
+       without 〜 and bracketed notes: 〜まま (N4) = 〜まま (N3). */
+
+    function markReviewItems() {
+        if (type !== "vocabulary" && type !== "grammar") return;
+        const order = ["n5", "n4", "n3", "n2", "n1"];
+        const lower = order.slice(0, order.indexOf(level));
+        if (!lower.length) return;
+        const keyOf = type === "vocabulary"
+            ? (it) => `${it.word}|${it.reading || ""}`
+            : (it) => it.pattern.replace(/（[^）]*）|\([^)]*\)/g, "").replace(/[〜～\s]/g, "");
+        const firstLevel = new Map();
+        lower.forEach((lv) => {
+            ((dataSource[lv] || {}).chapters || []).forEach((ch) => (ch.items || []).forEach((it) => {
+                const k = keyOf(it);
+                if (!firstLevel.has(k)) firstLevel.set(k, lv);
+            }));
+        });
+        const cards = grid.querySelectorAll(".lesson-item-card");
+        flat.items.slice(partStart, partEnd + 1).forEach((item, i) => {
+            const lv = firstLevel.get(keyOf(item));
+            const main = lv && cards[i] && cards[i].querySelector(".lesson-item-main");
+            if (!main) return;
+            const badge = document.createElement("span");
+            badge.className = "review-badge";
+            badge.dataset.level = lv.toUpperCase();
+            main.appendChild(badge);
+        });
+        const paintBadges = () => grid.querySelectorAll(".review-badge").forEach((b) => {
+            b.textContent = uiText("chapter.reviewBadge", "Review · first taught in {level}", { level: b.dataset.level });
+        });
+        paintBadges();
+        document.addEventListener("i18n:change", paintBadges);
     }
 
     /* ---------------- REFERENCE CHARTS ---------------- */
@@ -329,6 +431,7 @@
     // and vocabulary pages. Translated bits (.gc-tr) are swapped by
     // applyContentLang.
     (function renderCharts() {
+        if (partNum !== 1) return; // reference charts open the chapter, once
         const charts = type !== "kanji" && window.grammarCharts && window.grammarCharts[level] && window.grammarCharts[level][chapter.id];
         if (!grid || !window.EasyNihongoCharts || !Array.isArray(charts) || !charts.length) return;
         const section = document.createElement("section");
@@ -341,7 +444,7 @@
 
     /* ---------------- RELATED ONOMATOPOEIA (js/onomatopoeia-related.js) ---------------- */
 
-    if (type !== "kanji" && window.EasyNihongoOnoRelated) {
+    if (type !== "kanji" && isLastPart && window.EasyNihongoOnoRelated) {
         window.EasyNihongoOnoRelated.mount("chapter", level + ":" + chapter.id, document.getElementById("conversationStorySection"));
     }
 
@@ -400,7 +503,7 @@
     // so it keeps working if chapters are ever reordered.
     function renderConversationAndStories() {
         const section = document.getElementById("conversationStorySection");
-        if (!section || (type !== "vocabulary" && type !== "grammar")) return;
+        if (!section || !isLastPart || (type !== "vocabulary" && type !== "grammar")) return;
 
         const convChapter = (typeof conversationsData !== "undefined" && conversationsData[level])
             ? conversationsData[level].chapters.find((c) => c.id === chapter.id) : null;
@@ -447,7 +550,20 @@
 
     // 10 random 4-option questions generated from this chapter's own
     // items, optional timer — a new set every time it's opened.
-    if (window.EasyNihongoQuiz && chapter.itemCount > 0) {
+    // On an earlier part, say where the quiz is instead.
+    if (!isLastPart) {
+        const quizSection = document.getElementById("chapterQuizSection");
+        if (quizSection) {
+            const paintHint = () => {
+                quizSection.innerHTML = `<p class="chapter-part-hint"><i class="fa-solid fa-circle-info"></i> ${uiText("chapter.quizOnLastPart", "The chapter quiz and flashcards are on the last part ({total}).", { total: partCount })}</p>`;
+            };
+            paintHint();
+            quizSection.hidden = false;
+            document.addEventListener("i18n:change", paintHint);
+        }
+    }
+
+    if (isLastPart && window.EasyNihongoQuiz && chapter.itemCount > 0) {
         const quiz = window.EasyNihongoQuiz;
         const repaint = quiz.renderCta(document.getElementById("chapterQuizSection"), {
             key: `chapter:${type}:${level}:${chapterNum}`,
@@ -461,7 +577,7 @@
     // page preset to this chapter. Counts come from the browser-stored
     // schedule (localStorage), so they show for guests too.
     const reviewSection = document.getElementById("chapterReviewSection");
-    if (reviewSection && window.EasyNihongoSRS && chapter.itemCount > 0) {
+    if (reviewSection && isLastPart && window.EasyNihongoSRS && chapter.itemCount > 0) {
         const SRS = window.EasyNihongoSRS;
         const ids = flat.items.slice(chapter.startIndex, chapter.endIndex + 1).map((item) => SRS.cardId(type, level, item));
         const tr = (key, vars) => (window.EasyNihongoQuiz ? window.EasyNihongoQuiz.t(key, vars) : key);
@@ -518,8 +634,24 @@
         });
     });
 
+    // Lessons are open to everyone; a guest (401 here) gets one quiet line
+    // under the title saying an account saves progress.
+    function showGuestHint() {
+        const top = document.querySelector(".chapter-hero .back-to-chapters");
+        if (!top || document.querySelector(".guest-save-hint")) return;
+        const hint = document.createElement("p");
+        hint.className = "guest-save-hint";
+        const paint = () => {
+            hint.innerHTML = `<i class="fa-regular fa-bookmark"></i> <a href="login.html?redirect=${encodeURIComponent(location.pathname.split("/").pop() + location.search)}"></a>`;
+            hint.querySelector("a").textContent = uiText("learn.loginLearned", "Log in to save your learning progress.");
+        };
+        paint();
+        document.addEventListener("i18n:change", paint);
+        top.parentNode.appendChild(hint);
+    }
+
     fetch(`/api/progress/completed?contentType=${type}&level=${level}`, { credentials: "same-origin" })
-        .then((res) => (res.ok ? res.json() : null))
+        .then((res) => { if (res.status === 401) showGuestHint(); return res.ok ? res.json() : null; })
         .then((data) => {
             if (!data) return;
             data.itemIndexes.forEach((index) => {
@@ -553,9 +685,18 @@
     const prevBtn = document.getElementById("prevChapterBtn");
     const nextBtn = document.getElementById("nextChapterBtn");
 
-    if (prevBtn) {
-        if (chapterNum > 1) {
-            prevBtn.href = `chapter.html?level=${level}&type=${type}&chapter=${chapterNum - 1}`;
+    // Inside a split chapter the buttons step through its parts first.
+    const relabel = (btn, key, text) => {
+        const span = btn.querySelector("span");
+        if (span) { span.dataset.i18n = key; span.textContent = text; }
+    };
+
+    if (prevBtn && partNum > 1) {
+        prevBtn.href = partUrl(partNum - 1);
+        relabel(prevBtn, "chapter.prevPart", "Previous Part");
+    } else if (prevBtn) {
+        if (shownPos > 0) {
+            prevBtn.href = chapterUrl(shownPos - 1);
         } else {
             prevBtn.classList.add("disabled");
             prevBtn.setAttribute("aria-disabled", "true");
@@ -563,9 +704,12 @@
         }
     }
 
-    if (nextBtn) {
-        if (chapterNum < flat.chapters.length) {
-            nextBtn.href = `chapter.html?level=${level}&type=${type}&chapter=${chapterNum + 1}`;
+    if (nextBtn && !isLastPart) {
+        nextBtn.href = partUrl(partNum + 1);
+        relabel(nextBtn, "chapter.nextPart", "Next Part");
+    } else if (nextBtn) {
+        if (shownPos < order.length - 1) {
+            nextBtn.href = chapterUrl(shownPos + 1);
         } else {
             nextBtn.classList.add("disabled");
             nextBtn.setAttribute("aria-disabled", "true");

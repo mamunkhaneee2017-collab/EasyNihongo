@@ -54,7 +54,7 @@
         <span class="hero-eyebrow reveal" data-anim="fade-up">道 &nbsp;·&nbsp; <span data-i18n="courses.hero.eyebrow">The Path to Fluency</span></span>
 
         <h1 class="reveal" data-anim="fade-up" data-delay="80" data-i18n="courses.hero.title">
-            Master Japanese from JLPT N5 to N1 🇯🇵
+            Master Japanese from JLPT N5 to N1
         </h1>
 
         <p class="reveal" data-anim="fade-up" data-delay="160" data-i18n="courses.hero.subtitle">
@@ -65,25 +65,6 @@
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="text" id="courseSearch" placeholder="Search courses..." data-i18n-placeholder="courses.searchPlaceholder">
             <span class="search-count" id="searchCount"></span>
-        </div>
-
-        <div class="course-stats">
-            <div class="stat-card reveal" data-anim="scale" data-delay="0">
-                <h2 data-stat="levels">—</h2>
-                <span data-i18n="courses.stat.levels">JLPT Levels</span>
-            </div>
-            <div class="stat-card reveal" data-anim="scale" data-delay="80">
-                <h2 data-stat="lessons">—</h2>
-                <span data-i18n="courses.stat.lessons">Lessons</span>
-            </div>
-            <div class="stat-card reveal" data-anim="scale" data-delay="160">
-                <h2 data-stat="studyHours">—</h2>
-                <span data-i18n="courses.stat.hours">Study Hours</span>
-            </div>
-            <div class="stat-card reveal" data-anim="scale" data-delay="240">
-                <h2 data-stat="students">—</h2>
-                <span data-i18n="courses.stat.students">Students</span>
-            </div>
         </div>
 
     </div>
@@ -125,6 +106,37 @@
 
 
 <!-- ==========================================
+            COURSE FILTER
+========================================== -->
+<section class="course-filter">
+    <div class="container">
+        <button class="filter-btn btn-ripple active" data-filter="all" data-i18n="courses.filter.all">All Courses</button>
+        <button class="filter-btn btn-ripple" data-filter="n5">JLPT N5</button>
+        <button class="filter-btn btn-ripple" data-filter="n4">JLPT N4</button>
+        <button class="filter-btn btn-ripple" data-filter="n3">JLPT N3</button>
+        <button class="filter-btn btn-ripple" data-filter="n2">JLPT N2</button>
+        <button class="filter-btn btn-ripple" data-filter="n1">JLPT N1</button>
+    </div>
+</section>
+<!-- ==========================================
+            COURSE FILTER END
+========================================== -->
+
+
+<!-- ==========================================
+            COURSE GRID
+========================================== -->
+<section class="courses" id="coursesGrid">
+
+    <p class="no-results" id="noResults" data-i18n="courses.noResults">No courses match your search 🔍</p>
+
+</section>
+<!-- ==========================================
+            COURSE GRID END
+========================================== -->
+
+
+<!-- ==========================================
             FEATURED COURSE
 ========================================== -->
 <section class="featured reveal" data-anim="fade-up">
@@ -140,7 +152,6 @@
 
             <ul class="featured-points">
                 <li><i class="fa-solid fa-circle-check"></i> <span data-stat="perLevel.n4.lessons">—</span> <span data-i18n="courses.featured.point1">structured lessons</span></li>
-                <li><i class="fa-solid fa-circle-check"></i> <span data-stat="perLevel.n4.hours">—</span> <span data-i18n="courses.featured.point2">hours of guided study</span></li>
                 <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="courses.featured.point3">Audio for every word and example sentence</span></li>
             </ul>
 
@@ -197,35 +208,7 @@
 ========================================== -->
 
 
-<!-- ==========================================
-            COURSE FILTER
-========================================== -->
-<section class="course-filter">
-    <div class="container">
-        <button class="filter-btn btn-ripple active" data-filter="all" data-i18n="courses.filter.all">All Courses</button>
-        <button class="filter-btn btn-ripple" data-filter="n5">JLPT N5</button>
-        <button class="filter-btn btn-ripple" data-filter="n4">JLPT N4</button>
-        <button class="filter-btn btn-ripple" data-filter="n3">JLPT N3</button>
-        <button class="filter-btn btn-ripple" data-filter="n2">JLPT N2</button>
-        <button class="filter-btn btn-ripple" data-filter="n1">JLPT N1</button>
-    </div>
-</section>
-<!-- ==========================================
-            COURSE FILTER END
-========================================== -->
 
-
-<!-- ==========================================
-            COURSE GRID
-========================================== -->
-<section class="courses" id="coursesGrid">
-
-    <p class="no-results" id="noResults" data-i18n="courses.noResults">No courses match your search 🔍</p>
-
-</section>
-<!-- ==========================================
-            COURSE GRID END
-========================================== -->
 
 
 <!-- ==========================================

@@ -252,8 +252,10 @@
             }));
         } else {
             const flat = Q.levelFlat(prefs.chType, prefs.chLevel);
-            rows = flat.chapters.map((c, i) => ({
-                n: i + 1, title: c.title, key: `chapter:${prefs.chType}:${prefs.chLevel}:${i + 1}`, count: c.itemCount,
+            const raw = Q.levelRaw ? Q.levelRaw(prefs.chType, prefs.chLevel) : null;
+            const order = raw && typeof chapterOrder === "function" ? chapterOrder(raw) : flat.chapters.map((_, n) => n);
+            rows = order.map((i, shown) => ({ c: flat.chapters[i], i, shown })).map(({ c, i, shown }) => ({
+                n: shown + 1, title: c.title, key: `chapter:${prefs.chType}:${prefs.chLevel}:${i + 1}`, count: c.itemCount,
                 href: `chapter.html?level=${prefs.chLevel}&type=${prefs.chType}&chapter=${i + 1}`,
                 open: () => Q.openChapterQuiz(prefs.chType, prefs.chLevel, i + 1, c.title, rerenderCurrent)
             }));

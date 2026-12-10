@@ -3,7 +3,7 @@ const db = require("../db");
 const requireAuth = require("../middleware/requireAuth");
 const content = require("../lib/contentData");
 const activity = require("../lib/activity");
-const { flattenLevel } = require("../../data/content-helpers");
+const { flattenLevel, chapterOrder } = require("../../data/content-helpers");
 
 const router = express.Router();
 
@@ -25,14 +25,18 @@ function findContinueChapter(userId, contentType, rawData, level) {
         .all(userId, contentType, level);
     const completedSet = new Set(completedRows.map((r) => r.item_index));
 
-    for (let i = 0; i < flat.chapters.length; i++) {
+    // Walk chapters in teaching order; chapterNumber stays the data
+    // position (used in ?chapter= links), shownNumber is what students see.
+    const order = chapterOrder(rawData[level]);
+    for (let pos = 0; pos < order.length; pos++) {
+        const i = order[pos];
         const chapter = flat.chapters[i];
         let allDone = true;
         for (let idx = chapter.startIndex; idx <= chapter.endIndex; idx++) {
             if (!completedSet.has(idx)) { allDone = false; break; }
         }
         if (!allDone) {
-            return { type: contentType, level, chapterNumber: i + 1, title: chapter.title };
+            return { type: contentType, level, chapterNumber: i + 1, shownNumber: pos + 1, title: chapter.title };
         }
     }
     return null;

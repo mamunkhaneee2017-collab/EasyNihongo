@@ -1232,6 +1232,9 @@ const vocabularyData = {
     },
 
     n4: {
+        // Shown order (data/content-helpers.js chapterOrder): everyday topics
+        // first, keigo and grammar suffixes last. Data order is unchanged.
+        displayOrder: ["family-and-people", "people-around-us", "polite-phrases-fillers-greetings", "body-parts", "body-and-health-basics", "illness-injury-hospital", "health-injuries-medicine", "weather-natural-disasters", "nature-animals-scenery", "animals-plants-land-sky", "animals-insects-sea-creatures", "shopping-money-price", "shops-mail-things-to-wear", "japanese-food-eating-out", "housing-and-furniture", "home-rooms-gadgets-internet", "household-things-clothing", "toiletries-grooming", "daily-objects-belongings", "daily-life-places-events", "time-expressions-frequency", "transportation-traffic", "travel-roads-signs", "education-school-life", "school-life-festivals", "work-and-office", "sports-leisure-loanwords", "media-and-technology", "emotions-feelings", "personality-character", "personality-types-feelings", "thoughts-wishes-feelings", "describing-people-situations", "everyday-adjectives-common-verbs", "everyday-verbs-expressions", "verbs-of-motion-giving-receiving", "hand-and-body-action-verbs", "helping-giving-feeling-verbs", "verbs-of-change-condition", "things-that-change-verbs", "happenings-effort-verbs", "keeping-checking-placing-verbs", "separating-joining-spreading-verbs", "adverbs-how-and-when", "linking-words-question-words", "communication-and-reporting", "countries-society-politics", "economy-trade-industry", "grammar-suffixes-patterns", "keigo-honorific-humble"],
         chapters: [
             {
                 id: "grammar-suffixes-patterns",

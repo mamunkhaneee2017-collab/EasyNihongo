@@ -166,7 +166,7 @@
                 <div class="rv-panel">
                     <div class="rv-row">
                         <span class="rv-label">${esc(t("srs.level"))}</span>
-                        <div class="rv-chips">${LEVELS.map((l) => chip("level", l, l.toUpperCase(), l === sel.level, { locked: l !== "n5" && !loggedIn })).join("")}</div>
+                        <div class="rv-chips">${LEVELS.map((l) => chip("level", l, l.toUpperCase(), l === sel.level, {})).join("")}</div>
                     </div>
                     <div class="rv-row">
                         <span class="rv-label">${esc(t("srs.type"))}</span>
@@ -176,7 +176,7 @@
                         <label class="rv-label" for="rvChapter">${esc(t("srs.chapter"))}</label>
                         <select id="rvChapter" class="rv-select">
                             <option value="0">${esc(t("srs.allChapters"))}</option>
-                            ${flat.chapters.map((c, i) => `<option value="${i + 1}"${sel.chapter === i + 1 ? " selected" : ""}>${i + 1}. ${esc(c.title)}</option>`).join("")}
+                            ${(typeof chapterOrder === "function" && TYPE_DATA[sel.type] && TYPE_DATA[sel.type][sel.level] ? chapterOrder(TYPE_DATA[sel.type][sel.level]) : flat.chapters.map((_, n) => n)).map((i, shown) => { const c = flat.chapters[i]; return `<option value="${i + 1}"${sel.chapter === i + 1 ? " selected" : ""}>${shown + 1}. ${esc(c.title)}</option>`; }).join("")}
                         </select>
                     </div>
                     <div class="rv-row">

@@ -57,7 +57,7 @@
     if (backLink) {
         backLink.href = type === "kanji"
             ? (chapterParam
-                ? `chapter.html?level=${level}&type=kanji&chapter=${chapterParam}`
+                ? `chapter.html?level=${level}&type=kanji&chapter=${chapterParam}&item=${index}`
                 : `chapters.html?level=${level}&type=kanji`)
             : `${type}.html`;
     }

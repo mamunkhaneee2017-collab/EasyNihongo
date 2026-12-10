@@ -140,32 +140,6 @@ body.dark .statistics{
 
 
 /* ==========================================
-        TESTIMONIALS
-========================================== */
-
-body.dark .testimonials{
-
-    background:#1f2937;
-
-}
-
-body.dark .testimonial-card{
-
-    background:#374151;
-
-    box-shadow:none;
-
-}
-
-body.dark .testimonial-card p{
-
-    color:#d1d5db;
-
-}
-
-
-
-/* ==========================================
         FAQ
 ========================================== */
 
@@ -701,3 +675,18 @@ body.dark .ono-learn{
 }
 body.dark .ono-fav.active{ background:#3b2f0b; border-color:#b45309; }
 body.dark .ono-learn.active{ background:#15803d; border-color:#15803d; }
+
+body.dark .chapter-part-label,
+body.dark .chapter-part-hint{
+
+    color:#d1d5db;
+
+}
+
+body.dark .review-badge{
+
+    background:#312e81;
+
+    color:#e0e7ff;
+
+}

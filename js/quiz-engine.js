@@ -195,6 +195,11 @@ window.EasyNihongoQuiz = (function () {
         return flatCache[k];
     }
 
+    function levelRaw(type, level) {
+        const raw = rawData(type);
+        return (raw && raw[level]) || null;
+    }
+
     // Entries: { type, item, ref, tiers } — `ref` is a stable id used by
     // the rotation and the mistakes list; `tiers` are distractor pools
     // in preference order (same chapter first, then the whole level).
@@ -1291,7 +1296,7 @@ window.EasyNihongoQuiz = (function () {
         LANGS, LANG_LABELS, LEVELS, PASS_PERCENT, PER_QUESTION_SECONDS,
         t, esc, uiLang, meaning, shuffle, fmtTime,
         store, KEYS, getHistory, addHistory, bestFor, attemptsFor, getMistakes, postAttempt,
-        levelFlat, chapterEntries, levelEntries, topicEntries, mistakeEntries,
+        levelFlat, levelRaw, chapterEntries, levelEntries, topicEntries, mistakeEntries,
         buildQuestions,
         open, close,
         openChapterQuiz, openTopicQuiz, openOnoQuiz, renderCta, langSwitchHtml,

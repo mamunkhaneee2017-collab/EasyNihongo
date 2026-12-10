@@ -38,7 +38,10 @@
     if (!listEl) return;
 
     const PAGE = 60;
-    const state = { tier: "all", group: "all", q: "", prog: "all", shown: PAGE };
+    // Default view: the ~210 words a student actually needs (JLPT +
+    // common, tiers 1–2). The long tail is one tap away ("All", or the
+    // button under the list), and a search always looks through everything.
+    const state = { tier: "core", group: "all", q: "", prog: "all", shown: PAGE };
     // Account progress (null = not known yet, false = not logged in).
     const fav = new Set();
     const learned = new Set();
@@ -53,9 +56,9 @@
     try {
         const params = new URLSearchParams(location.search);
         const g = params.get("group"), tr = params.get("tier"), q = params.get("q");
-        if (g && groups.some((x) => x.id === g)) state.group = g;
+        if (g && groups.some((x) => x.id === g)) { state.group = g; state.tier = "all"; }
         if (tr && /^[1-4]$/.test(tr)) state.tier = tr;
-        if (q) { state.q = q.trim(); if (searchEl) searchEl.value = state.q; }
+        if (q) { state.q = q.trim(); state.tier = "all"; if (searchEl) searchEl.value = state.q; }
     } catch (e) { /* old browser */ }
     let all = core.slice();
     let moreLoaded = false;
@@ -81,6 +84,7 @@
     /* ---------- labels ---------- */
 
     const TIERS = [
+        { id: "core", key: "ono.tierCore", en: "Most important" },
         { id: "all", key: "ono.tierAll", en: "All" },
         { id: "1", key: "ono.tier1", en: "JLPT N5–N1" },
         { id: "2", key: "ono.tier2", en: "Common" },
@@ -110,8 +114,8 @@
     /* ---------- chips ---------- */
 
     function renderChips() {
-        const counts = { all: all.length, 1: 0, 2: 0, 3: 0, 4: 0 };
-        all.forEach((w) => { counts[w.t]++; });
+        const counts = { all: all.length, core: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
+        all.forEach((w) => { counts[w.t]++; if (w.t <= 2) counts.core++; });
         tierChips.innerHTML = TIERS.map((tr) => `
             <button type="button" class="ono-chip ono-tier-chip tier-${tr.id}${state.tier === tr.id ? " active" : ""}" data-tier="${tr.id}" aria-pressed="${state.tier === tr.id}">
                 ${esc(t(tr.key, tr.en))} <span class="ono-chip-n">${counts[tr.id] || 0}${!moreLoaded && (tr.id === "3" || tr.id === "4" || tr.id === "all") ? "+" : ""}</span>
@@ -140,7 +144,8 @@
     /* ---------- filtering ---------- */
 
     function matches(w) {
-        if (state.tier !== "all" && String(w.t) !== state.tier) return false;
+        if (state.tier === "core") { if (w.t > 2 && !state.q) return false; }
+        else if (state.tier !== "all" && String(w.t) !== state.tier) return false;
         if (state.group !== "all" && w.g !== state.group) return false;
         if (state.prog === "todo" && learned.has(w.n)) return false;
         if (state.prog === "learned" && !learned.has(w.n)) return false;
@@ -215,8 +220,12 @@
             .replace("{shown}", visible.length).replace("{total}", list.length) +
             (!moreLoaded ? " · " + t("ono.loading", "loading the full list…") : "");
         const left = list.length - visible.length;
-        moreBtn.hidden = left <= 0;
+        // End of the important words: offer the full list instead.
+        const offerAll = left <= 0 && state.tier === "core" && !state.q && state.group === "all" && state.prog === "all";
+        moreBtn.hidden = left <= 0 && !offerAll;
+        moreBtn.dataset.mode = offerAll ? "all" : "";
         if (left > 0) moreBtn.textContent = t("ono.loadMore", "Show {n} more").replace("{n}", Math.min(PAGE, left));
+        else if (offerAll) moreBtn.textContent = t("ono.showAllWords", "See all {n} words").replace("{n}", (moreLoaded ? all.length : TOTAL).toLocaleString());
         observeCards();
     }
 
@@ -374,7 +383,10 @@
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => { state.q = searchEl.value.trim(); state.shown = PAGE; render(); }, 150);
     });
-    moreBtn.addEventListener("click", () => { state.shown += PAGE; render(); });
+    moreBtn.addEventListener("click", () => {
+        if (moreBtn.dataset.mode === "all") { state.tier = "all"; renderChips(); } // keep the words already shown
+        state.shown += PAGE; render();
+    });
 
     // Audio for cards and the intro chart (event delegation: cards re-render).
     const speech = window.EasyNihongoSpeech;

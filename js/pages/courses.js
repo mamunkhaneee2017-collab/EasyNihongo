@@ -54,7 +54,6 @@
 
         <div class="info">
             <span><i class="fa-solid fa-book"></i> <span data-stat="perLevel.${c.level}.lessons">—</span> <span data-i18n="courses.stat.lessons">Lessons</span></span>
-            <span><i class="fa-regular fa-clock"></i> <span data-stat="perLevel.${c.level}.hours">${c.hours}</span> <span data-i18n="courses.hoursUnit">Hours</span></span>
         </div>
 
         <div class="progress">
@@ -184,7 +183,7 @@ function applyRealProgress(dashboard){
 
     const t = (key, vars) => (window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key, vars) : key);
     const typeName = ["grammar", "kanji", "vocabulary"].includes(next.type) ? t("nav." + next.type) : next.label;
-    title.textContent = `JLPT ${next.level.toUpperCase()} — ${typeName} ${t("dashboard.chapterN", { n: next.chapterNumber })}: ${next.title}`;
+    title.textContent = `JLPT ${next.level.toUpperCase()} — ${typeName} ${t("dashboard.chapterN", { n: next.shownNumber || next.chapterNumber })}: ${next.title}`;
     barFill.dataset.progress = String(percent);
     barFill.style.width = `${percent}%`;
     percentCounter.dataset.target = String(percent);

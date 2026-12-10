@@ -154,7 +154,7 @@ function renderContinueLearning(continueLearning) {
             <div class="lesson-item">
                 <div>
                     <h3>${esc(typeLabel[item.type] ? tr(typeLabel[item.type]) : item.label)}: ${esc(item.title)}</h3>
-                    <p>${esc(tr("dashboard.chapterN", { n: item.chapterNumber }))} &middot; ${esc(String(item.level).toUpperCase())}</p>
+                    <p>${esc(tr("dashboard.chapterN", { n: item.shownNumber || item.chapterNumber }))} &middot; ${esc(String(item.level).toUpperCase())}</p>
                 </div>
                 <a href="chapter.html?level=${encodeURIComponent(item.level)}&type=${encodeURIComponent(item.type)}&chapter=${encodeURIComponent(item.chapterNumber)}">
                     <button type="button">${esc(tr("dashboard.continueBtn"))}</button>

@@ -44,10 +44,8 @@
 
     // The Courses dropdown lists how a student actually thinks about
     // progression — by level, not by content type — instead of the old
-    // Vocabulary/Grammar/Kanji type-first grouping. N5 is fully open;
-    // N4 through N1 require a session (hrefs are filled in below once the
-    // /api/auth/me check this file already makes for the Login/Dashboard
-    // swap resolves, so no second request). This is a fixed list (not a
+    // Vocabulary/Grammar/Kanji type-first grouping. Every level is open
+    // to everyone; an account is only needed to SAVE progress. This is a fixed list (not a
     // data lookup) deliberately: header.js loads on every page site-wide
     // and must not be forced to load the (large) content data files.
     const groupIsActive = ["courses", "hiragana", "katakana"].includes(currentPage);
@@ -55,15 +53,11 @@
     const courseOverviewHtml = `<a href="${toPages}courses.html"${currentPage === "courses" ? ' class="active"' : ""} role="menuitem">Course Overview</a>`;
     const hiraganaHtml = `<a href="${toPages}hiragana.html"${currentPage === "hiragana" ? ' class="active"' : ""} role="menuitem" data-i18n="nav.hiragana">Hiragana</a>`;
     const katakanaHtml = `<a href="${toPages}katakana.html"${currentPage === "katakana" ? ' class="active"' : ""} role="menuitem" data-i18n="nav.katakana">Katakana</a>`;
-    const n5Html = `<a href="${toPages}level-hub.html?level=n5" role="menuitem">N5</a>`;
-    // href is set once auth state is known (see the /api/auth/me handler
-    // below) — "#" until then so a click before that resolves is a no-op
-    // rather than a broken/unlocked link.
-    const gatedLevelsHtml = ["n4", "n3", "n2", "n1"]
-        .map((level) => `<a href="#" class="nav-level-gated" data-level="${level}" role="menuitem">${level.toUpperCase()}</a>`)
+    const levelsHtml = ["n5", "n4", "n3", "n2", "n1"]
+        .map((level) => `<a href="${toPages}level-hub.html?level=${level}" role="menuitem">${level.toUpperCase()}</a>`)
         .join("");
 
-    const dropdownItemsHtml = courseOverviewHtml + hiraganaHtml + katakanaHtml + n5Html + gatedLevelsHtml;
+    const dropdownItemsHtml = courseOverviewHtml + hiraganaHtml + katakanaHtml + levelsHtml;
 
     // Flashcard review (pages/review.js). The badge counts cards due
     // today straight from js/srs.js's localStorage key ("enSrs": id →
@@ -219,31 +213,12 @@
     // exists — otherwise a logged-in student sees "Login" on every public
     // page (everywhere except the dashboard/profile/settings/favorites
     // pages, which use a separate authenticated layout entirely).
-    // Points every .nav-level-gated link (N4–N1) at the
-    // level hub if a session exists, or at login.html?redirect=... (so
-    // login/register hands the student straight back into that level)
-    // if it doesn't. Resolved from the same auth check right below
-    // rather than a second request; on request failure it fails toward
-    // requiring login rather than silently granting access.
+    // Resolved from the auth check right below (no second request).
     const resolveGatedLevelLinks = (isLoggedIn) => {
-        document.querySelectorAll(".nav-level-gated").forEach((link) => {
-            if (isLoggedIn) {
-                link.href = `${toPages}level-hub.html?level=${link.dataset.level}`;
-                return;
-            }
-            // login.html always lives in pages/, so the redirect value it
-            // consumes must be relative to THAT location (a plain sibling
-            // filename), not to wherever this click happened to originate
-            // — using toPages here too would double up to pages/pages/...
-            // when the click came from the root page.
-            const redirectTarget = `level-hub.html?level=${link.dataset.level}`;
-            link.href = `${toPages}login.html?redirect=${encodeURIComponent(redirectTarget)}`;
-        });
-
-        // Same idea for any page link marked data-auth-href (e.g. the home
+        // Any page link marked data-auth-href (e.g. the home
         // page's feature cards and "Start Learning"): a signed-in student
         // goes straight there; a visitor goes to login, then lands on it.
-        // The value is relative to pages/ (like the redirect param above);
+        // The value is relative to pages/ (login.html lives there too);
         // the static href (login.html) stays as the no-JS fallback.
         // header.js runs near the top of <body>, so wait for the rest of
         // the page (where those links live) if it's still being parsed.
