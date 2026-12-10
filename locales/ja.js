@@ -1014,6 +1014,7 @@ window.JA_STRINGS = {
     "toc.tabContents": "目次",
     "toc.tabCards": "章カード",
     "toc.open": "開く",
+    "toc.bookNote": "第1〜25章は『みんなの日本語 初級I』の課の順番に沿っています。",
     "courses.badge.n5": "入門",
     "courses.badge.n4": "初級",
     "courses.badge.n3": "中級",

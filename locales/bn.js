@@ -1014,6 +1014,7 @@ window.BN_STRINGS = {
     "toc.tabContents": "সূচিপত্র",
     "toc.tabCards": "অধ্যায় কার্ড",
     "toc.open": "খুলুন",
+    "toc.bookNote": "অধ্যায় ১–২৫ Minna no Nihongo I বইয়ের লেসনের ক্রম মেনে সাজানো।",
     "courses.badge.n5": "প্রাথমিক",
     "courses.badge.n4": "প্রাথমিক-মধ্যম",
     "courses.badge.n3": "মধ্যম",

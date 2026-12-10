@@ -11,17 +11,17 @@ const SITE_CONTENT_STATS = {
     "lessons": 573,
     "kanji": 2410,
     "kanjiExampleWords": 6313,
-    "grammar": 701,
-    "grammarExamples": 2103,
+    "grammar": 717,
+    "grammarExamples": 2151,
     "vocabulary": 9701,
     "vocabularyChapters": 343,
     "kana": 208,
-    "quizQuestions": 17382,
+    "quizQuestions": 17398,
     "perLevel": {
         "n5": {
             "lessons": 70,
             "kanji": 128,
-            "grammar": 113,
+            "grammar": 129,
             "vocabulary": 1000
         },
         "n4": {

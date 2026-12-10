@@ -1017,6 +1017,7 @@ window.EN_STRINGS = {
     "toc.tabContents": "Contents",
     "toc.tabCards": "Chapter cards",
     "toc.open": "Open",
+    "toc.bookNote": "Chapters 1–25 follow the lesson order of Minna no Nihongo I.",
     "courses.badge.n5": "Beginner",
     "courses.badge.n4": "Elementary",
     "courses.badge.n3": "Intermediate",

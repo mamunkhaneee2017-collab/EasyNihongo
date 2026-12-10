@@ -94,10 +94,12 @@
 const grammarData = {
 
     n5: {
+        // Chapter N follows Minna no Nihongo I, lesson N (grammar order only;
+        // explanations and examples are our own).
         chapters: [
             {
                 id: "greetings-self-intro-numbers",
-                title: "Greetings, Self-Introduction & Numbers",
+                title: "Introductions: は・です",
                 items: [
                     {
                         pattern: "〜は〜です",
@@ -172,30 +174,6 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "今〜時〜分です", reading: "いま〜じ〜ふん／ぷんです",
-                        meanings: { en: "State the current time using hour and minute counters.", bn: "ঘণ্টা ও মিনিটের কাউন্টার ব্যবহার করে বর্তমান সময় বলে।", ne: "घण्टा र मिनेटका गन्ती शब्द प्रयोग गरेर अहिलेको समय बताउने।" },
-                        connection: ["今 + 数字時 + 数字分 + です"],
-                        notes: [
-                            { en: "Watch the special readings: 4時 = よじ, 7時 = しちじ, 9時 = くじ; 1分 = いっぷん, 3分 = さんぷん.", bn: "বিশেষ উচ্চারণ খেয়াল করুন: 4時 = よじ, 7時 = しちじ, 9時 = くじ; 1分 = いっぷん, 3分 = さんぷん।", ne: "विशेष उच्चारणमा ध्यान दिनुहोस्: 4時 = よじ, 7時 = しちじ, 9時 = くじ; 1分 = いっぷん, 3分 = さんぷん।" },
-                            { en: "半 means 'half past': 三時半 = 3:30. 午前 = a.m., 午後 = p.m. come before the time.", bn: "半 মানে 'সাড়ে': 三時半 = সাড়ে তিনটা। 午前 (সকাল) আর 午後 (বিকেল) সময়ের আগে বসে।", ne: "半 को अर्थ 'साढे' हो: 三時半 = साढे तीन। 午前 = बिहान (a.m.), 午後 = दिउँसो (p.m.) समयअघि आउँछन्।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "今、四＿＿です。", reading: "いま、よ＿＿です。", choices: ["時", "分", "歳", "人"], answer: 0, en: "It is four o'clock now.", bn: "এখন চারটা বাজে।", ne: "अहिले चार बज्यो।" },
-                            { type: "order", parts: ["今", "九時", "半", "です"], reading: "いまくじはんです。", en: "It's half past nine now.", bn: "এখন সাড়ে নয়টা।", ne: "अहिले साढे नौ बज्यो।" }
-                        ],
-                        examples: [
-                            { jp: "今、何時ですか。…七時十分です。", reading: "いま、なんじですか。…しちじじゅっぷんです。", en: "What time is it now? ...It's seven ten.", bn: "এখন কয়টা বাজে? …সাতটা দশ।", ne: "अहिले कति बज्यो? …सात बजेर दस मिनेट गयो।" },
-                            { jp: "ニューヨークは今、何時ですか。", reading: "ニューヨークはいま、なんじですか。", en: "What time is it now in New York?", bn: "নিউইয়র্কে এখন কয়টা বাজে?", ne: "न्युयोर्कमा अहिले कति बज्यो?" },
-                            { jp: "今、三時半です。", reading: "いま、さんじはんです。", en: "It's half past three now.", bn: "এখন সাড়ে তিনটা।", ne: "अहिले साढे तीन बज्यो।" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "family-desu",
-                title: "Family & the です Copula",
-                items: [
-                    {
                         pattern: "N1のN2",
                         meanings: { en: "の links two nouns — N1 owns or describes N2: 'N1's N2', 'N2 of N1'.", bn: "の দুটি বিশেষ্যকে যুক্ত করে — N1 হলো N2-এর মালিক বা পরিচয়: \"N1-এর N2\"।", ne: "の ले दुई नामलाई जोड्छ — N1 ले N2 को स्वामित्व वा विवरण दिन्छ: 'N1 को N2'।" },
                         connection: ["名詞1 + の + 名詞2"],
@@ -213,6 +191,30 @@ const grammarData = {
                             { jp: "あの人はわたしの兄です。", reading: "あのひとはわたしのあにです。", en: "That person is my older brother.", bn: "ওই লোকটা আমার বড় ভাই।", ne: "उहाँ मेरो दाजु हो।" }
                         ]
                     },
+                    {
+                        pattern: "〜さん",
+                        meanings: { en: "Added after another person's name to show respect, like 'Mr./Ms.' — never used with your own name.", bn: "সম্মান দেখাতে অন্যের নামের পরে বসে — 'সাহেব/আপা' বা 'জি'-এর মতো; নিজের নামের সাথে কখনো নয়।", ne: "सम्मान देखाउन अरूको नामपछि थपिन्छ — 'जी' जस्तै; आफ्नो नाममा कहिल्यै होइन।" },
+                        connection: ["名前 + さん"],
+                        notes: [
+                            { en: "Never add さん to your own name: わたしはラヒムです, not ラヒムさんです.", bn: "নিজের নামে さん দেবেন না: わたしはラヒムです, ラヒムさんです নয়।", ne: "आफ्नो नाममा さん नथप्नुहोस्: わたしはラヒムです, ラヒムさんです होइन।" },
+                            { en: "Teachers are called name + 先生 (山田先生), not さん.", bn: "শিক্ষককে নাম + 先生 বলে ডাকা হয় (山田先生), さん নয়।", ne: "शिक्षकलाई नाम + 先生 भनिन्छ (山田先生), さん होइन।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "あの人は山田＿＿です。", reading: "あのひとはやまだ＿＿です。", choices: ["さん", "の", "も", "か"], answer: 0, en: "That person is Mr. Yamada.", bn: "ওই মানুষটি ইয়ামাদা সাহেব।", ne: "उहाँ यामादाजी हुनुहुन्छ।" },
+                            { type: "order", parts: ["ジョンさんは", "イギリス人", "です"], reading: "ジョンさんはイギリスじんです。", en: "John is British.", bn: "জন সাহেব ব্রিটিশ।", ne: "जोनजी बेलायती हुनुहुन्छ।" }
+                        ],
+                        examples: [
+                            { jp: "田中さんは会社員です。", reading: "たなかさんはかいしゃいんです。", en: "Mr. Tanaka is a company employee.", bn: "তানাকা সাহেব একজন কোম্পানির কর্মচারী।", ne: "तानाकाजी कम्पनीका कर्मचारी हुनुहुन्छ।" },
+                            { jp: "あの人はサラさんです。", reading: "あのひとはサラさんです。", en: "That person is Sara.", bn: "ওই মানুষটি সারা।", ne: "उहाँ सारा हुनुहुन्छ।" },
+                            { jp: "わたしはラヒムです。", en: "I am Rahim.", bn: "আমি রহিম।", ne: "म रहिम हुँ।" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "family-desu",
+                title: "This and That: これ・それ・あれ",
+                items: [
                     {
                         pattern: "これ／それ／あれ",
                         meanings: { en: "Demonstrative pronouns for things — これ (near speaker), それ (near listener), あれ (far from both).", bn: "জিনিসের জন্য নির্দেশক সর্বনাম — これ (বক্তার কাছে), それ (শ্রোতার কাছে), あれ (উভয়ের থেকে দূরে)।", ne: "वस्तुका लागि सङ्केतवाचक सर्वनाम — これ (बोल्नेको नजिक), それ (सुन्नेको नजिक), あれ (दुवैबाट टाढा)।" },
@@ -268,21 +270,39 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "何（なん and なに）", reading: "なん／なに",
-                        meanings: { en: "Both mean 'what' — use なん before だ/な/た/だ行 sounds or before a counter, and なに in most other cases.", bn: "দুটোরই অর্থ \"কী\" — だ/な/た/だ行 ধ্বনির আগে বা কাউন্টারের আগে なん ব্যবহার করুন, বাকি বেশিরভাগ ক্ষেত্রে なに।", ne: "दुवैको अर्थ 'के' हो — だ/な/た/だ-पङ्क्तिका ध्वनि वा गन्ती शब्दअघि なん, अरू धेरैजसो अवस्थामा なに।" },
-                        connection: ["なん + です／の／と 等（た・だ・な行の前、助数詞の前）", "なに + を／が 等"],
+                        pattern: "S1か、S2か",
+                        meanings: { en: "Ask the listener to choose between two alternatives.", bn: "শ্রোতাকে দুটি বিকল্পের মধ্যে একটি বেছে নিতে বলা।", ne: "दुई विकल्पमध्ये एउटा छान्न सुन्नेलाई सोध्ने।" },
+                        connection: ["文1か、文2か"],
                         notes: [
-                            { en: "なん is used before です, の and counters: 何ですか, 何の本, 何歳. なに before を／が: 何を食べますか.", bn: "です, の আর গণনাসূচকের আগে なん: 何ですか, 何の本, 何歳। を／が-এর আগে なに: 何を食べますか।", ne: "です, の र गन्ती शब्दअघि なん: 何ですか, 何の本, 何歳। を／が अघि なに: 何を食べますか।" },
-                            { en: "何の本 asks 'a book about what?'. To ask the owner, use 誰の本.", bn: "何の本 মানে 'কী বিষয়ের বই?'। মালিক জানতে চাইলে 誰の本 বলুন।", ne: "何の本 ले 'केबारेको किताब?' सोध्छ। मालिक सोध्न 誰の本 भन्नुहोस्।" }
+                            { en: "Don't answer with はい or いいえ — name your choice: コーヒーです.", bn: "はい বা いいえ দিয়ে উত্তর দেবেন না — পছন্দটা বলুন: コーヒーです।", ne: "はい वा いいえ ले उत्तर नदिनुहोस् — आफ्नो छनोट भन्नुहोस्: コーヒーです।" },
+                            { en: "Both parts end in か: AですかBですか.", bn: "দুটো অংশই か দিয়ে শেষ হয়: Aですか、Bですか।", ne: "दुवै भाग か मा टुङ्गिन्छन्: AですかBですか।" }
                         ],
                         exercises: [
-                            { type: "fill", jp: "これは＿＿の本ですか。…日本語の本です。", reading: "これは＿＿のほんですか。…にほんごのほんです。", choices: ["だれ", "何", "どこ", "いつ"], answer: 1, en: "What (kind of) book is this? …It's a Japanese book.", bn: "এটা কী বিষয়ের বই? …জাপানি ভাষার বই।", ne: "यो कस्तो किताब हो? …जापानी भाषाको किताब हो।" },
-                            { type: "order", parts: ["お子さんは", "何歳", "です", "か"], reading: "おこさんはなんさいですか。", en: "How old is your child?", bn: "আপনার বাচ্চার বয়স কত?", ne: "तपाईंको बच्चा कति वर्षको भयो?" }
+                            { type: "fill", jp: "これはペンです＿＿、鉛筆ですか。", reading: "これはペンです＿＿、えんぴつですか。", choices: ["と", "か", "も", "や"], answer: 1, en: "Is this a pen or a pencil?", bn: "এটা কলম, নাকি পেনসিল?", ne: "यो कलम हो कि सिसाकलम?" },
+                            { type: "order", parts: ["お茶ですか、", "コーヒー", "です", "か"], reading: "おちゃですか、コーヒーですか。", en: "Tea or coffee?", bn: "চা, নাকি কফি?", ne: "चिया कि कफी?" }
                         ],
                         examples: [
-                            { jp: "それは何ですか。", reading: "それはなんですか。", en: "What is that?", bn: "ওটা কী?", ne: "त्यो के हो?" },
-                            { jp: "これは何の本ですか。", reading: "これはなんのほんですか。", en: "What is this book about?", bn: "এটা কী বিষয়ের বই?", ne: "यो किताब केबारे हो?" },
-                            { jp: "テレサちゃんは何歳ですか。", reading: "テレサちゃんはなんさいですか。", en: "How old is Teresa?", bn: "তেরেসা চান-এর বয়স কত?", ne: "तेरेसा कति वर्षकी भइन्?" }
+                            { jp: "これは「9」ですか、「7」ですか。", en: "Is this a '9' or a '7'?", bn: "এটা কি “৯”, নাকি “৭”?", ne: "यो '९' हो कि '७'?" },
+                            { jp: "コーヒーですか、紅茶ですか。", reading: "コーヒーですか、こうちゃですか。", en: "Coffee or black tea?", bn: "কফি, নাকি চা?", ne: "कफी कि कालो चिया?" },
+                            { jp: "今日ですか、明日ですか。", reading: "きょうですか、あしたですか。", en: "Today or tomorrow?", bn: "আজ, নাকি কাল?", ne: "आज कि भोलि?" }
+                        ]
+                    },
+                    {
+                        pattern: "Nの（＝Nのもの）",
+                        meanings: { en: "の after a noun can stand for a thing already mentioned: わたしの = 'mine'.", bn: "বিশেষ্যের পরে の বসে আগে বলা জিনিসটার জায়গা নেয়: わたしの = 'আমারটা'।", ne: "नामपछि の ले पहिले भनिएको चीजको ठाउँ लिन्छ: わたしの = 'मेरो'।" },
+                        connection: ["名詞 + の"],
+                        notes: [
+                            { en: "Not for people: ×あの人は会社のです → あの人は会社の人です.", bn: "মানুষের ক্ষেত্রে হয় না: ×あの人は会社のです → あの人は会社の人です।", ne: "मान्छेका लागि हुँदैन: ×あの人は会社のです → あの人は会社の人です।" },
+                            { en: "Ask 'whose?' with だれの: このかばんはだれのですか。", bn: "'কার?' জানতে だれの: このかばんはだれのですか。", ne: "'कसको?' सोध्न だれの: このかばんはだれのですか。" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "このかぎはわたし＿＿です。", choices: ["は", "の", "を", "に"], answer: 1, en: "This key is mine.", bn: "এই চাবিটা আমার।", ne: "यो साँचो मेरो हो।" },
+                            { type: "order", parts: ["その", "かばんは", "だれの", "ですか"], en: "Whose bag is that?", bn: "ওই ব্যাগটা কার?", ne: "त्यो झोला कसको हो?" }
+                        ],
+                        examples: [
+                            { jp: "この本はわたしのです。", reading: "このほんはわたしのです。", en: "This book is mine.", bn: "এই বইটা আমার।", ne: "यो किताब मेरो हो।" },
+                            { jp: "あのかさはだれのですか。…先生のです。", reading: "あのかさはだれのですか。…せんせいのです。", en: "Whose umbrella is that? …It's the teacher's.", bn: "ওই ছাতাটা কার? …শিক্ষকের।", ne: "त्यो छाता कसको हो? …शिक्षकको।" },
+                            { jp: "それは日本の車ですか。…いいえ、ドイツのです。", reading: "それはにほんのくるまですか。…いいえ、ドイツのです。", en: "Is that a Japanese car? …No, it's a German one.", bn: "ওটা কি জাপানি গাড়ি? …না, জার্মানির।", ne: "त्यो जापानी गाडी हो? …होइन, जर्मनीको हो।" }
                         ]
                     },
                     {
@@ -302,13 +322,110 @@ const grammarData = {
                             { jp: "お子さんは何歳ですか。", reading: "おこさんはなんさいですか。", en: "How old is your child?", bn: "আপনার বাচ্চার বয়স কত?", ne: "तपाईंको बच्चा कति वर्षको भयो?" },
                             { jp: "お母さんは先生ですか。", reading: "おかあさんはせんせいですか。", en: "Is your mother a teacher?", bn: "আপনার মা কি শিক্ষক?", ne: "तपाईंकी आमा शिक्षिका हुनुहुन्छ?" }
                         ]
+                    },
+                    {
+                        pattern: "そうですか",
+                        meanings: { en: "Said with a falling tone to show you have understood new information — 'Oh, I see.'", bn: "নতুন তথ্য বুঝেছেন বোঝাতে নিচু সুরে বলা হয় — 'ও, আচ্ছা।'", ne: "नयाँ कुरा बुझेको देखाउन झर्दो स्वरमा भनिन्छ — 'ए, हो र।'" },
+                        connection: ["（相手の話を聞いて）そうですか。"],
+                        notes: [
+                            { en: "The tone falls at the end; with a rising tone it sounds like doubt ('Really?').", bn: "শেষে সুর নামে; সুর ওপরে তুললে সন্দেহের মতো শোনায় ('সত্যি?')।", ne: "अन्त्यमा स्वर झर्छ; माथि उठाए शंका जस्तो सुनिन्छ ('साँच्चै?')।" },
+                            { en: "Different from そうです ('That's right'), which answers a question.", bn: "そうです ('হ্যাঁ, ঠিক') থেকে আলাদা — ওটা প্রশ্নের উত্তর।", ne: "そうです ('हो, ठीक') भन्दा फरक — त्यो प्रश्नको उत्तर हो।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "この人はわたしの母です。…＿＿。", reading: "このひとはわたしのははです。…＿＿。", choices: ["そうですか", "いいえ", "じゃありません", "どうぞ"], answer: 0, en: "This is my mother. …Oh, I see.", bn: "ইনি আমার মা। …ও, আচ্ছা।", ne: "उहाँ मेरी आमा हुनुहुन्छ। …ए, हो र।" },
+                            { type: "order", parts: ["ああ、", "そう", "ですか"], en: "Ah, I see.", bn: "ও, আচ্ছা।", ne: "ए, हो र।" }
+                        ],
+                        examples: [
+                            { jp: "これはお土産です。…そうですか。ありがとうございます。", reading: "これはおみやげです。…そうですか。ありがとうございます。", en: "This is a souvenir. …Oh, I see. Thank you.", bn: "এটা উপহার। …ও, আচ্ছা। ধন্যবাদ।", ne: "यो उपहार हो। …ए, हो र। धन्यवाद।" },
+                            { jp: "あの人は医者です。…そうですか。", reading: "あのひとはいしゃです。…そうですか。", en: "That person is a doctor. …Oh, I see.", bn: "ওই মানুষটি ডাক্তার। …ও, আচ্ছা।", ne: "उहाँ डाक्टर हुनुहुन्छ। …ए, हो र।" },
+                            { jp: "わたしは学生じゃありません。…そうですか。", reading: "わたしはがくせいじゃありません。…そうですか。", en: "I'm not a student. …Oh, I see.", bn: "আমি ছাত্র নই। …ও, আচ্ছা।", ne: "म विद्यार्थी होइन। …ए, हो र।" }
+                        ]
                     }
                 ]
             },
             {
                 id: "daily-routine-time-dates",
-                title: "Daily Routine, Time & Dates",
+                title: "Here and There: ここ・そこ・あそこ",
                 items: [
+                    {
+                        pattern: "ここ／そこ／あそこ",
+                        meanings: { en: "Demonstrative pronouns for places — here, there (near listener), over there.", bn: "স্থানের জন্য নির্দেশক সর্বনাম — এখানে, সেখানে (শ্রোতার কাছে), ওখানে।", ne: "ठाउँका लागि सङ्केतवाचक सर्वनाम — यहाँ, त्यहाँ (सुन्नेको नजिक), उता।" },
+                        connection: ["ここ／そこ／あそこ + は／に／で ..."],
+                        notes: [
+                            { en: "The same こ／そ／あ／ど system as これ and この: ここ (here), そこ (there), あそこ (over there), どこ (where).", bn: "これ আর この-এর মতো একই こ／そ／あ／ど নিয়ম: ここ (এখানে), そこ (ওখানে), あそこ (ওইখানে), どこ (কোথায়)।", ne: "これ र この जस्तै こ／そ／あ／ど प्रणाली: ここ (यहाँ), そこ (त्यहाँ), あそこ (उता), どこ (कहाँ)।" },
+                            { en: "Note it is あそこ, not あこ.", bn: "খেয়াল করুন, あこ নয়, あそこ।", ne: "याद गर्नुहोस्, あこ होइन あそこ हो।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "トイレは＿＿ですか。", choices: ["どれ", "どの", "どこ", "だれ"], answer: 2, en: "Where is the toilet?", bn: "টয়লেট কোথায়?", ne: "शौचालय कहाँ छ?" },
+                            { type: "order", parts: ["ここは", "わたしの", "会社", "です"], reading: "ここはわたしのかいしゃです。", en: "This is my company.", bn: "এটা আমার অফিস।", ne: "यो मेरो कम्पनी हो।" }
+                        ],
+                        examples: [
+                            { jp: "ここは教室です。", reading: "ここはきょうしつです。", en: "This is the classroom.", bn: "এটা ক্লাসরুম।", ne: "यो कक्षाकोठा हो।" },
+                            { jp: "そこは事務所です。", reading: "そこはじむしょです。", en: "That (place near you) is the office.", bn: "ওটা (আপনার কাছের জায়গাটা) অফিস।", ne: "त्यो (तपाईं नजिकको ठाउँ) कार्यालय हो।" },
+                            { jp: "あそこは銀行です。", reading: "あそこはぎんこうです。", en: "That place over there is a bank.", bn: "ওইখানে ওটা ব্যাংক।", ne: "उता त्यो बैंक हो।" }
+                        ]
+                    },
+                    {
+                        pattern: "Nは placeです／どこですか",
+                        meanings: { en: "Say or ask where something or someone is: トイレはあそこです / トイレはどこですか.", bn: "কোনো জিনিস বা মানুষ কোথায় তা বলা বা জিজ্ঞেস করা: トイレはあそこです / トイレはどこですか।", ne: "कुनै चीज वा मान्छे कहाँ छ भन्ने वा सोध्ने: トイレはあそこです / トイレはどこですか।" },
+                        connection: ["名詞 + は + ここ／そこ／あそこ／場所 + です", "名詞 + は + どこ／どちら + ですか"],
+                        notes: [
+                            { en: "どちら is the polite form of どこ — use it with customers and older people.", bn: "どちら হলো どこ-এর ভদ্র রূপ — গ্রাহক বা বড়দের সাথে ব্যবহার করুন।", ne: "どちら どこ को नम्र रूप हो — ग्राहक वा ठूलाहरूसँग प्रयोग गर्नुहोस्।" },
+                            { en: "The answer can be a place word or a place name: 受付は１階です。", bn: "উত্তরে জায়গার শব্দ বা জায়গার নাম দুটোই বসে: 受付は１階です।", ne: "उत्तरमा ठाउँ जनाउने शब्द वा ठाउँको नाम दुवै आउँछ: 受付は１階です।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "すみません、受付は＿＿ですか。", reading: "すみません、うけつけは＿＿ですか。", choices: ["どこ", "だれ", "なん", "いつ"], answer: 0, en: "Excuse me, where is the reception?", bn: "মাফ করবেন, রিসেপশন কোথায়?", ne: "माफ गर्नुहोस्, रिसेप्सन कहाँ छ?" },
+                            { type: "order", parts: ["食堂は", "地下", "です"], reading: "しょくどうはちかです。", en: "The cafeteria is in the basement.", bn: "ক্যান্টিন বেসমেন্টে।", ne: "क्यान्टिन बेसमेन्टमा छ।" }
+                        ],
+                        examples: [
+                            { jp: "トイレはあそこです。", en: "The toilet is over there.", bn: "টয়লেট ওই দিকে।", ne: "शौचालय उता छ।" },
+                            { jp: "電話はどこですか。…２階です。", reading: "でんわはどこですか。…にかいです。", en: "Where is the telephone? …It's on the second floor.", bn: "টেলিফোন কোথায়? …দোতলায়।", ne: "टेलिफोन कहाँ छ? …दोस्रो तलामा।" },
+                            { jp: "エレベーターはどちらですか。…あちらです。", en: "Where is the elevator? …It's that way.", bn: "লিফট কোন দিকে? …ওই দিকে।", ne: "लिफ्ट कता छ? …उता।" }
+                        ]
+                    },
+                    {
+                        pattern: "こちら／そちら／あちら／どちら",
+                        meanings: { en: "Polite equivalents of ここ／そこ／あそこ／どこ — also used to ask where someone is from.", bn: "ここ／そこ／あそこ／どこ-এর নম্র রূপ — কেউ কোথা থেকে এসেছে তা জিজ্ঞাসা করতেও ব্যবহৃত হয়।", ne: "ここ／そこ／あそこ／どこ का नम्र रूप — कोही कहाँबाट आएको हो भनेर सोध्न पनि प्रयोग हुन्छ।" },
+                        connection: ["こちら／そちら／あちら／どちら + は／へ ..."],
+                        notes: [
+                            { en: "Use こちら etc. in shops and with customers — they sound more polite.", bn: "দোকানে বা গ্রাহকের সাথে こちら ইত্যাদি বলুন — বেশি ভদ্র শোনায়।", ne: "पसलमा र ग्राहकसँग こちら आदि प्रयोग गर्नुहोस् — बढी नम्र सुनिन्छ।" },
+                            { en: "こちら can also mean 'this person': こちらは田中さんです (introducing someone).", bn: "こちら 'ইনি' অর্থেও আসে: こちらは田中さんです (কাউকে পরিচয় করানো)।", ne: "こちら को अर्थ 'यहाँ हुनुहुने व्यक्ति' पनि हुन्छ: こちらは田中さんです (कसैलाई चिनाउँदा)।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "エレベーターは＿＿です。", choices: ["あの", "あれの", "あそこの", "あちら"], answer: 3, en: "The elevator is over there.", bn: "লিফট ওইদিকে।", ne: "लिफ्ट उता छ।" },
+                            { type: "order", parts: ["受付は", "こちら", "です", "よ"], reading: "うけつけはこちらですよ。", en: "Reception is this way.", bn: "রিসেপশন এদিকে।", ne: "स्वागत कक्ष यता छ।" }
+                        ],
+                        examples: [
+                            { jp: "こちらへどうぞ。", en: "This way, please.", bn: "এদিকে আসুন।", ne: "यता आउनुहोस्।" },
+                            { jp: "お国はどちらですか。", reading: "おくにはどちらですか。", en: "Where are you from?", bn: "আপনার দেশ কোনটা?", ne: "तपाईं कहाँबाट हुनुहुन्छ?" },
+                            { jp: "エレベーターはあちらです。", en: "The elevator is that way.", bn: "লিফট ওদিকে।", ne: "लिफ्ट त्यता छ।" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "adjectives-comparison",
+                title: "Time and the ます-Form",
+                items: [
+                    {
+                        pattern: "今〜時〜分です",
+                        reading: "いま〜じ〜ふん／ぷんです",
+                        meanings: { en: "State the current time using hour and minute counters.", bn: "ঘণ্টা ও মিনিটের কাউন্টার ব্যবহার করে বর্তমান সময় বলে।", ne: "घण्टा र मिनेटका गन्ती शब्द प्रयोग गरेर अहिलेको समय बताउने।" },
+                        connection: ["今 + 数字時 + 数字分 + です"],
+                        notes: [
+                            { en: "Watch the special readings: 4時 = よじ, 7時 = しちじ, 9時 = くじ; 1分 = いっぷん, 3分 = さんぷん.", bn: "বিশেষ উচ্চারণ খেয়াল করুন: 4時 = よじ, 7時 = しちじ, 9時 = くじ; 1分 = いっぷん, 3分 = さんぷん।", ne: "विशेष उच्चारणमा ध्यान दिनुहोस्: 4時 = よじ, 7時 = しちじ, 9時 = くじ; 1分 = いっぷん, 3分 = さんぷん।" },
+                            { en: "半 means 'half past': 三時半 = 3:30. 午前 = a.m., 午後 = p.m. come before the time.", bn: "半 মানে 'সাড়ে': 三時半 = সাড়ে তিনটা। 午前 (সকাল) আর 午後 (বিকেল) সময়ের আগে বসে।", ne: "半 को अर्थ 'साढे' हो: 三時半 = साढे तीन। 午前 = बिहान (a.m.), 午後 = दिउँसो (p.m.) समयअघि आउँछन्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "今、四＿＿です。", reading: "いま、よ＿＿です。", choices: ["時", "分", "歳", "人"], answer: 0, en: "It is four o'clock now.", bn: "এখন চারটা বাজে।", ne: "अहिले चार बज्यो।" },
+                            { type: "order", parts: ["今", "九時", "半", "です"], reading: "いまくじはんです。", en: "It's half past nine now.", bn: "এখন সাড়ে নয়টা।", ne: "अहिले साढे नौ बज्यो।" }
+                        ],
+                        examples: [
+                            { jp: "今、何時ですか。…七時十分です。", reading: "いま、なんじですか。…しちじじゅっぷんです。", en: "What time is it now? ...It's seven ten.", bn: "এখন কয়টা বাজে? …সাতটা দশ।", ne: "अहिले कति बज्यो? …सात बजेर दस मिनेट गयो।" },
+                            { jp: "ニューヨークは今、何時ですか。", reading: "ニューヨークはいま、なんじですか。", en: "What time is it now in New York?", bn: "নিউইয়র্কে এখন কয়টা বাজে?", ne: "न्युयोर्कमा अहिले कति बज्यो?" },
+                            { jp: "今、三時半です。", reading: "いま、さんじはんです。", en: "It's half past three now.", bn: "এখন সাড়ে তিনটা।", ne: "अहिले साढे तीन बज्यो।" }
+                        ]
+                    },
                     {
                         pattern: "〜ます",
                         meanings: { en: "The polite present/future form of a verb.", bn: "ক্রিয়ার নম্র বর্তমান/ভবিষ্যৎ কালের রূপ।", ne: "क्रियाको नम्र वर्तमान/भविष्यत् रूप।" },
@@ -382,6 +499,219 @@ const grammarData = {
                         ]
                     },
                     {
+                        pattern: "N(time)にV",
+                        meanings: { en: "Mark a specific point in time with に for a momentary action — used when the time noun includes a number, but usually omitted for relative time words like 今日/明日.", bn: "একটি নির্দিষ্ট সময়বিন্দুকে に দিয়ে চিহ্নিত করে ক্ষণস্থায়ী কাজের জন্য — সময়ের বিশেষ্যে সংখ্যা থাকলে ব্যবহৃত হয়, কিন্তু 今日/明日-এর মতো আপেক্ষিক সময়বাচক শব্দে সাধারণত বাদ দেওয়া হয়।", ne: "क्षणिक कामको निश्चित समय に ले चिनाउने — समयमा अङ्क भए प्रयोग हुन्छ, तर 今日/明日 जस्ता सापेक्ष शब्दमा प्रायः हटाइन्छ।" },
+                        connection: ["数字を含む時間 + に + 動詞", "きょう／あした 等（にをつけない）"],
+                        notes: [
+                            { en: "Use に with clock times, dates and days: 七時に, 五月三日に, 日曜日に (に is optional with days of the week).", bn: "ঘড়ির সময়, তারিখ আর বারের সাথে に: 七時に, 五月三日に, 日曜日に (বারের সাথে に ঐচ্ছিক)।", ne: "घडीको समय, मिति र दिनमा に प्रयोग गर्नुहोस्: 七時に, 五月三日に, 日曜日に (बारसँग に ऐच्छिक)।" },
+                            { en: "No に with 今日, 明日, 毎日, 来週 and other relative time words.", bn: "今日, 明日, 毎日, 来週 ইত্যাদি আপেক্ষিক সময়বাচক শব্দে に বসে না।", ne: "今日, 明日, 毎日, 来週 जस्ता सापेक्ष समय शब्दसँग に लाग्दैन।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "毎朝六時＿＿起きます。", reading: "まいあさろくじ＿＿おきます。", choices: ["で", "に", "を", "が"], answer: 1, en: "I get up at six every morning.", bn: "প্রতিদিন সকাল ছয়টায় উঠি।", ne: "म हरेक बिहान छ बजे उठ्छु।" },
+                            { type: "order", parts: ["わたしは", "十一時に", "寝", "ます"], reading: "わたしはじゅういちじにねます。", en: "I go to bed at eleven.", bn: "এগারোটায় ঘুমাই।", ne: "म एघार बजे सुत्छु।" }
+                        ],
+                        examples: [
+                            { jp: "六時半に起きます。", reading: "ろくじはんにおきます。", en: "I get up at six thirty.", bn: "সাড়ে ছয়টায় উঠি।", ne: "म साढे छ बजे उठ्छु।" },
+                            { jp: "七月二日に日本へ来ました。", reading: "しちがつふつかににほんへきました。", en: "I came to Japan on July 2nd.", bn: "২ জুলাই জাপানে এসেছি।", ne: "म जुलाई २ गते जापान आएँ।" },
+                            { jp: "きのう勉強しました。", reading: "きのうべんきょうしました。", en: "I studied yesterday.", bn: "গতকাল পড়াশোনা করেছি।", ne: "मैले हिजो पढें।" }
+                        ]
+                    },
+                    {
+                        pattern: "〜から〜まで",
+                        meanings: { en: "Marks a starting point and an ending point — of time or place.", bn: "সময় বা স্থানের শুরু এবং শেষ বিন্দু চিহ্নিত করে।", ne: "समय वा ठाउँको सुरु र अन्त्य बिन्दु चिनाउँछ।" },
+                        connection: ["名詞（時間／場所）+ から + 名詞（時間／場所）+ まで"],
+                        notes: [
+                            { en: "から and まで can be used alone: 九時から始まります, 五時まで働きます.", bn: "から আর まで আলাদাভাবেও বসে: 九時から始まります, 五時まで働きます।", ne: "から र まで एक्लै पनि प्रयोग हुन्छन्: 九時から始まります, 五時まで働きます।" },
+                            { en: "Don't confuse まで (until) with までに (by a deadline, Ch. 18).", bn: "まで (পর্যন্ত) আর までに (নির্দিষ্ট সময়ের মধ্যে, অধ্যায় ১৮) গুলিয়ে ফেলবেন না।", ne: "まで (सम्म) र までに (… भित्र, समयसीमा, अध्याय १८) नझुक्याउनुहोस्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "銀行は九時＿＿三時までです。", reading: "ぎんこうはくじ＿＿さんじまでです。", choices: ["まで", "から", "に", "で"], answer: 1, en: "The bank is open from nine to three.", bn: "ব্যাংক নয়টা থেকে তিনটা পর্যন্ত খোলা।", ne: "बैंक नौ बजेदेखि तीन बजेसम्म खुला हुन्छ।" },
+                            { type: "order", parts: ["東京から", "大阪まで", "新幹線で", "行きます"], reading: "とうきょうからおおさかまでしんかんせんでいきます。", alts: ["新幹線で東京から大阪まで行きます"], en: "I go from Tokyo to Osaka by bullet train.", bn: "টোকিও থেকে ওসাকা পর্যন্ত শিনকানসেনে যাই।", ne: "म टोकियोदेखि ओसाकासम्म बुलेट ट्रेनमा जान्छु।" }
+                        ],
+                        examples: [
+                            { jp: "九時から五時まで働きます。", reading: "くじからごじまではたらきます。", en: "I work from nine to five.", bn: "নয়টা থেকে পাঁচটা পর্যন্ত কাজ করি।", ne: "म नौ बजेदेखि पाँच बजेसम्म काम गर्छु।" },
+                            { jp: "家から駅まで歩きます。", reading: "いえからえきまであるきます。", en: "I walk from home to the station.", bn: "বাসা থেকে স্টেশন পর্যন্ত হেঁটে যাই।", ne: "म घरदेखि स्टेसनसम्म हिँडेर जान्छु।" },
+                            { jp: "月曜日から金曜日まで学校があります。", reading: "げつようびからきんようびまでがっこうがあります。", en: "There is school from Monday to Friday.", bn: "সোমবার থেকে শুক্রবার পর্যন্ত স্কুল আছে।", ne: "सोमबारदेखि शुक्रबारसम्म स्कुल हुन्छ।" }
+                        ]
+                    },
+                    {
+                        pattern: "〜と〜",
+                        meanings: { en: "Connects two or more nouns exhaustively — \"A and B.\"", bn: "দুই বা ততোধিক বিশেষ্যকে সম্পূর্ণভাবে যুক্ত করে — \"A এবং B\"।", ne: "दुई वा बढी नामलाई पूर्ण रूपमा जोड्छ — 'A र B'।" },
+                        connection: ["名詞A + と + 名詞B"],
+                        notes: [
+                            { en: "と lists everything — nothing else is there. To give only examples, use や.", bn: "と সব কিছুর তালিকা — এর বাইরে কিছু নেই। শুধু উদাহরণ দিতে や বলুন।", ne: "と ले सबै कुरा सूचीबद्ध गर्छ — अरू केही छैन। उदाहरण मात्र दिन や प्रयोग गर्नुहोस्।" },
+                            { en: "と joins nouns only, not sentences or verbs.", bn: "と শুধু বিশেষ্য জোড়ে, বাক্য বা ক্রিয়া নয়।", ne: "と ले नाम मात्र जोड्छ, वाक्य वा क्रिया होइन।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "パン＿＿牛乳を買いました。", reading: "パン＿＿ぎゅうにゅうをかいました。", choices: ["と", "の", "も", "を"], answer: 0, en: "I bought bread and milk.", bn: "রুটি আর দুধ কিনেছি।", ne: "मैले रोटी र दूध किनें।" },
+                            { type: "order", parts: ["わたしは", "姉と", "兄が", "います"], reading: "わたしはあねとあにがいます。", en: "I have an older sister and an older brother.", bn: "আমার একজন বড় বোন আর একজন বড় ভাই আছে।", ne: "मेरी दिदी र दाजु हुनुहुन्छ।" }
+                        ],
+                        examples: [
+                            { jp: "机の上に本とノートがあります。", reading: "つくえのうえにほんとノートがあります。", en: "There is a book and a notebook on the desk.", bn: "টেবিলের ওপর বই আর খাতা আছে।", ne: "टेबलमाथि किताब र कापी छन्।" },
+                            { jp: "私と友達は映画を見ました。", reading: "わたしとともだちはえいがをみました。", en: "My friend and I watched a movie.", bn: "আমি আর আমার বন্ধু সিনেমা দেখেছি।", ne: "म र मेरो साथीले सिनेमा हेर्यौं।" },
+                            { jp: "りんごとみかんを買いました。", reading: "りんごとみかんをかいました。", en: "I bought apples and oranges.", bn: "আপেল আর কমলা কিনেছি।", ne: "मैले स्याउ र सुन्तला किनें।" }
+                        ]
+                    },
+                    {
+                        pattern: "Sね",
+                        meanings: { en: "Add ね to the end of a sentence to show sympathy or seek the listener's agreement.", bn: "সহানুভূতি দেখাতে বা শ্রোতার সম্মতি চাইতে বাক্যের শেষে ね যোগ করা হয়।", ne: "सहानुभूति देखाउन वा सुन्नेको सहमति खोज्न वाक्यको अन्त्यमा ね थप्ने।" },
+                        connection: ["文 + ね"],
+                        notes: [
+                            { en: "ね assumes the listener already knows or feels the same.", bn: "ね ধরে নেয় শ্রোতাও জানে বা একমত।", ne: "ね ले सुन्नेलाई पनि थाहा छ वा त्यस्तै लाग्छ भन्ने मान्छ।" },
+                            { en: "Too many ね can sound pushy; use it where you really expect agreement.", bn: "বেশি ね একটু জোর করা শোনায়; যেখানে সত্যিই সম্মতি আশা করেন সেখানে বলুন।", ne: "धेरै ね ले दबाब दिएजस्तो सुनिन्छ; साँच्चै सहमति अपेक्षा गर्दा मात्र प्रयोग गर्नुहोस्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "このケーキ、おいしいです＿＿。…ええ、本当に。", reading: "このケーキ、おいしいです＿＿。…ええ、ほんとうに。", choices: ["よ", "か", "ね", "も"], answer: 2, en: "This cake is delicious, isn't it? …Yes, really.", bn: "এই কেকটা মজার, তাই না? …হ্যাঁ, সত্যিই।", ne: "यो केक मिठो छ, होइन? …हो, साँच्चै।" },
+                            { type: "order", parts: ["今日は", "いい", "天気です", "ね"], reading: "きょうはいいてんきですね。", en: "It's nice weather today, isn't it?", bn: "আজ সুন্দর আবহাওয়া, তাই না?", ne: "आज राम्रो मौसम छ, होइन?" }
+                        ],
+                        examples: [
+                            { jp: "大変ですね。", reading: "たいへんですね。", en: "That must be hard.", bn: "খুব কষ্টের ব্যাপার, তাই না?", ne: "त्यो त गाह्रो होला।" },
+                            { jp: "いい天気ですね。", reading: "いいてんきですね。", en: "Nice weather, isn't it?", bn: "আবহাওয়াটা সুন্দর, তাই না?", ne: "राम्रो मौसम छ, होइन?" },
+                            { jp: "このラーメンはおいしいですね。", en: "This ramen is delicious, isn't it?", bn: "এই রামেনটা মজার, তাই না?", ne: "यो रामेन मिठो छ, होइन?" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "school-requests-rules",
+                title: "Going, Coming and Returning",
+                items: [
+                    {
+                        pattern: "〜に行きます",
+                        reading: "〜にいきます",
+                        meanings: { en: "Marks a destination with a movement verb — \"go to\" a place.", bn: "গতিবাচক ক্রিয়ার সাথে গন্তব্যস্থল চিহ্নিত করে — কোথাও \"যাওয়া\" বোঝাতে।", ne: "गतिबोधक क्रियासँग गन्तव्य चिनाउँछ — कुनै ठाउँ 'मा जानु'।" },
+                        connection: ["場所 + に + 行きます／来ます／帰ります"],
+                        notes: [
+                            { en: "へ (pronounced 'e') can replace に for direction: 学校へ行きます.", bn: "দিক বোঝাতে に-এর জায়গায় へ (উচ্চারণ 'এ') বসতে পারে: 学校へ行きます।", ne: "दिशा बुझाउन に को सट्टा へ ('ए' उच्चारण) प्रयोग गर्न सकिन्छ: 学校へ行きます।" },
+                            { en: "Don't use で for destinations: 東京で行きます is wrong.", bn: "গন্তব্যে で নয়: 東京で行きます ভুল।", ne: "गन्तव्यका लागि で प्रयोग नगर्नुहोस्: 東京で行きます गलत हो।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "明日、銀行＿＿行きます。", reading: "あした、ぎんこう＿＿いきます。", choices: ["で", "を", "が", "へ"], answer: 3, en: "I'll go to the bank tomorrow.", bn: "কাল ব্যাংকে যাব।", ne: "म भोलि बैंक जान्छु।" },
+                            { type: "order", parts: ["何時に", "うちへ", "帰り", "ますか"], reading: "なんじにうちへかえりますか。", alts: ["うちへ何時に帰りますか"], en: "What time will you go home?", bn: "কয়টায় বাসায় ফিরবেন?", ne: "तपाईं कति बजे घर जानुहुन्छ?" }
+                        ],
+                        examples: [
+                            { jp: "学校に行きます。", reading: "がっこうにいきます。", en: "I go to school.", bn: "স্কুলে যাই।", ne: "म स्कुल जान्छु।" },
+                            { jp: "明日、東京に行きます。", reading: "あした、とうきょうにいきます。", en: "I will go to Tokyo tomorrow.", bn: "কাল টোকিও যাব।", ne: "म भोलि टोकियो जान्छु।" },
+                            { jp: "毎年、国に帰ります。", reading: "まいとし、くににかえります。", en: "I return to my country every year.", bn: "প্রতি বছর দেশে ফিরি।", ne: "म हरेक वर्ष आफ्नो देश फर्कन्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "どこへも〜ません",
+                        meanings: { en: "Deny an entire category asked about by an interrogative + も, with a negative verb.", bn: "প্রশ্নবাচক শব্দ + も এবং নেতিবাচক ক্রিয়া দিয়ে সম্পূর্ণ একটি শ্রেণিকে অস্বীকার করে।", ne: "प्रश्नवाचक शब्द + も र नकारात्मक क्रियाले सोधिएको पूरै वर्गलाई अस्वीकार गर्ने।" },
+                        connection: ["interrogative + も + Vません"],
+                        notes: [
+                            { en: "The verb must be negative: 何も食べません. 何も食べます is wrong.", bn: "ক্রিয়া অবশ্যই নেতিবাচক: 何も食べません। 何も食べます ভুল।", ne: "क्रिया नकारात्मक हुनैपर्छ: 何も食べません। 何も食べます गलत हो।" },
+                            { en: "Particles go before も: どこへも, だれにも; but を／が disappear: 何も.", bn: "particle も-এর আগে বসে: どこへも, だれにも; কিন্তু を／が বাদ: 何も।", ne: "कणहरू も अघि आउँछन्: どこへも, だれにも; तर を／が हराउँछन्: 何も।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "昨日はどこ＿＿行きませんでした。", reading: "きのうはどこ＿＿いきませんでした。", choices: ["へも", "も", "かへ", "へか"], answer: 0, en: "I didn't go anywhere yesterday.", bn: "গতকাল কোথাও যাইনি।", ne: "हिजो म कतै गइनँ।" },
+                            { type: "order", parts: ["朝から", "何も", "食べ", "ませんでした"], reading: "あさからなにもたべませんでした。", en: "I haven't eaten anything since the morning.", bn: "সকাল থেকে কিছুই খাইনি।", ne: "बिहानदेखि मैले केही खाएको छैन।" }
+                        ],
+                        examples: [
+                            { jp: "どこへも行きません。", reading: "どこへもいきません。", en: "I don't go anywhere.", bn: "কোথাও যাই না।", ne: "म कतै जान्नँ।" },
+                            { jp: "何も食べません。", reading: "なにもたべません。", en: "I don't eat anything.", bn: "কিছুই খাই না।", ne: "म केही खान्नँ।" },
+                            { jp: "誰もいません。", reading: "だれもいません。", en: "Nobody is there.", bn: "কেউ নেই।", ne: "त्यहाँ कोही छैन।" }
+                        ]
+                    },
+                    {
+                        pattern: "N(乗り物)で行きます",
+                        reading: "N(のりもの)でいきます",
+                        meanings: { en: "Mark the means of transportation with で.", bn: "で দিয়ে যাতায়াতের মাধ্যম চিহ্নিত করে।", ne: "यातायातको साधन で ले चिनाउने।" },
+                        connection: ["乗り物 + で + 行きます／来ます／帰ります"],
+                        notes: [
+                            { en: "On foot is not 足で but 歩いて: 歩いて帰りました.", bn: "হেঁটে যাওয়া 足で নয়, 歩いて: 歩いて帰りました।", ne: "हिँडेर भन्दा 足で होइन 歩いて भनिन्छ: 歩いて帰りました।" },
+                            { en: "Ask how someone came: 何で来ましたか (なにで, 'by what').", bn: "কীভাবে এসেছেন জিজ্ঞেস করতে: 何で来ましたか (なにで, 'কিসে করে')।", ne: "कोही कसरी आयो भनेर सोध्न: 何で来ましたか (なにで, 'केमा')।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "毎日バス＿＿会社へ行きます。", reading: "まいにちバス＿＿かいしゃへいきます。", choices: ["に", "で", "を", "と"], answer: 1, en: "I go to work by bus every day.", bn: "প্রতিদিন বাসে অফিস যাই।", ne: "म हरेक दिन बसमा काममा जान्छु।" },
+                            { type: "order", parts: ["駅まで", "歩いて", "行き", "ます"], reading: "えきまであるいていきます。", alts: ["歩いて駅まで行きます"], en: "I walk to the station.", bn: "স্টেশন পর্যন্ত হেঁটে যাই।", ne: "म हिँडेर स्टेसन जान्छु।" }
+                        ],
+                        examples: [
+                            { jp: "電車で行きます。", reading: "でんしゃでいきます。", en: "I'll go by train.", bn: "ট্রেনে যাব।", ne: "म रेलमा जान्छु।" },
+                            { jp: "タクシーで来ました。", reading: "タクシーできました。", en: "I came by taxi.", bn: "ট্যাক্সিতে এসেছি।", ne: "म ट्याक्सीमा आएँ।" },
+                            { jp: "歩いて帰りました。", reading: "あるいてかえりました。", en: "I walked home.", bn: "হেঁটে বাড়ি ফিরেছি।", ne: "म हिँडेर घर फर्कें।" }
+                        ]
+                    },
+                    {
+                        pattern: "N(人・動物)とV",
+                        reading: "N(ひと・どうぶつ)とV",
+                        meanings: { en: "Mark a companion (person or animal) with と when doing something together.", bn: "একসাথে কিছু করার সময় সঙ্গী (মানুষ বা প্রাণী) কে と দিয়ে চিহ্নিত করা।", ne: "सँगै केही गर्दा साथी (व्यक्ति वा जनावर) लाई と ले चिनाउने।" },
+                        connection: ["人／動物 + と + 動詞", "一人で（一人の場合、とは使わない）"],
+                        notes: [
+                            { en: "Alone is 一人で, not 一人と.", bn: "একা হলে 一人で, 一人と নয়।", ne: "एक्लै भन्दा 一人と होइन 一人で भनिन्छ।" },
+                            { en: "と here means 'together with'; the action is done jointly.", bn: "এখানে と মানে 'সাথে'; কাজটা একসাথে করা হয়।", ne: "यहाँ と को अर्थ 'सँग' हो; काम मिलेर गरिन्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "週末、友達＿＿買い物に行きました。", reading: "しゅうまつ、ともだち＿＿かいものにいきました。", choices: ["で", "を", "と", "に"], answer: 2, en: "I went shopping with a friend on the weekend.", bn: "সপ্তাহান্তে বন্ধুর সাথে কেনাকাটা করতে গিয়েছিলাম।", ne: "सप्ताहान्तमा म साथीसँग किनमेल गर्न गएँ।" },
+                            { type: "order", parts: ["一人で", "日本へ", "来", "ました"], reading: "ひとりでにほんへきました。", alts: ["日本へ一人で来ました"], en: "I came to Japan alone.", bn: "একা জাপানে এসেছি।", ne: "म एक्लै जापान आएँ।" }
+                        ],
+                        examples: [
+                            { jp: "家族と日本へ来ました。", reading: "かぞくとにほんへきました。", en: "I came to Japan with my family.", bn: "পরিবারের সাথে জাপানে এসেছি।", ne: "म परिवारसँग जापान आएँ।" },
+                            { jp: "一人で東京へ行きます。", reading: "ひとりでとうきょうへいきます。", en: "I'll go to Tokyo alone.", bn: "একা টোকিও যাব।", ne: "म एक्लै टोकियो जान्छु।" },
+                            { jp: "友達と映画を見ました。", reading: "ともだちとえいがをみました。", en: "I watched a movie with a friend.", bn: "বন্ধুর সাথে সিনেমা দেখেছি।", ne: "मैले साथीसँग सिनेमा हेरें।" }
+                        ]
+                    },
+                    {
+                        pattern: "いつ",
+                        meanings: { en: "Question word 'when'; it takes no particle: いつ行きますか。", bn: "'কখন/কবে' জিজ্ঞেস করার শব্দ; এর পরে কোনো particle বসে না: いつ行きますか।", ne: "'कहिले' सोध्ने शब्द; यसपछि कुनै particle आउँदैन: いつ行きますか।" },
+                        connection: ["いつ + 動詞ますか", "名詞 + は + いつですか"],
+                        notes: [
+                            { en: "Don't add に after いつ: ×いつに行きますか. For clock time use 何時に.", bn: "いつ-এর পরে に দেবেন না: ×いつに行きますか। ঘড়ির সময় জানতে 何時に।", ne: "いつ पछि に नथप्नुहोस्: ×いつに行きますか। घडीको समयका लागि 何時に।" },
+                            { en: "Answer with a time word: 来週, 3月3日, 日曜日に.", bn: "উত্তরে সময়ের শব্দ বসে: 来週, 3月3日, 日曜日に।", ne: "उत्तरमा समय जनाउने शब्द आउँछ: 来週, 3月3日, 日曜日に।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "＿＿東京へ行きますか。…来週行きます。", reading: "＿＿とうきょうへいきますか。…らいしゅういきます。", choices: ["いつ", "どこ", "だれ", "なに"], answer: 0, en: "When will you go to Tokyo? …Next week.", bn: "কখন টোকিও যাবেন? …আগামী সপ্তাহে।", ne: "कहिले टोकियो जानुहुन्छ? …अर्को हप्ता।" },
+                            { type: "order", parts: ["夏休みは", "いつ", "から", "ですか"], reading: "なつやすみはいつからですか。", en: "From when is the summer vacation?", bn: "গরমের ছুটি কবে থেকে?", ne: "गर्मी बिदा कहिलेदेखि हो?" }
+                        ],
+                        examples: [
+                            { jp: "いつ日本へ来ましたか。…去年の4月に来ました。", reading: "いつにほんへきましたか。…きょねんのしがつにきました。", en: "When did you come to Japan? …Last April.", bn: "কবে জাপানে এসেছেন? …গত বছরের এপ্রিলে।", ne: "कहिले जापान आउनुभयो? …गत वर्षको अप्रिलमा।" },
+                            { jp: "誕生日はいつですか。…6月13日です。", reading: "たんじょうびはいつですか。…ろくがつじゅうさんにちです。", en: "When is your birthday? …June 13th.", bn: "আপনার জন্মদিন কবে? …১৩ জুন।", ne: "तपाईंको जन्मदिन कहिले हो? …जुन १३।" },
+                            { jp: "いつ国へ帰りますか。…来月帰ります。", reading: "いつくにへかえりますか。…らいげつかえります。", en: "When will you go back to your country? …Next month.", bn: "কবে দেশে ফিরবেন? …আগামী মাসে।", ne: "कहिले देश फर्कनुहुन्छ? …अर्को महिना।" }
+                        ]
+                    },
+                    {
+                        pattern: "Sよ",
+                        meanings: { en: "Add よ to the end of a sentence to emphasize new information or assert your opinion.", bn: "নতুন তথ্যের ওপর জোর দিতে বা নিজের মতামত দৃঢ়ভাবে প্রকাশ করতে বাক্যের শেষে よ যোগ করা হয়।", ne: "नयाँ जानकारीमा जोड दिन वा आफ्नो राय दृढतापूर्वक राख्न वाक्यको अन्त्यमा よ थप्ने।" },
+                        connection: ["文 + よ"],
+                        notes: [
+                            { en: "よ tells the listener something they don't know: 危ないですよ — 'It's dangerous (watch out)'.", bn: "よ শ্রোতার অজানা তথ্য দেয়: 危ないですよ — 'বিপদ আছে (সাবধান)'।", ne: "よ ले सुन्नेलाई थाहा नभएको कुरा बताउँछ: 危ないですよ — 'खतरा छ (होसियार)'।" },
+                            { en: "Saying よ to a superior can sound like lecturing; use it gently.", bn: "বড়দের সাথে よ বেশি বললে উপদেশ দেওয়ার মতো শোনায়; সাবধানে ব্যবহার করুন।", ne: "माथिल्लो व्यक्तिलाई よ भन्दा उपदेश दिएजस्तो सुनिन सक्छ; नरम रूपमा प्रयोग गर्नुहोस्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "あ、その電車は東京へ行きません＿＿。", reading: "あ、そのでんしゃはとうきょうへいきません＿＿。", choices: ["ね", "か", "も", "よ"], answer: 3, en: "Oh, that train doesn't go to Tokyo, you know.", bn: "ও, ওই ট্রেনটা টোকিও যায় না কিন্তু।", ne: "ए, त्यो रेल टोकियो जाँदैन नि।" },
+                            { type: "order", parts: ["その店は", "日曜日", "休み", "ですよ"], reading: "そのみせはにちようびやすみですよ。", en: "That shop is closed on Sundays, you know.", bn: "ওই দোকানটা রবিবার বন্ধ, জেনে রাখুন।", ne: "त्यो पसल आइतबार बन्द हुन्छ नि।" }
+                        ],
+                        examples: [
+                            { jp: "次の普通ですよ。", reading: "つぎのふつうですよ。", en: "The next local train is the one.", bn: "পরের লোকাল ট্রেনটাই (আপনার), জেনে রাখুন।", ne: "अर्को लोकल रेल नै हो।" },
+                            { jp: "危ないですよ。", reading: "あぶないですよ。", en: "It's dangerous!", bn: "সাবধান, বিপদ!", ne: "खतरा छ!" },
+                            { jp: "無理なダイエットは体によくないですよ。", reading: "むりなダイエットはからだによくないですよ。", en: "Excessive dieting is bad for your health.", bn: "অতিরিক্ত ডায়েট শরীরের জন্য ভালো নয়, জেনে রাখুন।", ne: "अत्यधिक डाइटिङ स्वास्थ्यका लागि हानिकारक हुन्छ।" }
+                        ]
+                    },
+                    {
+                        pattern: "そうですね",
+                        meanings: { en: "Express agreement or sympathy with what the listener just said — unlike そうですか, which reacts to new information.", bn: "শ্রোতা মাত্র যা বলল তার সাথে সহমত বা সহানুভূতি প্রকাশ করে — そうですか-এর বিপরীতে, যা নতুন তথ্যে প্রতিক্রিয়া জানায়।", ne: "सुन्नेले भर्खरै भनेको कुरामा सहमति वा सहानुभूति जनाउने — नयाँ जानकारीमा प्रतिक्रिया दिने そうですか भन्दा फरक।" },
+                        connection: ["そうですね"],
+                        notes: [
+                            { en: "そうですね = 'I agree'; そうですか = 'Oh, really? (I didn't know)'.", bn: "そうですね = 'ঠিক বলেছেন'; そうですか = 'তাই নাকি? (জানতাম না)'।", ne: "そうですね = 'म सहमत छु'; そうですか = 'ए, साँच्चै? (थाहा थिएन)'।" },
+                            { en: "そうですね… with a long pause also means 'let me think'.", bn: "টেনে বললে そうですね… মানে 'একটু ভেবে দেখি'।", ne: "लामो विरामसहितको そうですね… को अर्थ 'सोचूँ त' पनि हो।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "A: いい天気ですね。 B: ＿＿。", reading: "A: いいてんきですね。 B: ＿＿。", choices: ["そうですか", "そうですね", "そうじゃありません", "はい、そうです"], answer: 1, en: "A: Nice weather, isn't it? B: Yes, it is.", bn: "ক: আবহাওয়াটা সুন্দর, তাই না? খ: ঠিক বলেছেন।", ne: "A: राम्रो मौसम छ, होइन? B: हो, छ।" },
+                            { type: "order", parts: ["今日は", "寒い", "です", "ね"], reading: "きょうはさむいですね。", en: "It's cold today, isn't it?", bn: "আজ ঠান্ডা, তাই না?", ne: "आज चिसो छ, होइन?" }
+                        ],
+                        examples: [
+                            { jp: "寒くなりましたね。…そうですね。", reading: "さむくなりましたね。…そうですね。", en: "It's got cold, hasn't it? ...Yes, it has.", bn: "ঠান্ডা পড়ে গেছে, তাই না? …ঠিক বলেছেন।", ne: "चिसो भयो, होइन? …हो, भयो।" },
+                            { jp: "このラーメンはおいしいですね。…そうですね。", en: "This ramen is delicious, isn't it? ...Yes, it is.", bn: "এই রামেনটা মজার, তাই না? …ঠিক বলেছেন।", ne: "यो रामेन मिठो छ, होइन? …हो, छ।" },
+                            { jp: "今日は暑いですね。…そうですね。", reading: "きょうはあついですね。…そうですね。", en: "It's hot today, isn't it? ...Yes, it is.", bn: "আজ গরম, তাই না? …ঠিক বলেছেন।", ne: "आज गर्मी छ, होइन? …हो, छ।" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "hobbies-skills-ability",
+                title: "Doing Things: を・で・ませんか",
+                items: [
+                    {
                         pattern: "〜を",
                         meanings: { en: "Marks the direct object of a verb — the thing an action is done to.", bn: "ক্রিয়ার সরাসরি কর্ম (object) চিহ্নিত করে — যে জিনিসের উপর কাজটি করা হয়।", ne: "क्रियाको प्रत्यक्ष कर्म चिनाउँछ — जसमाथि काम गरिन्छ।" },
                         connection: ["名詞 + を + 他動詞"],
@@ -397,6 +727,43 @@ const grammarData = {
                             { jp: "水を飲みます。", reading: "みずをのみます。", en: "I drink water.", bn: "পানি খাই।", ne: "म पानी पिउँछु।" },
                             { jp: "パンを食べます。", reading: "パンをたべます。", en: "I eat bread.", bn: "রুটি খাই।", ne: "म रोटी खान्छु।" },
                             { jp: "新聞を読みます。", reading: "しんぶんをよみます。", en: "I read the newspaper.", bn: "খবরের কাগজ পড়ি।", ne: "म पत्रिका पढ्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "Nをします",
+                        meanings: { en: "する with a noun object — used broadly for playing sports/games, holding gatherings, and doing tasks.", bn: "বিশেষ্য কর্মের সাথে する — খেলাধুলা, অনুষ্ঠান আয়োজন ও কাজ করার ক্ষেত্রে ব্যাপকভাবে ব্যবহৃত হয়।", ne: "नामलाई कर्म बनाएर する — खेलकुद वा खेल खेल्न, जमघट गर्न र काम गर्न व्यापक रूपमा प्रयोग हुन्छ।" },
+                        connection: ["名詞 + を + します"],
+                        notes: [
+                            { en: "Many nouns + します work as verbs: 勉強します, 掃除します, 電話します.", bn: "অনেক বিশেষ্য + します ক্রিয়ার মতো কাজ করে: 勉強します, 掃除します, 電話します।", ne: "धेरै नाम + します क्रियाजस्तै काम गर्छन्: 勉強します, 掃除します, 電話します।" },
+                            { en: "Some activities don't use します: tennis is テニスをします, but the piano is ピアノを弾きます.", bn: "সব কাজে します চলে না: টেনিস テニスをします, কিন্তু পিয়ানো ピアノを弾きます।", ne: "केही क्रियाकलापमा します लाग्दैन: टेनिस テニスをします हो, तर पियानो ピアノを弾きます हो।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "昨日、友達とテニス＿＿しました。", reading: "きのう、ともだちとテニス＿＿しました。", choices: ["が", "で", "に", "を"], answer: 3, en: "I played tennis with a friend yesterday.", bn: "গতকাল বন্ধুর সাথে টেনিস খেলেছি।", ne: "हिजो मैले साथीसँग टेनिस खेलें।" },
+                            { type: "order", parts: ["夜", "宿題を", "し", "ます"], reading: "よるしゅくだいをします。", alts: ["宿題を夜します"], en: "I do my homework at night.", bn: "রাতে বাড়ির কাজ করি।", ne: "म राति गृहकार्य गर्छु।" }
+                        ],
+                        examples: [
+                            { jp: "サッカーをします。", en: "I play soccer.", bn: "ফুটবল খেলি।", ne: "म फुटबल खेल्छु।" },
+                            { jp: "パーティーをします。", en: "I give a party.", bn: "পার্টি দিই।", ne: "म पार्टी दिन्छु।" },
+                            { jp: "宿題をします。", reading: "しゅくだいをします。", en: "I do my homework.", bn: "বাড়ির কাজ করি।", ne: "म गृहकार्य गर्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "何（なん and なに）",
+                        reading: "なん／なに",
+                        meanings: { en: "Both mean 'what' — use なん before だ/な/た/だ行 sounds or before a counter, and なに in most other cases.", bn: "দুটোরই অর্থ \"কী\" — だ/な/た/だ行 ধ্বনির আগে বা কাউন্টারের আগে なん ব্যবহার করুন, বাকি বেশিরভাগ ক্ষেত্রে なに।", ne: "दुवैको अर्थ 'के' हो — だ/な/た/だ-पङ्क्तिका ध्वनि वा गन्ती शब्दअघि なん, अरू धेरैजसो अवस्थामा なに।" },
+                        connection: ["なん + です／の／と 等（た・だ・な行の前、助数詞の前）", "なに + を／が 等"],
+                        notes: [
+                            { en: "なん is used before です, の and counters: 何ですか, 何の本, 何歳. なに before を／が: 何を食べますか.", bn: "です, の আর গণনাসূচকের আগে なん: 何ですか, 何の本, 何歳। を／が-এর আগে なに: 何を食べますか।", ne: "です, の र गन्ती शब्दअघि なん: 何ですか, 何の本, 何歳। を／が अघि なに: 何を食べますか।" },
+                            { en: "何の本 asks 'a book about what?'. To ask the owner, use 誰の本.", bn: "何の本 মানে 'কী বিষয়ের বই?'। মালিক জানতে চাইলে 誰の本 বলুন।", ne: "何の本 ले 'केबारेको किताब?' सोध्छ। मालिक सोध्न 誰の本 भन्नुहोस्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "これは＿＿の本ですか。…日本語の本です。", reading: "これは＿＿のほんですか。…にほんごのほんです。", choices: ["だれ", "何", "どこ", "いつ"], answer: 1, en: "What (kind of) book is this? …It's a Japanese book.", bn: "এটা কী বিষয়ের বই? …জাপানি ভাষার বই।", ne: "यो कस्तो किताब हो? …जापानी भाषाको किताब हो।" },
+                            { type: "order", parts: ["お子さんは", "何歳", "です", "か"], reading: "おこさんはなんさいですか。", en: "How old is your child?", bn: "আপনার বাচ্চার বয়স কত?", ne: "तपाईंको बच्चा कति वर्षको भयो?" }
+                        ],
+                        examples: [
+                            { jp: "それは何ですか。", reading: "それはなんですか。", en: "What is that?", bn: "ওটা কী?", ne: "त्यो के हो?" },
+                            { jp: "これは何の本ですか。", reading: "これはなんのほんですか。", en: "What is this book about?", bn: "এটা কী বিষয়ের বই?", ne: "यो किताब केबारे हो?" },
+                            { jp: "テレサちゃんは何歳ですか。", reading: "テレサちゃんはなんさいですか。", en: "How old is Teresa?", bn: "তেরেসা চান-এর বয়স কত?", ne: "तेरेसा कति वर्षकी भइन्?" }
                         ]
                     },
                     {
@@ -418,28 +785,145 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "N(time)にV",
-                        meanings: { en: "Mark a specific point in time with に for a momentary action — used when the time noun includes a number, but usually omitted for relative time words like 今日/明日.", bn: "একটি নির্দিষ্ট সময়বিন্দুকে に দিয়ে চিহ্নিত করে ক্ষণস্থায়ী কাজের জন্য — সময়ের বিশেষ্যে সংখ্যা থাকলে ব্যবহৃত হয়, কিন্তু 今日/明日-এর মতো আপেক্ষিক সময়বাচক শব্দে সাধারণত বাদ দেওয়া হয়।", ne: "क्षणिक कामको निश्चित समय に ले चिनाउने — समयमा अङ्क भए प्रयोग हुन्छ, तर 今日/明日 जस्ता सापेक्ष शब्दमा प्रायः हटाइन्छ।" },
-                        connection: ["数字を含む時間 + に + 動詞", "きょう／あした 等（にをつけない）"],
+                        pattern: "〜ませんか",
+                        meanings: { en: "A polite invitation — 'won't you…? / would you like to…?' Softer than ましょう, because it leaves the choice to the listener.", bn: "ভদ্র আমন্ত্রণ — \"…করবেন কি?\" ましょう-এর চেয়ে নরম, কারণ সিদ্ধান্ত শ্রোতার উপর ছেড়ে দেয়।", ne: "नम्र निम्तो — '… गर्नुहुन्न? / … गर्न चाहनुहुन्छ?' ましょう भन्दा नरम, किनभने छनोट सुन्नेलाई छाडिन्छ।" },
+                        connection: ["動詞（ます形）−ます + ませんか"],
                         notes: [
-                            { en: "Use に with clock times, dates and days: 七時に, 五月三日に, 日曜日に (に is optional with days of the week).", bn: "ঘড়ির সময়, তারিখ আর বারের সাথে に: 七時に, 五月三日に, 日曜日に (বারের সাথে に ঐচ্ছিক)।", ne: "घडीको समय, मिति र दिनमा に प्रयोग गर्नुहोस्: 七時に, 五月三日に, 日曜日に (बारसँग に ऐच्छिक)।" },
-                            { en: "No に with 今日, 明日, 毎日, 来週 and other relative time words.", bn: "今日, 明日, 毎日, 来週 ইত্যাদি আপেক্ষিক সময়বাচক শব্দে に বসে না।", ne: "今日, 明日, 毎日, 来週 जस्ता सापेक्ष समय शब्दसँग に लाग्दैन।" }
+                            { en: "Despite the negative form, ませんか is an invitation, not 'don't you…?'", bn: "নেতিবাচক রূপ হলেও ませんか আমন্ত্রণ, 'আপনি কি করেন না?' নয়।", ne: "नकारात्मक रूप भए पनि ませんか निम्तो हो, 'किन गर्नुहुन्न?' होइन।" },
+                            { en: "To decline politely: 残念ですが、ちょっと… — the sentence is left unfinished on purpose.", bn: "ভদ্রভাবে না বলতে: 残念ですが、ちょっと… — বাক্যটা ইচ্ছা করেই অসম্পূর্ণ রাখা হয়।", ne: "नम्रतापूर्वक अस्वीकार्न: 残念ですが、ちょっと… — वाक्य जानीजानी अधुरो छाडिन्छ।" }
                         ],
                         exercises: [
-                            { type: "fill", jp: "毎朝六時＿＿起きます。", reading: "まいあさろくじ＿＿おきます。", choices: ["で", "に", "を", "が"], answer: 1, en: "I get up at six every morning.", bn: "প্রতিদিন সকাল ছয়টায় উঠি।", ne: "म हरेक बिहान छ बजे उठ्छु।" },
-                            { type: "order", parts: ["わたしは", "十一時に", "寝", "ます"], reading: "わたしはじゅういちじにねます。", en: "I go to bed at eleven.", bn: "এগারোটায় ঘুমাই।", ne: "म एघार बजे सुत्छु।" }
+                            { type: "fill", jp: "土曜日、映画を見＿＿。", reading: "どようび、えいがをみ＿＿。", choices: ["ましたか", "ませんか", "ないですか", "ませんでしたか"], answer: 1, en: "Would you like to see a movie on Saturday?", bn: "শনিবার সিনেমা দেখবেন?", ne: "शनिबार सिनेमा हेर्न जाने हो कि?" },
+                            { type: "order", parts: ["一緒に", "お茶を", "飲み", "ませんか"], reading: "いっしょにおちゃをのみませんか。", alts: ["お茶を一緒に飲みませんか"], en: "Would you like to have tea together?", bn: "একসাথে চা খাবেন?", ne: "सँगै चिया खाने हो कि?" }
                         ],
                         examples: [
-                            { jp: "六時半に起きます。", reading: "ろくじはんにおきます。", en: "I get up at six thirty.", bn: "সাড়ে ছয়টায় উঠি।", ne: "म साढे छ बजे उठ्छु।" },
-                            { jp: "七月二日に日本へ来ました。", reading: "しちがつふつかににほんへきました。", en: "I came to Japan on July 2nd.", bn: "২ জুলাই জাপানে এসেছি।", ne: "म जुलाई २ गते जापान आएँ।" },
-                            { jp: "きのう勉強しました。", reading: "きのうべんきょうしました。", en: "I studied yesterday.", bn: "গতকাল পড়াশোনা করেছি।", ne: "मैले हिजो पढें।" }
+                            { jp: "いっしょに映画を見ませんか。…ええ、見ましょう。", reading: "いっしょにえいがをみませんか。…ええ、みましょう。", en: "Would you like to watch a movie together? …Yes, let's.", bn: "একসাথে সিনেমা দেখবেন? …হ্যাঁ, চলুন দেখি।", ne: "सँगै सिनेमा हेर्ने हो कि? …हुन्छ, हेरौं।" },
+                            { jp: "日曜日にテニスをしませんか。", reading: "にちようびにテニスをしませんか。", en: "How about playing tennis on Sunday?", bn: "রবিবার টেনিস খেলবেন?", ne: "आइतबार टेनिस खेल्ने हो कि?" },
+                            { jp: "コーヒーを飲みませんか。", reading: "コーヒーをのみませんか。", en: "Would you like some coffee?", bn: "কফি খাবেন?", ne: "कफी लिनुहुन्छ?" }
+                        ]
+                    },
+                    {
+                        pattern: "〜ましょう",
+                        meanings: { en: "A gentle suggestion — \"let's do\" something together.", bn: "একটি ভদ্র প্রস্তাব — একসাথে কিছু \"করা যাক\"।", ne: "नरम सुझाव — सँगै केही 'गरौं'।" },
+                        connection: ["動詞（ます形語幹）+ ましょう"],
+                        notes: [
+                            { en: "ましょう assumes the listener agrees; when you are not sure, invite with 〜ませんか first.", bn: "ましょう ধরে নেয় শ্রোতা রাজি; নিশ্চিত না হলে আগে 〜ませんか দিয়ে আমন্ত্রণ জানান।", ne: "ましょう ले सुन्ने सहमत छ भनी मान्छ; पक्का नभए पहिले 〜ませんか ले निम्तो दिनुहोस्।" },
+                            { en: "A common pattern: 〜ませんか → ええ、〜ましょう.", bn: "প্রচলিত ধারা: 〜ませんか → ええ、〜ましょう।", ne: "सामान्य ढाँचा: 〜ませんか → ええ、〜ましょう।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "一緒に昼ご飯を食べ＿＿。", reading: "いっしょにひるごはんをたべ＿＿。", choices: ["ましょう", "ます", "ました", "ません"], answer: 0, en: "Let's have lunch together.", bn: "চলুন একসাথে দুপুরের খাবার খাই।", ne: "सँगै दिउँसोको खाना खाऔं।" },
+                            { type: "order", parts: ["公園で", "少し", "休み", "ましょう"], reading: "こうえんですこしやすみましょう。", alts: ["少し公園で休みましょう"], en: "Let's rest a little in the park.", bn: "চলুন পার্কে একটু বিশ্রাম নিই।", ne: "पार्कमा अलिकति आराम गरौं।" }
+                        ],
+                        examples: [
+                            { jp: "一緒に食べましょう。", reading: "いっしょにたべましょう。", en: "Let's eat together.", bn: "চলুন একসাথে খাই।", ne: "सँगै खाना खाऔं।" },
+                            { jp: "少し休みましょう。", reading: "すこしやすみましょう。", en: "Let's rest a little.", bn: "চলুন একটু বিশ্রাম নিই।", ne: "अलिकति आराम गरौं।" },
+                            { jp: "明日、また会いましょう。", reading: "あした、またあいましょう。", en: "Let's meet again tomorrow.", bn: "চলুন কাল আবার দেখা করি।", ne: "भोलि फेरि भेटौं।" }
                         ]
                     }
                 ]
             },
             {
-                id: "adjectives-comparison",
-                title: "Adjectives & Comparison",
+                id: "home-furniture-existence",
+                title: "Tools, Giving and Receiving",
+                items: [
+                    {
+                        pattern: "N(道具・手段)でV",
+                        reading: "N(どうぐ・しゅだん)でV",
+                        meanings: { en: "Mark the tool or means used for an action with で.", bn: "で দিয়ে একটি কাজে ব্যবহৃত যন্ত্র বা উপায় চিহ্নিত করে।", ne: "कुनै काममा प्रयोग गरिने औजार वा साधनलाई で ले चिनाउने।" },
+                        connection: ["道具／手段 + で + 動詞"],
+                        notes: [
+                            { en: "Languages also take で: 日本語で書きます — 'write in Japanese'.", bn: "ভাষাও で দিয়ে: 日本語で書きます — 'জাপানিতে লিখি'।", ne: "भाषामा पनि で लाग्छ: 日本語で書きます — 'जापानीमा लेख्नु'।" },
+                            { en: "で has many roles (place of action, means, tool); the meaning comes from context.", bn: "で-এর অনেক কাজ (কাজের জায়গা, মাধ্যম, যন্ত্র); অর্থ প্রসঙ্গ থেকে বুঝতে হয়।", ne: "で का धेरै भूमिका छन् (काम हुने ठाउँ, साधन, औजार); अर्थ प्रसङ्गबाट थाहा हुन्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "スプーン＿＿カレーを食べます。", reading: "スプーン＿＿カレーをたべます。", choices: ["を", "で", "に", "と"], answer: 1, en: "I eat curry with a spoon.", bn: "চামচ দিয়ে কারি খাই।", ne: "म चम्चाले करी खान्छु।" },
+                            { type: "order", parts: ["パソコンで", "レポートを", "書き", "ます"], reading: "パソコンでレポートをかきます。", alts: ["レポートをパソコンで書きます"], en: "I write reports on a computer.", bn: "কম্পিউটারে রিপোর্ট লিখি।", ne: "म कम्प्युटरमा प्रतिवेदन लेख्छु।" }
+                        ],
+                        examples: [
+                            { jp: "はしで食べます。", reading: "はしでたべます。", en: "I eat with chopsticks.", bn: "চপস্টিক দিয়ে খাই।", ne: "म चपस्टिकले खान्छु।" },
+                            { jp: "日本語でレポートを書きます。", reading: "にほんごでレポートをかきます。", en: "I write my report in Japanese.", bn: "জাপানি ভাষায় রিপোর্ট লিখি।", ne: "म आफ्नो प्रतिवेदन जापानीमा लेख्छु।" },
+                            { jp: "ボールペンで名前を書きます。", reading: "ボールペンでなまえをかきます。", en: "I write my name with a ballpoint pen.", bn: "বলপেন দিয়ে নাম লিখি।", ne: "म बलपोइन्ट कलमले नाम लेख्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "「言葉」は〜語で何ですか",
+                        reading: "「ことば」は〜ごでなんですか",
+                        meanings: { en: "Ask how to say a word or sentence in another language.", bn: "একটি শব্দ বা বাক্য অন্য ভাষায় কীভাবে বলতে হয় তা জিজ্ঞাসা করা।", ne: "कुनै शब्द वा वाक्य अर्को भाषामा कसरी भनिन्छ भनेर सोध्ने।" },
+                        connection: ["「言葉」は + 言語 + で + 何ですか"],
+                        notes: [
+                            { en: "Put the word in 「」 to show you are talking about the word itself.", bn: "শব্দটা নিয়েই কথা বললে 「」 দিয়ে লিখুন।", ne: "शब्दको बारेमै कुरा गर्दैछु भनेर देखाउन त्यसलाई 「」 भित्र राख्नुहोस्।" },
+                            { en: "The answer often repeats the word: 「Thank you」です.", bn: "উত্তরে শব্দটা আবার বলা হয়: 「Thank you」です।", ne: "उत्तरमा प्रायः शब्द दोहोरिन्छ: 「Thank you」です।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "「ありがとう」はベンガル語＿＿何ですか。", reading: "「ありがとう」はベンガルご＿＿なんですか。", choices: ["に", "の", "で", "を"], answer: 2, en: "How do you say 'arigatou' in Bengali?", bn: "“আরিগাতো” বাংলায় কী?", ne: "बङ्गालीमा 'आरिगातोउ' लाई के भनिन्छ?" },
+                            { type: "order", parts: ["これは", "日本語で", "何", "ですか"], reading: "これはにほんごでなんですか。", en: "What is this called in Japanese?", bn: "এটাকে জাপানিতে কী বলে?", ne: "यसलाई जापानीमा के भनिन्छ?" }
+                        ],
+                        examples: [
+                            { jp: "「ありがとう」は英語で何ですか。…「Thank you」です。", reading: "「ありがとう」はえいごでなんですか。…「Thank you」です。", en: "What's 'arigatou' in English? ...It's 'Thank you.'", bn: "“আরিগাতো” ইংরেজিতে কী? …“Thank you”।", ne: "अङ्ग्रेजीमा 'आरिगातोउ' लाई के भनिन्छ? …'Thank you' भनिन्छ।" },
+                            { jp: "これは日本語で何ですか。", reading: "これはにほんごでなんですか。", en: "What is this called in Japanese?", bn: "এটাকে জাপানিতে কী বলে?", ne: "यसलाई जापानीमा के भनिन्छ?" },
+                            { jp: "「さようなら」は中国語で何ですか。", reading: "「さようなら」はちゅうごくごでなんですか。", en: "What is 'sayonara' in Chinese?", bn: "“সায়োনারা” চীনা ভাষায় কী?", ne: "चिनियाँमा 'सायोनारा' लाई के भनिन्छ?" }
+                        ]
+                    },
+                    {
+                        pattern: "あげます／もらいます",
+                        meanings: { en: "Giving and receiving things: あげます = give (to someone else); もらいます = receive (the giver is marked with に or から).", bn: "জিনিস দেওয়া-নেওয়া: あげます = (অন্যকে) দেওয়া; もらいます = (কারো কাছ থেকে) পাওয়া — দাতাকে に বা から দিয়ে চিহ্নিত করা হয়।", ne: "वस्तु दिने र पाउने: あげます = (अरूलाई) दिनु; もらいます = पाउनु (दिनेलाई に वा から ले चिनाइन्छ)।" },
+                        connection: ["人 + に + 物 + を + あげます", "人 + に／から + 物 + を + もらいます"],
+                        notes: [
+                            { en: "あげます is never used when someone gives to you; that is くれます (Ch. 24).", bn: "কেউ আপনাকে দিলে あげます নয়, くれます (অধ্যায় ২৪)।", ne: "कसैले तपाईंलाई दिँदा あげます कहिल्यै प्रयोग हुँदैन; त्यो くれます (अध्याय २४) हो।" },
+                            { en: "With もらいます the giver takes に or から: 父に／から時計をもらいました.", bn: "もらいます-এ দাতা に বা から নেয়: 父に／から時計をもらいました।", ne: "もらいます मा दिनेलाई に वा から लाग्छ: 父に／から時計をもらいました।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "わたしは友達に本を＿＿。", reading: "わたしはともだちにほんを＿＿。", choices: ["もらいました", "いました", "ありました", "あげました"], answer: 3, en: "I gave a book to my friend.", bn: "আমি বন্ধুকে একটা বই দিয়েছি।", ne: "मैले साथीलाई किताब दिएँ।" },
+                            { type: "order", parts: ["わたしは", "姉に", "時計を", "もらいました"], reading: "わたしはあねにとけいをもらいました。", alts: ["わたしは時計を姉にもらいました"], en: "I got a watch from my older sister.", bn: "আমি বড় বোনের কাছ থেকে একটা ঘড়ি পেয়েছি।", ne: "मैले दिदीबाट घडी पाएँ।" }
+                        ],
+                        examples: [
+                            { jp: "わたしは木村さんに花をあげました。", reading: "わたしはきむらさんにはなをあげました。", en: "I gave flowers to Ms. Kimura.", bn: "আমি কিমুরা সানকে ফুল দিয়েছি।", ne: "मैले किमुराजीलाई फूल दिएँ।" },
+                            { jp: "わたしはカリナさんにチョコレートをもらいました。", en: "I got chocolate from Karina.", bn: "আমি কারিনা সানের কাছ থেকে চকলেট পেয়েছি।", ne: "मैले कारिनाबाट चकलेट पाएँ।" },
+                            { jp: "誕生日に父から時計をもらいました。", reading: "たんじょうびにちちからとけいをもらいました。", en: "I got a watch from my father for my birthday.", bn: "জন্মদিনে বাবার কাছ থেকে একটা ঘড়ি পেয়েছি।", ne: "जन्मदिनमा मैले बुबाबाट घडी पाएँ।" }
+                        ]
+                    },
+                    {
+                        pattern: "もうVました",
+                        meanings: { en: "State that an action has already been completed, using もう with the past tense.", bn: "অতীত কালের সাথে もう ব্যবহার করে বলা যে একটি কাজ ইতিমধ্যে সম্পন্ন হয়ে গেছে।", ne: "もう र भूतकाल प्रयोग गरेर कुनै काम सकिइसकेको बताउने।" },
+                        connection: ["もう + Vました"],
+                        notes: [
+                            { en: "The negative answer is いいえ、まだです, not いいえ、まだ食べませんでした.", bn: "নেতিবাচক উত্তর いいえ、まだです, いいえ、まだ食べませんでした নয়।", ne: "नकारात्मक उत्तर いいえ、まだです हो, いいえ、まだ食べませんでした होइन।" },
+                            { en: "もう + negative means 'no longer': もう食べません — 'I won't eat any more'.", bn: "もう + নেতিবাচক মানে 'আর না': もう食べません — 'আর খাব না'।", ne: "もう + नकारात्मकको अर्थ 'अब उप्रान्त होइन' हुन्छ: もう食べません — 'अब म खान्नँ'।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "もう宿題をしましたか。…いいえ、＿＿です。", reading: "もうしゅくだいをしましたか。…いいえ、＿＿です。", choices: ["まだ", "もう", "全然", "よく"], answer: 0, en: "Have you done your homework yet? …No, not yet.", bn: "বাড়ির কাজ করে ফেলেছেন? …না, এখনো না।", ne: "तपाईंले गृहकार्य गरिसक्नुभयो? …अहँ, अझै गरेको छैन।" },
+                            { type: "order", parts: ["もう", "昼ご飯を", "食べ", "ました"], reading: "もうひるごはんをたべました。", alts: ["昼ご飯をもう食べました"], en: "I've already had lunch.", bn: "দুপুরের খাবার খেয়ে ফেলেছি।", ne: "मैले दिउँसोको खाना खाइसकें।" }
+                        ],
+                        examples: [
+                            { jp: "もう荷物を送りましたか。…はい、もう送りました。", reading: "もうにもつをおくりましたか。…はい、もうおくりました。", en: "Have you sent the parcel yet? ...Yes, I already sent it.", bn: "মালপত্র কি পাঠিয়ে দিয়েছেন? …হ্যাঁ, পাঠিয়ে দিয়েছি।", ne: "तपाईंले पार्सल पठाइसक्नुभयो? …हजुर, पठाइसकें।" },
+                            { jp: "もう昼ご飯を食べましたか。…いいえ、まだです。", reading: "もうひるごはんをたべましたか。…いいえ、まだです。", en: "Have you had lunch yet? ...No, not yet.", bn: "দুপুরের খাবার খেয়েছেন? …না, এখনো খাইনি।", ne: "तपाईंले दिउँसोको खाना खाइसक्नुभयो? …अहँ, अझै खाएको छैन।" },
+                            { jp: "切符はもう買いましたか。", reading: "きっぷはもうかいましたか。", en: "Have you bought the ticket yet?", bn: "টিকিট কি কিনে ফেলেছেন?", ne: "तपाईंले टिकट किनिसक्नुभयो?" }
+                        ]
+                    },
+                    {
+                        pattern: "助詞の省略",
+                        reading: "じょしのしょうりゃく",
+                        meanings: { en: "In casual speech, particles like は, を and へ are often dropped when the meaning is clear.", bn: "ঘরোয়া কথায় অর্থ পরিষ্কার থাকলে は, を, へ-এর মতো particle প্রায়ই বাদ পড়ে।", ne: "अनौपचारिक बोलीमा अर्थ स्पष्ट भए は, を, へ जस्ता particle अक्सर छोडिन्छन्।" },
+                        connection: ["このスプーン（は）、すてきですね。", "コーヒー（を）、もう一杯いかがですか。"],
+                        notes: [
+                            { en: "Only in speech, and only は・を・へ. Never drop で, と, から, まで.", bn: "শুধু কথ্য ভাষায়, আর শুধু は・を・へ। で, と, から, まで কখনো বাদ যায় না।", ne: "बोलीमा मात्र, र は・を・へ मात्र। で, と, から, まで कहिल्यै छोडिँदैन।" },
+                            { en: "In writing and in tests, always write the particles.", bn: "লেখায় আর পরীক্ষায় সবসময় particle লিখবেন।", ne: "लेखाइ र परीक्षामा सधैं particle लेख्नुहोस्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "コーヒー（＿＿）、飲みますか。", reading: "コーヒー（＿＿）、のみますか。", choices: ["を", "で", "と", "から"], answer: 0, en: "Will you have coffee? (を is often dropped in speech)", bn: "কফি খাবেন? (কথায় を প্রায়ই বাদ যায়)", ne: "कफी पिउनुहुन्छ? (बोलीमा を अक्सर छोडिन्छ)" },
+                            { type: "order", parts: ["この", "かばん、", "すてき", "ですね"], en: "This bag is lovely, isn't it?", bn: "এই ব্যাগটা খুব সুন্দর, তাই না?", ne: "यो झोला राम्रो छ, होइन?" }
+                        ],
+                        examples: [
+                            { jp: "このスプーン、すてきですね。", en: "This spoon is lovely, isn't it?", bn: "এই চামচটা খুব সুন্দর, তাই না?", ne: "यो चम्चा राम्रो छ, होइन?" },
+                            { jp: "コーヒー、もう一杯いかがですか。", reading: "コーヒー、もういっぱいいかがですか。", en: "How about another cup of coffee?", bn: "আরেক কাপ কফি নেবেন?", ne: "अर्को कप कफी लिनुहुन्छ?" },
+                            { jp: "このかばん、いくらですか。", en: "How much is this bag?", bn: "এই ব্যাগটার দাম কত?", ne: "यो झोला कति हो?" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "objects-places-demonstratives",
+                title: "Adjectives",
                 items: [
                     {
                         pattern: "い形容詞／な形容詞＋です",
@@ -479,6 +963,397 @@ const grammarData = {
                         ]
                     },
                     {
+                        pattern: "な-adjなN／い-adj(〜い)N",
+                        meanings: { en: "Place an adjective directly before a noun to modify it.", bn: "একটি বিশেষণকে সরাসরি বিশেষ্যের আগে বসিয়ে সেটিকে বিশেষায়িত করা।", ne: "नामको विशेषता बताउन विशेषणलाई सीधै नामअघि राख्ने।" },
+                        connection: ["な形容詞 + な + 名詞", "い形容詞（〜い）+ 名詞"],
+                        notes: [
+                            { en: "な appears only before a noun: 静かな町, but 町は静かです.", bn: "な শুধু বিশেষ্যের আগে বসে: 静かな町, কিন্তু 町は静かです।", ne: "な नामअघि मात्र आउँछ: 静かな町, तर 町は静かです।" },
+                            { en: "い-adjectives never take な: 高いな山 is wrong.", bn: "い-adjective-এ な বসে না: 高いな山 ভুল।", ne: "い-विशेषणमा कहिल्यै な लाग्दैन: 高いな山 गलत हो।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "京都は＿＿町です。", reading: "きょうとは＿＿まちです。", choices: ["きれい", "きれいな", "きれいの", "きれいい"], answer: 1, en: "Kyoto is a beautiful town.", bn: "কিয়োতো একটা সুন্দর শহর।", ne: "क्योतो सुन्दर सहर हो।" },
+                            { type: "order", parts: ["これは", "新しい", "かばん", "です"], reading: "これはあたらしいかばんです。", en: "This is a new bag.", bn: "এটা একটা নতুন ব্যাগ।", ne: "यो नयाँ झोला हो।" }
+                        ],
+                        examples: [
+                            { jp: "親切な先生です。", reading: "しんせつなせんせいです。", en: "He is a kind teacher.", bn: "উনি একজন দয়ালু শিক্ষক।", ne: "उहाँ दयालु शिक्षक हुनुहुन्छ।" },
+                            { jp: "富士山は高い山です。", reading: "ふじさんはたかいやまです。", en: "Mt. Fuji is a high mountain.", bn: "ফুজি পর্বত একটা উঁচু পাহাড়।", ne: "फुजी हिमाल अग्लो पहाड हो।" },
+                            { jp: "きれいな部屋ですね。", reading: "きれいなへやですね。", en: "What a nice room.", bn: "কী সুন্দর ঘর!", ne: "कति राम्रो कोठा।" }
+                        ]
+                    },
+                    {
+                        pattern: "S1が、S2",
+                        meanings: { en: "が connects two sentences to mean 'but' — a milder contrast than けど.", bn: "が দুটি বাক্যকে \"কিন্তু\" অর্থে যুক্ত করে — けど-এর চেয়ে মৃদু বৈপরীত্য।", ne: "が ले दुई वाक्य जोडेर 'तर' बुझाउँछ — けど भन्दा नरम विरोधाभास।" },
+                        connection: ["文1が、文2"],
+                        notes: [
+                            { en: "The polite style continues after が: 〜ですが、〜です.", bn: "が-এর পরেও ভদ্র রূপ থাকে: 〜ですが、〜です।", ne: "が पछि पनि नम्र शैली नै रहन्छ: 〜ですが、〜です।" },
+                            { en: "すみませんが and 失礼ですが use が as a soft lead-in, not a real 'but'.", bn: "すみませんが, 失礼ですが-তে が নরম ভূমিকা, আসল 'কিন্তু' নয়।", ne: "すみませんが र 失礼ですが मा が नरम सुरुवात मात्र हो, वास्तविक 'तर' होइन।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "この店は安いです＿＿、おいしくないです。", reading: "このみせはやすいです＿＿、おいしくないです。", choices: ["から", "と", "も", "が"], answer: 3, en: "This shop is cheap, but the food isn't good.", bn: "এই দোকানটা সস্তা, কিন্তু খাবার মজার নয়।", ne: "यो पसल सस्तो छ, तर खाना मिठो छैन।" },
+                            { type: "order", parts: ["日本語は", "難しいですが、", "おもしろい", "です"], reading: "にほんごはむずかしいですが、おもしろいです。", en: "Japanese is difficult, but interesting.", bn: "জাপানি কঠিন, কিন্তু মজার।", ne: "जापानी भाषा गाह्रो छ, तर रमाइलो छ।" }
+                        ],
+                        examples: [
+                            { jp: "日本の食べ物はおいしいですが、高いです。", reading: "にほんのたべものはおいしいですが、たかいです。", en: "Japanese food is good, but expensive.", bn: "জাপানের খাবার সুস্বাদু, কিন্তু দামি।", ne: "जापानी खाना मिठो छ, तर महँगो छ।" },
+                            { jp: "この部屋は広いですが、暗いです。", reading: "このへやはひろいですが、くらいです。", en: "This room is big, but dark.", bn: "এই রুমটা বড়, কিন্তু অন্ধকার।", ne: "यो कोठा ठूलो छ, तर अँध्यारो छ।" },
+                            { jp: "辛いですが、おいしいです。", reading: "からいですが、おいしいです。", en: "It's spicy, but tasty.", bn: "ঝাল, কিন্তু মজার।", ne: "पिरो छ, तर मिठो छ।" }
+                        ]
+                    },
+                    {
+                        pattern: "とても",
+                        meanings: { en: "An adverb of degree meaning 'very', placed before the adjective it modifies — used in affirmative sentences.", bn: "\"অত্যন্ত/খুব\" অর্থবোধক মাত্রাবাচক ক্রিয়াবিশেষণ, যে বিশেষণকে বিশেষায়িত করে তার আগে বসে — শুধু ইতিবাচক বাক্যে ব্যবহৃত হয়।", ne: "मात्रा बुझाउने क्रियाविशेषण, अर्थ 'धेरै' — विशेषणअघि राखिन्छ र सकारात्मक वाक्यमा प्रयोग हुन्छ।" },
+                        connection: ["とても + 形容詞"],
+                        notes: [
+                            { en: "With negatives use あまり (not very) instead: あまり高くないです.", bn: "নেতিবাচকে とても নয়, あまり: あまり高くないです।", ne: "नकारात्मकमा あまり (त्यति) प्रयोग गर्नुहोस्: あまり高くないです।" },
+                            { en: "とても is neutral; すごく is more casual and common in speech.", bn: "とても সাধারণ; কথায় すごく বেশি ঘরোয়া আর প্রচলিত।", ne: "とても तटस्थ हो; すごく बढी अनौपचारिक र बोलीमा प्रचलित छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "この本は＿＿おもしろいです。", reading: "このほんは＿＿おもしろいです。", choices: ["あまり", "全然", "とても", "ぜんぜん"], answer: 2, en: "This book is very interesting.", bn: "এই বইটা খুব মজার।", ne: "यो किताब धेरै रमाइलो छ।" },
+                            { type: "order", parts: ["今日は", "とても", "暑い", "です"], reading: "きょうはとてもあついです。", en: "It's very hot today.", bn: "আজ খুব গরম।", ne: "आज धेरै गर्मी छ।" }
+                        ],
+                        examples: [
+                            { jp: "ペキンはとても寒いです。", reading: "ペキンはとてもさむいです。", en: "Beijing is very cold.", bn: "বেইজিং খুব ঠান্ডা।", ne: "बेइजिङ धेरै चिसो छ।" },
+                            { jp: "この映画はとても面白いです。", reading: "このえいがはとてもおもしろいです。", en: "This movie is very interesting.", bn: "এই সিনেমাটা খুব মজার।", ne: "यो सिनेमा धेरै रमाइलो छ।" },
+                            { jp: "日本の食べ物はとてもおいしいです。", reading: "にほんのたべものはとてもおいしいです。", en: "Japanese food is very delicious.", bn: "জাপানের খাবার খুব সুস্বাদু।", ne: "जापानी खाना धेरै मिठो हुन्छ।" }
+                        ]
+                    },
+                    {
+                        pattern: "あまり〜ません／〜くないです",
+                        meanings: { en: "あまり with a negative ending means 'not very' or 'not much'.", bn: "あまり-র সাথে না-বোধক রূপ বসলে অর্থ 'তেমন… না' বা 'বেশি… না'।", ne: "あまり नकारात्मक रूपसँग आउँदा 'त्यति… होइन' वा 'धेरै… होइन' भन्ने अर्थ हुन्छ।" },
+                        connection: ["あまり + い-adj（〜くないです）", "あまり + な-adj + じゃありません", "あまり + 動詞ません"],
+                        notes: [
+                            { en: "あまり always needs a negative: ×あまり寒いです → あまり寒くないです.", bn: "あまり-র সাথে সবসময় না-বোধক রূপ লাগে: ×あまり寒いです → あまり寒くないです।", ne: "あまり सँग सधैं नकारात्मक रूप चाहिन्छ: ×あまり寒いです → あまり寒くないです।" },
+                            { en: "とても goes with positive sentences, あまり with negative ones.", bn: "とても বসে হ্যাঁ-বোধক বাক্যে, あまり না-বোধক বাক্যে।", ne: "とても सकारात्मक वाक्यमा, あまり नकारात्मक वाक्यमा।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "この部屋は＿＿広くないです。", reading: "このへやは＿＿ひろくないです。", choices: ["あまり", "とても", "よく", "たくさん"], answer: 0, en: "This room is not very big.", bn: "এই রুমটা তেমন বড় না।", ne: "यो कोठा त्यति ठूलो छैन।" },
+                            { type: "order", parts: ["日本語の", "新聞は", "あまり", "読みません"], reading: "にほんごのしんぶんはあまりよみません。", en: "I don't read Japanese newspapers much.", bn: "আমি জাপানি পত্রিকা তেমন পড়ি না।", ne: "म जापानी पत्रिका त्यति पढ्दिनँ।" }
+                        ],
+                        examples: [
+                            { jp: "この映画はあまりおもしろくないです。", reading: "このえいがはあまりおもしろくないです。", en: "This movie is not very interesting.", bn: "এই সিনেমাটা তেমন মজার না।", ne: "यो चलचित्र त्यति रमाइलो छैन।" },
+                            { jp: "ダッカはあまり寒くないです。", reading: "ダッカはあまりさむくないです。", en: "Dhaka is not very cold.", bn: "ঢাকা তেমন ঠান্ডা না।", ne: "ढाका त्यति चिसो छैन।" },
+                            { jp: "わたしはコーヒーをあまり飲みません。", reading: "わたしはコーヒーをあまりのみません。", en: "I don't drink much coffee.", bn: "আমি তেমন কফি খাই না।", ne: "म त्यति कफी पिउँदिनँ।" }
+                        ]
+                    },
+                    {
+                        pattern: "Nはどうですか",
+                        meanings: { en: "Ask for an impression or opinion about something the listener has experienced.", bn: "শ্রোতা যা অভিজ্ঞতা লাভ করেছে তা সম্পর্কে তার মতামত বা অনুভূতি জিজ্ঞাসা করা।", ne: "सुन्नेले अनुभव गरेको कुराबारे उसको धारणा वा राय सोध्ने।" },
+                        connection: ["名詞 + は + どうですか"],
+                        notes: [
+                            { en: "For something in the past use どうでしたか: 旅行はどうでしたか.", bn: "অতীতের কিছু হলে どうでしたか: 旅行はどうでしたか।", ne: "बितेको कुराका लागि どうでしたか प्रयोग गर्नुहोस्: 旅行はどうでしたか।" },
+                            { en: "いかがですか is the polite version, also used to offer things: コーヒーはいかがですか.", bn: "ভদ্র রূপ いかがですか, কিছু দিতেও ব্যবহার হয়: コーヒーはいかがですか।", ne: "いかがですか नम्र रूप हो, केही दिने प्रस्तावमा पनि प्रयोग हुन्छ: コーヒーはいかがですか।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "日本の食べ物は＿＿ですか。…おいしいです。", reading: "にほんのたべものは＿＿ですか。…おいしいです。", choices: ["どんな", "どれ", "どこ", "どう"], answer: 3, en: "How is Japanese food? …It's delicious.", bn: "জাপানের খাবার কেমন? …মজার।", ne: "जापानी खाना कस्तो छ? …मिठो छ।" },
+                            { type: "order", parts: ["旅行は", "どう", "でした", "か"], reading: "りょこうはどうでしたか。", en: "How was the trip?", bn: "ভ্রমণ কেমন ছিল?", ne: "यात्रा कस्तो रह्यो?" }
+                        ],
+                        examples: [
+                            { jp: "日本の生活はどうですか。…楽しいです。", reading: "にほんのせいかつはどうですか。…たのしいです。", en: "How is life in Japan? ...It's enjoyable.", bn: "জাপানের জীবন কেমন? …আনন্দের।", ne: "जापानको जीवन कस्तो छ? …रमाइलो छ।" },
+                            { jp: "この映画はどうでしたか。", reading: "このえいがはどうでしたか。", en: "How was this movie?", bn: "এই সিনেমাটা কেমন ছিল?", ne: "यो सिनेमा कस्तो थियो?" },
+                            { jp: "新しい仕事はどうですか。", reading: "あたらしいしごとはどうですか。", en: "How is your new job?", bn: "নতুন চাকরি কেমন?", ne: "तपाईंको नयाँ काम कस्तो छ?" }
+                        ]
+                    },
+                    {
+                        pattern: "N1はどんなN2ですか",
+                        meanings: { en: "Ask the listener to describe or characterize N1.", bn: "শ্রোতাকে N1-এর বৈশিষ্ট্য বা বর্ণনা দিতে বলা।", ne: "N1 कस्तो छ भनेर वर्णन गर्न सुन्नेलाई सोध्ने।" },
+                        connection: ["N1 + は + どんな + N2 + ですか"],
+                        notes: [
+                            { en: "どんな is followed by a noun; the answer usually describes it with an adjective + noun.", bn: "どんな-এর পরে বিশেষ্য বসে; উত্তরে সাধারণত বিশেষণ + বিশেষ্য থাকে।", ne: "どんな पछि नाम आउँछ; उत्तरमा प्रायः विशेषण + नामले वर्णन गरिन्छ।" },
+                            { en: "どう asks for an opinion; どんな asks what kind.", bn: "どう মতামত জানতে; どんな কী ধরনের জানতে।", ne: "どう ले राय सोध्छ; どんな ले कस्तो किसिमको भनेर सोध्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "佐藤さんは＿＿人ですか。…親切な人です。", reading: "さとうさんは＿＿ひとですか。…しんせつなひとです。", choices: ["どんな", "どう", "どの", "どれ"], answer: 0, en: "What kind of person is Ms. Sato? …A kind person.", bn: "সাতো সান কেমন মানুষ? …দয়ালু মানুষ।", ne: "सातोजी कस्तो व्यक्ति हुनुहुन्छ? …दयालु व्यक्ति।" },
+                            { type: "order", parts: ["大阪は", "どんな", "町", "ですか"], reading: "おおさかはどんなまちですか。", en: "What kind of city is Osaka?", bn: "ওসাকা কেমন শহর?", ne: "ओसाका कस्तो सहर हो?" }
+                        ],
+                        examples: [
+                            { jp: "奈良はどんな町ですか。…古い町です。", reading: "ならはどんなまちですか。…ふるいまちです。", en: "What kind of town is Nara? ...It's an old town.", bn: "নারা কেমন শহর? …পুরনো শহর।", ne: "नारा कस्तो सहर हो? …पुरानो सहर हो।" },
+                            { jp: "どんな映画が好きですか。", reading: "どんなえいががすきですか。", en: "What kind of movies do you like?", bn: "কী ধরনের সিনেমা পছন্দ করেন?", ne: "तपाईंलाई कस्तो सिनेमा मन पर्छ?" },
+                            { jp: "田中さんはどんな人ですか。", reading: "たなかさんはどんなひとですか。", en: "What kind of person is Mr. Tanaka?", bn: "তানাকা সান কেমন মানুষ?", ne: "तानाकाजी कस्तो व्यक्ति हुनुहुन्छ?" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "shopping-money-clothing",
+                title: "Likes, Skills and Reasons",
+                items: [
+                    {
+                        pattern: "Nが好きです／嫌いです／上手です／下手です",
+                        reading: "Nがすきです／きらいです／じょうずです／へたです",
+                        meanings: { en: "Say what you like or dislike and what someone is good or bad at — the thing is marked with が, not を.", bn: "কী ভালো লাগে বা লাগে না, আর কে কোন কাজে দক্ষ বা দুর্বল — জিনিসটা が দিয়ে চিহ্নিত হয়, を দিয়ে নয়।", ne: "के मन पर्छ वा पर्दैन, र कोही केमा सिपालु वा कमजोर छ — विषयलाई が ले जनाइन्छ, を ले होइन।" },
+                        connection: ["名詞 + が + 好きです／嫌いです", "名詞 + が + 上手です／下手です"],
+                        notes: [
+                            { en: "Common mistake: ×サッカーを好きです → サッカーが好きです. 好き is a な-adjective, not a verb.", bn: "সাধারণ ভুল: ×サッカーを好きです → サッカーが好きです। 好き হলো な-বিশেষণ, ক্রিয়া নয়।", ne: "सामान्य गल्ती: ×サッカーを好きです → サッカーが好きです। 好き な-विशेषण हो, क्रिया होइन।" },
+                            { en: "Don't say 上手 about yourself — it sounds like boasting. Say まだまだです instead.", bn: "নিজের সম্পর্কে 上手 বলবেন না — অহংকার শোনায়। বরং বলুন まだまだです।", ne: "आफ्नोबारे 上手 नभन्नुहोस् — घमण्ड जस्तो सुनिन्छ। बरु まだまだです भन्नुहोस्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "わたしは歌＿＿下手です。", reading: "わたしはうた＿＿へたです。", choices: ["が", "を", "に", "で"], answer: 0, en: "I'm bad at singing.", bn: "আমি গানে দুর্বল।", ne: "म गाउनमा कमजोर छु।" },
+                            { type: "order", parts: ["どんな", "スポーツが", "好き", "ですか"], reading: "どんなスポーツがすきですか。", en: "What kind of sports do you like?", bn: "আপনি কী ধরনের খেলা পছন্দ করেন?", ne: "तपाईंलाई कस्तो खेल मन पर्छ?" }
+                        ],
+                        examples: [
+                            { jp: "わたしはクリケットが好きです。", reading: "わたしはクリケットがすきです。", en: "I like cricket.", bn: "আমি ক্রিকেট পছন্দ করি।", ne: "मलाई क्रिकेट मन पर्छ।" },
+                            { jp: "妹は野菜が嫌いです。", reading: "いもうとはやさいがきらいです。", en: "My younger sister dislikes vegetables.", bn: "আমার ছোট বোন সবজি পছন্দ করে না।", ne: "मेरी बहिनीलाई तरकारी मन पर्दैन।" },
+                            { jp: "マリアさんは料理が上手です。", reading: "マリアさんはりょうりがじょうずです。", en: "Maria is good at cooking.", bn: "মারিয়া রান্নায় দক্ষ।", ne: "मारिया खाना पकाउनमा सिपालु छिन्।" }
+                        ]
+                    },
+                    {
+                        pattern: "〜がわかります",
+                        meanings: { en: "Expresses understanding — \"understand\" something.", bn: "বোঝা প্রকাশ করে — কিছু \"বোঝা\"।", ne: "बुझाइ व्यक्त गर्छ — केही 'बुझ्नु'।" },
+                        connection: ["名詞 + がわかります"],
+                        notes: [
+                            { en: "わかります takes が, not を: 日本語がわかります.", bn: "わかります-এর সাথে を নয়, が: 日本語がわかります।", ne: "わかります ले を होइन が लिन्छ: 日本語がわかります।" },
+                            { en: "わかりました ('I understood') is the standard way to say 'OK, got it'.", bn: "'ঠিক আছে, বুঝেছি' বলতে わかりました সবচেয়ে প্রচলিত।", ne: "わかりました ('बुझें') 'हुन्छ, बुझें' भन्ने मानक तरिका हो।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "わたしは英語＿＿わかります。", reading: "わたしはえいご＿＿わかります。", choices: ["を", "で", "が", "に"], answer: 2, en: "I understand English.", bn: "আমি ইংরেজি বুঝি।", ne: "म अङ्ग्रेजी बुझ्छु।" },
+                            { type: "order", parts: ["カタカナが", "少し", "わかり", "ます"], reading: "カタカナがすこしわかります。", alts: ["少しカタカナがわかります"], en: "I understand katakana a little.", bn: "কাতাকানা একটু বুঝি।", ne: "म काताकाना अलिअलि बुझ्छु।" }
+                        ],
+                        examples: [
+                            { jp: "日本語が少しわかります。", reading: "にほんごがすこしわかります。", en: "I understand a little Japanese.", bn: "জাপানি একটু একটু বুঝি।", ne: "म जापानी भाषा अलिअलि बुझ्छु।" },
+                            { jp: "この問題の意味がわかりません。", reading: "このもんだいのいみがわかりません。", en: "I don't understand the meaning of this question.", bn: "এই প্রশ্নের মানে বুঝি না।", ne: "मैले यो प्रश्नको अर्थ बुझिनँ।" },
+                            { jp: "彼の気持ちがよくわかります。", reading: "かれのきもちがよくわかります。", en: "I understand his feelings well.", bn: "ওর মনের কথা ভালোভাবে বুঝি।", ne: "म उनको भावना राम्ररी बुझ्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "よく／だいたい／たくさん／少し／全然",
+                        reading: "よく／だいたい／たくさん／すこし／ぜんぜん",
+                        meanings: { en: "Adverbs of degree/amount placed before the verb they modify.", bn: "মাত্রা/পরিমাণবাচক ক্রিয়াবিশেষণ, যে ক্রিয়াকে বিশেষায়িত করে তার আগে বসে।", ne: "मात्रा वा परिमाण बुझाउने क्रियाविशेषण, जुन क्रियाअघि राखिन्छ।" },
+                        connection: ["よく／だいたい／たくさん／少し + Vます（肯定）", "あまり／全然 + Vません（否定）"],
+                        notes: [
+                            { en: "あまり and 全然 must go with a negative verb.", bn: "あまり আর 全然 নেতিবাচক ক্রিয়ার সাথে বসে।", ne: "あまり र 全然 नकारात्मक क्रियासँगै आउनुपर्छ।" },
+                            { en: "よく also means 'often': よく映画を見ます.", bn: "よく 'প্রায়ই' অর্থেও আসে: よく映画を見ます।", ne: "よく को अर्थ 'प्रायः' पनि हुन्छ: よく映画を見ます।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "お酒はあまり飲み＿＿。", reading: "おさけはあまりのみ＿＿。", choices: ["ます", "ません", "ました", "ましょう"], answer: 1, en: "I don't drink much alcohol.", bn: "মদ তেমন খাই না।", ne: "म त्यति रक्सी पिउँदिनँ।" },
+                            { type: "order", parts: ["漢字が", "全然", "わかり", "ません"], reading: "かんじがぜんぜんわかりません。", alts: ["全然漢字がわかりません"], en: "I don't understand kanji at all.", bn: "কাঞ্জি একদম বুঝি না।", ne: "म कान्जी पटक्कै बुझ्दिनँ।" }
+                        ],
+                        examples: [
+                            { jp: "英語がよく分かります。", reading: "えいごがよくわかります。", en: "I understand English very well.", bn: "ইংরেজি ভালো বুঝি।", ne: "म अङ्ग्रेजी राम्ररी बुझ्छु।" },
+                            { jp: "お金があまりありません。", reading: "おかねがあまりありません。", en: "I don't have much money.", bn: "টাকা বেশি নেই।", ne: "मसँग त्यति पैसा छैन।" },
+                            { jp: "英語が全然分かりません。", reading: "えいごがぜんぜんわかりません。", en: "I don't understand English at all.", bn: "ইংরেজি একদম বুঝি না।", ne: "म अङ्ग्रेजी पटक्कै बुझ्दिनँ।" }
+                        ]
+                    },
+                    {
+                        pattern: "S1から、S2",
+                        meanings: { en: "Connect two sentences to show a causal relationship — S1 is the reason for S2.", bn: "কার্যকারণ সম্পর্ক দেখাতে দুটি বাক্যকে যুক্ত করা — S1 হলো S2-এর কারণ।", ne: "दुई वाक्यलाई कारण-परिणाम सम्बन्धमा जोड्ने — S1, S2 को कारण हो।" },
+                        connection: ["文1（理由）から、文2"],
+                        notes: [
+                            { en: "The reason comes first in Japanese: 時間がありませんから、… = 'Because I have no time, …'.", bn: "জাপানিতে কারণ আগে আসে: 時間がありませんから、… = 'সময় নেই বলে, …'।", ne: "जापानीमा कारण पहिले आउँछ: 時間がありませんから、… = 'समय नभएकाले …'।" },
+                            { en: "Don't put から before the reason as in English 'because…'; it always follows.", bn: "ইংরেজির মতো কারণের আগে から বসে না; সবসময় পরে বসে।", ne: "から लाई कारणअघि नराख्नुहोस्; यो सधैं कारणपछि आउँछ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "お腹が痛いです＿＿、帰ります。", reading: "おなかがいたいです＿＿、かえります。", choices: ["が", "と", "も", "から"], answer: 3, en: "I have a stomachache, so I'm going home.", bn: "পেট ব্যথা করছে, তাই বাসায় যাচ্ছি।", ne: "पेट दुखेकाले म घर जाँदैछु।" },
+                            { type: "order", parts: ["雨ですから", "タクシーで", "帰り", "ます"], reading: "あめですからタクシーでかえります。", en: "It's raining, so I'll go home by taxi.", bn: "বৃষ্টি হচ্ছে, তাই ট্যাক্সিতে ফিরব।", ne: "पानी परिरहेकाले म ट्याक्सीमा घर जान्छु।" }
+                        ],
+                        examples: [
+                            { jp: "時間がありませんから、新聞を読みません。", reading: "じかんがありませんから、しんぶんをよみません。", en: "Because I don't have time, I don't read the newspaper.", bn: "সময় নেই বলে খবরের কাগজ পড়ি না।", ne: "समय नभएकाले म पत्रिका पढ्दिनँ।" },
+                            { jp: "今日は子供の誕生日ですから、早く帰ります。", reading: "きょうはこどものたんじょうびですから、はやくかえります。", en: "Today is my child's birthday, so I'll go home early.", bn: "আজ বাচ্চার জন্মদিন, তাই তাড়াতাড়ি বাড়ি ফিরব।", ne: "आज मेरो बच्चाको जन्मदिन भएकाले म चाँडै घर जान्छु।" },
+                            { jp: "暇ですから、手伝います。", reading: "ひまですから、てつだいます。", en: "Since I'm free, I'll help.", bn: "আমি ফ্রি আছি, তাই সাহায্য করব।", ne: "फुर्सद भएकाले म सघाउँछु।" }
+                        ]
+                    },
+                    {
+                        pattern: "どうして",
+                        meanings: { en: "Ask the reason for something — the answer usually ends with から.", bn: "কোনো কিছুর কারণ জিজ্ঞাসা করা — উত্তর সাধারণত から দিয়ে শেষ হয়।", ne: "कुनै कुराको कारण सोध्ने — उत्तर प्रायः から मा टुङ्गिन्छ।" },
+                        connection: ["どうして + 文か。"],
+                        notes: [
+                            { en: "Answer with 〜から: どうして？ — 時間がありませんから.", bn: "উত্তর 〜から দিয়ে: どうして？ — 時間がありませんから।", ne: "〜から ले उत्तर दिनुहोस्: どうして？ — 時間がありませんから।" },
+                            { en: "なぜ is a more formal word for 'why'; どうして is used in conversation.", bn: "なぜ বেশি আনুষ্ঠানিক; কথায় どうして বলা হয়।", ne: "なぜ 'किन' को औपचारिक शब्द हो; कुराकानीमा どうして प्रयोग हुन्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "＿＿日本語を勉強しますか。…日本の会社で働きたいですから。", reading: "＿＿にほんごをべんきょうしますか。…にほんのかいしゃではたらきたいですから。", choices: ["どうして", "どうやって", "どう", "どんな"], answer: 0, en: "Why do you study Japanese? …Because I want to work at a Japanese company.", bn: "কেন জাপানি পড়েন? …কারণ জাপানি কোম্পানিতে কাজ করতে চাই।", ne: "तपाईं किन जापानी पढ्नुहुन्छ? …किनभने म जापानी कम्पनीमा काम गर्न चाहन्छु।" },
+                            { type: "order", parts: ["どうして", "昨日", "学校を", "休みましたか"], reading: "どうしてきのうがっこうをやすみましたか。", alts: ["昨日どうして学校を休みましたか"], en: "Why were you absent from school yesterday?", bn: "গতকাল স্কুলে আসেননি কেন?", ne: "हिजो तपाईं किन स्कुलमा अनुपस्थित हुनुभयो?" }
+                        ],
+                        examples: [
+                            { jp: "どうして朝新聞を読みませんか。…時間がありませんから。", reading: "どうしてあさしんぶんをよみませんか。…じかんがありませんから。", en: "Why don't you read the newspaper in the morning? ...Because I don't have time.", bn: "সকালে খবরের কাগজ পড়েন না কেন? …সময় নেই বলে।", ne: "तपाईं बिहान किन पत्रिका पढ्नुहुन्न? …किनभने समय हुँदैन।" },
+                            { jp: "どうして休みましたか。", reading: "どうしてやすみましたか。", en: "Why did you take the day off?", bn: "ছুটি নিয়েছিলেন কেন?", ne: "तपाईंले किन बिदा लिनुभयो?" },
+                            { jp: "どうしてですか。", en: "Why is that?", bn: "কেন?", ne: "त्यो किन हो?" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "getting-around-time-sequencing",
+                title: "There Is, There Are: あります・います",
+                items: [
+                    {
+                        pattern: "N1(place)にN2があります／います",
+                        meanings: { en: "State what exists at a place: に marks the place and が the thing or person — あります for things, います for people and animals.", bn: "কোনো স্থানে কী আছে তা বলে: に স্থান আর が জিনিস বা ব্যক্তি চিহ্নিত করে — জিনিসের জন্য あります, মানুষ ও প্রাণীর জন্য います।", ne: "कुनै ठाउँमा के छ भनेर बताउने: に ले ठाउँ र が ले वस्तु वा व्यक्ति चिनाउँछ — वस्तुका लागि あります, मानिस र जनावरका लागि います।" },
+                        connection: ["場所 + に + 名詞 + が + あります／います"],
+                        notes: [
+                            { en: "Common mistake for Bengali speakers — は or が? Use が when you tell something new (つくえの上に本があります — 'there is a book'). Use は when the thing is already known and you say where it is (本はつくえの上にあります — 'the book is on the desk'). Bengali has no such particle, so learn the two sentence shapes as a pair.", bn: "বাংলাভাষীদের সাধারণ ভুল — は নাকি が? নতুন তথ্য দিলে が: つくえの上に本があります (টেবিলের ওপর একটা বই আছে)। জিনিসটা আগে থেকে জানা, শুধু কোথায় আছে বললে は: 本はつくえの上にあります (বইটা টেবিলের ওপর আছে)। বাংলায় এমন কোনো particle নেই, তাই দুটো বাক্যের ধরন জোড়া হিসেবে মুখস্থ করুন।", ne: "बंगाली भाषीहरूको सामान्य गल्ती — は कि が? नयाँ कुरा बताउँदा が: つくえの上に本があります (टेबलमाथि एउटा किताब छ)। कुरा पहिल्यै थाहा छ र कहाँ छ भन्दा は: 本はつくえの上にあります (किताब टेबलमाथि छ)। दुवै वाक्य ढाँचा जोडी बनाएर सिक्नुहोस्।" },
+                            { en: "あります = things and plants; います = people and animals (anything that moves by itself).", bn: "あります = জিনিস ও গাছপালা; います = মানুষ ও প্রাণী (যা নিজে নড়তে পারে)।", ne: "あります = वस्तु र बोटबिरुवा; います = मानिस र जनावर (आफैं चल्ने कुनै पनि)।" },
+                            { en: "Start with the place to tell the listener something new: 公園に猫がいます.", bn: "নতুন তথ্য জানাতে জায়গা দিয়ে শুরু করুন: 公園に猫がいます।", ne: "सुन्नेलाई नयाँ कुरा बताउन ठाउँबाट सुरु गर्नुहोस्: 公園に猫がいます।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "机の上に本が＿＿。", reading: "つくえのうえにほんが＿＿。", choices: ["います", "あります", "です", "します"], answer: 1, en: "There is a book on the desk.", bn: "টেবিলের ওপর একটা বই আছে।", ne: "टेबलमाथि किताब छ।" },
+                            { type: "order", parts: ["庭に", "犬が", "い", "ます"], reading: "にわにいぬがいます。", alts: ["犬が庭にいます"], en: "There is a dog in the garden.", bn: "বাগানে একটা কুকুর আছে।", ne: "बगैंचामा कुकुर छ।" }
+                        ],
+                        examples: [
+                            { jp: "わたしの部屋に机があります。", reading: "わたしのへやにつくえがあります。", en: "There is a desk in my room.", bn: "আমার ঘরে একটা টেবিল আছে।", ne: "मेरो कोठामा टेबल छ।" },
+                            { jp: "事務所にミラーさんがいます。", reading: "じむしょにミラーさんがいます。", en: "Mr. Miller is in the office.", bn: "অফিসে মিলার সান আছেন।", ne: "मिलरजी अफिसमा हुनुहुन्छ।" },
+                            { jp: "公園に猫がいます。", reading: "こうえんにねこがいます。", en: "There is a cat in the park.", bn: "পার্কে একটা বিড়াল আছে।", ne: "पार्कमा बिरालो छ।" }
+                        ]
+                    },
+                    {
+                        pattern: "N1はN2(place)にあります／います",
+                        meanings: { en: "State where a known thing or person is, with N1 as the topic.", bn: "পরিচিত কোনো জিনিস বা ব্যক্তি কোথায় আছে তা বলে, N1 বাক্যের বিষয় (topic) হিসেবে থাকে।", ne: "N1 लाई विषय बनाएर थाहा भएको वस्तु वा व्यक्ति कहाँ छ भनेर बताउने।" },
+                        connection: ["N1（話題）+ は + 場所 + に + あります／います"],
+                        notes: [
+                            { en: "Use this when the thing is already known and you tell where it is: 郵便局は銀行の隣にあります.", bn: "জিনিসটা আগেই জানা থাকলে আর কোথায় আছে বলতে এটা: 郵便局は銀行の隣にあります।", ne: "वस्तु पहिल्यै थाहा भएर त्यो कहाँ छ भन्दा यो प्रयोग गर्नुहोस्: 郵便局は銀行の隣にあります।" },
+                            { en: "Short answer: ミラーさんは事務所です。 — です can replace にあります／にいます.", bn: "ছোট উত্তর: ミラーさんは事務所です। — です দিয়ে にあります／にいます বোঝানো যায়।", ne: "छोटो उत्तर: ミラーさんは事務所です。 — です ले にあります／にいます को सट्टा लिन सक्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "田中さん＿＿会議室にいます。", reading: "たなかさん＿＿かいぎしつにいます。", choices: ["が", "を", "は", "で"], answer: 2, en: "Mr. Tanaka is in the meeting room.", bn: "তানাকা সান মিটিং রুমে আছেন।", ne: "तानाकाजी बैठक कोठामा हुनुहुन्छ।" },
+                            { type: "order", parts: ["トイレは", "どこに", "あります", "か"], reading: "トイレはどこにありますか。", en: "Where is the toilet?", bn: "টয়লেট কোথায়?", ne: "शौचालय कहाँ छ?" }
+                        ],
+                        examples: [
+                            { jp: "東京ディズニーランドは千葉県にあります。", reading: "とうきょうディズニーランドはちばけんにあります。", en: "Tokyo Disneyland is in Chiba Prefecture.", bn: "টোকিও ডিজনিল্যান্ড চিবা প্রিফেকচারে।", ne: "टोकियो डिज्नील्यान्ड चिबा प्रिफेक्चरमा छ।" },
+                            { jp: "ミラーさんは事務所にいます。", reading: "ミラーさんはじむしょにいます。", en: "Mr. Miller is in the office.", bn: "মিলার সান অফিসে আছেন।", ne: "मिलरजी अफिसमा हुनुहुन्छ।" },
+                            { jp: "郵便局はどこにありますか。", reading: "ゆうびんきょくはどこにありますか。", en: "Where is the post office?", bn: "পোস্ট অফিস কোথায়?", ne: "हुलाक कार्यालय कहाँ छ?" }
+                        ]
+                    },
+                    {
+                        pattern: "N1(位置)のN2",
+                        reading: "N1(いち)のN2",
+                        meanings: { en: "Use position nouns (上/下/前/後ろ/中/隣 etc.) with の to locate something relative to another.", bn: "অবস্থান-বাচক বিশেষ্য (上/下/前/後ろ/中/隣 ইত্যাদি) の সহ ব্যবহার করে একটি জিনিসের সাপেক্ষে অন্যটির অবস্থান বলে।", ne: "स्थानसूचक नाम (上/下/前/後ろ/中/隣 आदि) लाई の सँग प्रयोग गरेर कुनै कुराको स्थान अर्कोको आधारमा बताउने।" },
+                        connection: ["名詞 + の + 上／下／前／後ろ／右／左／中／外／隣／近く／間"],
+                        notes: [
+                            { en: "The order is reversed from English: 机の上 = 'on (top of) the desk'.", bn: "ক্রম বাংলার মতো: 机の上 = 'টেবিলের ওপর'।", ne: "क्रम नेपालीजस्तै हो: 机の上 = 'टेबलमाथि'।" },
+                            { en: "Use で with these when an action happens there: 駅の前で待ちます.", bn: "সেখানে কোনো কাজ হলে で: 駅の前で待ちます।", ne: "त्यहाँ काम हुँदा यिनीहरूसँग で प्रयोग गर्नुहोस्: 駅の前で待ちます।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "かばんは机の＿＿にあります。", reading: "かばんはつくえの＿＿にあります。", choices: ["下の", "下で", "下が", "下"], answer: 3, en: "The bag is under the desk.", bn: "ব্যাগটা টেবিলের নিচে আছে।", ne: "झोला टेबलमुनि छ।" },
+                            { type: "order", parts: ["銀行は", "駅の", "前に", "あります"], reading: "ぎんこうはえきのまえにあります。", en: "The bank is in front of the station.", bn: "ব্যাংক স্টেশনের সামনে।", ne: "बैंक स्टेसनअगाडि छ।" }
+                        ],
+                        examples: [
+                            { jp: "机の上に写真があります。", reading: "つくえのうえにしゃしんがあります。", en: "There is a picture on the desk.", bn: "টেবিলের ওপর একটা ছবি আছে।", ne: "टेबलमाथि चित्र छ।" },
+                            { jp: "郵便局は銀行の隣にあります。", reading: "ゆうびんきょくはぎんこうのとなりにあります。", en: "The post office is next to the bank.", bn: "পোস্ট অফিস ব্যাংকের পাশে।", ne: "हुलाक कार्यालय बैंकको छेउमा छ।" },
+                            { jp: "駅の近くで友達に会いました。", reading: "えきのちかくでともだちにあいました。", en: "I met a friend near the station.", bn: "স্টেশনের কাছে এক বন্ধুর সাথে দেখা হয়েছে।", ne: "मैले स्टेसन नजिक साथीलाई भेटें।" }
+                        ]
+                    },
+                    {
+                        pattern: "〜や〜など",
+                        meanings: { en: "Lists a few representative nouns from a larger group — \"A, B, and so on.\"", bn: "একটি বড় দল থেকে কিছু প্রতিনিধিত্বমূলক বিশেষ্যের তালিকা দেয় — \"A, B, ইত্যাদি\"।", ne: "ठूलो समूहबाट केही प्रतिनिधि नाम सूचीबद्ध गर्छ — 'A, B आदि'।" },
+                        connection: ["名詞A + や + 名詞B + など"],
+                        notes: [
+                            { en: "や implies there are more items; など at the end makes that explicit and is optional.", bn: "や বোঝায় আরও জিনিস আছে; শেষে など তা স্পষ্ট করে, তবে ঐচ্ছিক।", ne: "や ले अरू पनि छन् भन्ने बुझाउँछ; अन्त्यको など ले त्यसलाई स्पष्ट पार्छ र ऐच्छिक हो।" },
+                            { en: "Compare: 本とノート (exactly these two) vs 本やノート (these and others).", bn: "তুলনা: 本とノート (ঠিক এই দুটো) আর 本やノート (এগুলো আর আরও কিছু)।", ne: "तुलना गर्नुहोस्: 本とノート (यी दुई मात्र) र 本やノート (यी र अरू)।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "かばんの中に本＿＿ペンなどがあります。", reading: "かばんのなかにほん＿＿ペンなどがあります。", choices: ["と", "や", "の", "が"], answer: 1, en: "There are things like books and pens in my bag.", bn: "ব্যাগে বই, কলম ইত্যাদি আছে।", ne: "मेरो झोलामा किताब, कलम जस्ता चीजहरू छन्।" },
+                            { type: "order", parts: ["机の上に", "辞書や", "ノートなどが", "あります"], reading: "つくえのうえにじしょやノートなどがあります。", en: "There are dictionaries, notebooks and so on, on the desk.", bn: "টেবিলের ওপর অভিধান, খাতা ইত্যাদি আছে।", ne: "टेबलमाथि शब्दकोश, कापी आदि छन्।" }
+                        ],
+                        examples: [
+                            { jp: "机の上に本やノートなどがあります。", reading: "つくえのうえにほんやノートなどがあります。", en: "There are things like books, notebooks, and so on, on the desk.", bn: "টেবিলের ওপর বই, খাতা ইত্যাদি আছে।", ne: "टेबलमाथि किताब, कापी आदि चीजहरू छन्।" },
+                            { jp: "スーパーでりんごやみかんなどを買いました。", reading: "スーパーでりんごやみかんなどをかいました。", en: "I bought things like apples, oranges, and so on at the supermarket.", bn: "সুপারমার্কেট থেকে আপেল, কমলা ইত্যাদি কিনেছি।", ne: "मैले सुपरमार्केटमा स्याउ, सुन्तला आदि किनें।" },
+                            { jp: "週末は掃除や洗濯などをします。", reading: "しゅうまつはそうじやせんたくなどをします。", en: "On weekends I do things like cleaning, laundry, and so on.", bn: "সপ্তাহান্তে ঘর পরিষ্কার, কাপড় ধোয়া ইত্যাদি করি।", ne: "सप्ताहान्तमा म सरसफाइ, लुगा धुने आदि काम गर्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "Word(s)ですか（確認）",
+                        reading: "Word(s)ですか（かくにん）",
+                        meanings: { en: "Confirm a word or phrase by repeating it back with か.", bn: "কোনো শব্দ বা বাক্যাংশ か যোগ করে পুনরাবৃত্তি করে নিশ্চিত করা।", ne: "शब्द वा वाक्यांशलाई か सँग दोहोर्याएर पुष्टि गर्ने।" },
+                        connection: ["確認したい言葉 + ですか"],
+                        notes: [
+                            { en: "Repeating back is very common in Japanese to show you heard correctly.", bn: "ঠিক শুনেছেন বোঝাতে কথাটা আবার বলা জাপানিতে খুব স্বাভাবিক।", ne: "ठीक सुनेको देखाउन दोहोर्याउनु जापानीमा धेरै सामान्य हो।" },
+                            { en: "Saying it with falling intonation sounds like 'Oh, I see'; rising sounds like checking.", bn: "নিচু সুরে বললে 'ও আচ্ছা' শোনায়; উঁচু সুরে বললে যাচাই।", ne: "अवरोही स्वरमा भन्दा 'ए, बुझें' जस्तो, आरोही स्वरमा भन्दा पुष्टि गरेजस्तो सुनिन्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "A: 大阪駅です。 B: 大阪駅です＿＿。わかりました。", reading: "A: おおさかえきです。 B: おおさかえきです＿＿。わかりました。", choices: ["か", "ね", "よ", "も"], answer: 0, en: "A: It's Osaka Station. B: Osaka Station? Got it.", bn: "ক: ওসাকা স্টেশন। খ: ওসাকা স্টেশন? বুঝেছি।", ne: "A: ओसाका स्टेसन हो। B: ओसाका स्टेसन? बुझें।" },
+                            { type: "order", parts: ["三時", "です", "か", "。わかりました"], reading: "さんじですか。わかりました。", en: "Three o'clock? Got it.", bn: "তিনটা? বুঝেছি।", ne: "तीन बजे? बुझें।" }
+                        ],
+                        examples: [
+                            { jp: "ユニューヤ・ストアはどこですか。…ユニューヤ・ストアですか。あのビルの中です。", reading: "ユニューヤ・ストアはどこですか。…ユニューヤ・ストアですか。あのビルのなかです。", en: "Where is Yunyu-ya Store? ...Yunyu-ya Store? It's in that building.", bn: "ইউনিউয়া স্টোর কোথায়? …ইউনিউয়া স্টোর? ওই বিল্ডিংয়ের ভেতরে।", ne: "युन्युया पसल कहाँ छ? …युन्युया पसल? त्यो भवनमा छ।" },
+                            { jp: "871の6813ですね。", en: "871-6813, right?", bn: "৮৭১-এর ৬৮১৩, তাই তো?", ne: "८७१-६८१३, होइन?" },
+                            { jp: "京都駅ですか。分かりました。", reading: "きょうとえきですか。わかりました。", en: "Kyoto station? Got it.", bn: "কিয়োতো স্টেশন? বুঝেছি।", ne: "क्योतो स्टेसन? बुझें।" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "transportation-directions-movement",
+                title: "Numbers and Counters",
+                items: [
+                    {
+                        pattern: "Nを＋数量詞＋V",
+                        reading: "Nを＋すうりょうし＋V",
+                        meanings: { en: "Say how many: the number with its counter comes right before the verb — りんごを3つ買います.", bn: "কয়টা তা বলা: সংখ্যা আর গণনার শব্দ (counter) ক্রিয়ার ঠিক আগে বসে — りんごを3つ買います।", ne: "कति वटा भन्ने: संख्या र गणना शब्द (counter) क्रियाको ठीक अगाडि आउँछ — りんごを3つ買います।" },
+                        connection: ["名詞 + を + 数量詞 + 動詞", "名詞 + が + 数量詞 + あります／います"],
+                        notes: [
+                            { en: "No particle after the number: ×3つを買います → りんごを3つ買います.", bn: "সংখ্যার পরে কোনো particle বসে না: ×3つを買います → りんごを3つ買います।", ne: "संख्यापछि कुनै particle आउँदैन: ×3つを買います → りんごを3つ買います।" },
+                            { en: "Choose the counter by the thing: 〜つ (things), 〜人 (people), 〜枚 (flat things), 〜台 (machines).", bn: "জিনিস অনুযায়ী counter বেছে নিন: 〜つ (জিনিস), 〜人 (মানুষ), 〜枚 (চ্যাপ্টা জিনিস), 〜台 (যন্ত্র)।", ne: "चीज अनुसार counter छान्नुहोस्: 〜つ (चीज), 〜人 (मान्छे), 〜枚 (चेप्टो चीज), 〜台 (मेसिन)।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "うちに車が＿＿あります。", reading: "うちにくるまが＿＿あります。", choices: ["2台", "2人", "2枚", "2歳"], answer: 0, en: "We have two cars at home.", bn: "আমাদের বাসায় দুটো গাড়ি আছে।", ne: "हाम्रो घरमा दुईवटा गाडी छन्।" },
+                            { type: "order", parts: ["みかんを", "5つ", "ください"], en: "Five mandarins, please.", bn: "পাঁচটা কমলা দিন।", ne: "पाँचवटा सुन्तला दिनुहोस्।" }
+                        ],
+                        examples: [
+                            { jp: "りんごを3つ買いました。", reading: "りんごをみっつかいました。", en: "I bought three apples.", bn: "আমি তিনটা আপেল কিনেছি।", ne: "मैले तीनवटा स्याउ किनें।" },
+                            { jp: "教室に学生が10人います。", reading: "きょうしつにがくせいがじゅうにんいます。", en: "There are ten students in the classroom.", bn: "ক্লাসরুমে দশজন ছাত্র আছে।", ne: "कक्षामा दश जना विद्यार्थी छन्।" },
+                            { jp: "80円の切手を5枚ください。", reading: "はちじゅうえんのきってをごまいください。", en: "Five 80-yen stamps, please.", bn: "৮০ ইয়েনের পাঁচটা ডাকটিকিট দিন।", ne: "८० येनका पाँचवटा टिकट दिनुहोस्।" }
+                        ]
+                    },
+                    {
+                        pattern: "Quantifier(期間)に〜回V",
+                        reading: "Quantifier(きかん)に〜かいV",
+                        meanings: { en: "Say how often you do something, per a given period.", bn: "নির্দিষ্ট সময়ের মধ্যে কতবার কিছু করা হয় তা বলা।", ne: "निश्चित अवधिमा कुनै काम कति पटक गरिन्छ भनेर बताउने।" },
+                        connection: ["期間 + に + 数量 + 回 + 動詞"],
+                        notes: [
+                            { en: "The period comes first, then に: 一週間に三回.", bn: "আগে সময়কাল, তারপর に: 一週間に三回।", ne: "अवधि पहिले, त्यसपछि に: 一週間に三回।" },
+                            { en: "Counting times: 一回 (いっかい), 二回, 三回, 六回 (ろっかい), 八回 (はっかい), 十回 (じゅっかい).", bn: "বারের গণনা: 一回 (いっかい), 二回, 三回, 六回 (ろっかい), 八回 (はっかい), 十回 (じゅっかい)।", ne: "पटक गन्ने: 一回 (いっかい), 二回, 三回, 六回 (ろっかい), 八回 (はっかい), 十回 (じゅっかい)।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "一週間＿＿二回プールで泳ぎます。", reading: "いっしゅうかん＿＿にかいプールでおよぎます。", choices: ["で", "に", "を", "が"], answer: 1, en: "I swim in the pool twice a week.", bn: "সপ্তাহে দুবার পুলে সাঁতার কাটি।", ne: "म हप्तामा दुई पटक पोखरीमा पौडी खेल्छु।" },
+                            { type: "order", parts: ["一か月に", "一回", "映画を", "見ます"], reading: "いっかげつにいっかいえいがをみます。", alts: ["映画を一か月に一回見ます"], en: "I see a movie once a month.", bn: "মাসে একবার সিনেমা দেখি।", ne: "म महिनामा एक पटक सिनेमा हेर्छु।" }
+                        ],
+                        examples: [
+                            { jp: "一か月に二回映画を見ます。", reading: "いっかげつににかいえいがをみます。", en: "I go to see movies twice a month.", bn: "মাসে দুবার সিনেমা দেখি।", ne: "म महिनामा दुई पटक सिनेमा हेर्न जान्छु।" },
+                            { jp: "一週間に三回泳ぎます。", reading: "いっしゅうかんにさんかいおよぎます。", en: "I swim three times a week.", bn: "সপ্তাহে তিনবার সাঁতার কাটি।", ne: "म हप्तामा तीन पटक पौडी खेल्छु।" },
+                            { jp: "一年に一回国へ帰ります。", reading: "いちねんにいっかいくにへかえります。", en: "I go back to my country once a year.", bn: "বছরে একবার দেশে যাই।", ne: "म वर्षमा एक पटक आफ्नो देश फर्कन्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "Quantifierだけ／Nだけ",
+                        meanings: { en: "Add だけ after a quantifier or noun to mean 'only'.", bn: "পরিমাণবাচক শব্দ বা বিশেষ্যের পর だけ যোগ করলে \"শুধুমাত্র\" অর্থ প্রকাশ পায়।", ne: "मात्रा वा नामपछि だけ थपेर 'मात्र' भन्ने अर्थ।" },
+                        connection: ["数量／名詞 + だけ"],
+                        notes: [
+                            { en: "だけ follows a noun or number: 一人だけ, 日曜日だけ.", bn: "だけ বিশেষ্য বা সংখ্যার পরে বসে: 一人だけ, 日曜日だけ।", ne: "だけ नाम वा अङ्कपछि आउँछ: 一人だけ, 日曜日だけ।" },
+                            { en: "しか + negative also means 'only' (N4): 一人しかいません.", bn: "しか + নেতিবাচক-ও 'শুধু' বোঝায় (N4): 一人しかいません।", ne: "しか + नकारात्मकले पनि 'मात्र' बुझाउँछ (N4): 一人しかいません।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "教室に学生が一人＿＿います。", reading: "きょうしつにがくせいがひとり＿＿います。", choices: ["も", "と", "だけ", "や"], answer: 2, en: "There is only one student in the classroom.", bn: "ক্লাসরুমে মাত্র একজন ছাত্র আছে।", ne: "कक्षाकोठामा एक जना विद्यार्थी मात्र छ।" },
+                            { type: "order", parts: ["休みは", "土曜日", "だけ", "です"], reading: "やすみはどようびだけです。", en: "My only day off is Saturday.", bn: "ছুটি শুধু শনিবার।", ne: "मेरो बिदा शनिबार मात्र हो।" }
+                        ],
+                        examples: [
+                            { jp: "パワー電気に外国人の社員が一人だけいます。", reading: "パワーでんきにがいこくじんのしゃいんがひとりだけいます。", en: "There is only one foreign employee at Power Electric.", bn: "পাওয়ার ইলেকট্রিকে বিদেশি কর্মী মাত্র একজন আছেন।", ne: "पावर इलेक्ट्रिकमा एक जना मात्र विदेशी कर्मचारी छन्।" },
+                            { jp: "休みは日曜日だけです。", reading: "やすみはにちようびだけです。", en: "I only have Sundays off.", bn: "ছুটি শুধু রবিবার।", ne: "मेरो आइतबार मात्र बिदा हुन्छ।" },
+                            { jp: "少しだけ食べました。", reading: "すこしだけたべました。", en: "I ate just a little.", bn: "অল্প একটু খেয়েছি।", ne: "मैले अलिकति मात्र खाएँ।" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "everyday-actions-howto",
+                title: "Past Adjectives and Comparison",
+                items: [
+                    {
+                        pattern: "〜でした",
+                        meanings: { en: "The past tense of です — \"was.\"", bn: "です-এর অতীত কাল — \"ছিল\"।", ne: "です को भूतकाल — 'थियो'।" },
+                        connection: ["名詞／な形容詞 + でした"],
+                        notes: [
+                            { en: "でした is for nouns and な-adjectives only: 雨でした, 静かでした.", bn: "でした শুধু বিশেষ্য আর な-adjective-এর সাথে: 雨でした, 静かでした।", ne: "でした नाम र な-विशेषणका लागि मात्र हो: 雨でした, 静かでした।" },
+                            { en: "The past negative is じゃありませんでした: 休みじゃありませんでした.", bn: "অতীত নেতিবাচক じゃありませんでした: 休みじゃありませんでした।", ne: "भूतकाल नकारात्मक じゃありませんでした हो: 休みじゃありませんでした।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "きのうは雨＿＿。", reading: "きのうはあめ＿＿。", choices: ["かったです", "ました", "でした", "です"], answer: 2, en: "It was rainy yesterday.", bn: "গতকাল বৃষ্টি ছিল।", ne: "हिजो पानी परेको थियो।" },
+                            { type: "order", parts: ["町は", "とても", "静か", "でした"], reading: "まちはとてもしずかでした。", en: "The town was very quiet.", bn: "শহরটা খুব শান্ত ছিল।", ne: "सहर धेरै शान्त थियो।" }
+                        ],
+                        examples: [
+                            { jp: "昨日は雨でした。", reading: "きのうはあめでした。", en: "It was rainy yesterday.", bn: "গতকাল বৃষ্টি ছিল।", ne: "हिजो पानी परेको थियो।" },
+                            { jp: "先週は休みでした。", reading: "せんしゅうはやすみでした。", en: "Last week was a holiday.", bn: "গত সপ্তাহে ছুটি ছিল।", ne: "गत हप्ता बिदा थियो।" },
+                            { jp: "テストは簡単でした。", reading: "テストはかんたんでした。", en: "The test was easy.", bn: "পরীক্ষা সহজ ছিল।", ne: "परीक्षा सजिलो थियो।" }
+                        ]
+                    },
+                    {
                         pattern: "〜かったです",
                         meanings: { en: "The past tense of an i-adjective — \"was\" (i-adjective).", bn: "i-বিশেষণের অতীত কাল — \"ছিল\" (i-adjective)।", ne: "い-विशेषणको भूतकाल — 'थियो'।" },
                         connection: ["い形容詞（語幹）+ かったです", "※いい → よかったです（例外）"],
@@ -512,24 +1387,6 @@ const grammarData = {
                             { jp: "テストは難しくなかったです。", reading: "テストはむずかしくなかったです。", en: "The test was not difficult.", bn: "পরীক্ষা কঠিন ছিল না।", ne: "परीक्षा गाह्रो थिएन।" },
                             { jp: "天気はよくなかったです。", reading: "てんきはよくなかったです。", en: "The weather was not good.", bn: "আবহাওয়া ভালো ছিল না।", ne: "मौसम राम्रो थिएन।" },
                             { jp: "映画はあまり面白くなかったです。", reading: "えいがはあまりおもしろくなかったです。", en: "The movie was not very interesting.", bn: "সিনেমাটা তেমন মজার ছিল না।", ne: "सिनेमा त्यति रमाइलो थिएन।" }
-                        ]
-                    },
-                    {
-                        pattern: "〜でした",
-                        meanings: { en: "The past tense of です — \"was.\"", bn: "です-এর অতীত কাল — \"ছিল\"।", ne: "です को भूतकाल — 'थियो'।" },
-                        connection: ["名詞／な形容詞 + でした"],
-                        notes: [
-                            { en: "でした is for nouns and な-adjectives only: 雨でした, 静かでした.", bn: "でした শুধু বিশেষ্য আর な-adjective-এর সাথে: 雨でした, 静かでした।", ne: "でした नाम र な-विशेषणका लागि मात्र हो: 雨でした, 静かでした।" },
-                            { en: "The past negative is じゃありませんでした: 休みじゃありませんでした.", bn: "অতীত নেতিবাচক じゃありませんでした: 休みじゃありませんでした।", ne: "भूतकाल नकारात्मक じゃありませんでした हो: 休みじゃありませんでした।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "きのうは雨＿＿。", reading: "きのうはあめ＿＿。", choices: ["かったです", "ました", "でした", "です"], answer: 2, en: "It was rainy yesterday.", bn: "গতকাল বৃষ্টি ছিল।", ne: "हिजो पानी परेको थियो।" },
-                            { type: "order", parts: ["町は", "とても", "静か", "でした"], reading: "まちはとてもしずかでした。", en: "The town was very quiet.", bn: "শহরটা খুব শান্ত ছিল।", ne: "सहर धेरै शान्त थियो।" }
-                        ],
-                        examples: [
-                            { jp: "昨日は雨でした。", reading: "きのうはあめでした。", en: "It was rainy yesterday.", bn: "গতকাল বৃষ্টি ছিল।", ne: "हिजो पानी परेको थियो।" },
-                            { jp: "先週は休みでした。", reading: "せんしゅうはやすみでした。", en: "Last week was a holiday.", bn: "গত সপ্তাহে ছুটি ছিল।", ne: "गत हप्ता बिदा थियो।" },
-                            { jp: "テストは簡単でした。", reading: "テストはかんたんでした。", en: "The test was easy.", bn: "পরীক্ষা সহজ ছিল।", ne: "परीक्षा सजिलो थियो।" }
                         ]
                     },
                     {
@@ -569,7 +1426,8 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "N1[の中]で何/どこ/だれ/いつがいちばん〜ですか", reading: "N1[のなか]でなに/どこ/だれ/いつがいちばん〜ですか",
+                        pattern: "N1[の中]で何/どこ/だれ/いつがいちばん〜ですか",
+                        reading: "N1[のなか]でなに/どこ/だれ/いつがいちばん〜ですか",
                         meanings: { en: "Ask which one in a group is the most [adjective]; answer with 'N2がいちばん〜です'.", bn: "একটা দলের মধ্যে কোনটা সবচেয়ে বেশি [বিশেষণ] তা জিজ্ঞেস করে; উত্তরে বলা হয় \"N2がいちばん〜です\"।", ne: "समूहमध्ये कुन सबैभन्दा [विशेषण] छ भनेर सोध्ने; उत्तर 'N2がいちばん〜です' ले दिने।" },
                         connection: ["N1[の中]で + 何／どこ／だれ／いつ + が + いちばん + 形容詞 + ですか"],
                         notes: [
@@ -585,15 +1443,133 @@ const grammarData = {
                             { jp: "家族でだれがいちばん背が高いですか。", reading: "かぞくでだれがいちばんせがたかいですか。", en: "Who is the tallest in your family?", bn: "আপনার পরিবারে সবচেয়ে লম্বা কে?", ne: "तपाईंको परिवारमा सबैभन्दा अग्लो को हुनुहुन्छ?" },
                             { jp: "家族の中で父がいちばん背が高いです。", reading: "かぞくのなかでちちがいちばんせがたかいです。", en: "My father is the tallest in my family.", bn: "আমার পরিবারে বাবা সবচেয়ে লম্বা।", ne: "मेरो परिवारमा बुबा सबैभन्दा अग्लो हुनुहुन्छ।" }
                         ]
+                    },
+                    {
+                        pattern: "い-adj／な-adjな＋の",
+                        meanings: { en: "の after an adjective replaces a noun that is already clear: 赤いの = 'the red one'.", bn: "বিশেষণের পরে の বসে আগে বোঝা বিশেষ্যের জায়গা নেয়: 赤いの = 'লালটা'।", ne: "विशेषणपछि の ले पहिले बुझिएको नामको ठाउँ लिन्छ: 赤いの = 'रातो वाला'।" },
+                        connection: ["い-adj + の（大きいの）", "な-adj + な + の（きれいなの）"],
+                        notes: [
+                            { en: "Very useful when shopping: もっと安いのはありますか。", bn: "কেনাকাটায় খুব কাজে লাগে: もっと安いのはありますか।", ne: "किनमेलमा धेरै काम लाग्छ: もっと安いのはありますか।" },
+                            { en: "な-adjectives keep な before の: ×きれいの → きれいなの.", bn: "な-বিশেষণে の-এর আগে な থাকে: ×きれいの → きれいなの।", ne: "な-विशेषणमा の अघि な रहन्छ: ×きれいの → きれいなの।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "この靴は高いです。安い＿＿はありますか。", reading: "このくつはたかいです。やすい＿＿はありますか。", choices: ["の", "な", "を", "が"], answer: 0, en: "These shoes are expensive. Do you have cheaper ones?", bn: "এই জুতাটা দামি। সস্তা কোনোটা আছে?", ne: "यो जुत्ता महँगो छ। सस्तो छ?" },
+                            { type: "order", parts: ["きれいな", "のを", "ください"], en: "A pretty one, please.", bn: "সুন্দরটা দিন।", ne: "राम्रो वाला दिनुहोस्।" }
+                        ],
+                        examples: [
+                            { jp: "赤いのをください。", reading: "あかいのをください。", en: "The red one, please.", bn: "লালটা দিন।", ne: "रातो वाला दिनुहोस्।" },
+                            { jp: "もっと安いのはありませんか。", reading: "もっとやすいのはありませんか。", en: "Don't you have a cheaper one?", bn: "আরও সস্তা কিছু নেই?", ne: "अझ सस्तो छैन?" },
+                            { jp: "このかばんは小さいですね。大きいのがいいです。", reading: "このかばんはちいさいですね。おおきいのがいいです。", en: "This bag is small. A big one would be better.", bn: "এই ব্যাগটা ছোট। বড়টা হলে ভালো।", ne: "यो झोला सानो छ। ठूलो वाला राम्रो।" }
+                        ]
                     }
                 ]
             },
             {
-                id: "school-requests-rules",
-                title: "School, Requests & Rules",
+                id: "describing-people-things",
+                title: "Wants and Purpose: 欲しい・〜たい",
                 items: [
                     {
-                        pattern: "動詞のグループ（I・II・III）", reading: "どうしのグループ（I・II・III）",
+                        pattern: "Nが欲しいです",
+                        reading: "Nがほしいです",
+                        meanings: { en: "Express the speaker's desire to have something.", bn: "বক্তার কিছু পাওয়ার ইচ্ছা প্রকাশ করে।", ne: "वक्ताको केही पाउने इच्छा व्यक्त गर्ने।" },
+                        connection: ["名詞 + が + 欲しいです"],
+                        notes: [
+                            { en: "The thing wanted takes が: 車が欲しいです.", bn: "যা চাই তা が দিয়ে: 車が欲しいです।", ne: "चाहिएको वस्तुमा が लाग्छ: 車が欲しいです।" },
+                            { en: "Only for the speaker (or asking the listener). For a third person use 欲しがっています (N4).", bn: "শুধু বক্তার নিজের (বা শ্রোতাকে জিজ্ঞেস করতে)। অন্যের জন্য 欲しがっています (N4)।", ne: "वक्ताका लागि मात्र (वा सुन्नेलाई सोध्न)। तेस्रो व्यक्तिका लागि 欲しがっています (N4) प्रयोग गर्नुहोस्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "新しいパソコン＿＿欲しいです。", reading: "あたらしいパソコン＿＿ほしいです。", choices: ["を", "が", "で", "に"], answer: 1, en: "I want a new computer.", bn: "একটা নতুন কম্পিউটার চাই।", ne: "मलाई नयाँ कम्प्युटर चाहिएको छ।" },
+                            { type: "order", parts: ["今", "何が", "いちばん", "欲しいですか"], reading: "いまなにがいちばんほしいですか。", en: "What do you want most now?", bn: "এখন সবচেয়ে বেশি কী চান?", ne: "अहिले तपाईंलाई सबैभन्दा बढी के चाहिएको छ?" }
+                        ],
+                        examples: [
+                            { jp: "わたしは友達が欲しいです。", reading: "わたしはともだちがほしいです。", en: "I want a friend.", bn: "আমি একজন বন্ধু চাই।", ne: "मलाई साथी चाहिएको छ।" },
+                            { jp: "今、何がいちばん欲しいですか。…車が欲しいです。", reading: "いま、なにがいちばんほしいですか。…くるまがほしいです。", en: "What do you want most now? ...I want a car.", bn: "এখন সবচেয়ে বেশি কী চান? …গাড়ি চাই।", ne: "अहिले तपाईंलाई सबैभन्दा बढी के चाहिएको छ? …मलाई कार चाहिएको छ।" },
+                            { jp: "子供が欲しいですか。…いいえ、欲しくないです。", reading: "こどもがほしいですか。…いいえ、ほしくないです。", en: "Do you want a child? ...No, I don't.", bn: "বাচ্চা চান? …না, চাই না।", ne: "तपाईंलाई बच्चा चाहिएको छ? …अहँ, चाहिएको छैन।" }
+                        ]
+                    },
+                    {
+                        pattern: "〜たいです",
+                        meanings: { en: "Expresses wanting to do something.", bn: "কিছু করতে চাওয়া প্রকাশ করে।", ne: "केही गर्ने इच्छा व्यक्त गर्छ।" },
+                        connection: ["動詞（ます形語幹）+ たいです"],
+                        notes: [
+                            { en: "The object can take を or が: 水を飲みたい／水が飲みたい.", bn: "কর্ম を বা が দুটোই নিতে পারে: 水を飲みたい／水が飲みたい।", ne: "कर्ममा を वा が दुवै लाग्न सक्छ: 水を飲みたい／水が飲みたい।" },
+                            { en: "Asking a superior 〜たいですか sounds rude; ask 〜ませんか instead.", bn: "বড়দের 〜たいですか জিজ্ঞেস করা অভদ্র; বরং 〜ませんか বলুন।", ne: "माथिल्लो व्यक्तिलाई 〜たいですか सोध्दा अशिष्ट सुनिन्छ; बरु 〜ませんか सोध्नुहोस्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "夏休みに沖縄へ行き＿＿です。", reading: "なつやすみにおきなわへいき＿＿です。", choices: ["ほしい", "ます", "たい", "ましょう"], answer: 2, en: "I want to go to Okinawa in the summer vacation.", bn: "গরমের ছুটিতে ওকিনাওয়া যেতে চাই।", ne: "म गर्मी बिदामा ओकिनावा जान चाहन्छु।" },
+                            { type: "order", parts: ["冷たい", "ジュースが", "飲み", "たいです"], reading: "つめたいジュースがのみたいです。", en: "I want to drink a cold juice.", bn: "ঠান্ডা জুস খেতে চাই।", ne: "म चिसो जुस पिउन चाहन्छु।" }
+                        ],
+                        examples: [
+                            { jp: "日本に行きたいです。", reading: "にほんにいきたいです。", en: "I want to go to Japan.", bn: "জাপানে যেতে চাই।", ne: "म जापान जान चाहन्छु।" },
+                            { jp: "新しい車が買いたいです。", reading: "あたらしいくるまがかいたいです。", en: "I want to buy a new car.", bn: "নতুন গাড়ি কিনতে চাই।", ne: "म नयाँ कार किन्न चाहन्छु।" },
+                            { jp: "すしを食べたいです。", reading: "すしをたべたいです。", en: "I want to eat sushi.", bn: "সুশি খেতে চাই।", ne: "म सुसी खान चाहन्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "N(place)へVます-form／Nに行きます",
+                        reading: "N(place)へVます-form／Nにいきます",
+                        meanings: { en: "Express the purpose of going somewhere with に.", bn: "に দিয়ে কোথাও যাওয়ার উদ্দেশ্য প্রকাশ করে।", ne: "कतै जानुको उद्देश्य に ले बताउने।" },
+                        connection: ["場所へ + Vます形（語幹）／名詞 + に + 行きます／来ます／帰ります"],
+                        notes: [
+                            { en: "Only with 行きます／来ます／帰ります: 買い物に行きます, 勉強に来ました.", bn: "শুধু 行きます／来ます／帰ります-এর সাথে: 買い物に行きます, 勉強に来ました।", ne: "行きます／来ます／帰ります सँग मात्र: 買い物に行きます, 勉強に来ました।" },
+                            { en: "With する nouns you can drop します: 勉強しに → 勉強に.", bn: "する-বিশেষ্যে します বাদ দেওয়া যায়: 勉強しに → 勉強に।", ne: "する-नामसँग します हटाउन सकिन्छ: 勉強しに → 勉強に।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "デパートへ服を買い＿＿行きます。", reading: "デパートへふくをかい＿＿いきます。", choices: ["に", "へ", "で", "を"], answer: 0, en: "I'm going to the department store to buy clothes.", bn: "কাপড় কিনতে ডিপার্টমেন্ট স্টোরে যাচ্ছি।", ne: "म लुगा किन्न डिपार्टमेन्ट स्टोर जाँदैछु।" },
+                            { type: "order", parts: ["公園へ", "写真を", "撮りに", "行きます"], reading: "こうえんへしゃしんをとりにいきます。", alts: ["写真を撮りに公園へ行きます"], en: "I'm going to the park to take photos.", bn: "ছবি তুলতে পার্কে যাচ্ছি।", ne: "म फोटो खिच्न पार्क जाँदैछु।" }
+                        ],
+                        examples: [
+                            { jp: "神戸へ買い物に行きます。", reading: "こうべへかいものにいきます。", en: "I'm going to Kobe for shopping.", bn: "কেনাকাটা করতে কোবে যাচ্ছি।", ne: "म किनमेल गर्न कोबे जाँदैछु।" },
+                            { jp: "日本へ美術の勉強に来ました。", reading: "にほんへびじゅつのべんきょうにきました。", en: "I came to Japan to study art.", bn: "শিল্পকলা পড়তে জাপানে এসেছি।", ne: "म कला पढ्न जापान आएँ।" },
+                            { jp: "京都のお祭りに行きます。", reading: "きょうとのおまつりにいきます。", en: "I'll go to the festival in Kyoto.", bn: "কিয়োতোর উৎসবে যাব।", ne: "म क्योतोको चाडमा जान्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "どこか／何か",
+                        reading: "どこか／なにか",
+                        meanings: { en: "Indefinite pronouns meaning 'somewhere/anywhere' and 'something/anything'.", bn: "\"কোথাও\" এবং \"কিছু একটা\" অর্থবোধক অনির্দিষ্ট সর্বনাম।", ne: "'कतै' र 'केही' अर्थ दिने अनिश्चयवाचक सर्वनाम।" },
+                        connection: ["どこか[へ] + 動詞", "何か[を] + 動詞"],
+                        notes: [
+                            { en: "どこか and 何か can drop へ and を: どこか行きましたか.", bn: "どこか আর 何か-এর পরে へ, を বাদ দেওয়া যায়: どこか行きましたか।", ne: "どこか र 何か पछि へ र を हटाउन सकिन्छ: どこか行きましたか।" },
+                            { en: "Compare with どこも／何も, which go with negatives (nowhere, nothing).", bn: "どこも／何も-এর সাথে তুলনা করুন — ওগুলো নেতিবাচকে বসে (কোথাও না, কিছুই না)।", ne: "नकारात्मकसँग आउने どこも／何も (कतै पनि होइन, केही पनि होइन) सँग तुलना गर्नुहोस्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "のどが渇きました。何＿＿飲みたいです。", reading: "のどがかわきました。なに＿＿のみたいです。", choices: ["か", "も", "が", "を"], answer: 0, en: "I'm thirsty. I want to drink something.", bn: "গলা শুকিয়ে গেছে। কিছু খেতে চাই।", ne: "मलाई तिर्खा लाग्यो। केही पिउन मन छ।" },
+                            { type: "order", parts: ["週末", "どこか", "行き", "ましたか"], reading: "しゅうまつどこかいきましたか。", en: "Did you go anywhere on the weekend?", bn: "সপ্তাহান্তে কোথাও গিয়েছিলেন?", ne: "सप्ताहान्तमा तपाईं कतै जानुभयो?" }
+                        ],
+                        examples: [
+                            { jp: "冬休みはどこかへ行きましたか。…はい、行きました。", reading: "ふゆやすみはどこかへいきましたか。…はい、いきました。", en: "Did you go anywhere in the winter vacation? ...Yes, I did.", bn: "শীতের ছুটিতে কোথাও গিয়েছিলেন? …হ্যাঁ, গিয়েছিলাম।", ne: "जाडो बिदामा तपाईं कतै जानुभयो? …हजुर, गएँ।" },
+                            { jp: "のどが渇きましたから、何か飲みたいです。", reading: "のどがかわきましたから、なにかのみたいです。", en: "I'm thirsty. I want to drink something.", bn: "গলা শুকিয়ে গেছে, তাই কিছু খেতে (পান করতে) চাই।", ne: "मलाई तिर्खा लाग्यो। केही पिउन मन छ।" },
+                            { jp: "何か食べたいですか。", reading: "なにかたべたいですか。", en: "Do you want to eat something?", bn: "কিছু খেতে চান?", ne: "तपाईं केही खान चाहनुहुन्छ?" }
+                        ]
+                    },
+                    {
+                        pattern: "ご〜",
+                        meanings: { en: "ご is a polite prefix like お, used mainly with words of Chinese origin (usually two kanji).", bn: "ご হলো お-এর মতো ভদ্রতার উপসর্গ, মূলত চীনা উৎসের (সাধারণত দুই কাঞ্জির) শব্দের আগে বসে।", ne: "ご お जस्तै नम्र उपसर्ग हो, मुख्यतः चिनियाँ मूलका (प्रायः दुई कान्जीका) शब्दअघि आउँछ।" },
+                        connection: ["ご + 名詞（漢語）"],
+                        notes: [
+                            { en: "Typical: ご家族, ご注文, ご主人, ご飯. Native Japanese words mostly take お: お名前, お国.", bn: "সাধারণ উদাহরণ: ご家族, ご注文, ご主人, ご飯। খাঁটি জাপানি শব্দে সাধারণত お: お名前, お国।", ne: "सामान्य उदाहरण: ご家族, ご注文, ご主人, ご飯। शुद्ध जापानी शब्दमा प्रायः お: お名前, お国।" },
+                            { en: "Like お, never use ご for your own family — say just 家族.", bn: "お-এর মতো ご-ও নিজের পরিবারে নয় — নিজের ক্ষেত্রে শুধু 家族।", ne: "お जस्तै ご पनि आफ्नै परिवारमा होइन — आफ्नो लागि 家族 मात्र।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "＿＿家族は何人ですか。", reading: "＿＿かぞくはなんにんですか。", choices: ["ご", "お", "の", "は"], answer: 0, en: "How many people are in your family?", bn: "আপনার পরিবারে কয়জন?", ne: "तपाईंको परिवारमा कति जना हुनुहुन्छ?" },
+                            { type: "order", parts: ["ご注文は", "何", "ですか"], reading: "ごちゅうもんはなんですか。", en: "What is your order?", bn: "আপনার অর্ডার কী?", ne: "तपाईंको अर्डर के हो?" }
+                        ],
+                        examples: [
+                            { jp: "ご家族はお元気ですか。", reading: "ごかぞくはおげんきですか。", en: "Is your family well?", bn: "আপনার পরিবারের সবাই ভালো আছেন?", ne: "तपाईंको परिवार सन्चै हुनुहुन्छ?" },
+                            { jp: "ご注文は？…カレーをお願いします。", reading: "ごちゅうもんは？…カレーをおねがいします。", en: "Your order? …Curry, please.", bn: "আপনার অর্ডার? …কারি দিন।", ne: "तपाईंको अर्डर? …करी दिनुहोस्।" },
+                            { jp: "ご飯を食べましたか。", reading: "ごはんをたべましたか。", en: "Have you eaten?", bn: "খেয়েছেন?", ne: "खाना खानुभयो?" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "weather-seasons-reasons",
+                title: "The て-Form",
+                items: [
+                    {
+                        pattern: "動詞のグループ（I・II・III）",
+                        reading: "どうしのグループ（I・II・III）",
                         meanings: { en: "Japanese verbs fall into three conjugation groups based on their ます-form ending, which determines how to build the て-form, ない-form, dictionary form and た-form.", bn: "জাপানি ক্রিয়াপদ তাদের ます-রূপের শেষ ধ্বনির ভিত্তিতে তিনটি রূপান্তর গ্রুপে বিভক্ত, যা て-রূপ, ない-রূপ, অভিধান রূপ ও た-রূপ কীভাবে তৈরি হবে তা নির্ধারণ করে।", ne: "जापानी क्रियाहरू ます-रूपको अन्त्यअनुसार तीन समूहमा पर्छन्, जसले て-रूप, ない-रूप, शब्दकोश रूप र た-रूप कसरी बन्छन् भन्ने निर्धारण गर्छ।" },
                         connection: ["グループI：ます形の最後がい段（例：書きます）", "グループII：ます形の最後がえ段が多い（例：食べます）", "グループIII：します・来ます"],
                         notes: [
@@ -665,6 +1641,49 @@ const grammarData = {
                         ]
                     },
                     {
+                        pattern: "Nが V（自然現象・状態）",
+                        reading: "Nが V（しぜんげんしょう・じょうたい）",
+                        meanings: { en: "When describing a natural phenomenon or a state/scene as it is, the subject is marked with が.", bn: "প্রাকৃতিক ঘটনা বা কোনো অবস্থা/দৃশ্য যেমন আছে তেমন বর্ণনা করার সময় কর্তা が দিয়ে চিহ্নিত করা হয়।", ne: "प्राकृतिक घटना वा देखिएको अवस्था/दृश्य जस्ताको तस्तै बताउँदा कर्तालाई が ले चिनाइन्छ।" },
+                        connection: ["名詞（自然現象・状態）+ が + 動詞／形容詞"],
+                        notes: [
+                            { en: "Use が for things you see happening: 雨が降っています, not 雨は降っています.", bn: "চোখের সামনে যা ঘটছে তাতে が: 雨が降っています, 雨は降っています নয়।", ne: "आँखाअगाडि भइरहेको कुरामा が प्रयोग गर्नुहोस्: 雨が降っています, 雨は降っています होइन।" },
+                            { en: "が introduces new information; は talks about something already known.", bn: "が নতুন তথ্য দেয়; は জানা বিষয় নিয়ে বলে।", ne: "が ले नयाँ जानकारी ल्याउँछ; は ले पहिल्यै थाहा भएको कुराको चर्चा गर्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "あ、雪＿＿降っていますよ。", reading: "あ、ゆき＿＿ふっていますよ。", choices: ["を", "は", "が", "で"], answer: 2, en: "Oh, it's snowing!", bn: "ও, তুষার পড়ছে!", ne: "ए, हिउँ परिरहेको छ!" },
+                            { type: "order", parts: ["空が", "とても", "青い", "です"], reading: "そらがとてもあおいです。", en: "The sky is very blue.", bn: "আকাশটা খুব নীল।", ne: "आकाश एकदमै नीलो छ।" }
+                        ],
+                        examples: [
+                            { jp: "雨が降っています。", reading: "あめがふっています。", en: "It is raining.", bn: "বৃষ্টি হচ্ছে।", ne: "पानी परिरहेको छ।" },
+                            { jp: "音が小さいです。", reading: "おとがちいさいです。", en: "The volume is low.", bn: "আওয়াজ কম।", ne: "आवाज सानो छ।" },
+                            { jp: "風が強いです。", reading: "かぜがつよいです。", en: "The wind is strong.", bn: "বাতাস জোরে বইছে।", ne: "हावा जोडले चलिरहेको छ।" }
+                        ]
+                    },
+                    {
+                        pattern: "すみませんが、〜",
+                        meanings: { en: "A soft opener before asking a favour or a question — 'Excuse me, but…'.", bn: "অনুরোধ বা প্রশ্নের আগে নরম করে শুরু করা — 'মাফ করবেন, …'।", ne: "अनुरोध वा प्रश्नअघि नरम सुरुवात — 'माफ गर्नुहोस्, …'।" },
+                        connection: ["すみませんが、＋ 依頼・質問"],
+                        notes: [
+                            { en: "This が is not 'but'; it only softens what follows. Before personal questions say 失礼ですが.", bn: "এখানে が মানে 'কিন্তু' নয়; পরের কথাটা নরম করে। ব্যক্তিগত প্রশ্নের আগে বলা হয় 失礼ですが।", ne: "यहाँ が को अर्थ 'तर' होइन; पछिको कुरा नरम बनाउँछ। व्यक्तिगत प्रश्नअघि 失礼ですが भनिन्छ।" },
+                            { en: "Very common with 〜てください: すみませんが、塩を取ってください。", bn: "〜てください-এর সাথে খুব বেশি ব্যবহার হয়: すみませんが、塩を取ってください।", ne: "〜てください सँग धेरै प्रयोग हुन्छ: すみませんが、塩を取ってください।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "すみません＿＿、窓を開けてください。", reading: "すみません＿＿、まどをあけてください。", choices: ["が", "を", "に", "の"], answer: 0, en: "Excuse me, please open the window.", bn: "মাফ করবেন, জানালাটা খুলুন।", ne: "माफ गर्नुहोस्, झ्याल खोलिदिनुहोस्।" },
+                            { type: "order", parts: ["すみませんが、", "ゆっくり", "話して", "ください"], reading: "すみませんが、ゆっくりはなしてください。", en: "Excuse me, please speak slowly.", bn: "মাফ করবেন, আস্তে বলুন।", ne: "माफ गर्नुहोस्, बिस्तारै बोल्नुहोस्।" }
+                        ],
+                        examples: [
+                            { jp: "すみませんが、ペンを貸してください。", reading: "すみませんが、ペンをかしてください。", en: "Excuse me, could you lend me a pen?", bn: "মাফ করবেন, একটা কলম ধার দিন।", ne: "माफ गर्नुहोस्, एउटा कलम सापटी दिनुहोस्।" },
+                            { jp: "すみませんが、駅はどこですか。", reading: "すみませんが、えきはどこですか。", en: "Excuse me, where is the station?", bn: "মাফ করবেন, স্টেশন কোথায়?", ne: "माफ गर्नुहोस्, स्टेसन कहाँ छ?" },
+                            { jp: "すみませんが、もう一度言ってください。", reading: "すみませんが、もういちどいってください。", en: "Sorry, please say it once more.", bn: "মাফ করবেন, আরেকবার বলুন।", ne: "माफ गर्नुहोस्, फेरि एक पटक भन्नुहोस्।" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "food-drink-frequency",
+                title: "Permission, Rules and States",
+                items: [
+                    {
                         pattern: "〜てもいいです",
                         meanings: { en: "Gives or asks for permission — 'you may… / may I…?'", bn: "অনুমতি দেয় বা চায় — \"…করতে পারেন\" / \"…করতে পারি কি?\"", ne: "अनुमति दिने वा माग्ने — '… गर्न सक्नुहुन्छ / … गरे हुन्छ?'" },
                         connection: ["動詞（て形）+ もいいです"],
@@ -699,1062 +1718,10 @@ const grammarData = {
                             { jp: "授業中に寝てはいけません。", reading: "じゅぎょうちゅうにねてはいけません。", en: "You must not sleep during class.", bn: "ক্লাসের সময় ঘুমানো যাবে না।", ne: "कक्षाको समयमा सुत्नु हुँदैन।" },
                             { jp: "ここで写真を撮ってはいけません。", reading: "ここでしゃしんをとってはいけません。", en: "You must not take photos here.", bn: "এখানে ছবি তোলা যাবে না।", ne: "यहाँ फोटो खिच्नु हुँदैन।" }
                         ]
-                    }
-                ]
-            },
-            {
-                id: "hobbies-skills-ability",
-                title: "Hobbies, Skills & Ability",
-                items: [
-                    {
-                        pattern: "〜ましょう",
-                        meanings: { en: "A gentle suggestion — \"let's do\" something together.", bn: "একটি ভদ্র প্রস্তাব — একসাথে কিছু \"করা যাক\"।", ne: "नरम सुझाव — सँगै केही 'गरौं'।" },
-                        connection: ["動詞（ます形語幹）+ ましょう"],
-                        notes: [
-                            { en: "ましょう assumes the listener agrees; when you are not sure, invite with 〜ませんか first.", bn: "ましょう ধরে নেয় শ্রোতা রাজি; নিশ্চিত না হলে আগে 〜ませんか দিয়ে আমন্ত্রণ জানান।", ne: "ましょう ले सुन्ने सहमत छ भनी मान्छ; पक्का नभए पहिले 〜ませんか ले निम्तो दिनुहोस्।" },
-                            { en: "A common pattern: 〜ませんか → ええ、〜ましょう.", bn: "প্রচলিত ধারা: 〜ませんか → ええ、〜ましょう।", ne: "सामान्य ढाँचा: 〜ませんか → ええ、〜ましょう।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "一緒に昼ご飯を食べ＿＿。", reading: "いっしょにひるごはんをたべ＿＿。", choices: ["ましょう", "ます", "ました", "ません"], answer: 0, en: "Let's have lunch together.", bn: "চলুন একসাথে দুপুরের খাবার খাই।", ne: "सँगै दिउँसोको खाना खाऔं।" },
-                            { type: "order", parts: ["公園で", "少し", "休み", "ましょう"], reading: "こうえんですこしやすみましょう。", alts: ["少し公園で休みましょう"], en: "Let's rest a little in the park.", bn: "চলুন পার্কে একটু বিশ্রাম নিই।", ne: "पार्कमा अलिकति आराम गरौं।" }
-                        ],
-                        examples: [
-                            { jp: "一緒に食べましょう。", reading: "いっしょにたべましょう。", en: "Let's eat together.", bn: "চলুন একসাথে খাই।", ne: "सँगै खाना खाऔं।" },
-                            { jp: "少し休みましょう。", reading: "すこしやすみましょう。", en: "Let's rest a little.", bn: "চলুন একটু বিশ্রাম নিই।", ne: "अलिकति आराम गरौं।" },
-                            { jp: "明日、また会いましょう。", reading: "あした、またあいましょう。", en: "Let's meet again tomorrow.", bn: "চলুন কাল আবার দেখা করি।", ne: "भोलि फेरि भेटौं।" }
-                        ]
                     },
                     {
-                        pattern: "〜ませんか",
-                        meanings: { en: "A polite invitation — 'won't you…? / would you like to…?' Softer than ましょう, because it leaves the choice to the listener.", bn: "ভদ্র আমন্ত্রণ — \"…করবেন কি?\" ましょう-এর চেয়ে নরম, কারণ সিদ্ধান্ত শ্রোতার উপর ছেড়ে দেয়।", ne: "नम्र निम्तो — '… गर्नुहुन्न? / … गर्न चाहनुहुन्छ?' ましょう भन्दा नरम, किनभने छनोट सुन्नेलाई छाडिन्छ।" },
-                        connection: ["動詞（ます形）−ます + ませんか"],
-                        notes: [
-                            { en: "Despite the negative form, ませんか is an invitation, not 'don't you…?'", bn: "নেতিবাচক রূপ হলেও ませんか আমন্ত্রণ, 'আপনি কি করেন না?' নয়।", ne: "नकारात्मक रूप भए पनि ませんか निम्तो हो, 'किन गर्नुहुन्न?' होइन।" },
-                            { en: "To decline politely: 残念ですが、ちょっと… — the sentence is left unfinished on purpose.", bn: "ভদ্রভাবে না বলতে: 残念ですが、ちょっと… — বাক্যটা ইচ্ছা করেই অসম্পূর্ণ রাখা হয়।", ne: "नम्रतापूर्वक अस्वीकार्न: 残念ですが、ちょっと… — वाक्य जानीजानी अधुरो छाडिन्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "土曜日、映画を見＿＿。", reading: "どようび、えいがをみ＿＿。", choices: ["ましたか", "ませんか", "ないですか", "ませんでしたか"], answer: 1, en: "Would you like to see a movie on Saturday?", bn: "শনিবার সিনেমা দেখবেন?", ne: "शनिबार सिनेमा हेर्न जाने हो कि?" },
-                            { type: "order", parts: ["一緒に", "お茶を", "飲み", "ませんか"], reading: "いっしょにおちゃをのみませんか。", alts: ["お茶を一緒に飲みませんか"], en: "Would you like to have tea together?", bn: "একসাথে চা খাবেন?", ne: "सँगै चिया खाने हो कि?" }
-                        ],
-                        examples: [
-                            { jp: "いっしょに映画を見ませんか。…ええ、見ましょう。", reading: "いっしょにえいがをみませんか。…ええ、みましょう。", en: "Would you like to watch a movie together? …Yes, let's.", bn: "একসাথে সিনেমা দেখবেন? …হ্যাঁ, চলুন দেখি।", ne: "सँगै सिनेमा हेर्ने हो कि? …हुन्छ, हेरौं।" },
-                            { jp: "日曜日にテニスをしませんか。", reading: "にちようびにテニスをしませんか。", en: "How about playing tennis on Sunday?", bn: "রবিবার টেনিস খেলবেন?", ne: "आइतबार टेनिस खेल्ने हो कि?" },
-                            { jp: "コーヒーを飲みませんか。", reading: "コーヒーをのみませんか。", en: "Would you like some coffee?", bn: "কফি খাবেন?", ne: "कफी लिनुहुन्छ?" }
-                        ]
-                    },
-                    {
-                        pattern: "〜がわかります",
-                        meanings: { en: "Expresses understanding — \"understand\" something.", bn: "বোঝা প্রকাশ করে — কিছু \"বোঝা\"।", ne: "बुझाइ व्यक्त गर्छ — केही 'बुझ्नु'।" },
-                        connection: ["名詞 + がわかります"],
-                        notes: [
-                            { en: "わかります takes が, not を: 日本語がわかります.", bn: "わかります-এর সাথে を নয়, が: 日本語がわかります।", ne: "わかります ले を होइन が लिन्छ: 日本語がわかります।" },
-                            { en: "わかりました ('I understood') is the standard way to say 'OK, got it'.", bn: "'ঠিক আছে, বুঝেছি' বলতে わかりました সবচেয়ে প্রচলিত।", ne: "わかりました ('बुझें') 'हुन्छ, बुझें' भन्ने मानक तरिका हो।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "わたしは英語＿＿わかります。", reading: "わたしはえいご＿＿わかります。", choices: ["を", "で", "が", "に"], answer: 2, en: "I understand English.", bn: "আমি ইংরেজি বুঝি।", ne: "म अङ्ग्रेजी बुझ्छु।" },
-                            { type: "order", parts: ["カタカナが", "少し", "わかり", "ます"], reading: "カタカナがすこしわかります。", alts: ["少しカタカナがわかります"], en: "I understand katakana a little.", bn: "কাতাকানা একটু বুঝি।", ne: "म काताकाना अलिअलि बुझ्छु।" }
-                        ],
-                        examples: [
-                            { jp: "日本語が少しわかります。", reading: "にほんごがすこしわかります。", en: "I understand a little Japanese.", bn: "জাপানি একটু একটু বুঝি।", ne: "म जापानी भाषा अलिअलि बुझ्छु।" },
-                            { jp: "この問題の意味がわかりません。", reading: "このもんだいのいみがわかりません。", en: "I don't understand the meaning of this question.", bn: "এই প্রশ্নের মানে বুঝি না।", ne: "मैले यो प्रश्नको अर्थ बुझिनँ।" },
-                            { jp: "彼の気持ちがよくわかります。", reading: "かれのきもちがよくわかります。", en: "I understand his feelings well.", bn: "ওর মনের কথা ভালোভাবে বুঝি।", ne: "म उनको भावना राम्ररी बुझ्छु।" }
-                        ]
-                    },
-                    {
-                        pattern: "N／Vdictionary formこと＋が＋できます",
-                        meanings: { en: "Express ability or possibility, with a noun or a nominalized verb phrase.", bn: "একটি বিশেষ্য বা বিশেষ্যীভূত ক্রিয়া-বাক্যাংশ দিয়ে সামর্থ্য বা সম্ভাবনা প্রকাশ করা।", ne: "नाम वा नाममा बदलिएको क्रियावाक्यसँग क्षमता वा सम्भावना बुझाउने।" },
-                        connection: ["名詞 + が + できます", "動詞（辞書形）+ こと + が + できます"],
-                        notes: [
-                            { en: "The ability is marked with が: 漢字を読むことができます — 読む has を, できます has が.", bn: "সামর্থ্যটা が দিয়ে: 漢字を読むことができます — 読む-এর সাথে を, できます-এর সাথে が।", ne: "क्षमतालाई が ले चिनाउँछ: 漢字を読むことができます — 読む सँग を, できます सँग が।" },
-                            { en: "N4 teaches a shorter 'potential form': 読めます = 読むことができます.", bn: "N4-এ ছোট রূপ (potential form) শিখবেন: 読めます = 読むことができます।", ne: "N4 मा छोटो 'सम्भाव्य रूप' सिकिन्छ: 読めます = 読むことができます।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "わたしはピアノを弾く＿＿ができます。", reading: "わたしはピアノをひく＿＿ができます。", choices: ["の", "もの", "と", "こと"], answer: 3, en: "I can play the piano.", bn: "আমি পিয়ানো বাজাতে পারি।", ne: "म पियानो बजाउन सक्छु।" },
-                            { type: "order", parts: ["ここで", "カードを", "使うことが", "できます"], reading: "ここでカードをつかうことができます。", alts: ["カードをここで使うことができます"], en: "You can use a card here.", bn: "এখানে কার্ড ব্যবহার করা যায়।", ne: "यहाँ कार्ड प्रयोग गर्न सकिन्छ।" }
-                        ],
-                        examples: [
-                            { jp: "ミラーさんは日本語ができます。", reading: "ミラーさんはにほんごができます。", en: "Mr. Miller can speak Japanese.", bn: "মিলার সান জাপানি পারেন।", ne: "मिलरजी जापानी बोल्न सक्नुहुन्छ।" },
-                            { jp: "ミラーさんは漢字を読むことができます。", reading: "ミラーさんはかんじをよむことができます。", en: "Mr. Miller can read Kanji.", bn: "মিলার সান কাঞ্জি পড়তে পারেন।", ne: "मिलरजी कान्जी पढ्न सक्नुहुन्छ।" },
-                            { jp: "カードで払うことができます。", reading: "カードではらうことができます。", en: "You can pay by credit card.", bn: "কার্ড দিয়ে টাকা দিতে পারবেন।", ne: "क्रेडिट कार्डबाट भुक्तानी गर्न सकिन्छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "わたしの趣味は{N／Vdictionary formこと}です", reading: "わたしのしゅみは{N／Vdictionary formこと}です",
-                        meanings: { en: "State a hobby, optionally describing it more concretely with a nominalized verb phrase.", bn: "একটি শখ বলা, চাইলে একটি বিশেষ্যীভূত ক্রিয়া-বাক্যাংশ দিয়ে আরও সুনির্দিষ্টভাবে বর্ণনা করা যায়।", ne: "शोख बताउने; चाहे भने नाममा बदलिएको क्रियावाक्यले अझ स्पष्ट पार्ने।" },
-                        connection: ["わたしの趣味は + 名詞 + です", "わたしの趣味は + 動詞（辞書形）+ こと + です"],
-                        notes: [
-                            { en: "こと turns a verb phrase into a noun: 音楽を聞く → 音楽を聞くこと (listening to music).", bn: "こと ক্রিয়াকে বিশেষ্য বানায়: 音楽を聞く → 音楽を聞くこと (গান শোনা)।", ne: "こと ले क्रियावाक्यलाई नाम बनाउँछ: 音楽を聞く → 音楽を聞くこと (संगीत सुन्नु)।" },
-                            { en: "Being specific sounds more natural: 趣味は映画です is fine, 趣味は古い映画を見ることです is better.", bn: "নির্দিষ্ট করে বললে স্বাভাবিক শোনায়: 趣味は映画です চলে, 趣味は古い映画を見ることです আরও ভালো।", ne: "स्पष्ट भन्दा बढी स्वाभाविक सुनिन्छ: 趣味は映画です ठीक छ, 趣味は古い映画を見ることです झन् राम्रो।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "わたしの趣味は本を読む＿＿です。", reading: "わたしのしゅみはほんをよむ＿＿です。", choices: ["こと", "の", "もの", "が"], answer: 0, en: "My hobby is reading books.", bn: "আমার শখ বই পড়া।", ne: "मेरो शोख किताब पढ्नु हो।" },
-                            { type: "order", parts: ["趣味は", "料理を", "作ること", "です"], reading: "しゅみはりょうりをつくることです。", en: "My hobby is cooking.", bn: "আমার শখ রান্না করা।", ne: "मेरो शोख खाना पकाउनु हो।" }
-                        ],
-                        examples: [
-                            { jp: "わたしの趣味は音楽です。", reading: "わたしのしゅみはおんがくです。", en: "My hobby is music.", bn: "আমার শখ গান।", ne: "मेरो शोख संगीत हो।" },
-                            { jp: "わたしの趣味は音楽を聞くことです。", reading: "わたしのしゅみはおんがくをきくことです。", en: "My hobby is listening to music.", bn: "আমার শখ গান শোনা।", ne: "मेरो शोख संगीत सुन्नु हो।" },
-                            { jp: "わたしの趣味は写真を撮ることです。", reading: "わたしのしゅみはしゃしんをとることです。", en: "My hobby is taking photographs.", bn: "আমার শখ ছবি তোলা।", ne: "मेरो शोख फोटो खिच्नु हो।" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "home-furniture-existence",
-                title: "Home, Furniture & Existence",
-                items: [
-                    {
-                        pattern: "N1(place)にN2があります／います",
-                        meanings: { en: "State what exists at a place: に marks the place and が the thing or person — あります for things, います for people and animals.", bn: "কোনো স্থানে কী আছে তা বলে: に স্থান আর が জিনিস বা ব্যক্তি চিহ্নিত করে — জিনিসের জন্য あります, মানুষ ও প্রাণীর জন্য います।", ne: "कुनै ठाउँमा के छ भनेर बताउने: に ले ठाउँ र が ले वस्तु वा व्यक्ति चिनाउँछ — वस्तुका लागि あります, मानिस र जनावरका लागि います।" },
-                        connection: ["場所 + に + 名詞 + が + あります／います"],
-                        notes: [
-                            { en: "Common mistake for Bengali speakers — は or が? Use が when you tell something new (つくえの上に本があります — 'there is a book'). Use は when the thing is already known and you say where it is (本はつくえの上にあります — 'the book is on the desk'). Bengali has no such particle, so learn the two sentence shapes as a pair.", bn: "বাংলাভাষীদের সাধারণ ভুল — は নাকি が? নতুন তথ্য দিলে が: つくえの上に本があります (টেবিলের ওপর একটা বই আছে)। জিনিসটা আগে থেকে জানা, শুধু কোথায় আছে বললে は: 本はつくえの上にあります (বইটা টেবিলের ওপর আছে)। বাংলায় এমন কোনো particle নেই, তাই দুটো বাক্যের ধরন জোড়া হিসেবে মুখস্থ করুন।", ne: "बंगाली भाषीहरूको सामान्य गल्ती — は कि が? नयाँ कुरा बताउँदा が: つくえの上に本があります (टेबलमाथि एउटा किताब छ)। कुरा पहिल्यै थाहा छ र कहाँ छ भन्दा は: 本はつくえの上にあります (किताब टेबलमाथि छ)। दुवै वाक्य ढाँचा जोडी बनाएर सिक्नुहोस्।" },
-                            { en: "あります = things and plants; います = people and animals (anything that moves by itself).", bn: "あります = জিনিস ও গাছপালা; います = মানুষ ও প্রাণী (যা নিজে নড়তে পারে)।", ne: "あります = वस्तु र बोटबिरुवा; います = मानिस र जनावर (आफैं चल्ने कुनै पनि)।" },
-                            { en: "Start with the place to tell the listener something new: 公園に猫がいます.", bn: "নতুন তথ্য জানাতে জায়গা দিয়ে শুরু করুন: 公園に猫がいます।", ne: "सुन्नेलाई नयाँ कुरा बताउन ठाउँबाट सुरु गर्नुहोस्: 公園に猫がいます।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "机の上に本が＿＿。", reading: "つくえのうえにほんが＿＿。", choices: ["います", "あります", "です", "します"], answer: 1, en: "There is a book on the desk.", bn: "টেবিলের ওপর একটা বই আছে।", ne: "टेबलमाथि किताब छ।" },
-                            { type: "order", parts: ["庭に", "犬が", "い", "ます"], reading: "にわにいぬがいます。", alts: ["犬が庭にいます"], en: "There is a dog in the garden.", bn: "বাগানে একটা কুকুর আছে।", ne: "बगैंचामा कुकुर छ।" }
-                        ],
-                        examples: [
-                            { jp: "わたしの部屋に机があります。", reading: "わたしのへやにつくえがあります。", en: "There is a desk in my room.", bn: "আমার ঘরে একটা টেবিল আছে।", ne: "मेरो कोठामा टेबल छ।" },
-                            { jp: "事務所にミラーさんがいます。", reading: "じむしょにミラーさんがいます。", en: "Mr. Miller is in the office.", bn: "অফিসে মিলার সান আছেন।", ne: "मिलरजी अफिसमा हुनुहुन्छ।" },
-                            { jp: "公園に猫がいます。", reading: "こうえんにねこがいます。", en: "There is a cat in the park.", bn: "পার্কে একটা বিড়াল আছে।", ne: "पार्कमा बिरालो छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "N1はN2(place)にあります／います",
-                        meanings: { en: "State where a known thing or person is, with N1 as the topic.", bn: "পরিচিত কোনো জিনিস বা ব্যক্তি কোথায় আছে তা বলে, N1 বাক্যের বিষয় (topic) হিসেবে থাকে।", ne: "N1 लाई विषय बनाएर थाहा भएको वस्तु वा व्यक्ति कहाँ छ भनेर बताउने।" },
-                        connection: ["N1（話題）+ は + 場所 + に + あります／います"],
-                        notes: [
-                            { en: "Use this when the thing is already known and you tell where it is: 郵便局は銀行の隣にあります.", bn: "জিনিসটা আগেই জানা থাকলে আর কোথায় আছে বলতে এটা: 郵便局は銀行の隣にあります।", ne: "वस्तु पहिल्यै थाहा भएर त्यो कहाँ छ भन्दा यो प्रयोग गर्नुहोस्: 郵便局は銀行の隣にあります।" },
-                            { en: "Short answer: ミラーさんは事務所です。 — です can replace にあります／にいます.", bn: "ছোট উত্তর: ミラーさんは事務所です। — です দিয়ে にあります／にいます বোঝানো যায়।", ne: "छोटो उत्तर: ミラーさんは事務所です。 — です ले にあります／にいます को सट्टा लिन सक्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "田中さん＿＿会議室にいます。", reading: "たなかさん＿＿かいぎしつにいます。", choices: ["が", "を", "は", "で"], answer: 2, en: "Mr. Tanaka is in the meeting room.", bn: "তানাকা সান মিটিং রুমে আছেন।", ne: "तानाकाजी बैठक कोठामा हुनुहुन्छ।" },
-                            { type: "order", parts: ["トイレは", "どこに", "あります", "か"], reading: "トイレはどこにありますか。", en: "Where is the toilet?", bn: "টয়লেট কোথায়?", ne: "शौचालय कहाँ छ?" }
-                        ],
-                        examples: [
-                            { jp: "東京ディズニーランドは千葉県にあります。", reading: "とうきょうディズニーランドはちばけんにあります。", en: "Tokyo Disneyland is in Chiba Prefecture.", bn: "টোকিও ডিজনিল্যান্ড চিবা প্রিফেকচারে।", ne: "टोकियो डिज्नील्यान्ड चिबा प्रिफेक्चरमा छ।" },
-                            { jp: "ミラーさんは事務所にいます。", reading: "ミラーさんはじむしょにいます。", en: "Mr. Miller is in the office.", bn: "মিলার সান অফিসে আছেন।", ne: "मिलरजी अफिसमा हुनुहुन्छ।" },
-                            { jp: "郵便局はどこにありますか。", reading: "ゆうびんきょくはどこにありますか。", en: "Where is the post office?", bn: "পোস্ট অফিস কোথায়?", ne: "हुलाक कार्यालय कहाँ छ?" }
-                        ]
-                    },
-                    {
-                        pattern: "N1(位置)のN2", reading: "N1(いち)のN2",
-                        meanings: { en: "Use position nouns (上/下/前/後ろ/中/隣 etc.) with の to locate something relative to another.", bn: "অবস্থান-বাচক বিশেষ্য (上/下/前/後ろ/中/隣 ইত্যাদি) の সহ ব্যবহার করে একটি জিনিসের সাপেক্ষে অন্যটির অবস্থান বলে।", ne: "स्थानसूचक नाम (上/下/前/後ろ/中/隣 आदि) लाई の सँग प्रयोग गरेर कुनै कुराको स्थान अर्कोको आधारमा बताउने।" },
-                        connection: ["名詞 + の + 上／下／前／後ろ／右／左／中／外／隣／近く／間"],
-                        notes: [
-                            { en: "The order is reversed from English: 机の上 = 'on (top of) the desk'.", bn: "ক্রম বাংলার মতো: 机の上 = 'টেবিলের ওপর'।", ne: "क्रम नेपालीजस्तै हो: 机の上 = 'टेबलमाथि'।" },
-                            { en: "Use で with these when an action happens there: 駅の前で待ちます.", bn: "সেখানে কোনো কাজ হলে で: 駅の前で待ちます।", ne: "त्यहाँ काम हुँदा यिनीहरूसँग で प्रयोग गर्नुहोस्: 駅の前で待ちます।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "かばんは机の＿＿にあります。", reading: "かばんはつくえの＿＿にあります。", choices: ["下の", "下で", "下が", "下"], answer: 3, en: "The bag is under the desk.", bn: "ব্যাগটা টেবিলের নিচে আছে।", ne: "झोला टेबलमुनि छ।" },
-                            { type: "order", parts: ["銀行は", "駅の", "前に", "あります"], reading: "ぎんこうはえきのまえにあります。", en: "The bank is in front of the station.", bn: "ব্যাংক স্টেশনের সামনে।", ne: "बैंक स्टेसनअगाडि छ।" }
-                        ],
-                        examples: [
-                            { jp: "机の上に写真があります。", reading: "つくえのうえにしゃしんがあります。", en: "There is a picture on the desk.", bn: "টেবিলের ওপর একটা ছবি আছে।", ne: "टेबलमाथि चित्र छ।" },
-                            { jp: "郵便局は銀行の隣にあります。", reading: "ゆうびんきょくはぎんこうのとなりにあります。", en: "The post office is next to the bank.", bn: "পোস্ট অফিস ব্যাংকের পাশে।", ne: "हुलाक कार्यालय बैंकको छेउमा छ।" },
-                            { jp: "駅の近くで友達に会いました。", reading: "えきのちかくでともだちにあいました。", en: "I met a friend near the station.", bn: "স্টেশনের কাছে এক বন্ধুর সাথে দেখা হয়েছে।", ne: "मैले स्टेसन नजिक साथीलाई भेटें।" }
-                        ]
-                    },
-                    {
-                        pattern: "〜と〜",
-                        meanings: { en: "Connects two or more nouns exhaustively — \"A and B.\"", bn: "দুই বা ততোধিক বিশেষ্যকে সম্পূর্ণভাবে যুক্ত করে — \"A এবং B\"।", ne: "दुई वा बढी नामलाई पूर्ण रूपमा जोड्छ — 'A र B'।" },
-                        connection: ["名詞A + と + 名詞B"],
-                        notes: [
-                            { en: "と lists everything — nothing else is there. To give only examples, use や.", bn: "と সব কিছুর তালিকা — এর বাইরে কিছু নেই। শুধু উদাহরণ দিতে や বলুন।", ne: "と ले सबै कुरा सूचीबद्ध गर्छ — अरू केही छैन। उदाहरण मात्र दिन や प्रयोग गर्नुहोस्।" },
-                            { en: "と joins nouns only, not sentences or verbs.", bn: "と শুধু বিশেষ্য জোড়ে, বাক্য বা ক্রিয়া নয়।", ne: "と ले नाम मात्र जोड्छ, वाक्य वा क्रिया होइन।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "パン＿＿牛乳を買いました。", reading: "パン＿＿ぎゅうにゅうをかいました。", choices: ["と", "の", "も", "を"], answer: 0, en: "I bought bread and milk.", bn: "রুটি আর দুধ কিনেছি।", ne: "मैले रोटी र दूध किनें।" },
-                            { type: "order", parts: ["わたしは", "姉と", "兄が", "います"], reading: "わたしはあねとあにがいます。", en: "I have an older sister and an older brother.", bn: "আমার একজন বড় বোন আর একজন বড় ভাই আছে।", ne: "मेरी दिदी र दाजु हुनुहुन्छ।" }
-                        ],
-                        examples: [
-                            { jp: "机の上に本とノートがあります。", reading: "つくえのうえにほんとノートがあります。", en: "There is a book and a notebook on the desk.", bn: "টেবিলের ওপর বই আর খাতা আছে।", ne: "टेबलमाथि किताब र कापी छन्।" },
-                            { jp: "私と友達は映画を見ました。", reading: "わたしとともだちはえいがをみました。", en: "My friend and I watched a movie.", bn: "আমি আর আমার বন্ধু সিনেমা দেখেছি।", ne: "म र मेरो साथीले सिनेमा हेर्यौं।" },
-                            { jp: "りんごとみかんを買いました。", reading: "りんごとみかんをかいました。", en: "I bought apples and oranges.", bn: "আপেল আর কমলা কিনেছি।", ne: "मैले स्याउ र सुन्तला किनें।" }
-                        ]
-                    },
-                    {
-                        pattern: "〜や〜など",
-                        meanings: { en: "Lists a few representative nouns from a larger group — \"A, B, and so on.\"", bn: "একটি বড় দল থেকে কিছু প্রতিনিধিত্বমূলক বিশেষ্যের তালিকা দেয় — \"A, B, ইত্যাদি\"।", ne: "ठूलो समूहबाट केही प्रतिनिधि नाम सूचीबद्ध गर्छ — 'A, B आदि'।" },
-                        connection: ["名詞A + や + 名詞B + など"],
-                        notes: [
-                            { en: "や implies there are more items; など at the end makes that explicit and is optional.", bn: "や বোঝায় আরও জিনিস আছে; শেষে など তা স্পষ্ট করে, তবে ঐচ্ছিক।", ne: "や ले अरू पनि छन् भन्ने बुझाउँछ; अन्त्यको など ले त्यसलाई स्पष्ट पार्छ र ऐच्छिक हो।" },
-                            { en: "Compare: 本とノート (exactly these two) vs 本やノート (these and others).", bn: "তুলনা: 本とノート (ঠিক এই দুটো) আর 本やノート (এগুলো আর আরও কিছু)।", ne: "तुलना गर्नुहोस्: 本とノート (यी दुई मात्र) र 本やノート (यी र अरू)।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "かばんの中に本＿＿ペンなどがあります。", reading: "かばんのなかにほん＿＿ペンなどがあります。", choices: ["と", "や", "の", "が"], answer: 1, en: "There are things like books and pens in my bag.", bn: "ব্যাগে বই, কলম ইত্যাদি আছে।", ne: "मेरो झोलामा किताब, कलम जस्ता चीजहरू छन्।" },
-                            { type: "order", parts: ["机の上に", "辞書や", "ノートなどが", "あります"], reading: "つくえのうえにじしょやノートなどがあります。", en: "There are dictionaries, notebooks and so on, on the desk.", bn: "টেবিলের ওপর অভিধান, খাতা ইত্যাদি আছে।", ne: "टेबलमाथि शब्दकोश, कापी आदि छन्।" }
-                        ],
-                        examples: [
-                            { jp: "机の上に本やノートなどがあります。", reading: "つくえのうえにほんやノートなどがあります。", en: "There are things like books, notebooks, and so on, on the desk.", bn: "টেবিলের ওপর বই, খাতা ইত্যাদি আছে।", ne: "टेबलमाथि किताब, कापी आदि चीजहरू छन्।" },
-                            { jp: "スーパーでりんごやみかんなどを買いました。", reading: "スーパーでりんごやみかんなどをかいました。", en: "I bought things like apples, oranges, and so on at the supermarket.", bn: "সুপারমার্কেট থেকে আপেল, কমলা ইত্যাদি কিনেছি।", ne: "मैले सुपरमार्केटमा स्याउ, सुन्तला आदि किनें।" },
-                            { jp: "週末は掃除や洗濯などをします。", reading: "しゅうまつはそうじやせんたくなどをします。", en: "On weekends I do things like cleaning, laundry, and so on.", bn: "সপ্তাহান্তে ঘর পরিষ্কার, কাপড় ধোয়া ইত্যাদি করি।", ne: "सप्ताहान्तमा म सरसफाइ, लुगा धुने आदि काम गर्छु।" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "objects-places-demonstratives",
-                title: "Objects, Places & Demonstratives",
-                items: [
-                    {
-                        pattern: "ここ／そこ／あそこ",
-                        meanings: { en: "Demonstrative pronouns for places — here, there (near listener), over there.", bn: "স্থানের জন্য নির্দেশক সর্বনাম — এখানে, সেখানে (শ্রোতার কাছে), ওখানে।", ne: "ठाउँका लागि सङ्केतवाचक सर्वनाम — यहाँ, त्यहाँ (सुन्नेको नजिक), उता।" },
-                        connection: ["ここ／そこ／あそこ + は／に／で ..."],
-                        notes: [
-                            { en: "The same こ／そ／あ／ど system as これ and この: ここ (here), そこ (there), あそこ (over there), どこ (where).", bn: "これ আর この-এর মতো একই こ／そ／あ／ど নিয়ম: ここ (এখানে), そこ (ওখানে), あそこ (ওইখানে), どこ (কোথায়)।", ne: "これ र この जस्तै こ／そ／あ／ど प्रणाली: ここ (यहाँ), そこ (त्यहाँ), あそこ (उता), どこ (कहाँ)।" },
-                            { en: "Note it is あそこ, not あこ.", bn: "খেয়াল করুন, あこ নয়, あそこ।", ne: "याद गर्नुहोस्, あこ होइन あそこ हो।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "トイレは＿＿ですか。", choices: ["どれ", "どの", "どこ", "だれ"], answer: 2, en: "Where is the toilet?", bn: "টয়লেট কোথায়?", ne: "शौचालय कहाँ छ?" },
-                            { type: "order", parts: ["ここは", "わたしの", "会社", "です"], reading: "ここはわたしのかいしゃです。", en: "This is my company.", bn: "এটা আমার অফিস।", ne: "यो मेरो कम्पनी हो।" }
-                        ],
-                        examples: [
-                            { jp: "ここは教室です。", reading: "ここはきょうしつです。", en: "This is the classroom.", bn: "এটা ক্লাসরুম।", ne: "यो कक्षाकोठा हो।" },
-                            { jp: "そこに座ってください。", reading: "そこにすわってください。", en: "Please sit there.", bn: "ওখানে বসুন।", ne: "कृपया त्यहाँ बस्नुहोस्।" },
-                            { jp: "あそこに銀行があります。", reading: "あそこにぎんこうがあります。", en: "There is a bank over there.", bn: "ওইখানে একটা ব্যাংক আছে।", ne: "उता बैंक छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "こちら／そちら／あちら／どちら",
-                        meanings: { en: "Polite equivalents of ここ／そこ／あそこ／どこ — also used to ask where someone is from.", bn: "ここ／そこ／あそこ／どこ-এর নম্র রূপ — কেউ কোথা থেকে এসেছে তা জিজ্ঞাসা করতেও ব্যবহৃত হয়।", ne: "ここ／そこ／あそこ／どこ का नम्र रूप — कोही कहाँबाट आएको हो भनेर सोध्न पनि प्रयोग हुन्छ।" },
-                        connection: ["こちら／そちら／あちら／どちら + は／へ ..."],
-                        notes: [
-                            { en: "Use こちら etc. in shops and with customers — they sound more polite.", bn: "দোকানে বা গ্রাহকের সাথে こちら ইত্যাদি বলুন — বেশি ভদ্র শোনায়।", ne: "पसलमा र ग्राहकसँग こちら आदि प्रयोग गर्नुहोस् — बढी नम्र सुनिन्छ।" },
-                            { en: "こちら can also mean 'this person': こちらは田中さんです (introducing someone).", bn: "こちら 'ইনি' অর্থেও আসে: こちらは田中さんです (কাউকে পরিচয় করানো)।", ne: "こちら को अर्थ 'यहाँ हुनुहुने व्यक्ति' पनि हुन्छ: こちらは田中さんです (कसैलाई चिनाउँदा)।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "エレベーターは＿＿です。", choices: ["あの", "あれの", "あそこの", "あちら"], answer: 3, en: "The elevator is over there.", bn: "লিফট ওইদিকে।", ne: "लिफ्ट उता छ।" },
-                            { type: "order", parts: ["受付は", "こちら", "です", "よ"], reading: "うけつけはこちらですよ。", en: "Reception is this way.", bn: "রিসেপশন এদিকে।", ne: "स्वागत कक्ष यता छ।" }
-                        ],
-                        examples: [
-                            { jp: "こちらへどうぞ。", en: "This way, please.", bn: "এদিকে আসুন।", ne: "यता आउनुहोस्।" },
-                            { jp: "お国はどちらですか。", reading: "おくにはどちらですか。", en: "Where are you from?", bn: "আপনার দেশ কোনটা?", ne: "तपाईं कहाँबाट हुनुहुन्छ?" },
-                            { jp: "エレベーターはあちらです。", en: "The elevator is that way.", bn: "লিফট ওদিকে।", ne: "लिफ्ट त्यता छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "どのN",
-                        meanings: { en: "Ask the listener to identify one among more than two concrete options.", bn: "দুইয়ের বেশি সুনির্দিষ্ট বিকল্পের মধ্যে একটি শনাক্ত করতে শ্রোতাকে জিজ্ঞাসা করা।", ne: "दुईभन्दा बढी ठोस विकल्पमध्ये एउटा चिनाउन सुन्नेलाई सोध्ने।" },
-                        connection: ["どの + 名詞"],
-                        notes: [
-                            { en: "どの is used for three or more options; for two, use どちら.", bn: "তিন বা তার বেশি বিকল্পে どの; দুটো হলে どちら।", ne: "तीन वा बढी विकल्पमा どの; दुईमा どちら प्रयोग गर्नुहोस्।" },
-                            { en: "Like この, どの needs a noun after it: どの人, どの傘.", bn: "この-এর মতো どの-এর পরেও বিশেষ্য লাগে: どの人, どの傘।", ne: "この जस्तै どの पछि नाम चाहिन्छ: どの人, どの傘।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "＿＿かばんがあなたのですか。", choices: ["どの", "どれ", "どこ", "どちら"], answer: 0, en: "Which bag is yours?", bn: "কোন ব্যাগটা আপনার?", ne: "तपाईंको झोला कुन हो?" },
-                            { type: "order", parts: ["田中さんは", "どの", "人", "ですか"], reading: "たなかさんはどのひとですか。", en: "Which person is Mr. Tanaka?", bn: "তানাকা সান কোনজন?", ne: "तानाकाजी कुन व्यक्ति हुनुहुन्छ?" }
-                        ],
-                        examples: [
-                            { jp: "サントスさんはどの人ですか。…あの人です。", reading: "サントスさんはどのひとですか。…あのひとです。", en: "Which one is Mr. Santos? …That person over there.", bn: "সান্তোস সান কোনজন? …ওই যে ওই লোকটা।", ne: "सान्तोसजी कुन हुनुहुन्छ? …उता हुनुहुने व्यक्ति।" },
-                            { jp: "どの傘があなたのですか。", reading: "どのかさがあなたのですか。", en: "Which umbrella is yours?", bn: "কোন ছাতাটা আপনার?", ne: "तपाईंको छाता कुन हो?" },
-                            { jp: "どの店が安いですか。", reading: "どのみせがやすいですか。", en: "Which shop is cheap?", bn: "কোন দোকানটা সস্তা?", ne: "कुन पसल सस्तो छ?" }
-                        ]
-                    },
-                    {
-                        pattern: "S1か、S2か",
-                        meanings: { en: "Ask the listener to choose between two alternatives.", bn: "শ্রোতাকে দুটি বিকল্পের মধ্যে একটি বেছে নিতে বলা।", ne: "दुई विकल्पमध्ये एउटा छान्न सुन्नेलाई सोध्ने।" },
-                        connection: ["文1か、文2か"],
-                        notes: [
-                            { en: "Don't answer with はい or いいえ — name your choice: コーヒーです.", bn: "はい বা いいえ দিয়ে উত্তর দেবেন না — পছন্দটা বলুন: コーヒーです।", ne: "はい वा いいえ ले उत्तर नदिनुहोस् — आफ्नो छनोट भन्नुहोस्: コーヒーです।" },
-                            { en: "Both parts end in か: AですかBですか.", bn: "দুটো অংশই か দিয়ে শেষ হয়: Aですか、Bですか।", ne: "दुवै भाग か मा टुङ्गिन्छन्: AですかBですか।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "これはペンです＿＿、鉛筆ですか。", reading: "これはペンです＿＿、えんぴつですか。", choices: ["と", "か", "も", "や"], answer: 1, en: "Is this a pen or a pencil?", bn: "এটা কলম, নাকি পেনসিল?", ne: "यो कलम हो कि सिसाकलम?" },
-                            { type: "order", parts: ["お茶ですか、", "コーヒー", "です", "か"], reading: "おちゃですか、コーヒーですか。", en: "Tea or coffee?", bn: "চা, নাকি কফি?", ne: "चिया कि कफी?" }
-                        ],
-                        examples: [
-                            { jp: "これは「9」ですか、「7」ですか。", en: "Is this a '9' or a '7'?", bn: "এটা কি “৯”, নাকি “৭”?", ne: "यो '९' हो कि '७'?" },
-                            { jp: "コーヒーですか、紅茶ですか。", reading: "コーヒーですか、こうちゃですか。", en: "Coffee or black tea?", bn: "কফি, নাকি চা?", ne: "कफी कि कालो चिया?" },
-                            { jp: "今日ですか、明日ですか。", reading: "きょうですか、あしたですか。", en: "Today or tomorrow?", bn: "আজ, নাকি কাল?", ne: "आज कि भोलि?" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "shopping-money-clothing",
-                title: "Shopping, Money & Clothing",
-                items: [
-                    {
-                        pattern: "とても",
-                        meanings: { en: "An adverb of degree meaning 'very', placed before the adjective it modifies — used in affirmative sentences.", bn: "\"অত্যন্ত/খুব\" অর্থবোধক মাত্রাবাচক ক্রিয়াবিশেষণ, যে বিশেষণকে বিশেষায়িত করে তার আগে বসে — শুধু ইতিবাচক বাক্যে ব্যবহৃত হয়।", ne: "मात्रा बुझाउने क्रियाविशेषण, अर्थ 'धेरै' — विशेषणअघि राखिन्छ र सकारात्मक वाक्यमा प्रयोग हुन्छ।" },
-                        connection: ["とても + 形容詞"],
-                        notes: [
-                            { en: "With negatives use あまり (not very) instead: あまり高くないです.", bn: "নেতিবাচকে とても নয়, あまり: あまり高くないです।", ne: "नकारात्मकमा あまり (त्यति) प्रयोग गर्नुहोस्: あまり高くないです।" },
-                            { en: "とても is neutral; すごく is more casual and common in speech.", bn: "とても সাধারণ; কথায় すごく বেশি ঘরোয়া আর প্রচলিত।", ne: "とても तटस्थ हो; すごく बढी अनौपचारिक र बोलीमा प्रचलित छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "この本は＿＿おもしろいです。", reading: "このほんは＿＿おもしろいです。", choices: ["あまり", "全然", "とても", "ぜんぜん"], answer: 2, en: "This book is very interesting.", bn: "এই বইটা খুব মজার।", ne: "यो किताब धेरै रमाइलो छ।" },
-                            { type: "order", parts: ["今日は", "とても", "暑い", "です"], reading: "きょうはとてもあついです。", en: "It's very hot today.", bn: "আজ খুব গরম।", ne: "आज धेरै गर्मी छ।" }
-                        ],
-                        examples: [
-                            { jp: "ペキンはとても寒いです。", reading: "ペキンはとてもさむいです。", en: "Beijing is very cold.", bn: "বেইজিং খুব ঠান্ডা।", ne: "बेइजिङ धेरै चिसो छ।" },
-                            { jp: "この映画はとても面白いです。", reading: "このえいがはとてもおもしろいです。", en: "This movie is very interesting.", bn: "এই সিনেমাটা খুব মজার।", ne: "यो सिनेमा धेरै रमाइलो छ।" },
-                            { jp: "日本の食べ物はとてもおいしいです。", reading: "にほんのたべものはとてもおいしいです。", en: "Japanese food is very delicious.", bn: "জাপানের খাবার খুব সুস্বাদু।", ne: "जापानी खाना धेरै मिठो हुन्छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "S1が、S2",
-                        meanings: { en: "が connects two sentences to mean 'but' — a milder contrast than けど.", bn: "が দুটি বাক্যকে \"কিন্তু\" অর্থে যুক্ত করে — けど-এর চেয়ে মৃদু বৈপরীত্য।", ne: "が ले दुई वाक्य जोडेर 'तर' बुझाउँछ — けど भन्दा नरम विरोधाभास।" },
-                        connection: ["文1が、文2"],
-                        notes: [
-                            { en: "The polite style continues after が: 〜ですが、〜です.", bn: "が-এর পরেও ভদ্র রূপ থাকে: 〜ですが、〜です।", ne: "が पछि पनि नम्र शैली नै रहन्छ: 〜ですが、〜です।" },
-                            { en: "すみませんが and 失礼ですが use が as a soft lead-in, not a real 'but'.", bn: "すみませんが, 失礼ですが-তে が নরম ভূমিকা, আসল 'কিন্তু' নয়।", ne: "すみませんが र 失礼ですが मा が नरम सुरुवात मात्र हो, वास्तविक 'तर' होइन।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "この店は安いです＿＿、おいしくないです。", reading: "このみせはやすいです＿＿、おいしくないです。", choices: ["から", "と", "も", "が"], answer: 3, en: "This shop is cheap, but the food isn't good.", bn: "এই দোকানটা সস্তা, কিন্তু খাবার মজার নয়।", ne: "यो पसल सस्तो छ, तर खाना मिठो छैन।" },
-                            { type: "order", parts: ["日本語は", "難しいですが、", "おもしろい", "です"], reading: "にほんごはむずかしいですが、おもしろいです。", en: "Japanese is difficult, but interesting.", bn: "জাপানি কঠিন, কিন্তু মজার।", ne: "जापानी भाषा गाह्रो छ, तर रमाइलो छ।" }
-                        ],
-                        examples: [
-                            { jp: "日本の食べ物はおいしいですが、高いです。", reading: "にほんのたべものはおいしいですが、たかいです。", en: "Japanese food is good, but expensive.", bn: "জাপানের খাবার সুস্বাদু, কিন্তু দামি।", ne: "जापानी खाना मिठो छ, तर महँगो छ।" },
-                            { jp: "すみませんが、塩を取ってください。", reading: "すみませんが、しおをとってください。", en: "Excuse me, but please pass the salt.", bn: "মাফ করবেন, লবণটা একটু দেবেন?", ne: "माफ गर्नुहोस्, कृपया नुन दिनुहोस्।" },
-                            { jp: "辛いですが、おいしいです。", reading: "からいですが、おいしいです。", en: "It's spicy, but tasty.", bn: "ঝাল, কিন্তু মজার।", ne: "पिरो छ, तर मिठो छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "Word(s)ですか（確認）", reading: "Word(s)ですか（かくにん）",
-                        meanings: { en: "Confirm a word or phrase by repeating it back with か.", bn: "কোনো শব্দ বা বাক্যাংশ か যোগ করে পুনরাবৃত্তি করে নিশ্চিত করা।", ne: "शब्द वा वाक्यांशलाई か सँग दोहोर्याएर पुष्टि गर्ने।" },
-                        connection: ["確認したい言葉 + ですか"],
-                        notes: [
-                            { en: "Repeating back is very common in Japanese to show you heard correctly.", bn: "ঠিক শুনেছেন বোঝাতে কথাটা আবার বলা জাপানিতে খুব স্বাভাবিক।", ne: "ठीक सुनेको देखाउन दोहोर्याउनु जापानीमा धेरै सामान्य हो।" },
-                            { en: "Saying it with falling intonation sounds like 'Oh, I see'; rising sounds like checking.", bn: "নিচু সুরে বললে 'ও আচ্ছা' শোনায়; উঁচু সুরে বললে যাচাই।", ne: "अवरोही स्वरमा भन्दा 'ए, बुझें' जस्तो, आरोही स्वरमा भन्दा पुष्टि गरेजस्तो सुनिन्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "A: 大阪駅です。 B: 大阪駅です＿＿。わかりました。", reading: "A: おおさかえきです。 B: おおさかえきです＿＿。わかりました。", choices: ["か", "ね", "よ", "も"], answer: 0, en: "A: It's Osaka Station. B: Osaka Station? Got it.", bn: "ক: ওসাকা স্টেশন। খ: ওসাকা স্টেশন? বুঝেছি।", ne: "A: ओसाका स्टेसन हो। B: ओसाका स्टेसन? बुझें।" },
-                            { type: "order", parts: ["三時", "です", "か", "。わかりました"], reading: "さんじですか。わかりました。", en: "Three o'clock? Got it.", bn: "তিনটা? বুঝেছি।", ne: "तीन बजे? बुझें।" }
-                        ],
-                        examples: [
-                            { jp: "ユニューヤ・ストアはどこですか。…ユニューヤ・ストアですか。あのビルの中です。", reading: "ユニューヤ・ストアはどこですか。…ユニューヤ・ストアですか。あのビルのなかです。", en: "Where is Yunyu-ya Store? ...Yunyu-ya Store? It's in that building.", bn: "ইউনিউয়া স্টোর কোথায়? …ইউনিউয়া স্টোর? ওই বিল্ডিংয়ের ভেতরে।", ne: "युन्युया पसल कहाँ छ? …युन्युया पसल? त्यो भवनमा छ।" },
-                            { jp: "871の6813ですね。", en: "871-6813, right?", bn: "৮৭১-এর ৬৮১৩, তাই তো?", ne: "८७१-६८१३, होइन?" },
-                            { jp: "京都駅ですか。分かりました。", reading: "きょうとえきですか。わかりました。", en: "Kyoto station? Got it.", bn: "কিয়োতো স্টেশন? বুঝেছি।", ne: "क्योतो स्टेसन? बुझें।" }
-                        ]
-                    },
-                    {
-                        pattern: "そうですね",
-                        meanings: { en: "Express agreement or sympathy with what the listener just said — unlike そうですか, which reacts to new information.", bn: "শ্রোতা মাত্র যা বলল তার সাথে সহমত বা সহানুভূতি প্রকাশ করে — そうですか-এর বিপরীতে, যা নতুন তথ্যে প্রতিক্রিয়া জানায়।", ne: "सुन्नेले भर्खरै भनेको कुरामा सहमति वा सहानुभूति जनाउने — नयाँ जानकारीमा प्रतिक्रिया दिने そうですか भन्दा फरक।" },
-                        connection: ["そうですね"],
-                        notes: [
-                            { en: "そうですね = 'I agree'; そうですか = 'Oh, really? (I didn't know)'.", bn: "そうですね = 'ঠিক বলেছেন'; そうですか = 'তাই নাকি? (জানতাম না)'।", ne: "そうですね = 'म सहमत छु'; そうですか = 'ए, साँच्चै? (थाहा थिएन)'।" },
-                            { en: "そうですね… with a long pause also means 'let me think'.", bn: "টেনে বললে そうですね… মানে 'একটু ভেবে দেখি'।", ne: "लामो विरामसहितको そうですね… को अर्थ 'सोचूँ त' पनि हो।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "A: いい天気ですね。 B: ＿＿。", reading: "A: いいてんきですね。 B: ＿＿。", choices: ["そうですか", "そうですね", "そうじゃありません", "はい、そうです"], answer: 1, en: "A: Nice weather, isn't it? B: Yes, it is.", bn: "ক: আবহাওয়াটা সুন্দর, তাই না? খ: ঠিক বলেছেন।", ne: "A: राम्रो मौसम छ, होइन? B: हो, छ।" },
-                            { type: "order", parts: ["今日は", "寒い", "です", "ね"], reading: "きょうはさむいですね。", en: "It's cold today, isn't it?", bn: "আজ ঠান্ডা, তাই না?", ne: "आज चिसो छ, होइन?" }
-                        ],
-                        examples: [
-                            { jp: "寒くなりましたね。…そうですね。", reading: "さむくなりましたね。…そうですね。", en: "It's got cold, hasn't it? ...Yes, it has.", bn: "ঠান্ডা পড়ে গেছে, তাই না? …ঠিক বলেছেন।", ne: "चिसो भयो, होइन? …हो, भयो।" },
-                            { jp: "このラーメンはおいしいですね。…そうですね。", en: "This ramen is delicious, isn't it? ...Yes, it is.", bn: "এই রামেনটা মজার, তাই না? …ঠিক বলেছেন।", ne: "यो रामेन मिठो छ, होइन? …हो, छ।" },
-                            { jp: "今日は暑いですね。…そうですね。", reading: "きょうはあついですね。…そうですね。", en: "It's hot today, isn't it? ...Yes, it is.", bn: "আজ গরম, তাই না? …ঠিক বলেছেন।", ne: "आज गर्मी छ, होइन? …हो, छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "Quantifierだけ／Nだけ",
-                        meanings: { en: "Add だけ after a quantifier or noun to mean 'only'.", bn: "পরিমাণবাচক শব্দ বা বিশেষ্যের পর だけ যোগ করলে \"শুধুমাত্র\" অর্থ প্রকাশ পায়।", ne: "मात्रा वा नामपछि だけ थपेर 'मात्र' भन्ने अर्थ।" },
-                        connection: ["数量／名詞 + だけ"],
-                        notes: [
-                            { en: "だけ follows a noun or number: 一人だけ, 日曜日だけ.", bn: "だけ বিশেষ্য বা সংখ্যার পরে বসে: 一人だけ, 日曜日だけ।", ne: "だけ नाम वा अङ्कपछि आउँछ: 一人だけ, 日曜日だけ।" },
-                            { en: "しか + negative also means 'only' (N4): 一人しかいません.", bn: "しか + নেতিবাচক-ও 'শুধু' বোঝায় (N4): 一人しかいません।", ne: "しか + नकारात्मकले पनि 'मात्र' बुझाउँछ (N4): 一人しかいません।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "教室に学生が一人＿＿います。", reading: "きょうしつにがくせいがひとり＿＿います。", choices: ["も", "と", "だけ", "や"], answer: 2, en: "There is only one student in the classroom.", bn: "ক্লাসরুমে মাত্র একজন ছাত্র আছে।", ne: "कक्षाकोठामा एक जना विद्यार्थी मात्र छ।" },
-                            { type: "order", parts: ["休みは", "土曜日", "だけ", "です"], reading: "やすみはどようびだけです。", en: "My only day off is Saturday.", bn: "ছুটি শুধু শনিবার।", ne: "मेरो बिदा शनिबार मात्र हो।" }
-                        ],
-                        examples: [
-                            { jp: "パワー電気に外国人の社員が一人だけいます。", reading: "パワーでんきにがいこくじんのしゃいんがひとりだけいます。", en: "There is only one foreign employee at Power Electric.", bn: "পাওয়ার ইলেকট্রিকে বিদেশি কর্মী মাত্র একজন আছেন।", ne: "पावर इलेक्ट्रिकमा एक जना मात्र विदेशी कर्मचारी छन्।" },
-                            { jp: "休みは日曜日だけです。", reading: "やすみはにちようびだけです。", en: "I only have Sundays off.", bn: "ছুটি শুধু রবিবার।", ne: "मेरो आइतबार मात्र बिदा हुन्छ।" },
-                            { jp: "少しだけ食べました。", reading: "すこしだけたべました。", en: "I ate just a little.", bn: "অল্প একটু খেয়েছি।", ne: "मैले अलिकति मात्र खाएँ।" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "getting-around-time-sequencing",
-                title: "Getting Around Town & Time Sequencing",
-                items: [
-                    {
-                        pattern: "〜に行きます",
-                        reading: "〜にいきます",
-                        meanings: { en: "Marks a destination with a movement verb — \"go to\" a place.", bn: "গতিবাচক ক্রিয়ার সাথে গন্তব্যস্থল চিহ্নিত করে — কোথাও \"যাওয়া\" বোঝাতে।", ne: "गतिबोधक क्रियासँग गन्तव्य चिनाउँछ — कुनै ठाउँ 'मा जानु'।" },
-                        connection: ["場所 + に + 行きます／来ます／帰ります"],
-                        notes: [
-                            { en: "へ (pronounced 'e') can replace に for direction: 学校へ行きます.", bn: "দিক বোঝাতে に-এর জায়গায় へ (উচ্চারণ 'এ') বসতে পারে: 学校へ行きます।", ne: "दिशा बुझाउन に को सट्टा へ ('ए' उच्चारण) प्रयोग गर्न सकिन्छ: 学校へ行きます।" },
-                            { en: "Don't use で for destinations: 東京で行きます is wrong.", bn: "গন্তব্যে で নয়: 東京で行きます ভুল।", ne: "गन्तव्यका लागि で प्रयोग नगर्नुहोस्: 東京で行きます गलत हो।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "明日、銀行＿＿行きます。", reading: "あした、ぎんこう＿＿いきます。", choices: ["で", "を", "が", "へ"], answer: 3, en: "I'll go to the bank tomorrow.", bn: "কাল ব্যাংকে যাব।", ne: "म भोलि बैंक जान्छु।" },
-                            { type: "order", parts: ["何時に", "うちへ", "帰り", "ますか"], reading: "なんじにうちへかえりますか。", alts: ["うちへ何時に帰りますか"], en: "What time will you go home?", bn: "কয়টায় বাসায় ফিরবেন?", ne: "तपाईं कति बजे घर जानुहुन्छ?" }
-                        ],
-                        examples: [
-                            { jp: "学校に行きます。", reading: "がっこうにいきます。", en: "I go to school.", bn: "স্কুলে যাই।", ne: "म स्कुल जान्छु।" },
-                            { jp: "明日、東京に行きます。", reading: "あした、とうきょうにいきます。", en: "I will go to Tokyo tomorrow.", bn: "কাল টোকিও যাব।", ne: "म भोलि टोकियो जान्छु।" },
-                            { jp: "毎年、国に帰ります。", reading: "まいとし、くににかえります。", en: "I return to my country every year.", bn: "প্রতি বছর দেশে ফিরি।", ne: "म हरेक वर्ष आफ्नो देश फर्कन्छु।" }
-                        ]
-                    },
-                    {
-                        pattern: "N(place)をV(移動動詞)", reading: "N(place)をV(いどうどうし)",
-                        meanings: { en: "Use を to mark the place a person or thing passes through, with a verb of movement.", bn: "গতিবাচক ক্রিয়ার সাথে を ব্যবহার করে সেই স্থান চিহ্নিত করে যার মধ্য দিয়ে কেউ বা কিছু অতিক্রম করে।", ne: "गतिबोधक क्रियासँग कोही वा केही पार गर्ने ठाउँ を ले चिनाउने।" },
-                        connection: ["場所 + を + 歩きます／渡ります／散歩します 等"],
-                        notes: [
-                            { en: "を here means 'through / along / across', not an object: 公園を散歩します.", bn: "এখানে を মানে 'ভেতর দিয়ে / ধরে / পার হয়ে', কর্ম নয়: 公園を散歩します।", ne: "यहाँ を को अर्थ 'हुँदै / भएर / पारि' हो, कर्म होइन: 公園を散歩します।" },
-                            { en: "Leaving a place also takes を: 家を出ます, 電車を降ります.", bn: "কোনো জায়গা ছেড়ে যাওয়াতেও を: 家を出ます, 電車を降ります।", ne: "कुनै ठाउँबाट निस्कँदा पनि を लाग्छ: 家を出ます, 電車を降ります।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "毎朝、公園＿＿散歩します。", reading: "まいあさ、こうえん＿＿さんぽします。", choices: ["を", "に", "へ", "が"], answer: 0, en: "I take a walk in the park every morning.", bn: "প্রতিদিন সকালে পার্কে হাঁটি।", ne: "म हरेक बिहान पार्कमा घुम्छु।" },
-                            { type: "order", parts: ["あの", "橋を", "渡り", "ます"], reading: "あのはしをわたります。", en: "I cross that bridge.", bn: "ওই সেতুটা পার হই।", ne: "म त्यो पुल पार गर्छु।" }
-                        ],
-                        examples: [
-                            { jp: "公園を散歩します。", reading: "こうえんをさんぽします。", en: "I take a walk in the park.", bn: "পার্কে হাঁটি।", ne: "म पार्कमा घुम्छु।" },
-                            { jp: "道を渡ります。", reading: "みちをわたります。", en: "I cross the road.", bn: "রাস্তা পার হই।", ne: "म बाटो काट्छु।" },
-                            { jp: "交差点を右へ曲がります。", reading: "こうさてんをみぎへまがります。", en: "I turn to the right at the intersection.", bn: "মোড়ে গিয়ে ডানে ঘুরি।", ne: "म चोकमा दायाँ मोडिन्छु।" }
-                        ]
-                    },
-                    {
-                        pattern: "〜から〜まで",
-                        meanings: { en: "Marks a starting point and an ending point — of time or place.", bn: "সময় বা স্থানের শুরু এবং শেষ বিন্দু চিহ্নিত করে।", ne: "समय वा ठाउँको सुरु र अन्त्य बिन्दु चिनाउँछ।" },
-                        connection: ["名詞（時間／場所）+ から + 名詞（時間／場所）+ まで"],
-                        notes: [
-                            { en: "から and まで can be used alone: 九時から始まります, 五時まで働きます.", bn: "から আর まで আলাদাভাবেও বসে: 九時から始まります, 五時まで働きます।", ne: "から र まで एक्लै पनि प्रयोग हुन्छन्: 九時から始まります, 五時まで働きます।" },
-                            { en: "Don't confuse まで (until) with までに (by a deadline, Ch. 18).", bn: "まで (পর্যন্ত) আর までに (নির্দিষ্ট সময়ের মধ্যে, অধ্যায় ১৮) গুলিয়ে ফেলবেন না।", ne: "まで (सम्म) र までに (… भित्र, समयसीमा, अध्याय १८) नझुक्याउनुहोस्।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "銀行は九時＿＿三時までです。", reading: "ぎんこうはくじ＿＿さんじまでです。", choices: ["まで", "から", "に", "で"], answer: 1, en: "The bank is open from nine to three.", bn: "ব্যাংক নয়টা থেকে তিনটা পর্যন্ত খোলা।", ne: "बैंक नौ बजेदेखि तीन बजेसम्म खुला हुन्छ।" },
-                            { type: "order", parts: ["東京から", "大阪まで", "新幹線で", "行きます"], reading: "とうきょうからおおさかまでしんかんせんでいきます。", alts: ["新幹線で東京から大阪まで行きます"], en: "I go from Tokyo to Osaka by bullet train.", bn: "টোকিও থেকে ওসাকা পর্যন্ত শিনকানসেনে যাই।", ne: "म टोकियोदेखि ओसाकासम्म बुलेट ट्रेनमा जान्छु।" }
-                        ],
-                        examples: [
-                            { jp: "九時から五時まで働きます。", reading: "くじからごじまではたらきます。", en: "I work from nine to five.", bn: "নয়টা থেকে পাঁচটা পর্যন্ত কাজ করি।", ne: "म नौ बजेदेखि पाँच बजेसम्म काम गर्छु।" },
-                            { jp: "家から駅まで歩きます。", reading: "いえからえきまであるきます。", en: "I walk from home to the station.", bn: "বাসা থেকে স্টেশন পর্যন্ত হেঁটে যাই।", ne: "म घरदेखि स्टेसनसम्म हिँडेर जान्छु।" },
-                            { jp: "月曜日から金曜日まで学校があります。", reading: "げつようびからきんようびまでがっこうがあります。", en: "There is school from Monday to Friday.", bn: "সোমবার থেকে শুক্রবার পর্যন্ত স্কুল আছে।", ne: "सोमबारदेखि शुक्रबारसम्म स्कुल हुन्छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "Sね",
-                        meanings: { en: "Add ね to the end of a sentence to show sympathy or seek the listener's agreement.", bn: "সহানুভূতি দেখাতে বা শ্রোতার সম্মতি চাইতে বাক্যের শেষে ね যোগ করা হয়।", ne: "सहानुभूति देखाउन वा सुन्नेको सहमति खोज्न वाक्यको अन्त्यमा ね थप्ने।" },
-                        connection: ["文 + ね"],
-                        notes: [
-                            { en: "ね assumes the listener already knows or feels the same.", bn: "ね ধরে নেয় শ্রোতাও জানে বা একমত।", ne: "ね ले सुन्नेलाई पनि थाहा छ वा त्यस्तै लाग्छ भन्ने मान्छ।" },
-                            { en: "Too many ね can sound pushy; use it where you really expect agreement.", bn: "বেশি ね একটু জোর করা শোনায়; যেখানে সত্যিই সম্মতি আশা করেন সেখানে বলুন।", ne: "धेरै ね ले दबाब दिएजस्तो सुनिन्छ; साँच्चै सहमति अपेक्षा गर्दा मात्र प्रयोग गर्नुहोस्।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "このケーキ、おいしいです＿＿。…ええ、本当に。", reading: "このケーキ、おいしいです＿＿。…ええ、ほんとうに。", choices: ["よ", "か", "ね", "も"], answer: 2, en: "This cake is delicious, isn't it? …Yes, really.", bn: "এই কেকটা মজার, তাই না? …হ্যাঁ, সত্যিই।", ne: "यो केक मिठो छ, होइन? …हो, साँच्चै।" },
-                            { type: "order", parts: ["今日は", "いい", "天気です", "ね"], reading: "きょうはいいてんきですね。", en: "It's nice weather today, isn't it?", bn: "আজ সুন্দর আবহাওয়া, তাই না?", ne: "आज राम्रो मौसम छ, होइन?" }
-                        ],
-                        examples: [
-                            { jp: "大変ですね。", reading: "たいへんですね。", en: "That must be hard.", bn: "খুব কষ্টের ব্যাপার, তাই না?", ne: "त्यो त गाह्रो होला।" },
-                            { jp: "いい天気ですね。", reading: "いいてんきですね。", en: "Nice weather, isn't it?", bn: "আবহাওয়াটা সুন্দর, তাই না?", ne: "राम्रो मौसम छ, होइन?" },
-                            { jp: "このラーメンはおいしいですね。", en: "This ramen is delicious, isn't it?", bn: "এই রামেনটা মজার, তাই না?", ne: "यो रामेन मिठो छ, होइन?" }
-                        ]
-                    },
-                    {
-                        pattern: "Sよ",
-                        meanings: { en: "Add よ to the end of a sentence to emphasize new information or assert your opinion.", bn: "নতুন তথ্যের ওপর জোর দিতে বা নিজের মতামত দৃঢ়ভাবে প্রকাশ করতে বাক্যের শেষে よ যোগ করা হয়।", ne: "नयाँ जानकारीमा जोड दिन वा आफ्नो राय दृढतापूर्वक राख्न वाक्यको अन्त्यमा よ थप्ने।" },
-                        connection: ["文 + よ"],
-                        notes: [
-                            { en: "よ tells the listener something they don't know: 危ないですよ — 'It's dangerous (watch out)'.", bn: "よ শ্রোতার অজানা তথ্য দেয়: 危ないですよ — 'বিপদ আছে (সাবধান)'।", ne: "よ ले सुन्नेलाई थाहा नभएको कुरा बताउँछ: 危ないですよ — 'खतरा छ (होसियार)'।" },
-                            { en: "Saying よ to a superior can sound like lecturing; use it gently.", bn: "বড়দের সাথে よ বেশি বললে উপদেশ দেওয়ার মতো শোনায়; সাবধানে ব্যবহার করুন।", ne: "माथिल्लो व्यक्तिलाई よ भन्दा उपदेश दिएजस्तो सुनिन सक्छ; नरम रूपमा प्रयोग गर्नुहोस्।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "あ、その電車は東京へ行きません＿＿。", reading: "あ、そのでんしゃはとうきょうへいきません＿＿。", choices: ["ね", "か", "も", "よ"], answer: 3, en: "Oh, that train doesn't go to Tokyo, you know.", bn: "ও, ওই ট্রেনটা টোকিও যায় না কিন্তু।", ne: "ए, त्यो रेल टोकियो जाँदैन नि।" },
-                            { type: "order", parts: ["その店は", "日曜日", "休み", "ですよ"], reading: "そのみせはにちようびやすみですよ。", en: "That shop is closed on Sundays, you know.", bn: "ওই দোকানটা রবিবার বন্ধ, জেনে রাখুন।", ne: "त्यो पसल आइतबार बन्द हुन्छ नि।" }
-                        ],
-                        examples: [
-                            { jp: "次の普通ですよ。", reading: "つぎのふつうですよ。", en: "The next local train is the one.", bn: "পরের লোকাল ট্রেনটাই (আপনার), জেনে রাখুন।", ne: "अर्को लोकल रेल नै हो।" },
-                            { jp: "危ないですよ。", reading: "あぶないですよ。", en: "It's dangerous!", bn: "সাবধান, বিপদ!", ne: "खतरा छ!" },
-                            { jp: "無理なダイエットは体によくないですよ。", reading: "むりなダイエットはからだによくないですよ。", en: "Excessive dieting is bad for your health.", bn: "অতিরিক্ত ডায়েট শরীরের জন্য ভালো নয়, জেনে রাখুন।", ne: "अत्यधिक डाइटिङ स्वास्थ्यका लागि हानिकारक हुन्छ।" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "transportation-directions-movement",
-                title: "Transportation, Directions & Movement",
-                items: [
-                    {
-                        pattern: "N(place)へVます-form／Nに行きます", reading: "N(place)へVます-form／Nにいきます",
-                        meanings: { en: "Express the purpose of going somewhere with に.", bn: "に দিয়ে কোথাও যাওয়ার উদ্দেশ্য প্রকাশ করে।", ne: "कतै जानुको उद्देश्य に ले बताउने।" },
-                        connection: ["場所へ + Vます形（語幹）／名詞 + に + 行きます／来ます／帰ります"],
-                        notes: [
-                            { en: "Only with 行きます／来ます／帰ります: 買い物に行きます, 勉強に来ました.", bn: "শুধু 行きます／来ます／帰ります-এর সাথে: 買い物に行きます, 勉強に来ました।", ne: "行きます／来ます／帰ります सँग मात्र: 買い物に行きます, 勉強に来ました।" },
-                            { en: "With する nouns you can drop します: 勉強しに → 勉強に.", bn: "する-বিশেষ্যে します বাদ দেওয়া যায়: 勉強しに → 勉強に।", ne: "する-नामसँग します हटाउन सकिन्छ: 勉強しに → 勉強に।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "デパートへ服を買い＿＿行きます。", reading: "デパートへふくをかい＿＿いきます。", choices: ["に", "へ", "で", "を"], answer: 0, en: "I'm going to the department store to buy clothes.", bn: "কাপড় কিনতে ডিপার্টমেন্ট স্টোরে যাচ্ছি।", ne: "म लुगा किन्न डिपार्टमेन्ट स्टोर जाँदैछु।" },
-                            { type: "order", parts: ["公園へ", "写真を", "撮りに", "行きます"], reading: "こうえんへしゃしんをとりにいきます。", alts: ["写真を撮りに公園へ行きます"], en: "I'm going to the park to take photos.", bn: "ছবি তুলতে পার্কে যাচ্ছি।", ne: "म फोटो खिच्न पार्क जाँदैछु।" }
-                        ],
-                        examples: [
-                            { jp: "神戸へ買い物に行きます。", reading: "こうべへかいものにいきます。", en: "I'm going to Kobe for shopping.", bn: "কেনাকাটা করতে কোবে যাচ্ছি।", ne: "म किनमेल गर्न कोबे जाँदैछु।" },
-                            { jp: "日本へ美術の勉強に来ました。", reading: "にほんへびじゅつのべんきょうにきました。", en: "I came to Japan to study art.", bn: "শিল্পকলা পড়তে জাপানে এসেছি।", ne: "म कला पढ्न जापान आएँ।" },
-                            { jp: "京都のお祭りに行きます。", reading: "きょうとのおまつりにいきます。", en: "I'll go to the festival in Kyoto.", bn: "কিয়োতোর উৎসবে যাব।", ne: "म क्योतोको चाडमा जान्छु।" }
-                        ]
-                    },
-                    {
-                        pattern: "N(乗り物)で行きます", reading: "N(のりもの)でいきます",
-                        meanings: { en: "Mark the means of transportation with で.", bn: "で দিয়ে যাতায়াতের মাধ্যম চিহ্নিত করে।", ne: "यातायातको साधन で ले चिनाउने।" },
-                        connection: ["乗り物 + で + 行きます／来ます／帰ります"],
-                        notes: [
-                            { en: "On foot is not 足で but 歩いて: 歩いて帰りました.", bn: "হেঁটে যাওয়া 足で নয়, 歩いて: 歩いて帰りました।", ne: "हिँडेर भन्दा 足で होइन 歩いて भनिन्छ: 歩いて帰りました।" },
-                            { en: "Ask how someone came: 何で来ましたか (なにで, 'by what').", bn: "কীভাবে এসেছেন জিজ্ঞেস করতে: 何で来ましたか (なにで, 'কিসে করে')।", ne: "कोही कसरी आयो भनेर सोध्न: 何で来ましたか (なにで, 'केमा')।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "毎日バス＿＿会社へ行きます。", reading: "まいにちバス＿＿かいしゃへいきます。", choices: ["に", "で", "を", "と"], answer: 1, en: "I go to work by bus every day.", bn: "প্রতিদিন বাসে অফিস যাই।", ne: "म हरेक दिन बसमा काममा जान्छु।" },
-                            { type: "order", parts: ["駅まで", "歩いて", "行き", "ます"], reading: "えきまであるいていきます。", alts: ["歩いて駅まで行きます"], en: "I walk to the station.", bn: "স্টেশন পর্যন্ত হেঁটে যাই।", ne: "म हिँडेर स्टेसन जान्छु।" }
-                        ],
-                        examples: [
-                            { jp: "電車で行きます。", reading: "でんしゃでいきます。", en: "I'll go by train.", bn: "ট্রেনে যাব।", ne: "म रेलमा जान्छु।" },
-                            { jp: "タクシーで来ました。", reading: "タクシーできました。", en: "I came by taxi.", bn: "ট্যাক্সিতে এসেছি।", ne: "म ट्याक्सीमा आएँ।" },
-                            { jp: "歩いて帰りました。", reading: "あるいてかえりました。", en: "I walked home.", bn: "হেঁটে বাড়ি ফিরেছি।", ne: "म हिँडेर घर फर्कें।" }
-                        ]
-                    },
-                    {
-                        pattern: "N(人・動物)とV", reading: "N(ひと・どうぶつ)とV",
-                        meanings: { en: "Mark a companion (person or animal) with と when doing something together.", bn: "একসাথে কিছু করার সময় সঙ্গী (মানুষ বা প্রাণী) কে と দিয়ে চিহ্নিত করা।", ne: "सँगै केही गर्दा साथी (व्यक्ति वा जनावर) लाई と ले चिनाउने।" },
-                        connection: ["人／動物 + と + 動詞", "一人で（一人の場合、とは使わない）"],
-                        notes: [
-                            { en: "Alone is 一人で, not 一人と.", bn: "একা হলে 一人で, 一人と নয়।", ne: "एक्लै भन्दा 一人と होइन 一人で भनिन्छ।" },
-                            { en: "と here means 'together with'; the action is done jointly.", bn: "এখানে と মানে 'সাথে'; কাজটা একসাথে করা হয়।", ne: "यहाँ と को अर्थ 'सँग' हो; काम मिलेर गरिन्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "週末、友達＿＿買い物に行きました。", reading: "しゅうまつ、ともだち＿＿かいものにいきました。", choices: ["で", "を", "と", "に"], answer: 2, en: "I went shopping with a friend on the weekend.", bn: "সপ্তাহান্তে বন্ধুর সাথে কেনাকাটা করতে গিয়েছিলাম।", ne: "सप्ताहान्तमा म साथीसँग किनमेल गर्न गएँ।" },
-                            { type: "order", parts: ["一人で", "日本へ", "来", "ました"], reading: "ひとりでにほんへきました。", alts: ["日本へ一人で来ました"], en: "I came to Japan alone.", bn: "একা জাপানে এসেছি।", ne: "म एक्लै जापान आएँ।" }
-                        ],
-                        examples: [
-                            { jp: "家族と日本へ来ました。", reading: "かぞくとにほんへきました。", en: "I came to Japan with my family.", bn: "পরিবারের সাথে জাপানে এসেছি।", ne: "म परिवारसँग जापान आएँ।" },
-                            { jp: "一人で東京へ行きます。", reading: "ひとりでとうきょうへいきます。", en: "I'll go to Tokyo alone.", bn: "একা টোকিও যাব।", ne: "म एक्लै टोकियो जान्छु।" },
-                            { jp: "友達と映画を見ました。", reading: "ともだちとえいがをみました。", en: "I watched a movie with a friend.", bn: "বন্ধুর সাথে সিনেমা দেখেছি।", ne: "मैले साथीसँग सिनेमा हेरें।" }
-                        ]
-                    },
-                    {
-                        pattern: "Nをします",
-                        meanings: { en: "する with a noun object — used broadly for playing sports/games, holding gatherings, and doing tasks.", bn: "বিশেষ্য কর্মের সাথে する — খেলাধুলা, অনুষ্ঠান আয়োজন ও কাজ করার ক্ষেত্রে ব্যাপকভাবে ব্যবহৃত হয়।", ne: "नामलाई कर्म बनाएर する — खेलकुद वा खेल खेल्न, जमघट गर्न र काम गर्न व्यापक रूपमा प्रयोग हुन्छ।" },
-                        connection: ["名詞 + を + します"],
-                        notes: [
-                            { en: "Many nouns + します work as verbs: 勉強します, 掃除します, 電話します.", bn: "অনেক বিশেষ্য + します ক্রিয়ার মতো কাজ করে: 勉強します, 掃除します, 電話します।", ne: "धेरै नाम + します क्रियाजस्तै काम गर्छन्: 勉強します, 掃除します, 電話します।" },
-                            { en: "Some activities don't use します: tennis is テニスをします, but the piano is ピアノを弾きます.", bn: "সব কাজে します চলে না: টেনিস テニスをします, কিন্তু পিয়ানো ピアノを弾きます।", ne: "केही क्रियाकलापमा します लाग्दैन: टेनिस テニスをします हो, तर पियानो ピアノを弾きます हो।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "昨日、友達とテニス＿＿しました。", reading: "きのう、ともだちとテニス＿＿しました。", choices: ["が", "で", "に", "を"], answer: 3, en: "I played tennis with a friend yesterday.", bn: "গতকাল বন্ধুর সাথে টেনিস খেলেছি।", ne: "हिजो मैले साथीसँग टेनिस खेलें।" },
-                            { type: "order", parts: ["夜", "宿題を", "し", "ます"], reading: "よるしゅくだいをします。", alts: ["宿題を夜します"], en: "I do my homework at night.", bn: "রাতে বাড়ির কাজ করি।", ne: "म राति गृहकार्य गर्छु।" }
-                        ],
-                        examples: [
-                            { jp: "サッカーをします。", en: "I play soccer.", bn: "ফুটবল খেলি।", ne: "म फुटबल खेल्छु।" },
-                            { jp: "パーティーをします。", en: "I give a party.", bn: "পার্টি দিই।", ne: "म पार्टी दिन्छु।" },
-                            { jp: "宿題をします。", reading: "しゅくだいをします。", en: "I do my homework.", bn: "বাড়ির কাজ করি।", ne: "म गृहकार्य गर्छु।" }
-                        ]
-                    },
-                    {
-                        pattern: "どこへも〜ません",
-                        meanings: { en: "Deny an entire category asked about by an interrogative + も, with a negative verb.", bn: "প্রশ্নবাচক শব্দ + も এবং নেতিবাচক ক্রিয়া দিয়ে সম্পূর্ণ একটি শ্রেণিকে অস্বীকার করে।", ne: "प्रश्नवाचक शब्द + も र नकारात्मक क्रियाले सोधिएको पूरै वर्गलाई अस्वीकार गर्ने।" },
-                        connection: ["interrogative + も + Vません"],
-                        notes: [
-                            { en: "The verb must be negative: 何も食べません. 何も食べます is wrong.", bn: "ক্রিয়া অবশ্যই নেতিবাচক: 何も食べません। 何も食べます ভুল।", ne: "क्रिया नकारात्मक हुनैपर्छ: 何も食べません। 何も食べます गलत हो।" },
-                            { en: "Particles go before も: どこへも, だれにも; but を／が disappear: 何も.", bn: "particle も-এর আগে বসে: どこへも, だれにも; কিন্তু を／が বাদ: 何も।", ne: "कणहरू も अघि आउँछन्: どこへも, だれにも; तर を／が हराउँछन्: 何も।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "昨日はどこ＿＿行きませんでした。", reading: "きのうはどこ＿＿いきませんでした。", choices: ["へも", "も", "かへ", "へか"], answer: 0, en: "I didn't go anywhere yesterday.", bn: "গতকাল কোথাও যাইনি।", ne: "हिजो म कतै गइनँ।" },
-                            { type: "order", parts: ["朝から", "何も", "食べ", "ませんでした"], reading: "あさからなにもたべませんでした。", en: "I haven't eaten anything since the morning.", bn: "সকাল থেকে কিছুই খাইনি।", ne: "बिहानदेखि मैले केही खाएको छैन।" }
-                        ],
-                        examples: [
-                            { jp: "どこへも行きません。", reading: "どこへもいきません。", en: "I don't go anywhere.", bn: "কোথাও যাই না।", ne: "म कतै जान्नँ।" },
-                            { jp: "何も食べません。", reading: "なにもたべません。", en: "I don't eat anything.", bn: "কিছুই খাই না।", ne: "म केही खान्नँ।" },
-                            { jp: "誰もいません。", reading: "だれもいません。", en: "Nobody is there.", bn: "কেউ নেই।", ne: "त्यहाँ कोही छैन।" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "everyday-actions-howto",
-                title: "Everyday Actions & How-To",
-                items: [
-                    {
-                        pattern: "N(道具・手段)でV", reading: "N(どうぐ・しゅだん)でV",
-                        meanings: { en: "Mark the tool or means used for an action with で.", bn: "で দিয়ে একটি কাজে ব্যবহৃত যন্ত্র বা উপায় চিহ্নিত করে।", ne: "कुनै काममा प्रयोग गरिने औजार वा साधनलाई で ले चिनाउने।" },
-                        connection: ["道具／手段 + で + 動詞"],
-                        notes: [
-                            { en: "Languages also take で: 日本語で書きます — 'write in Japanese'.", bn: "ভাষাও で দিয়ে: 日本語で書きます — 'জাপানিতে লিখি'।", ne: "भाषामा पनि で लाग्छ: 日本語で書きます — 'जापानीमा लेख्नु'।" },
-                            { en: "で has many roles (place of action, means, tool); the meaning comes from context.", bn: "で-এর অনেক কাজ (কাজের জায়গা, মাধ্যম, যন্ত্র); অর্থ প্রসঙ্গ থেকে বুঝতে হয়।", ne: "で का धेरै भूमिका छन् (काम हुने ठाउँ, साधन, औजार); अर्थ प्रसङ्गबाट थाहा हुन्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "スプーン＿＿カレーを食べます。", reading: "スプーン＿＿カレーをたべます。", choices: ["を", "で", "に", "と"], answer: 1, en: "I eat curry with a spoon.", bn: "চামচ দিয়ে কারি খাই।", ne: "म चम्चाले करी खान्छु।" },
-                            { type: "order", parts: ["パソコンで", "レポートを", "書き", "ます"], reading: "パソコンでレポートをかきます。", alts: ["レポートをパソコンで書きます"], en: "I write reports on a computer.", bn: "কম্পিউটারে রিপোর্ট লিখি।", ne: "म कम्प्युटरमा प्रतिवेदन लेख्छु।" }
-                        ],
-                        examples: [
-                            { jp: "はしで食べます。", reading: "はしでたべます。", en: "I eat with chopsticks.", bn: "চপস্টিক দিয়ে খাই।", ne: "म चपस्टिकले खान्छु।" },
-                            { jp: "日本語でレポートを書きます。", reading: "にほんごでレポートをかきます。", en: "I write my report in Japanese.", bn: "জাপানি ভাষায় রিপোর্ট লিখি।", ne: "म आफ्नो प्रतिवेदन जापानीमा लेख्छु।" },
-                            { jp: "ボールペンで書いてください。", reading: "ボールペンでかいてください。", en: "Please write with a ballpoint pen.", bn: "বলপেন দিয়ে লিখুন।", ne: "कृपया बलपोइन्ट कलमले लेख्नुहोस्।" }
-                        ]
-                    },
-                    {
-                        pattern: "「言葉」は〜語で何ですか", reading: "「ことば」は〜ごでなんですか",
-                        meanings: { en: "Ask how to say a word or sentence in another language.", bn: "একটি শব্দ বা বাক্য অন্য ভাষায় কীভাবে বলতে হয় তা জিজ্ঞাসা করা।", ne: "कुनै शब्द वा वाक्य अर्को भाषामा कसरी भनिन्छ भनेर सोध्ने।" },
-                        connection: ["「言葉」は + 言語 + で + 何ですか"],
-                        notes: [
-                            { en: "Put the word in 「」 to show you are talking about the word itself.", bn: "শব্দটা নিয়েই কথা বললে 「」 দিয়ে লিখুন।", ne: "शब्दको बारेमै कुरा गर्दैछु भनेर देखाउन त्यसलाई 「」 भित्र राख्नुहोस्।" },
-                            { en: "The answer often repeats the word: 「Thank you」です.", bn: "উত্তরে শব্দটা আবার বলা হয়: 「Thank you」です।", ne: "उत्तरमा प्रायः शब्द दोहोरिन्छ: 「Thank you」です।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "「ありがとう」はベンガル語＿＿何ですか。", reading: "「ありがとう」はベンガルご＿＿なんですか。", choices: ["に", "の", "で", "を"], answer: 2, en: "How do you say 'arigatou' in Bengali?", bn: "“আরিগাতো” বাংলায় কী?", ne: "बङ्गालीमा 'आरिगातोउ' लाई के भनिन्छ?" },
-                            { type: "order", parts: ["これは", "日本語で", "何", "ですか"], reading: "これはにほんごでなんですか。", en: "What is this called in Japanese?", bn: "এটাকে জাপানিতে কী বলে?", ne: "यसलाई जापानीमा के भनिन्छ?" }
-                        ],
-                        examples: [
-                            { jp: "「ありがとう」は英語で何ですか。…「Thank you」です。", reading: "「ありがとう」はえいごでなんですか。…「Thank you」です。", en: "What's 'arigatou' in English? ...It's 'Thank you.'", bn: "“আরিগাতো” ইংরেজিতে কী? …“Thank you”।", ne: "अङ्ग्रेजीमा 'आरिगातोउ' लाई के भनिन्छ? …'Thank you' भनिन्छ।" },
-                            { jp: "これは日本語で何ですか。", reading: "これはにほんごでなんですか。", en: "What is this called in Japanese?", bn: "এটাকে জাপানিতে কী বলে?", ne: "यसलाई जापानीमा के भनिन्छ?" },
-                            { jp: "「さようなら」は中国語で何ですか。", reading: "「さようなら」はちゅうごくごでなんですか。", en: "What is 'sayonara' in Chinese?", bn: "“সায়োনারা” চীনা ভাষায় কী?", ne: "चिनियाँमा 'सायोनारा' लाई के भनिन्छ?" }
-                        ]
-                    },
-                    {
-                        pattern: "どうやって",
-                        meanings: { en: "Ask the way or method of doing something.", bn: "কিছু করার পদ্ধতি বা উপায় জিজ্ঞাসা করা।", ne: "कुनै काम गर्ने तरिका वा विधि सोध्ने।" },
-                        connection: ["どうやって + 動詞"],
-                        notes: [
-                            { en: "Answers often use the て-form to list steps: 〜に乗って、〜で降ります.", bn: "উত্তরে ধাপগুলো সাধারণত て-রূপে বলা হয়: 〜に乗って、〜で降ります।", ne: "उत्तरमा चरणहरू प्रायः て-रूपले सूचीबद्ध गरिन्छ: 〜に乗って、〜で降ります।" },
-                            { en: "どうやって asks the method; どうして (Ch. 15) asks the reason.", bn: "どうやって পদ্ধতি জানতে; どうして (অধ্যায় ১৫) কারণ জানতে।", ne: "どうやって ले तरिका सोध्छ; どうして (अध्याय १५) ले कारण सोध्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "駅まで＿＿行きますか。…バスで行きます。", reading: "えきまで＿＿いきますか。…バスでいきます。", choices: ["どうして", "どう", "どんな", "どうやって"], answer: 3, en: "How do you get to the station? …By bus.", bn: "স্টেশনে কীভাবে যান? …বাসে।", ne: "स्टेसन कसरी जाने? …बसमा।" },
-                            { type: "order", parts: ["この機械は", "どうやって", "使い", "ますか"], reading: "このきかいはどうやってつかいますか。", en: "How do you use this machine?", bn: "এই যন্ত্রটা কীভাবে ব্যবহার করে?", ne: "यो मेसिन कसरी चलाउने?" }
-                        ],
-                        examples: [
-                            { jp: "大学までどうやって行きますか。…京都駅から16番のバスに乗って、大学前で降ります。", reading: "だいがくまでどうやっていきますか。…きょうとえきからじゅうろくばんのバスにのって、だいがくまえでおります。", en: "How do you go to your university? ...I take a No.16 bus from Kyoto Station and get off at Daigaku-mae.", bn: "বিশ্ববিদ্যালয়ে কীভাবে যান? …কিয়োতো স্টেশন থেকে ১৬ নম্বর বাসে উঠে দাইগাকু-মায়েতে নামি।", ne: "तपाईं विश्वविद्यालय कसरी जानुहुन्छ? …क्योतो स्टेसनबाट १६ नम्बरको बस चढेर दाइगाकु-माएमा ओर्लन्छु।" },
-                            { jp: "どうやって使いますか。", reading: "どうやってつかいますか。", en: "How do you use it?", bn: "এটা কীভাবে ব্যবহার করতে হয়?", ne: "यो कसरी प्रयोग गर्ने?" },
-                            { jp: "漢字はどうやって覚えますか。", reading: "かんじはどうやっておぼえますか。", en: "How do you memorize kanji?", bn: "কাঞ্জি কীভাবে মনে রাখেন?", ne: "तपाईं कान्जी कसरी याद गर्नुहुन्छ?" }
-                        ]
-                    },
-                    {
-                        pattern: "もうVました",
-                        meanings: { en: "State that an action has already been completed, using もう with the past tense.", bn: "অতীত কালের সাথে もう ব্যবহার করে বলা যে একটি কাজ ইতিমধ্যে সম্পন্ন হয়ে গেছে।", ne: "もう र भूतकाल प्रयोग गरेर कुनै काम सकिइसकेको बताउने।" },
-                        connection: ["もう + Vました"],
-                        notes: [
-                            { en: "The negative answer is いいえ、まだです, not いいえ、まだ食べませんでした.", bn: "নেতিবাচক উত্তর いいえ、まだです, いいえ、まだ食べませんでした নয়।", ne: "नकारात्मक उत्तर いいえ、まだです हो, いいえ、まだ食べませんでした होइन।" },
-                            { en: "もう + negative means 'no longer': もう食べません — 'I won't eat any more'.", bn: "もう + নেতিবাচক মানে 'আর না': もう食べません — 'আর খাব না'।", ne: "もう + नकारात्मकको अर्थ 'अब उप्रान्त होइन' हुन्छ: もう食べません — 'अब म खान्नँ'।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "もう宿題をしましたか。…いいえ、＿＿です。", reading: "もうしゅくだいをしましたか。…いいえ、＿＿です。", choices: ["まだ", "もう", "全然", "よく"], answer: 0, en: "Have you done your homework yet? …No, not yet.", bn: "বাড়ির কাজ করে ফেলেছেন? …না, এখনো না।", ne: "तपाईंले गृहकार्य गरिसक्नुभयो? …अहँ, अझै गरेको छैन।" },
-                            { type: "order", parts: ["もう", "昼ご飯を", "食べ", "ました"], reading: "もうひるごはんをたべました。", alts: ["昼ご飯をもう食べました"], en: "I've already had lunch.", bn: "দুপুরের খাবার খেয়ে ফেলেছি।", ne: "मैले दिउँसोको खाना खाइसकें।" }
-                        ],
-                        examples: [
-                            { jp: "もう荷物を送りましたか。…はい、もう送りました。", reading: "もうにもつをおくりましたか。…はい、もうおくりました。", en: "Have you sent the parcel yet? ...Yes, I already sent it.", bn: "মালপত্র কি পাঠিয়ে দিয়েছেন? …হ্যাঁ, পাঠিয়ে দিয়েছি।", ne: "तपाईंले पार्सल पठाइसक्नुभयो? …हजुर, पठाइसकें।" },
-                            { jp: "もう昼ご飯を食べましたか。…いいえ、まだです。", reading: "もうひるごはんをたべましたか。…いいえ、まだです。", en: "Have you had lunch yet? ...No, not yet.", bn: "দুপুরের খাবার খেয়েছেন? …না, এখনো খাইনি।", ne: "तपाईंले दिउँसोको खाना खाइसक्नुभयो? …अहँ, अझै खाएको छैन।" },
-                            { jp: "切符はもう買いましたか。", reading: "きっぷはもうかいましたか。", en: "Have you bought the ticket yet?", bn: "টিকিট কি কিনে ফেলেছেন?", ne: "तपाईंले टिकट किनिसक्नुभयो?" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "describing-people-things",
-                title: "Describing People & Things",
-                items: [
-                    {
-                        pattern: "な-adjなN／い-adj(〜い)N",
-                        meanings: { en: "Place an adjective directly before a noun to modify it.", bn: "একটি বিশেষণকে সরাসরি বিশেষ্যের আগে বসিয়ে সেটিকে বিশেষায়িত করা।", ne: "नामको विशेषता बताउन विशेषणलाई सीधै नामअघि राख्ने।" },
-                        connection: ["な形容詞 + な + 名詞", "い形容詞（〜い）+ 名詞"],
-                        notes: [
-                            { en: "な appears only before a noun: 静かな町, but 町は静かです.", bn: "な শুধু বিশেষ্যের আগে বসে: 静かな町, কিন্তু 町は静かです।", ne: "な नामअघि मात्र आउँछ: 静かな町, तर 町は静かです।" },
-                            { en: "い-adjectives never take な: 高いな山 is wrong.", bn: "い-adjective-এ な বসে না: 高いな山 ভুল।", ne: "い-विशेषणमा कहिल्यै な लाग्दैन: 高いな山 गलत हो।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "京都は＿＿町です。", reading: "きょうとは＿＿まちです。", choices: ["きれい", "きれいな", "きれいの", "きれいい"], answer: 1, en: "Kyoto is a beautiful town.", bn: "কিয়োতো একটা সুন্দর শহর।", ne: "क्योतो सुन्दर सहर हो।" },
-                            { type: "order", parts: ["これは", "新しい", "かばん", "です"], reading: "これはあたらしいかばんです。", en: "This is a new bag.", bn: "এটা একটা নতুন ব্যাগ।", ne: "यो नयाँ झोला हो।" }
-                        ],
-                        examples: [
-                            { jp: "親切な先生です。", reading: "しんせつなせんせいです。", en: "He is a kind teacher.", bn: "উনি একজন দয়ালু শিক্ষক।", ne: "उहाँ दयालु शिक्षक हुनुहुन्छ।" },
-                            { jp: "富士山は高い山です。", reading: "ふじさんはたかいやまです。", en: "Mt. Fuji is a high mountain.", bn: "ফুজি পর্বত একটা উঁচু পাহাড়।", ne: "फुजी हिमाल अग्लो पहाड हो।" },
-                            { jp: "きれいな部屋ですね。", reading: "きれいなへやですね。", en: "What a nice room.", bn: "কী সুন্দর ঘর!", ne: "कति राम्रो कोठा।" }
-                        ]
-                    },
-                    {
-                        pattern: "N1はN2が adjective",
-                        meanings: { en: "Describe an attribute of N1 — N1 is the topic (は), N2 is the subject of the description (が).", bn: "N1-এর একটি বৈশিষ্ট্য বর্ণনা করে — N1 বাক্যের বিষয় (は), N2 বর্ণনার কর্তা (が)।", ne: "N1 को विशेषता बताउने — N1 विषय (は) हो, N2 वर्णनको कर्ता (が) हो।" },
-                        connection: ["N1（話題）+ は + N2（属性）+ が + 形容詞"],
-                        notes: [
-                            { en: "Common mistake for Bengali speakers: は gives the topic (the whole person or thing), が marks the part the adjective describes. ゾウは鼻が長いです = 'As for the elephant, its trunk is long'. (We are talking about the elephant.) Do not use は twice here.", bn: "বাংলাভাষীদের সাধারণ ভুল: は দিয়ে পুরো বিষয়টা (মানুষ বা জিনিস) বলা হয়, আর が দিয়ে সেই অংশটা, যার বর্ণনা adjective দেয়। ゾウは鼻が長いです = হাতির শুঁড় লম্বা (হাতি সম্পর্কে বলছি)। এখানে দুইবার は ব্যবহার করবেন না।", ne: "बंगाली भाषीहरूको सामान्य गल्ती: は ले पूरा विषय (मान्छे वा चीज) जनाउँछ, が ले विशेषणले वर्णन गर्ने भाग जनाउँछ। ゾウは鼻が長いです = हात्तीको सुँड लामो छ। यहाँ दुई पटक は प्रयोग नगर्नुहोस्।" },
-                            { en: "Describes body parts and features: 象は鼻が長いです — 'Elephants have long trunks'.", bn: "শরীরের অংশ বা বৈশিষ্ট্য বোঝায়: 象は鼻が長いです — 'হাতির শুঁড় লম্বা'।", ne: "शरीरका अङ्ग र विशेषता बताउँछ: 象は鼻が長いです — 'हात्तीको सुँड लामो हुन्छ'।" },
-                            { en: "マリアさんの髪は長いです is also correct, but it talks about the hair; マリアさんは髪が長いです talks about Maria.", bn: "マリアさんの髪は長いです-ও সঠিক, তবে এটা চুল নিয়ে বলে; マリアさんは髪が長いです বলে মারিয়াকে নিয়ে।", ne: "マリアさんの髪は長いです पनि सही हो, तर त्यसले कपालको कुरा गर्छ; マリアさんは髪が長いです ले मारियाको कुरा गर्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "田中さんは背＿＿高いです。", reading: "たなかさんはせ＿＿たかいです。", choices: ["を", "で", "が", "に"], answer: 2, en: "Mr. Tanaka is tall.", bn: "তানাকা সান লম্বা।", ne: "तानाकाजी अग्लो हुनुहुन्छ।" },
-                            { type: "order", parts: ["この町は", "公園が", "多い", "です"], reading: "このまちはこうえんがおおいです。", en: "This town has lots of parks.", bn: "এই শহরে অনেক পার্ক।", ne: "यो सहरमा धेरै पार्क छन्।" }
-                        ],
-                        examples: [
-                            { jp: "大阪は食べ物がおいしいです。", reading: "おおさかはたべものがおいしいです。", en: "Food is tasty in Osaka.", bn: "ওসাকায় খাবার সুস্বাদু।", ne: "ओसाकाको खाना मिठो हुन्छ।" },
-                            { jp: "マリアさんは髪が長いです。", reading: "マリアさんはかみがながいです。", en: "Maria has long hair.", bn: "মারিয়া সানের চুল লম্বা।", ne: "मारियाको कपाल लामो छ।" },
-                            { jp: "ドイツのフランケンはワインが有名です。", reading: "ドイツのフランケンはワインがゆうめいです。", en: "Franken in Germany produces famous wine.", bn: "জার্মানির ফ্রাঙ্কেন ওয়াইনের জন্য বিখ্যাত।", ne: "जर्मनीको फ्रान्केनमा प्रसिद्ध वाइन उत्पादन हुन्छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "Nはどうですか",
-                        meanings: { en: "Ask for an impression or opinion about something the listener has experienced.", bn: "শ্রোতা যা অভিজ্ঞতা লাভ করেছে তা সম্পর্কে তার মতামত বা অনুভূতি জিজ্ঞাসা করা।", ne: "सुन्नेले अनुभव गरेको कुराबारे उसको धारणा वा राय सोध्ने।" },
-                        connection: ["名詞 + は + どうですか"],
-                        notes: [
-                            { en: "For something in the past use どうでしたか: 旅行はどうでしたか.", bn: "অতীতের কিছু হলে どうでしたか: 旅行はどうでしたか।", ne: "बितेको कुराका लागि どうでしたか प्रयोग गर्नुहोस्: 旅行はどうでしたか।" },
-                            { en: "いかがですか is the polite version, also used to offer things: コーヒーはいかがですか.", bn: "ভদ্র রূপ いかがですか, কিছু দিতেও ব্যবহার হয়: コーヒーはいかがですか।", ne: "いかがですか नम्र रूप हो, केही दिने प्रस्तावमा पनि प्रयोग हुन्छ: コーヒーはいかがですか।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "日本の食べ物は＿＿ですか。…おいしいです。", reading: "にほんのたべものは＿＿ですか。…おいしいです。", choices: ["どんな", "どれ", "どこ", "どう"], answer: 3, en: "How is Japanese food? …It's delicious.", bn: "জাপানের খাবার কেমন? …মজার।", ne: "जापानी खाना कस्तो छ? …मिठो छ।" },
-                            { type: "order", parts: ["旅行は", "どう", "でした", "か"], reading: "りょこうはどうでしたか。", en: "How was the trip?", bn: "ভ্রমণ কেমন ছিল?", ne: "यात्रा कस्तो रह्यो?" }
-                        ],
-                        examples: [
-                            { jp: "日本の生活はどうですか。…楽しいです。", reading: "にほんのせいかつはどうですか。…たのしいです。", en: "How is life in Japan? ...It's enjoyable.", bn: "জাপানের জীবন কেমন? …আনন্দের।", ne: "जापानको जीवन कस्तो छ? …रमाइलो छ।" },
-                            { jp: "この映画はどうでしたか。", reading: "このえいがはどうでしたか。", en: "How was this movie?", bn: "এই সিনেমাটা কেমন ছিল?", ne: "यो सिनेमा कस्तो थियो?" },
-                            { jp: "新しい仕事はどうですか。", reading: "あたらしいしごとはどうですか。", en: "How is your new job?", bn: "নতুন চাকরি কেমন?", ne: "तपाईंको नयाँ काम कस्तो छ?" }
-                        ]
-                    },
-                    {
-                        pattern: "N1はどんなN2ですか",
-                        meanings: { en: "Ask the listener to describe or characterize N1.", bn: "শ্রোতাকে N1-এর বৈশিষ্ট্য বা বর্ণনা দিতে বলা।", ne: "N1 कस्तो छ भनेर वर्णन गर्न सुन्नेलाई सोध्ने।" },
-                        connection: ["N1 + は + どんな + N2 + ですか"],
-                        notes: [
-                            { en: "どんな is followed by a noun; the answer usually describes it with an adjective + noun.", bn: "どんな-এর পরে বিশেষ্য বসে; উত্তরে সাধারণত বিশেষণ + বিশেষ্য থাকে।", ne: "どんな पछि नाम आउँछ; उत्तरमा प्रायः विशेषण + नामले वर्णन गरिन्छ।" },
-                            { en: "どう asks for an opinion; どんな asks what kind.", bn: "どう মতামত জানতে; どんな কী ধরনের জানতে।", ne: "どう ले राय सोध्छ; どんな ले कस्तो किसिमको भनेर सोध्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "佐藤さんは＿＿人ですか。…親切な人です。", reading: "さとうさんは＿＿ひとですか。…しんせつなひとです。", choices: ["どんな", "どう", "どの", "どれ"], answer: 0, en: "What kind of person is Ms. Sato? …A kind person.", bn: "সাতো সান কেমন মানুষ? …দয়ালু মানুষ।", ne: "सातोजी कस्तो व्यक्ति हुनुहुन्छ? …दयालु व्यक्ति।" },
-                            { type: "order", parts: ["大阪は", "どんな", "町", "ですか"], reading: "おおさかはどんなまちですか。", en: "What kind of city is Osaka?", bn: "ওসাকা কেমন শহর?", ne: "ओसाका कस्तो सहर हो?" }
-                        ],
-                        examples: [
-                            { jp: "奈良はどんな町ですか。…古い町です。", reading: "ならはどんなまちですか。…ふるいまちです。", en: "What kind of town is Nara? ...It's an old town.", bn: "নারা কেমন শহর? …পুরনো শহর।", ne: "नारा कस्तो सहर हो? …पुरानो सहर हो।" },
-                            { jp: "どんな映画が好きですか。", reading: "どんなえいががすきですか。", en: "What kind of movies do you like?", bn: "কী ধরনের সিনেমা পছন্দ করেন?", ne: "तपाईंलाई कस्तो सिनेमा मन पर्छ?" },
-                            { jp: "田中さんはどんな人ですか。", reading: "たなかさんはどんなひとですか。", en: "What kind of person is Mr. Tanaka?", bn: "তানাকা সান কেমন মানুষ?", ne: "तानाकाजी कस्तो व्यक्ति हुनुहुन्छ?" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "weather-seasons-reasons",
-                title: "Weather, Seasons & Reasons",
-                items: [
-                    {
-                        pattern: "よく／だいたい／たくさん／少し／全然", reading: "よく／だいたい／たくさん／すこし／ぜんぜん",
-                        meanings: { en: "Adverbs of degree/amount placed before the verb they modify.", bn: "মাত্রা/পরিমাণবাচক ক্রিয়াবিশেষণ, যে ক্রিয়াকে বিশেষায়িত করে তার আগে বসে।", ne: "मात्रा वा परिमाण बुझाउने क्रियाविशेषण, जुन क्रियाअघि राखिन्छ।" },
-                        connection: ["よく／だいたい／たくさん／少し + Vます（肯定）", "あまり／全然 + Vません（否定）"],
-                        notes: [
-                            { en: "あまり and 全然 must go with a negative verb.", bn: "あまり আর 全然 নেতিবাচক ক্রিয়ার সাথে বসে।", ne: "あまり र 全然 नकारात्मक क्रियासँगै आउनुपर्छ।" },
-                            { en: "よく also means 'often': よく映画を見ます.", bn: "よく 'প্রায়ই' অর্থেও আসে: よく映画を見ます।", ne: "よく को अर्थ 'प्रायः' पनि हुन्छ: よく映画を見ます।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "お酒はあまり飲み＿＿。", reading: "おさけはあまりのみ＿＿。", choices: ["ます", "ません", "ました", "ましょう"], answer: 1, en: "I don't drink much alcohol.", bn: "মদ তেমন খাই না।", ne: "म त्यति रक्सी पिउँदिनँ।" },
-                            { type: "order", parts: ["漢字が", "全然", "わかり", "ません"], reading: "かんじがぜんぜんわかりません。", alts: ["全然漢字がわかりません"], en: "I don't understand kanji at all.", bn: "কাঞ্জি একদম বুঝি না।", ne: "म कान्जी पटक्कै बुझ्दिनँ।" }
-                        ],
-                        examples: [
-                            { jp: "英語がよく分かります。", reading: "えいごがよくわかります。", en: "I understand English very well.", bn: "ইংরেজি ভালো বুঝি।", ne: "म अङ्ग्रेजी राम्ररी बुझ्छु।" },
-                            { jp: "お金があまりありません。", reading: "おかねがあまりありません。", en: "I don't have much money.", bn: "টাকা বেশি নেই।", ne: "मसँग त्यति पैसा छैन।" },
-                            { jp: "英語が全然分かりません。", reading: "えいごがぜんぜんわかりません。", en: "I don't understand English at all.", bn: "ইংরেজি একদম বুঝি না।", ne: "म अङ्ग्रेजी पटक्कै बुझ्दिनँ।" }
-                        ]
-                    },
-                    {
-                        pattern: "Nが V（自然現象・状態）", reading: "Nが V（しぜんげんしょう・じょうたい）",
-                        meanings: { en: "When describing a natural phenomenon or a state/scene as it is, the subject is marked with が.", bn: "প্রাকৃতিক ঘটনা বা কোনো অবস্থা/দৃশ্য যেমন আছে তেমন বর্ণনা করার সময় কর্তা が দিয়ে চিহ্নিত করা হয়।", ne: "प्राकृतिक घटना वा देखिएको अवस्था/दृश्य जस्ताको तस्तै बताउँदा कर्तालाई が ले चिनाइन्छ।" },
-                        connection: ["名詞（自然現象・状態）+ が + 動詞／形容詞"],
-                        notes: [
-                            { en: "Use が for things you see happening: 雨が降っています, not 雨は降っています.", bn: "চোখের সামনে যা ঘটছে তাতে が: 雨が降っています, 雨は降っています নয়।", ne: "आँखाअगाडि भइरहेको कुरामा が प्रयोग गर्नुहोस्: 雨が降っています, 雨は降っています होइन।" },
-                            { en: "が introduces new information; は talks about something already known.", bn: "が নতুন তথ্য দেয়; は জানা বিষয় নিয়ে বলে।", ne: "が ले नयाँ जानकारी ल्याउँछ; は ले पहिल्यै थाहा भएको कुराको चर्चा गर्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "あ、雪＿＿降っていますよ。", reading: "あ、ゆき＿＿ふっていますよ。", choices: ["を", "は", "が", "で"], answer: 2, en: "Oh, it's snowing!", bn: "ও, তুষার পড়ছে!", ne: "ए, हिउँ परिरहेको छ!" },
-                            { type: "order", parts: ["空が", "とても", "青い", "です"], reading: "そらがとてもあおいです。", en: "The sky is very blue.", bn: "আকাশটা খুব নীল।", ne: "आकाश एकदमै नीलो छ।" }
-                        ],
-                        examples: [
-                            { jp: "雨が降っています。", reading: "あめがふっています。", en: "It is raining.", bn: "বৃষ্টি হচ্ছে।", ne: "पानी परिरहेको छ।" },
-                            { jp: "音が小さいです。", reading: "おとがちいさいです。", en: "The volume is low.", bn: "আওয়াজ কম।", ne: "आवाज सानो छ।" },
-                            { jp: "風が強いです。", reading: "かぜがつよいです。", en: "The wind is strong.", bn: "বাতাস জোরে বইছে।", ne: "हावा जोडले चलिरहेको छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "S1から、S2",
-                        meanings: { en: "Connect two sentences to show a causal relationship — S1 is the reason for S2.", bn: "কার্যকারণ সম্পর্ক দেখাতে দুটি বাক্যকে যুক্ত করা — S1 হলো S2-এর কারণ।", ne: "दुई वाक्यलाई कारण-परिणाम सम्बन्धमा जोड्ने — S1, S2 को कारण हो।" },
-                        connection: ["文1（理由）から、文2"],
-                        notes: [
-                            { en: "The reason comes first in Japanese: 時間がありませんから、… = 'Because I have no time, …'.", bn: "জাপানিতে কারণ আগে আসে: 時間がありませんから、… = 'সময় নেই বলে, …'।", ne: "जापानीमा कारण पहिले आउँछ: 時間がありませんから、… = 'समय नभएकाले …'।" },
-                            { en: "Don't put から before the reason as in English 'because…'; it always follows.", bn: "ইংরেজির মতো কারণের আগে から বসে না; সবসময় পরে বসে।", ne: "から लाई कारणअघि नराख्नुहोस्; यो सधैं कारणपछि आउँछ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "お腹が痛いです＿＿、帰ります。", reading: "おなかがいたいです＿＿、かえります。", choices: ["が", "と", "も", "から"], answer: 3, en: "I have a stomachache, so I'm going home.", bn: "পেট ব্যথা করছে, তাই বাসায় যাচ্ছি।", ne: "पेट दुखेकाले म घर जाँदैछु।" },
-                            { type: "order", parts: ["雨ですから", "タクシーで", "帰り", "ます"], reading: "あめですからタクシーでかえります。", en: "It's raining, so I'll go home by taxi.", bn: "বৃষ্টি হচ্ছে, তাই ট্যাক্সিতে ফিরব।", ne: "पानी परिरहेकाले म ट्याक्सीमा घर जान्छु।" }
-                        ],
-                        examples: [
-                            { jp: "時間がありませんから、新聞を読みません。", reading: "じかんがありませんから、しんぶんをよみません。", en: "Because I don't have time, I don't read the newspaper.", bn: "সময় নেই বলে খবরের কাগজ পড়ি না।", ne: "समय नभएकाले म पत्रिका पढ्दिनँ।" },
-                            { jp: "今日は子供の誕生日ですから、早く帰ります。", reading: "きょうはこどものたんじょうびですから、はやくかえります。", en: "Today is my child's birthday, so I'll go home early.", bn: "আজ বাচ্চার জন্মদিন, তাই তাড়াতাড়ি বাড়ি ফিরব।", ne: "आज मेरो बच्चाको जन्मदिन भएकाले म चाँडै घर जान्छु।" },
-                            { jp: "暇ですから、手伝います。", reading: "ひまですから、てつだいます。", en: "Since I'm free, I'll help.", bn: "আমি ফ্রি আছি, তাই সাহায্য করব।", ne: "फुर्सद भएकाले म सघाउँछु।" }
-                        ]
-                    },
-                    {
-                        pattern: "どうして",
-                        meanings: { en: "Ask the reason for something — the answer usually ends with から.", bn: "কোনো কিছুর কারণ জিজ্ঞাসা করা — উত্তর সাধারণত から দিয়ে শেষ হয়।", ne: "कुनै कुराको कारण सोध्ने — उत्तर प्रायः から मा टुङ्गिन्छ।" },
-                        connection: ["どうして + 文か。"],
-                        notes: [
-                            { en: "Answer with 〜から: どうして？ — 時間がありませんから.", bn: "উত্তর 〜から দিয়ে: どうして？ — 時間がありませんから।", ne: "〜から ले उत्तर दिनुहोस्: どうして？ — 時間がありませんから।" },
-                            { en: "なぜ is a more formal word for 'why'; どうして is used in conversation.", bn: "なぜ বেশি আনুষ্ঠানিক; কথায় どうして বলা হয়।", ne: "なぜ 'किन' को औपचारिक शब्द हो; कुराकानीमा どうして प्रयोग हुन्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "＿＿日本語を勉強しますか。…日本の会社で働きたいですから。", reading: "＿＿にほんごをべんきょうしますか。…にほんのかいしゃではたらきたいですから。", choices: ["どうして", "どうやって", "どう", "どんな"], answer: 0, en: "Why do you study Japanese? …Because I want to work at a Japanese company.", bn: "কেন জাপানি পড়েন? …কারণ জাপানি কোম্পানিতে কাজ করতে চাই।", ne: "तपाईं किन जापानी पढ्नुहुन्छ? …किनभने म जापानी कम्पनीमा काम गर्न चाहन्छु।" },
-                            { type: "order", parts: ["どうして", "昨日", "学校を", "休みましたか"], reading: "どうしてきのうがっこうをやすみましたか。", alts: ["昨日どうして学校を休みましたか"], en: "Why were you absent from school yesterday?", bn: "গতকাল স্কুলে আসেননি কেন?", ne: "हिजो तपाईं किन स्कुलमा अनुपस्थित हुनुभयो?" }
-                        ],
-                        examples: [
-                            { jp: "どうして朝新聞を読みませんか。…時間がありませんから。", reading: "どうしてあさしんぶんをよみませんか。…じかんがありませんから。", en: "Why don't you read the newspaper in the morning? ...Because I don't have time.", bn: "সকালে খবরের কাগজ পড়েন না কেন? …সময় নেই বলে।", ne: "तपाईं बिहान किन पत्रिका पढ्नुहुन्न? …किनभने समय हुँदैन।" },
-                            { jp: "どうして休みましたか。", reading: "どうしてやすみましたか。", en: "Why did you take the day off?", bn: "ছুটি নিয়েছিলেন কেন?", ne: "तपाईंले किन बिदा लिनुभयो?" },
-                            { jp: "どうしてですか。", en: "Why is that?", bn: "কেন?", ne: "त्यो किन हो?" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "food-drink-frequency",
-                title: "Food, Drink & Frequency",
-                items: [
-                    {
-                        pattern: "Quantifier(期間)に〜回V", reading: "Quantifier(きかん)に〜かいV",
-                        meanings: { en: "Say how often you do something, per a given period.", bn: "নির্দিষ্ট সময়ের মধ্যে কতবার কিছু করা হয় তা বলা।", ne: "निश्चित अवधिमा कुनै काम कति पटक गरिन्छ भनेर बताउने।" },
-                        connection: ["期間 + に + 数量 + 回 + 動詞"],
-                        notes: [
-                            { en: "The period comes first, then に: 一週間に三回.", bn: "আগে সময়কাল, তারপর に: 一週間に三回।", ne: "अवधि पहिले, त्यसपछि に: 一週間に三回।" },
-                            { en: "Counting times: 一回 (いっかい), 二回, 三回, 六回 (ろっかい), 八回 (はっかい), 十回 (じゅっかい).", bn: "বারের গণনা: 一回 (いっかい), 二回, 三回, 六回 (ろっかい), 八回 (はっかい), 十回 (じゅっかい)।", ne: "पटक गन्ने: 一回 (いっかい), 二回, 三回, 六回 (ろっかい), 八回 (はっかい), 十回 (じゅっかい)।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "一週間＿＿二回プールで泳ぎます。", reading: "いっしゅうかん＿＿にかいプールでおよぎます。", choices: ["で", "に", "を", "が"], answer: 1, en: "I swim in the pool twice a week.", bn: "সপ্তাহে দুবার পুলে সাঁতার কাটি।", ne: "म हप्तामा दुई पटक पोखरीमा पौडी खेल्छु।" },
-                            { type: "order", parts: ["一か月に", "一回", "映画を", "見ます"], reading: "いっかげつにいっかいえいがをみます。", alts: ["映画を一か月に一回見ます"], en: "I see a movie once a month.", bn: "মাসে একবার সিনেমা দেখি।", ne: "म महिनामा एक पटक सिनेमा हेर्छु।" }
-                        ],
-                        examples: [
-                            { jp: "一か月に二回映画を見ます。", reading: "いっかげつににかいえいがをみます。", en: "I go to see movies twice a month.", bn: "মাসে দুবার সিনেমা দেখি।", ne: "म महिनामा दुई पटक सिनेमा हेर्न जान्छु।" },
-                            { jp: "一週間に三回泳ぎます。", reading: "いっしゅうかんにさんかいおよぎます。", en: "I swim three times a week.", bn: "সপ্তাহে তিনবার সাঁতার কাটি।", ne: "म हप्तामा तीन पटक पौडी खेल्छु।" },
-                            { jp: "一年に一回国へ帰ります。", reading: "いちねんにいっかいくにへかえります。", en: "I go back to my country once a year.", bn: "বছরে একবার দেশে যাই।", ne: "म वर्षमा एक पटक आफ्नो देश फर्कन्छु।" }
-                        ]
-                    },
-                    {
-                        pattern: "N(object)は",
-                        meanings: { en: "Make a direct object the topic of the sentence by replacing を with は.", bn: "を-এর জায়গায় は ব্যবহার করে সরাসরি কর্মকে বাক্যের বিষয় (topic) বানানো।", ne: "を लाई は ले बदलेर प्रत्यक्ष कर्मलाई वाक्यको विषय बनाउने।" },
-                        connection: ["名詞（目的語）+ は"],
-                        notes: [
-                            { en: "は here shows contrast or the topic: 荷物はここに置いてください.", bn: "এখানে は বিষয় বা তুলনা বোঝায়: 荷物はここに置いてください।", ne: "यहाँ は ले तुलना वा विषय देखाउँछ: 荷物はここに置いてください।" },
-                            { en: "を disappears — don't write をは. With other particles, add は: 東京には.", bn: "を বাদ পড়ে — をは লিখবেন না। অন্য particle-এর সাথে は যোগ হয়: 東京には।", ne: "を हराउँछ — をは नलेख्नुहोस्। अरू कणमा は थप्नुहोस्: 東京には।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "傘＿＿ここに置いてください。", reading: "かさ＿＿ここにおいてください。", choices: ["を", "が", "は", "で"], answer: 2, en: "Please leave your umbrella here.", bn: "ছাতাটা এখানে রাখুন।", ne: "कृपया छाता यहाँ राख्नुहोस्।" },
-                            { type: "order", parts: ["宿題は", "もう", "し", "ました"], reading: "しゅくだいはもうしました。", en: "As for my homework, I've already done it.", bn: "বাড়ির কাজ তো করে ফেলেছি।", ne: "गृहकार्य त मैले गरिसकें।" }
-                        ],
-                        examples: [
-                            { jp: "荷物はここに置いてください。", reading: "にもつはここにおいてください。", en: "Please put your luggage here.", bn: "মালপত্র এখানে রাখুন।", ne: "कृपया सामान यहाँ राख्नुहोस्।" },
-                            { jp: "昼ご飯は会社の食堂で食べます。", reading: "ひるごはんはかいしゃのしょくどうでたべます。", en: "As for lunch, I have it in the company cafeteria.", bn: "দুপুরের খাবার কোম্পানির ক্যান্টিনে খাই।", ne: "दिउँसोको खाना म कम्पनीको क्यान्टिनमा खान्छु।" },
-                            { jp: "肉は食べません。", reading: "にくはたべません。", en: "I don't eat meat.", bn: "মাংস (অন্তত) খাই না।", ne: "म मासु खान्नँ।" }
-                        ]
-                    },
-                    {
-                        pattern: "〜すぎます",
-                        meanings: { en: "Expresses excess — \"too much\" (verb/adjective).", bn: "অতিরিক্ত মাত্রা প্রকাশ করে — \"অতিরিক্ত/খুব বেশি\" (ক্রিয়া/বিশেষণ)।", ne: "अति बुझाउँछ — 'धेरै नै बढी' (क्रिया/विशेषण)।" },
-                        connection: ["動詞（ます形語幹）+ すぎます", "い形容詞／な形容詞（語幹）+ すぎます"],
-                        notes: [
-                            { en: "With adjectives drop い or な: 高い → 高すぎます, 静か → 静かすぎます.", bn: "বিশেষণে い বা な বাদ দিন: 高い → 高すぎます, 静か → 静かすぎます।", ne: "विशेषणमा い वा な हटाउनुहोस्: 高い → 高すぎます, 静か → 静かすぎます।" },
-                            { en: "いい becomes よすぎます.", bn: "いい হয় よすぎます।", ne: "いい चाहिँ よすぎます हुन्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "このかばんは重＿＿ます。", reading: "このかばんはおも＿＿ます。", choices: ["いすぎ", "くすぎ", "さすぎ", "すぎ"], answer: 3, en: "This bag is too heavy.", bn: "এই ব্যাগটা খুব বেশি ভারী।", ne: "यो झोला धेरै नै गह्रौं छ।" },
-                            { type: "order", parts: ["昨日", "お酒を", "飲み", "すぎました"], reading: "きのうおさけをのみすぎました。", alts: ["お酒を昨日飲みすぎました"], en: "I drank too much yesterday.", bn: "গতকাল বেশি মদ খেয়ে ফেলেছি।", ne: "हिजो मैले धेरै नै पिएँ।" }
-                        ],
-                        examples: [
-                            { jp: "このコーヒーは熱すぎます。", reading: "このコーヒーはあつすぎます。", en: "This coffee is too hot.", bn: "এই কফিটা খুব বেশি গরম।", ne: "यो कफी धेरै नै तातो छ।" },
-                            { jp: "昨日は食べすぎました。", reading: "きのうはたべすぎました。", en: "I ate too much yesterday.", bn: "গতকাল বেশি খেয়ে ফেলেছি।", ne: "हिजो मैले धेरै नै खाएँ।" },
-                            { jp: "この問題は簡単すぎます。", reading: "このもんだいはかんたんすぎます。", en: "This problem is too easy.", bn: "এই প্রশ্নটা খুব বেশি সহজ।", ne: "यो प्रश्न धेरै नै सजिलो छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "〜ながら",
-                        meanings: { en: "Describes two actions done at the same time — \"while doing.\"", bn: "একই সময়ে করা দুটি কাজ বর্ণনা করে — \"করার সময়\"।", ne: "एकै समयमा गरिने दुई काम बताउँछ — 'गर्दै गर्दा'।" },
-                        connection: ["動詞（ます形語幹）+ ながら"],
-                        notes: [
-                            { en: "The main action comes last; the ながら action is the side activity.", bn: "মূল কাজটা শেষে বসে; ながら-র কাজটা পাশাপাশি চলে।", ne: "मुख्य काम अन्त्यमा आउँछ; ながら को काम सहायक हो।" },
-                            { en: "Both actions must be done by the same person.", bn: "দুটো কাজ একই ব্যক্তি করবে।", ne: "दुवै काम एउटै व्यक्तिले गर्नुपर्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "コーヒーを飲み＿＿新聞を読みます。", reading: "コーヒーをのみ＿＿しんぶんをよみます。", choices: ["ながら", "て", "たい", "ましょう"], answer: 0, en: "I read the newspaper while drinking coffee.", bn: "কফি খেতে খেতে খবরের কাগজ পড়ি।", ne: "म कफी पिउँदै पत्रिका पढ्छु।" },
-                            { type: "order", parts: ["歌を", "歌いながら", "料理を", "作ります"], reading: "うたをうたいながらりょうりをつくります。", en: "I cook while singing.", bn: "গান গাইতে গাইতে রান্না করি।", ne: "म गीत गाउँदै खाना पकाउँछु।" }
-                        ],
-                        examples: [
-                            { jp: "音楽を聞きながら勉強します。", reading: "おんがくをききながらべんきょうします。", en: "I study while listening to music.", bn: "গান শুনতে শুনতে পড়াশোনা করি।", ne: "म संगीत सुन्दै पढ्छु।" },
-                            { jp: "テレビを見ながらご飯を食べます。", reading: "テレビをみながらごはんをたべます。", en: "I eat while watching TV.", bn: "টিভি দেখতে দেখতে ভাত খাই।", ne: "म टिभी हेर्दै खान्छु।" },
-                            { jp: "歌いながら歩きます。", reading: "うたいながらあるきます。", en: "I walk while singing.", bn: "গান গাইতে গাইতে হাঁটি।", ne: "म गीत गाउँदै हिँड्छु।" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "gifts-presents-wants",
-                title: "Gifts, Presents & Wants",
-                items: [
-                    {
-                        pattern: "Nが欲しいです", reading: "Nがほしいです",
-                        meanings: { en: "Express the speaker's desire to have something.", bn: "বক্তার কিছু পাওয়ার ইচ্ছা প্রকাশ করে।", ne: "वक्ताको केही पाउने इच्छा व्यक्त गर्ने।" },
-                        connection: ["名詞 + が + 欲しいです"],
-                        notes: [
-                            { en: "The thing wanted takes が: 車が欲しいです.", bn: "যা চাই তা が দিয়ে: 車が欲しいです।", ne: "चाहिएको वस्तुमा が लाग्छ: 車が欲しいです।" },
-                            { en: "Only for the speaker (or asking the listener). For a third person use 欲しがっています (N4).", bn: "শুধু বক্তার নিজের (বা শ্রোতাকে জিজ্ঞেস করতে)। অন্যের জন্য 欲しがっています (N4)।", ne: "वक्ताका लागि मात्र (वा सुन्नेलाई सोध्न)। तेस्रो व्यक्तिका लागि 欲しがっています (N4) प्रयोग गर्नुहोस्।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "新しいパソコン＿＿欲しいです。", reading: "あたらしいパソコン＿＿ほしいです。", choices: ["を", "が", "で", "に"], answer: 1, en: "I want a new computer.", bn: "একটা নতুন কম্পিউটার চাই।", ne: "मलाई नयाँ कम्प्युटर चाहिएको छ।" },
-                            { type: "order", parts: ["今", "何が", "いちばん", "欲しいですか"], reading: "いまなにがいちばんほしいですか。", en: "What do you want most now?", bn: "এখন সবচেয়ে বেশি কী চান?", ne: "अहिले तपाईंलाई सबैभन्दा बढी के चाहिएको छ?" }
-                        ],
-                        examples: [
-                            { jp: "わたしは友達が欲しいです。", reading: "わたしはともだちがほしいです。", en: "I want a friend.", bn: "আমি একজন বন্ধু চাই।", ne: "मलाई साथी चाहिएको छ।" },
-                            { jp: "今、何がいちばん欲しいですか。…車が欲しいです。", reading: "いま、なにがいちばんほしいですか。…くるまがほしいです。", en: "What do you want most now? ...I want a car.", bn: "এখন সবচেয়ে বেশি কী চান? …গাড়ি চাই।", ne: "अहिले तपाईंलाई सबैभन्दा बढी के चाहिएको छ? …मलाई कार चाहिएको छ।" },
-                            { jp: "子供が欲しいですか。…いいえ、欲しくないです。", reading: "こどもがほしいですか。…いいえ、ほしくないです。", en: "Do you want a child? ...No, I don't.", bn: "বাচ্চা চান? …না, চাই না।", ne: "तपाईंलाई बच्चा चाहिएको छ? …अहँ, चाहिएको छैन।" }
-                        ]
-                    },
-                    {
-                        pattern: "〜たいです",
-                        meanings: { en: "Expresses wanting to do something.", bn: "কিছু করতে চাওয়া প্রকাশ করে।", ne: "केही गर्ने इच्छा व्यक्त गर्छ।" },
-                        connection: ["動詞（ます形語幹）+ たいです"],
-                        notes: [
-                            { en: "The object can take を or が: 水を飲みたい／水が飲みたい.", bn: "কর্ম を বা が দুটোই নিতে পারে: 水を飲みたい／水が飲みたい।", ne: "कर्ममा を वा が दुवै लाग्न सक्छ: 水を飲みたい／水が飲みたい।" },
-                            { en: "Asking a superior 〜たいですか sounds rude; ask 〜ませんか instead.", bn: "বড়দের 〜たいですか জিজ্ঞেস করা অভদ্র; বরং 〜ませんか বলুন।", ne: "माथिल्लो व्यक्तिलाई 〜たいですか सोध्दा अशिष्ट सुनिन्छ; बरु 〜ませんか सोध्नुहोस्।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "夏休みに沖縄へ行き＿＿です。", reading: "なつやすみにおきなわへいき＿＿です。", choices: ["ほしい", "ます", "たい", "ましょう"], answer: 2, en: "I want to go to Okinawa in the summer vacation.", bn: "গরমের ছুটিতে ওকিনাওয়া যেতে চাই।", ne: "म गर्मी बिदामा ओकिनावा जान चाहन्छु।" },
-                            { type: "order", parts: ["冷たい", "ジュースが", "飲み", "たいです"], reading: "つめたいジュースがのみたいです。", en: "I want to drink a cold juice.", bn: "ঠান্ডা জুস খেতে চাই।", ne: "म चिसो जुस पिउन चाहन्छु।" }
-                        ],
-                        examples: [
-                            { jp: "日本に行きたいです。", reading: "にほんにいきたいです。", en: "I want to go to Japan.", bn: "জাপানে যেতে চাই।", ne: "म जापान जान चाहन्छु।" },
-                            { jp: "新しい車が買いたいです。", reading: "あたらしいくるまがかいたいです。", en: "I want to buy a new car.", bn: "নতুন গাড়ি কিনতে চাই।", ne: "म नयाँ कार किन्न चाहन्छु।" },
-                            { jp: "すしを食べたいです。", reading: "すしをたべたいです。", en: "I want to eat sushi.", bn: "সুশি খেতে চাই।", ne: "म सुसी खान चाहन्छु।" }
-                        ]
-                    },
-                    {
-                        pattern: "あげます／もらいます",
-                        meanings: { en: "Giving and receiving things: あげます = give (to someone else); もらいます = receive (the giver is marked with に or から).", bn: "জিনিস দেওয়া-নেওয়া: あげます = (অন্যকে) দেওয়া; もらいます = (কারো কাছ থেকে) পাওয়া — দাতাকে に বা から দিয়ে চিহ্নিত করা হয়।", ne: "वस्तु दिने र पाउने: あげます = (अरूलाई) दिनु; もらいます = पाउनु (दिनेलाई に वा から ले चिनाइन्छ)।" },
-                        connection: ["人 + に + 物 + を + あげます", "人 + に／から + 物 + を + もらいます"],
-                        notes: [
-                            { en: "あげます is never used when someone gives to you; that is くれます (Ch. 24).", bn: "কেউ আপনাকে দিলে あげます নয়, くれます (অধ্যায় ২৪)।", ne: "कसैले तपाईंलाई दिँदा あげます कहिल्यै प्रयोग हुँदैन; त्यो くれます (अध्याय २४) हो।" },
-                            { en: "With もらいます the giver takes に or から: 父に／から時計をもらいました.", bn: "もらいます-এ দাতা に বা から নেয়: 父に／から時計をもらいました।", ne: "もらいます मा दिनेलाई に वा から लाग्छ: 父に／から時計をもらいました।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "わたしは友達に本を＿＿。", reading: "わたしはともだちにほんを＿＿。", choices: ["もらいました", "いました", "ありました", "あげました"], answer: 3, en: "I gave a book to my friend.", bn: "আমি বন্ধুকে একটা বই দিয়েছি।", ne: "मैले साथीलाई किताब दिएँ।" },
-                            { type: "order", parts: ["わたしは", "姉に", "時計を", "もらいました"], reading: "わたしはあねにとけいをもらいました。", alts: ["わたしは時計を姉にもらいました"], en: "I got a watch from my older sister.", bn: "আমি বড় বোনের কাছ থেকে একটা ঘড়ি পেয়েছি।", ne: "मैले दिदीबाट घडी पाएँ।" }
-                        ],
-                        examples: [
-                            { jp: "わたしは木村さんに花をあげました。", reading: "わたしはきむらさんにはなをあげました。", en: "I gave flowers to Ms. Kimura.", bn: "আমি কিমুরা সানকে ফুল দিয়েছি।", ne: "मैले किमुराजीलाई फूल दिएँ।" },
-                            { jp: "わたしはカリナさんにチョコレートをもらいました。", en: "I got chocolate from Karina.", bn: "আমি কারিনা সানের কাছ থেকে চকলেট পেয়েছি।", ne: "मैले कारिनाबाट चकलेट पाएँ।" },
-                            { jp: "誕生日に父から時計をもらいました。", reading: "たんじょうびにちちからとけいをもらいました。", en: "I got a watch from my father for my birthday.", bn: "জন্মদিনে বাবার কাছ থেকে একটা ঘড়ি পেয়েছি।", ne: "जन्मदिनमा मैले बुबाबाट घडी पाएँ।" }
-                        ]
-                    },
-                    {
-                        pattern: "どこか／何か", reading: "どこか／なにか",
-                        meanings: { en: "Indefinite pronouns meaning 'somewhere/anywhere' and 'something/anything'.", bn: "\"কোথাও\" এবং \"কিছু একটা\" অর্থবোধক অনির্দিষ্ট সর্বনাম।", ne: "'कतै' र 'केही' अर्थ दिने अनिश्चयवाचक सर्वनाम।" },
-                        connection: ["どこか[へ] + 動詞", "何か[を] + 動詞"],
-                        notes: [
-                            { en: "どこか and 何か can drop へ and を: どこか行きましたか.", bn: "どこか আর 何か-এর পরে へ, を বাদ দেওয়া যায়: どこか行きましたか।", ne: "どこか र 何か पछि へ र を हटाउन सकिन्छ: どこか行きましたか।" },
-                            { en: "Compare with どこも／何も, which go with negatives (nowhere, nothing).", bn: "どこも／何も-এর সাথে তুলনা করুন — ওগুলো নেতিবাচকে বসে (কোথাও না, কিছুই না)।", ne: "नकारात्मकसँग आउने どこも／何も (कतै पनि होइन, केही पनि होइन) सँग तुलना गर्नुहोस्।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "のどが渇きました。何＿＿飲みたいです。", reading: "のどがかわきました。なに＿＿のみたいです。", choices: ["か", "も", "が", "を"], answer: 0, en: "I'm thirsty. I want to drink something.", bn: "গলা শুকিয়ে গেছে। কিছু খেতে চাই।", ne: "मलाई तिर्खा लाग्यो। केही पिउन मन छ।" },
-                            { type: "order", parts: ["週末", "どこか", "行き", "ましたか"], reading: "しゅうまつどこかいきましたか。", en: "Did you go anywhere on the weekend?", bn: "সপ্তাহান্তে কোথাও গিয়েছিলেন?", ne: "सप्ताहान्तमा तपाईं कतै जानुभयो?" }
-                        ],
-                        examples: [
-                            { jp: "冬休みはどこかへ行きましたか。…はい、行きました。", reading: "ふゆやすみはどこかへいきましたか。…はい、いきました。", en: "Did you go anywhere in the winter vacation? ...Yes, I did.", bn: "শীতের ছুটিতে কোথাও গিয়েছিলেন? …হ্যাঁ, গিয়েছিলাম।", ne: "जाडो बिदामा तपाईं कतै जानुभयो? …हजुर, गएँ।" },
-                            { jp: "のどが渇きましたから、何か飲みたいです。", reading: "のどがかわきましたから、なにかのみたいです。", en: "I'm thirsty. I want to drink something.", bn: "গলা শুকিয়ে গেছে, তাই কিছু খেতে (পান করতে) চাই।", ne: "मलाई तिर्खा लाग्यो। केही पिउन मन छ।" },
-                            { jp: "何か食べたいですか。", reading: "なにかたべたいですか。", en: "Do you want to eat something?", bn: "কিছু খেতে চান?", ne: "तपाईं केही खान चाहनुहुन्छ?" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "giving-lending-events",
-                title: "Giving, Lending & Natural Events",
-                items: [
-                    {
-                        pattern: "〜ないでください",
-                        meanings: { en: "A polite negative request — 'please don't…'. Uses the ない-form: group I changes the last ます-stem sound from -i to -a + ない (書きます→書かない, 買います→買わない); group II drops ます + ない (食べます→食べない); group III します→しない, 来ます→来ない.", bn: "ভদ্র নেতিবাচক অনুরোধ — \"দয়া করে …করবেন না\"। ない-রূপ ব্যবহার হয়: গ্রুপ I-এ ます-এর আগের -i ধ্বনি -a হয়ে ない যোগ হয় (書きます→書かない, 買います→買わない); গ্রুপ II-এ ます বাদ দিয়ে ない (食べます→食べない); গ্রুপ III します→しない, 来ます→来ない।", ne: "नम्र नकारात्मक अनुरोध — 'कृपया … नगर्नुहोस्'। ない-रूप प्रयोग हुन्छ: समूह १ मा ます-मूलको अन्तिम ध्वनि -i बाट -a मा बदलेर ない (書きます→書かない, 買います→買わない); समूह २ मा ます हटाएर ない (食べます→食べない); समूह ३ मा します→しない, 来ます→来ない।" },
-                        connection: ["動詞（ない形）+ でください"],
-                        notes: [
-                            { en: "The ない-form of ある is just ない.", bn: "ある-এর ない-রূপ শুধু ない।", ne: "ある को ない-रूप सिधै ない हो।" },
-                            { en: "Verbs ending in う change to わ: 買う → 買わない, not 買あない.", bn: "う-তে শেষ হওয়া ক্রিয়া わ হয়: 買う → 買わない, 買あない নয়।", ne: "う मा टुङ्गिने क्रिया わ मा बदलिन्छन्: 買う → 買わない, 買あない होइन।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "ここで写真を撮＿＿ください。", reading: "ここでしゃしんをと＿＿ください。", choices: ["りないで", "らないで", "らなくて", "っないで"], answer: 1, en: "Please don't take photos here.", bn: "এখানে ছবি তুলবেন না।", ne: "कृपया यहाँ फोटो नखिच्नुहोस्।" },
-                            { type: "order", parts: ["授業中に", "携帯電話を", "使わないで", "ください"], reading: "じゅぎょうちゅうにけいたいでんわをつかわないでください。", alts: ["携帯電話を授業中に使わないでください"], en: "Please don't use your phone during class.", bn: "ক্লাসের সময় মোবাইল ব্যবহার করবেন না।", ne: "कृपया कक्षाको समयमा फोन नचलाउनुहोस्।" }
-                        ],
-                        examples: [
-                            { jp: "写真を撮らないでください。", reading: "しゃしんをとらないでください。", en: "Please don't take photos.", bn: "দয়া করে ছবি তুলবেন না।", ne: "कृपया फोटो नखिच्नुहोस्।" },
-                            { jp: "ここに車を止めないでください。", reading: "ここにくるまをとめないでください。", en: "Please don't park your car here.", bn: "দয়া করে এখানে গাড়ি রাখবেন না।", ne: "कृपया यहाँ गाडी पार्क नगर्नुहोस्।" },
-                            { jp: "心配しないでください。", reading: "しんぱいしないでください。", en: "Please don't worry.", bn: "চিন্তা করবেন না।", ne: "कृपया चिन्ता नगर्नुहोस्।" }
-                        ]
-                    },
-                    {
-                        pattern: "Vない-formなくてもいいです",
-                        meanings: { en: "State that an action doesn't have to be done.", bn: "কোনো কাজ করার প্রয়োজন নেই তা বলে।", ne: "कुनै काम गर्नु नपर्ने बताउने।" },
-                        connection: ["動詞（ない形語幹）+ なくてもいいです"],
-                        notes: [
-                            { en: "Drop ない and add なくてもいいです: 来ない → 来なくてもいいです.", bn: "ない বাদ দিয়ে なくてもいいです যোগ করুন: 来ない → 来なくてもいいです।", ne: "ない हटाएर なくてもいいです थप्नुहोस्: 来ない → 来なくてもいいです।" },
-                            { en: "It answers 〜なければなりませんか: いいえ、〜なくてもいいです.", bn: "〜なければなりませんか-এর উত্তরে আসে: いいえ、〜なくてもいいです।", ne: "यसले 〜なければなりませんか को उत्तर दिन्छ: いいえ、〜なくてもいいです।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "明日は休みですから、早く起き＿＿もいいです。", reading: "あしたはやすみですから、はやくおき＿＿もいいです。", choices: ["ないで", "なくては", "なくて", "ないと"], answer: 2, en: "Tomorrow is a holiday, so you don't have to get up early.", bn: "কাল ছুটি, তাই তাড়াতাড়ি না উঠলেও চলবে।", ne: "भोलि बिदा भएकाले चाँडै उठ्नु पर्दैन।" },
-                            { type: "order", parts: ["名前は", "書かなくても", "いい", "です"], reading: "なまえはかかなくてもいいです。", en: "You don't have to write your name.", bn: "নাম না লিখলেও চলবে।", ne: "नाम लेख्नु पर्दैन।" }
-                        ],
-                        examples: [
-                            { jp: "あした来なくてもいいです。", reading: "あしたこなくてもいいです。", en: "You don't have to come tomorrow.", bn: "কাল না এলেও চলবে।", ne: "भोलि आउनु पर्दैन।" },
-                            { jp: "靴を脱がなくてもいいです。", reading: "くつをぬがなくてもいいです。", en: "You don't have to take off your shoes.", bn: "জুতা না খুললেও চলবে।", ne: "जुत्ता फुकाल्नु पर्दैन।" },
-                            { jp: "心配しなくてもいいです。", reading: "しんぱいしなくてもいいです。", en: "You don't need to worry.", bn: "চিন্তা না করলেও চলবে।", ne: "चिन्ता गर्नु पर्दैन।" }
-                        ]
-                    },
-                    {
-                        pattern: "〜なければなりません",
-                        meanings: { en: "Obligation — 'must / have to'. Made from the ない-form: drop ない and add なければなりません.", bn: "বাধ্যবাধকতা — \"…করতেই হবে\"। ない-রূপ থেকে তৈরি: ない বাদ দিয়ে なければなりません যোগ করুন।", ne: "बाध्यता — 'गर्नैपर्छ'। ない-रूपबाट बनाइन्छ: ない हटाएर なければなりません थप्नुहोस्।" },
-                        connection: ["動詞（ない形）−ない + なければなりません"],
-                        notes: [
-                            { en: "It is long; in speech people often say 〜なければなりません → 〜ないといけません.", bn: "এটা লম্বা; কথায় প্রায়ই 〜ないといけません বলা হয়।", ne: "यो लामो छ; बोलीमा प्रायः 〜なければなりません को सट्टा 〜ないといけません भनिन्छ।" },
-                            { en: "This is a general obligation; for rules said by others it sounds very firm.", bn: "এটা সাধারণ বাধ্যবাধকতা; অন্যের নিয়ম হিসেবে বললে খুব দৃঢ় শোনায়।", ne: "यो सामान्य बाध्यता हो; अरूले बनाएको नियमका लागि धेरै कडा सुनिन्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "毎日薬を飲ま＿＿なりません。", reading: "まいにちくすりをのま＿＿なりません。", choices: ["なくても", "ないで", "なくて", "なければ"], answer: 3, en: "I have to take medicine every day.", bn: "প্রতিদিন ওষুধ খেতেই হবে।", ne: "मैले हरेक दिन औषधि खानैपर्छ।" },
-                            { type: "order", parts: ["明日までに", "レポートを", "出さなければ", "なりません"], reading: "あしたまでにレポートをださなければなりません。", alts: ["レポートを明日までに出さなければなりません"], en: "I have to submit the report by tomorrow.", bn: "কালকের মধ্যে রিপোর্ট জমা দিতেই হবে।", ne: "मैले भोलिसम्ममा प्रतिवेदन बुझाउनैपर्छ।" }
-                        ],
-                        examples: [
-                            { jp: "薬を飲まなければなりません。", reading: "くすりをのまなければなりません。", en: "I have to take medicine.", bn: "ওষুধ খেতেই হবে।", ne: "मैले औषधि खानैपर्छ।" },
-                            { jp: "毎日日本語を勉強しなければなりません。", reading: "まいにちにほんごをべんきょうしなければなりません。", en: "I have to study Japanese every day.", bn: "প্রতিদিন জাপানি পড়তেই হবে।", ne: "मैले हरेक दिन जापानी पढ्नैपर्छ।" },
-                            { jp: "あしたは早く起きなければなりません。", reading: "あしたははやくおきなければなりません。", en: "I have to get up early tomorrow.", bn: "কাল তাড়াতাড়ি উঠতেই হবে।", ne: "मैले भोलि चाँडै उठ्नैपर्छ।" }
-                        ]
-                    },
-                    {
-                        pattern: "N(time)までにV",
-                        meanings: { en: "Mark the deadline by which an action must be done.", bn: "যে সময়সীমার মধ্যে একটি কাজ শেষ করতে হবে তা চিহ্নিত করে।", ne: "कुनै काम कहिलेसम्ममा सक्नुपर्छ, त्यो समयसीमा चिनाउने।" },
-                        connection: ["時間 + までに + 動詞"],
-                        notes: [
-                            { en: "まで = until (the action continues); までに = by (done once before then).", bn: "まで = পর্যন্ত (কাজ চলতে থাকে); までに = মধ্যে (তার আগে একবার করা)।", ne: "まで = सम्म (काम लगातार चल्छ); までに = भित्र (त्यो समयअघि एक पटक गरिन्छ)।" },
-                            { en: "五時まで働きます (work until 5) vs 五時までに帰ります (go home by 5).", bn: "五時まで働きます (পাঁচটা পর্যন্ত কাজ) আর 五時までに帰ります (পাঁচটার মধ্যে বাড়ি ফেরা)।", ne: "五時まで働きます (पाँच बजेसम्म काम गर्नु) र 五時までに帰ります (पाँच बजेभित्र घर फर्कनु)।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "五時＿＿この仕事を終わってください。", reading: "ごじ＿＿このしごとをおわってください。", choices: ["までに", "まで", "から", "に"], answer: 0, en: "Please finish this work by five.", bn: "পাঁচটার মধ্যে এই কাজটা শেষ করুন।", ne: "कृपया यो काम पाँच बजेभित्र सक्नुहोस्।" },
-                            { type: "order", parts: ["金曜日までに", "本を", "返して", "ください"], reading: "きんようびまでにほんをかえしてください。", alts: ["本を金曜日までに返してください"], en: "Please return the book by Friday.", bn: "শুক্রবারের মধ্যে বইটা ফেরত দিন।", ne: "कृपया शुक्रबारभित्र किताब फिर्ता गर्नुहोस्।" }
-                        ],
-                        examples: [
-                            { jp: "会議は五時までに終わります。", reading: "かいぎはごじまでにおわります。", en: "The meeting will be over by five.", bn: "মিটিং পাঁচটার মধ্যে শেষ হবে।", ne: "बैठक पाँच बजेभित्र सकिन्छ।" },
-                            { jp: "土曜日までに本を返さなければなりません。", reading: "どようびまでにほんをかえさなければなりません。", en: "I must return the book by Saturday.", bn: "শনিবারের মধ্যে বই ফেরত দিতেই হবে।", ne: "मैले शनिबारभित्र किताब फिर्ता गर्नैपर्छ।" },
-                            { jp: "レポートは金曜日までに出してください。", reading: "レポートはきんようびまでにだしてください。", en: "Please submit the report by Friday.", bn: "রিপোর্ট শুক্রবারের মধ্যে জমা দিন।", ne: "कृपया शुक्रबारभित्र प्रतिवेदन बुझाउनुहोस्।" }
-                        ]
-                    },
-                    {
-                        pattern: "N1(place)でN2があります",
-                        meanings: { en: "When N2 is an event (party, concert, festival, accident etc.), あります means 'to take place'.", bn: "N2 যখন একটি অনুষ্ঠান (পার্টি, কনসার্ট, উৎসব, দুর্ঘটনা ইত্যাদি), তখন あります-এর অর্থ \"অনুষ্ঠিত হওয়া\"।", ne: "N2 कुनै कार्यक्रम (पार्टी, कन्सर्ट, चाड, दुर्घटना आदि) हुँदा あります को अर्थ 'हुनु / आयोजना हुनु' हो।" },
-                        connection: ["場所 + で + 行事 + が + あります"],
-                        notes: [
-                            { en: "The place of an event takes で, not に: 京都でお祭りがあります.", bn: "অনুষ্ঠানের জায়গায় で, に নয়: 京都でお祭りがあります।", ne: "कार्यक्रम हुने ठाउँमा に होइन で लाग्छ: 京都でお祭りがあります।" },
-                            { en: "Compare 京都にお寺があります (a thing exists) — that one uses に.", bn: "তুলনা: 京都にお寺があります (জিনিস আছে) — সেখানে に।", ne: "京都にお寺があります (वस्तु अवस्थित छ) सँग तुलना गर्नुहोस् — त्यसमा に लाग्छ।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "来週、学校＿＿テストがあります。", reading: "らいしゅう、がっこう＿＿テストがあります。", choices: ["に", "で", "を", "へ"], answer: 1, en: "There is a test at school next week.", bn: "আগামী সপ্তাহে স্কুলে পরীক্ষা আছে।", ne: "अर्को हप्ता स्कुलमा परीक्षा छ।" },
-                            { type: "order", parts: ["公園で", "お祭りが", "あり", "ます"], reading: "こうえんでおまつりがあります。", en: "There is a festival in the park.", bn: "পার্কে একটা উৎসব হবে।", ne: "पार्कमा चाड छ।" }
-                        ],
-                        examples: [
-                            { jp: "東京で日本とブラジルのサッカーの試合があります。", reading: "とうきょうでにほんとブラジルのサッカーのしあいがあります。", en: "A football game between Japan and Brazil will be held in Tokyo.", bn: "টোকিওতে জাপান আর ব্রাজিলের ফুটবল খেলা হবে।", ne: "टोकियोमा जापान र ब्राजिलबीच फुटबल खेल हुनेछ।" },
-                            { jp: "来月、京都でお祭りがあります。", reading: "らいげつ、きょうとでおまつりがあります。", en: "There will be a festival in Kyoto next month.", bn: "আগামী মাসে কিয়োতোতে উৎসব হবে।", ne: "अर्को महिना क्योतोमा चाड हुन्छ।" },
-                            { jp: "会社でパーティーがありました。", reading: "かいしゃでパーティーがありました。", en: "There was a party at the company.", bn: "কোম্পানিতে পার্টি হয়েছিল।", ne: "कम्पनीमा पार्टी भयो।" }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: "body-health-resultant-states",
-                title: "Body, Health & Resultant States",
-                items: [
-                    {
-                        pattern: "Vて-formいます（結果の状態）", reading: "Vて-formいます（けっかのじょうたい）",
+                        pattern: "Vて-formいます（結果の状態）",
+                        reading: "Vて-formいます（けっかのじょうたい）",
                         meanings: { en: "In addition to 'be doing', て-formいます also describes a continuing state resulting from a past action — knowing, living, being married.", bn: "\"করছি\" বোঝানো ছাড়াও, て-form + います একটি অতীত কাজের ফলে সৃষ্ট চলমান অবস্থাও বর্ণনা করে — যেমন জানা, বসবাস করা, বিবাহিত হওয়া।", ne: "'गर्दै छ' बाहेक て-रूपいます ले बितेको कामबाट जारी रहेको अवस्था पनि बताउँछ — थाहा हुनु, बस्नु, विवाहित हुनु।" },
                         connection: ["動詞（て形）+ います"],
                         notes: [
@@ -1772,7 +1739,8 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "知りません", reading: "しりません",
+                        pattern: "知りません",
+                        reading: "しりません",
                         meanings: { en: "The negative of 知っています is 知りません, not 知っていません.", bn: "知っています-এর নেতিবাচক রূপ 知りません, 知っていません নয়।", ne: "知っています को नकारात्मक 知りません हो, 知っていません होइन।" },
                         connection: ["知りません（「知っていません」は使わない）"],
                         notes: [
@@ -1790,28 +1758,48 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "Vない-formないと……",
-                        meanings: { en: "An abbreviated form of Vない-formないといけません, implying 'I have to ~' by trailing off.", bn: "Vない-form + ないといけません-এর সংক্ষিপ্ত রূপ, বাক্য অসমাপ্ত রেখে \"আমাকে ~ করতে হবে\" বোঝায়।", ne: "Vない-रूपないといけません को छोटो रूप; वाक्य अधुरो छाडेर 'मैले … गर्नैपर्छ' भन्ने अर्थ दिन्छ।" },
-                        connection: ["動詞（ない形）+ ないと……"],
+                        pattern: "N（場所）にV（乗ります・入ります・座ります）",
+                        reading: "N（ばしょ）にV（のります・はいります・すわります）",
+                        meanings: { en: "With verbs like 乗ります, 入ります and 座ります, に marks the place you get into, onto or sit on.", bn: "乗ります, 入ります, 座ります-এর মতো ক্রিয়ায় に দিয়ে বোঝায় কোথায় ওঠা, ঢোকা বা বসা হচ্ছে।", ne: "乗ります, 入ります, 座ります जस्ता क्रियामा に ले कहाँ चढ्ने, पस्ने वा बस्ने भन्ने जनाउँछ।" },
+                        connection: ["名詞（場所）+ に + 乗ります／入ります／座ります"],
                         notes: [
-                            { en: "Used mostly when talking to yourself or leaving politely: もう帰らないと…", bn: "বেশিরভাগ নিজের মনে বা ভদ্রভাবে বিদায় নিতে: もう帰らないと…", ne: "प्रायः आफैंसँग बोल्दा वा नम्रतापूर्वक बिदा लिँदा प्रयोग हुन्छ: もう帰らないと…" },
-                            { en: "The full form is 〜ないといけません; both mean 'have to'.", bn: "পূর্ণ রূপ 〜ないといけません; দুটোরই অর্থ 'করতেই হবে'।", ne: "पूरा रूप 〜ないといけません हो; दुवैको अर्थ 'गर्नैपर्छ'।" }
+                            { en: "Common mistake: ×電車を乗ります → 電車に乗ります. Getting off or out uses を: 電車を降ります.", bn: "সাধারণ ভুল: ×電車を乗ります → 電車に乗ります। নামা বা বের হওয়ায় を: 電車を降ります।", ne: "सामान्य गल्ती: ×電車を乗ります → 電車に乗ります। ओर्लने वा निस्कनेमा を: 電車を降ります।" },
+                            { en: "Think of Bengali 'ট্রেনে উঠি' — the 'এ' is に.", bn: "বাংলার 'ট্রেনে উঠি' ভাবুন — 'এ' = に।", ne: "नेपाली 'रेलमा चढ्छु' सोच्नुहोस् — 'मा' = に।" }
                         ],
                         exercises: [
-                            { type: "fill", jp: "もう十時だ。帰ら＿＿……。", reading: "もうじゅうじだ。かえら＿＿……。", choices: ["ないと", "なくて", "ないで", "なければ"], answer: 0, en: "It's already ten. I have to go home…", bn: "দশটা বেজে গেছে। বাসায় ফিরতে হবে…।", ne: "दस बजिसक्यो। घर जानैपर्छ…" },
-                            { type: "order", parts: ["あ、", "宿題を", "しないと", "……"], reading: "あ、しゅくだいをしないと……。", en: "Oh, I have to do my homework…", bn: "ও, বাড়ির কাজটা করতে হবে…।", ne: "ए, गृहकार्य गर्नैपर्छ…" }
+                            { type: "fill", jp: "タクシー＿＿乗りましょう。", reading: "タクシー＿＿のりましょう。", choices: ["に", "を", "で", "が"], answer: 0, en: "Let's take a taxi.", bn: "চলুন ট্যাক্সিতে উঠি।", ne: "ट्याक्सी चढौं।" },
+                            { type: "order", parts: ["喫茶店に", "入って", "コーヒーを", "飲みます"], reading: "きっさてんにはいってコーヒーをのみます。", en: "I go into a café and drink coffee.", bn: "ক্যাফেতে ঢুকে কফি খাই।", ne: "क्याफेमा पसेर कफी पिउँछु।" }
                         ],
                         examples: [
-                            { jp: "もう帰らないと……。", reading: "もうかえらないと……。", en: "I have to go home now.", bn: "এবার বাড়ি ফিরতে হবে…।", ne: "अब म घर जानैपर्छ।" },
-                            { jp: "薬を飲まないと……。", reading: "くすりをのまないと……。", en: "I have to take my medicine.", bn: "ওষুধ খেতে হবে…।", ne: "मैले औषधि खानैपर्छ।" },
-                            { jp: "そろそろ準備しないと……。", reading: "そろそろじゅんびしないと……。", en: "I should start getting ready soon.", bn: "এবার প্রস্তুতি শুরু করতে হবে…।", ne: "अब तयारी सुरु गर्नुपर्छ।" }
+                            { jp: "駅で電車に乗ります。", reading: "えきででんしゃにのります。", en: "I get on the train at the station.", bn: "স্টেশনে ট্রেনে উঠি।", ne: "स्टेसनमा रेल चढ्छु।" },
+                            { jp: "毎晩お風呂に入ります。", reading: "まいばんおふろにはいります。", en: "I take a bath every evening.", bn: "প্রতি রাতে গোসল করি।", ne: "हरेक बेलुका नुहाउँछु।" },
+                            { jp: "このいすに座ってもいいですか。", reading: "このいすにすわってもいいですか。", en: "May I sit on this chair?", bn: "এই চেয়ারে বসতে পারি?", ne: "यो कुर्सीमा बस्न मिल्छ?" }
+                        ]
+                    },
+                    {
+                        pattern: "N1（場所）にN2をV（入れます・置きます・書きます）",
+                        reading: "N1（ばしょ）にN2をV（いれます・おきます・かきます）",
+                        meanings: { en: "に marks where something is put, placed or written; を marks the thing itself.", bn: "に দিয়ে বোঝায় জিনিসটা কোথায় রাখা, ঢোকানো বা লেখা হচ্ছে; を দিয়ে জিনিসটা নিজে।", ne: "に ले चीज कहाँ राखिन्छ, हालिन्छ वा लेखिन्छ भन्ने जनाउँछ; を ले चीज आफैं।" },
+                        connection: ["名詞1（場所）+ に + 名詞2 + を + 動詞"],
+                        notes: [
+                            { en: "Compare で: 部屋で書きます = I write in the room; ノートに書きます = I write on the notebook.", bn: "で-এর সাথে তুলনা: 部屋で書きます = ঘরে বসে লিখি; ノートに書きます = খাতায় লিখি।", ne: "で सँग तुलना: 部屋で書きます = कोठामा बसेर लेख्छु; ノートに書きます = कापीमा लेख्छु।" },
+                            { en: "The order N2をN1にV is also fine: 名前をここに書いてください。", bn: "ক্রম উল্টে N2をN1にV বললেও ঠিক: 名前をここに書いてください।", ne: "क्रम उल्टाएर N2をN1にV भने पनि ठीक: 名前をここに書いてください।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "冷蔵庫＿＿ジュースを入れました。", reading: "れいぞうこ＿＿ジュースをいれました。", choices: ["に", "で", "を", "が"], answer: 0, en: "I put the juice in the fridge.", bn: "জুসটা ফ্রিজে রেখেছি।", ne: "जुस फ्रिजमा राखें।" },
+                            { type: "order", parts: ["ノートに", "住所を", "書いて", "ください"], reading: "ノートにじゅうしょをかいてください。", en: "Please write your address in the notebook.", bn: "খাতায় আপনার ঠিকানা লিখুন।", ne: "कापीमा आफ्नो ठेगाना लेख्नुहोस्।" }
+                        ],
+                        examples: [
+                            { jp: "ここに名前を書いてください。", reading: "ここになまえをかいてください。", en: "Please write your name here.", bn: "এখানে আপনার নাম লিখুন।", ne: "यहाँ आफ्नो नाम लेख्नुहोस्।" },
+                            { jp: "かばんに財布を入れました。", reading: "かばんにさいふをいれました。", en: "I put my wallet in the bag.", bn: "ব্যাগে মানিব্যাগ রেখেছি।", ne: "झोलामा पर्स राखें।" },
+                            { jp: "机の上に本を置いてください。", reading: "つくえのうえにほんをおいてください。", en: "Please put the book on the desk.", bn: "টেবিলের ওপর বইটা রাখুন।", ne: "टेबलमाथि किताब राख्नुहोस्।" }
                         ]
                     }
                 ]
             },
             {
-                id: "errands-verbs-connecting",
-                title: "Errands, More Verbs & Connecting Ideas",
+                id: "gifts-presents-wants",
+                title: "Joining Sentences",
                 items: [
                     {
                         pattern: "Vて-form、[Vて-form]、〜",
@@ -1866,15 +1854,241 @@ const grammarData = {
                             { jp: "コンサートが終わってから、レストランで食事しました。", reading: "コンサートがおわってから、レストランでしょくじしました。", en: "We ate at a restaurant after the concert was over.", bn: "কনসার্ট শেষ হওয়ার পর রেস্টুরেন্টে খেয়েছি।", ne: "कन्सर्ट सकिएपछि हामीले रेस्टुरेन्टमा खाना खायौं।" },
                             { jp: "シャワーを浴びてから、寝ます。", reading: "シャワーをあびてから、ねます。", en: "I sleep after taking a shower.", bn: "গোসল করার পর ঘুমাই।", ne: "म नुहाएपछि सुत्छु।" }
                         ]
+                    },
+                    {
+                        pattern: "N1はN2が adjective",
+                        meanings: { en: "Describe an attribute of N1 — N1 is the topic (は), N2 is the subject of the description (が).", bn: "N1-এর একটি বৈশিষ্ট্য বর্ণনা করে — N1 বাক্যের বিষয় (は), N2 বর্ণনার কর্তা (が)।", ne: "N1 को विशेषता बताउने — N1 विषय (は) हो, N2 वर्णनको कर्ता (が) हो।" },
+                        connection: ["N1（話題）+ は + N2（属性）+ が + 形容詞"],
+                        notes: [
+                            { en: "Common mistake for Bengali speakers: は gives the topic (the whole person or thing), が marks the part the adjective describes. ゾウは鼻が長いです = 'As for the elephant, its trunk is long'. (We are talking about the elephant.) Do not use は twice here.", bn: "বাংলাভাষীদের সাধারণ ভুল: は দিয়ে পুরো বিষয়টা (মানুষ বা জিনিস) বলা হয়, আর が দিয়ে সেই অংশটা, যার বর্ণনা adjective দেয়। ゾウは鼻が長いです = হাতির শুঁড় লম্বা (হাতি সম্পর্কে বলছি)। এখানে দুইবার は ব্যবহার করবেন না।", ne: "बंगाली भाषीहरूको सामान्य गल्ती: は ले पूरा विषय (मान्छे वा चीज) जनाउँछ, が ले विशेषणले वर्णन गर्ने भाग जनाउँछ। ゾウは鼻が長いです = हात्तीको सुँड लामो छ। यहाँ दुई पटक は प्रयोग नगर्नुहोस्।" },
+                            { en: "Describes body parts and features: 象は鼻が長いです — 'Elephants have long trunks'.", bn: "শরীরের অংশ বা বৈশিষ্ট্য বোঝায়: 象は鼻が長いです — 'হাতির শুঁড় লম্বা'।", ne: "शरीरका अङ्ग र विशेषता बताउँछ: 象は鼻が長いです — 'हात्तीको सुँड लामो हुन्छ'।" },
+                            { en: "マリアさんの髪は長いです is also correct, but it talks about the hair; マリアさんは髪が長いです talks about Maria.", bn: "マリアさんの髪は長いです-ও সঠিক, তবে এটা চুল নিয়ে বলে; マリアさんは髪が長いです বলে মারিয়াকে নিয়ে।", ne: "マリアさんの髪は長いです पनि सही हो, तर त्यसले कपालको कुरा गर्छ; マリアさんは髪が長いです ले मारियाको कुरा गर्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "田中さんは背＿＿高いです。", reading: "たなかさんはせ＿＿たかいです。", choices: ["を", "で", "が", "に"], answer: 2, en: "Mr. Tanaka is tall.", bn: "তানাকা সান লম্বা।", ne: "तानाकाजी अग्लो हुनुहुन्छ।" },
+                            { type: "order", parts: ["この町は", "公園が", "多い", "です"], reading: "このまちはこうえんがおおいです。", en: "This town has lots of parks.", bn: "এই শহরে অনেক পার্ক।", ne: "यो सहरमा धेरै पार्क छन्।" }
+                        ],
+                        examples: [
+                            { jp: "大阪は食べ物がおいしいです。", reading: "おおさかはたべものがおいしいです。", en: "Food is tasty in Osaka.", bn: "ওসাকায় খাবার সুস্বাদু।", ne: "ओसाकाको खाना मिठो हुन्छ।" },
+                            { jp: "マリアさんは髪が長いです。", reading: "マリアさんはかみがながいです。", en: "Maria has long hair.", bn: "মারিয়া সানের চুল লম্বা।", ne: "मारियाको कपाल लामो छ।" },
+                            { jp: "ドイツのフランケンはワインが有名です。", reading: "ドイツのフランケンはワインがゆうめいです。", en: "Franken in Germany produces famous wine.", bn: "জার্মানির ফ্রাঙ্কেন ওয়াইনের জন্য বিখ্যাত।", ne: "जर्मनीको फ्रान्केनमा प्रसिद्ध वाइन उत्पादन हुन्छ।" }
+                        ]
+                    },
+                    {
+                        pattern: "N（場所）をV（出ます・降ります）",
+                        reading: "N（ばしょ）をV（でます・おります）",
+                        meanings: { en: "With verbs of leaving like 出ます and 降ります, を marks the place you leave or get off.", bn: "出ます, 降ります-এর মতো বের হওয়া বা নামার ক্রিয়ায় を দিয়ে বোঝায় কোথা থেকে বের হওয়া বা নামা হচ্ছে।", ne: "出ます, 降ります जस्ता निस्कने वा ओर्लने क्रियामा を ले कहाँबाट निस्कने वा ओर्लने भन्ने जनाउँछ।" },
+                        connection: ["名詞（場所）+ を + 出ます／降ります"],
+                        notes: [
+                            { en: "Bengali says 'থেকে', so learners write から — with these verbs Japanese uses を: 電車を降ります.", bn: "বাংলায় 'থেকে' বলি বলে অনেকে から লেখে — কিন্তু এই ক্রিয়াগুলোতে を: 電車を降ります।", ne: "नेपालीमा 'बाट' भनिने हुँदा धेरैले から लेख्छन् — तर यी क्रियामा を: 電車を降ります।" },
+                            { en: "Learn them in pairs: 電車に乗ります ↔ 電車を降ります, 部屋に入ります ↔ 部屋を出ます.", bn: "জোড়ায় শিখুন: 電車に乗ります ↔ 電車を降ります, 部屋に入ります ↔ 部屋を出ます।", ne: "जोडीमा सिक्नुहोस्: 電車に乗ります ↔ 電車を降ります, 部屋に入ります ↔ 部屋を出ます।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "バス＿＿降りて、駅まで歩きます。", reading: "バス＿＿おりて、えきまであるきます。", choices: ["を", "に", "へ", "で"], answer: 0, en: "I get off the bus and walk to the station.", bn: "বাস থেকে নেমে স্টেশন পর্যন্ত হাঁটি।", ne: "बसबाट ओर्लेर स्टेसनसम्म हिँड्छु।" },
+                            { type: "order", parts: ["8時に", "うちを", "出ました"], reading: "はちじにうちをでました。", en: "I left home at eight.", bn: "৮টায় বাসা থেকে বের হয়েছি।", ne: "८ बजे घरबाट निस्कें।" }
+                        ],
+                        examples: [
+                            { jp: "7時に家を出ます。", reading: "しちじにいえをでます。", en: "I leave home at seven.", bn: "৭টায় বাসা থেকে বের হই।", ne: "७ बजे घरबाट निस्कन्छु।" },
+                            { jp: "次の駅で電車を降ります。", reading: "つぎのえきででんしゃをおります。", en: "I get off the train at the next station.", bn: "পরের স্টেশনে ট্রেন থেকে নামব।", ne: "अर्को स्टेसनमा रेलबाट ओर्लन्छु।" },
+                            { jp: "会議室を出て、電話をかけました。", reading: "かいぎしつをでて、でんわをかけました。", en: "I left the meeting room and made a phone call.", bn: "মিটিং রুম থেকে বের হয়ে ফোন করলাম।", ne: "बैठक कोठाबाट निस्केर फोन गरें।" }
+                        ]
+                    },
+                    {
+                        pattern: "どうやって",
+                        meanings: { en: "Ask the way or method of doing something.", bn: "কিছু করার পদ্ধতি বা উপায় জিজ্ঞাসা করা।", ne: "कुनै काम गर्ने तरिका वा विधि सोध्ने।" },
+                        connection: ["どうやって + 動詞"],
+                        notes: [
+                            { en: "Answers often use the て-form to list steps: 〜に乗って、〜で降ります.", bn: "উত্তরে ধাপগুলো সাধারণত て-রূপে বলা হয়: 〜に乗って、〜で降ります।", ne: "उत्तरमा चरणहरू प्रायः て-रूपले सूचीबद्ध गरिन्छ: 〜に乗って、〜で降ります।" },
+                            { en: "どうやって asks the method; どうして (Ch. 15) asks the reason.", bn: "どうやって পদ্ধতি জানতে; どうして (অধ্যায় ১৫) কারণ জানতে।", ne: "どうやって ले तरिका सोध्छ; どうして (अध्याय १५) ले कारण सोध्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "駅まで＿＿行きますか。…バスで行きます。", reading: "えきまで＿＿いきますか。…バスでいきます。", choices: ["どうして", "どう", "どんな", "どうやって"], answer: 3, en: "How do you get to the station? …By bus.", bn: "স্টেশনে কীভাবে যান? …বাসে।", ne: "स्टेसन कसरी जाने? …बसमा।" },
+                            { type: "order", parts: ["この機械は", "どうやって", "使い", "ますか"], reading: "このきかいはどうやってつかいますか。", en: "How do you use this machine?", bn: "এই যন্ত্রটা কীভাবে ব্যবহার করে?", ne: "यो मेसिन कसरी चलाउने?" }
+                        ],
+                        examples: [
+                            { jp: "大学までどうやって行きますか。…京都駅から16番のバスに乗って、大学前で降ります。", reading: "だいがくまでどうやっていきますか。…きょうとえきからじゅうろくばんのバスにのって、だいがくまえでおります。", en: "How do you go to your university? ...I take a No.16 bus from Kyoto Station and get off at Daigaku-mae.", bn: "বিশ্ববিদ্যালয়ে কীভাবে যান? …কিয়োতো স্টেশন থেকে ১৬ নম্বর বাসে উঠে দাইগাকু-মায়েতে নামি।", ne: "तपाईं विश्वविद्यालय कसरी जानुहुन्छ? …क्योतो स्टेसनबाट १६ नम्बरको बस चढेर दाइगाकु-माएमा ओर्लन्छु।" },
+                            { jp: "どうやって使いますか。", reading: "どうやってつかいますか。", en: "How do you use it?", bn: "এটা কীভাবে ব্যবহার করতে হয়?", ne: "यो कसरी प्रयोग गर्ने?" },
+                            { jp: "漢字はどうやって覚えますか。", reading: "かんじはどうやっておぼえますか。", en: "How do you memorize kanji?", bn: "কাঞ্জি কীভাবে মনে রাখেন?", ne: "तपाईं कान्जी कसरी याद गर्नुहुन्छ?" }
+                        ]
+                    },
+                    {
+                        pattern: "どれ",
+                        meanings: { en: "Question word 'which one?' among three or more things; it stands alone, without a noun.", bn: "তিন বা তার বেশি জিনিসের মধ্যে 'কোনটা?' — এর পরে বিশেষ্য বসে না।", ne: "तीन वा बढी चीजमध्ये 'कुन?' — यसपछि नाम आउँदैन।" },
+                        connection: ["どれ + が／を", "名詞 + は + どれですか"],
+                        notes: [
+                            { en: "どれ stands alone; どの needs a noun: どれですか = どの傘ですか.", bn: "どれ একা বসে; どの-এর পরে বিশেষ্য লাগে: どれですか = どの傘ですか।", ne: "どれ एक्लै आउँछ; どの पछि नाम चाहिन्छ: どれですか = どの傘ですか।" },
+                            { en: "As a subject it takes が, never は: どれがいいですか。", bn: "কর্তা হলে が বসে, は কখনো নয়: どれがいいですか।", ne: "कर्ता हुँदा が आउँछ, は कहिल्यै होइन: どれがいいですか।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "この3つの中で、＿＿がいいですか。", reading: "このみっつのなかで、＿＿がいいですか。", choices: ["どれ", "どの", "どこ", "だれ"], answer: 0, en: "Of these three, which one is good?", bn: "এই তিনটার মধ্যে কোনটা ভালো?", ne: "यी तीनमध्ये कुन राम्रो?" },
+                            { type: "order", parts: ["田中さんの", "傘は", "どれ", "ですか"], reading: "たなかさんのかさはどれですか。", en: "Which one is Mr. Tanaka's umbrella?", bn: "তানাকা সাহেবের ছাতা কোনটা?", ne: "तानाकाजीको छाता कुन हो?" }
+                        ],
+                        examples: [
+                            { jp: "あなたのかばんはどれですか。…あの黒いのです。", reading: "あなたのかばんはどれですか。…あのくろいのです。", en: "Which one is your bag? …That black one.", bn: "আপনার ব্যাগ কোনটা? …ওই কালোটা।", ne: "तपाईंको झोला कुन हो? …त्यो कालो वाला।" },
+                            { jp: "どれがいちばん安いですか。", reading: "どれがいちばんやすいですか。", en: "Which one is the cheapest?", bn: "কোনটা সবচেয়ে সস্তা?", ne: "कुन सबैभन्दा सस्तो छ?" },
+                            { jp: "どれを買いますか。", reading: "どれをかいますか。", en: "Which one will you buy?", bn: "কোনটা কিনবেন?", ne: "कुन किन्नुहुन्छ?" }
+                        ]
+                    },
+                    {
+                        pattern: "どのN",
+                        meanings: { en: "Ask the listener to identify one among more than two concrete options.", bn: "দুইয়ের বেশি সুনির্দিষ্ট বিকল্পের মধ্যে একটি শনাক্ত করতে শ্রোতাকে জিজ্ঞাসা করা।", ne: "दुईभन्दा बढी ठोस विकल्पमध्ये एउटा चिनाउन सुन्नेलाई सोध्ने।" },
+                        connection: ["どの + 名詞"],
+                        notes: [
+                            { en: "どの is used for three or more options; for two, use どちら.", bn: "তিন বা তার বেশি বিকল্পে どの; দুটো হলে どちら।", ne: "तीन वा बढी विकल्पमा どの; दुईमा どちら प्रयोग गर्नुहोस्।" },
+                            { en: "Like この, どの needs a noun after it: どの人, どの傘.", bn: "この-এর মতো どの-এর পরেও বিশেষ্য লাগে: どの人, どの傘।", ne: "この जस्तै どの पछि नाम चाहिन्छ: どの人, どの傘।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "＿＿かばんがあなたのですか。", choices: ["どの", "どれ", "どこ", "どちら"], answer: 0, en: "Which bag is yours?", bn: "কোন ব্যাগটা আপনার?", ne: "तपाईंको झोला कुन हो?" },
+                            { type: "order", parts: ["田中さんは", "どの", "人", "ですか"], reading: "たなかさんはどのひとですか。", en: "Which person is Mr. Tanaka?", bn: "তানাকা সান কোনজন?", ne: "तानाकाजी कुन व्यक्ति हुनुहुन्छ?" }
+                        ],
+                        examples: [
+                            { jp: "サントスさんはどの人ですか。…あの人です。", reading: "サントスさんはどのひとですか。…あのひとです。", en: "Which one is Mr. Santos? …That person over there.", bn: "সান্তোস সান কোনজন? …ওই যে ওই লোকটা।", ne: "सान्तोसजी कुन हुनुहुन्छ? …उता हुनुहुने व्यक्ति।" },
+                            { jp: "どの傘があなたのですか。", reading: "どのかさがあなたのですか。", en: "Which umbrella is yours?", bn: "কোন ছাতাটা আপনার?", ne: "तपाईंको छाता कुन हो?" },
+                            { jp: "どの店が安いですか。", reading: "どのみせがやすいですか。", en: "Which shop is cheap?", bn: "কোন দোকানটা সস্তা?", ne: "कुन पसल सस्तो छ?" }
+                        ]
                     }
                 ]
             },
             {
-                id: "position-adverbs-ability-emphasis",
-                title: "Position, Adverbs, Ability & Emphasis",
+                id: "giving-lending-events",
+                title: "The ない-Form",
                 items: [
                     {
-                        pattern: "V1dictionary形／Nの／Quantifier(期間)＋まえに、V2", reading: "V1dictionaryけい／Nの／Quantifier(きかん)＋まえに、V2",
+                        pattern: "〜ないでください",
+                        meanings: { en: "A polite negative request — 'please don't…'. Uses the ない-form: group I changes the last ます-stem sound from -i to -a + ない (書きます→書かない, 買います→買わない); group II drops ます + ない (食べます→食べない); group III します→しない, 来ます→来ない.", bn: "ভদ্র নেতিবাচক অনুরোধ — \"দয়া করে …করবেন না\"। ない-রূপ ব্যবহার হয়: গ্রুপ I-এ ます-এর আগের -i ধ্বনি -a হয়ে ない যোগ হয় (書きます→書かない, 買います→買わない); গ্রুপ II-এ ます বাদ দিয়ে ない (食べます→食べない); গ্রুপ III します→しない, 来ます→来ない।", ne: "नम्र नकारात्मक अनुरोध — 'कृपया … नगर्नुहोस्'। ない-रूप प्रयोग हुन्छ: समूह १ मा ます-मूलको अन्तिम ध्वनि -i बाट -a मा बदलेर ない (書きます→書かない, 買います→買わない); समूह २ मा ます हटाएर ない (食べます→食べない); समूह ३ मा します→しない, 来ます→来ない।" },
+                        connection: ["動詞（ない形）+ でください"],
+                        notes: [
+                            { en: "The ない-form of ある is just ない.", bn: "ある-এর ない-রূপ শুধু ない।", ne: "ある को ない-रूप सिधै ない हो।" },
+                            { en: "Verbs ending in う change to わ: 買う → 買わない, not 買あない.", bn: "う-তে শেষ হওয়া ক্রিয়া わ হয়: 買う → 買わない, 買あない নয়।", ne: "う मा टुङ्गिने क्रिया わ मा बदलिन्छन्: 買う → 買わない, 買あない होइन।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "ここで写真を撮＿＿ください。", reading: "ここでしゃしんをと＿＿ください。", choices: ["りないで", "らないで", "らなくて", "っないで"], answer: 1, en: "Please don't take photos here.", bn: "এখানে ছবি তুলবেন না।", ne: "कृपया यहाँ फोटो नखिच्नुहोस्।" },
+                            { type: "order", parts: ["授業中に", "携帯電話を", "使わないで", "ください"], reading: "じゅぎょうちゅうにけいたいでんわをつかわないでください。", alts: ["携帯電話を授業中に使わないでください"], en: "Please don't use your phone during class.", bn: "ক্লাসের সময় মোবাইল ব্যবহার করবেন না।", ne: "कृपया कक्षाको समयमा फोन नचलाउनुहोस्।" }
+                        ],
+                        examples: [
+                            { jp: "写真を撮らないでください。", reading: "しゃしんをとらないでください。", en: "Please don't take photos.", bn: "দয়া করে ছবি তুলবেন না।", ne: "कृपया फोटो नखिच्नुहोस्।" },
+                            { jp: "ここに車を止めないでください。", reading: "ここにくるまをとめないでください。", en: "Please don't park your car here.", bn: "দয়া করে এখানে গাড়ি রাখবেন না।", ne: "कृपया यहाँ गाडी पार्क नगर्नुहोस्।" },
+                            { jp: "心配しないでください。", reading: "しんぱいしないでください。", en: "Please don't worry.", bn: "চিন্তা করবেন না।", ne: "कृपया चिन्ता नगर्नुहोस्।" }
+                        ]
+                    },
+                    {
+                        pattern: "〜なければなりません",
+                        meanings: { en: "Obligation — 'must / have to'. Made from the ない-form: drop ない and add なければなりません.", bn: "বাধ্যবাধকতা — \"…করতেই হবে\"। ない-রূপ থেকে তৈরি: ない বাদ দিয়ে なければなりません যোগ করুন।", ne: "बाध्यता — 'गर्नैपर्छ'। ない-रूपबाट बनाइन्छ: ない हटाएर なければなりません थप्नुहोस्।" },
+                        connection: ["動詞（ない形）−ない + なければなりません"],
+                        notes: [
+                            { en: "It is long; in speech people often say 〜なければなりません → 〜ないといけません.", bn: "এটা লম্বা; কথায় প্রায়ই 〜ないといけません বলা হয়।", ne: "यो लामो छ; बोलीमा प्रायः 〜なければなりません को सट्टा 〜ないといけません भनिन्छ।" },
+                            { en: "This is a general obligation; for rules said by others it sounds very firm.", bn: "এটা সাধারণ বাধ্যবাধকতা; অন্যের নিয়ম হিসেবে বললে খুব দৃঢ় শোনায়।", ne: "यो सामान्य बाध्यता हो; अरूले बनाएको नियमका लागि धेरै कडा सुनिन्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "毎日薬を飲ま＿＿なりません。", reading: "まいにちくすりをのま＿＿なりません。", choices: ["なくても", "ないで", "なくて", "なければ"], answer: 3, en: "I have to take medicine every day.", bn: "প্রতিদিন ওষুধ খেতেই হবে।", ne: "मैले हरेक दिन औषधि खानैपर्छ।" },
+                            { type: "order", parts: ["明日までに", "レポートを", "出さなければ", "なりません"], reading: "あしたまでにレポートをださなければなりません。", alts: ["レポートを明日までに出さなければなりません"], en: "I have to submit the report by tomorrow.", bn: "কালকের মধ্যে রিপোর্ট জমা দিতেই হবে।", ne: "मैले भोलिसम्ममा प्रतिवेदन बुझाउनैपर्छ।" }
+                        ],
+                        examples: [
+                            { jp: "薬を飲まなければなりません。", reading: "くすりをのまなければなりません。", en: "I have to take medicine.", bn: "ওষুধ খেতেই হবে।", ne: "मैले औषधि खानैपर्छ।" },
+                            { jp: "毎日日本語を勉強しなければなりません。", reading: "まいにちにほんごをべんきょうしなければなりません。", en: "I have to study Japanese every day.", bn: "প্রতিদিন জাপানি পড়তেই হবে।", ne: "मैले हरेक दिन जापानी पढ्नैपर्छ।" },
+                            { jp: "あしたは早く起きなければなりません。", reading: "あしたははやくおきなければなりません。", en: "I have to get up early tomorrow.", bn: "কাল তাড়াতাড়ি উঠতেই হবে।", ne: "मैले भोलि चाँडै उठ्नैपर्छ।" }
+                        ]
+                    },
+                    {
+                        pattern: "Vない-formなくてもいいです",
+                        meanings: { en: "State that an action doesn't have to be done.", bn: "কোনো কাজ করার প্রয়োজন নেই তা বলে।", ne: "कुनै काम गर्नु नपर्ने बताउने।" },
+                        connection: ["動詞（ない形語幹）+ なくてもいいです"],
+                        notes: [
+                            { en: "Drop ない and add なくてもいいです: 来ない → 来なくてもいいです.", bn: "ない বাদ দিয়ে なくてもいいです যোগ করুন: 来ない → 来なくてもいいです।", ne: "ない हटाएर なくてもいいです थप्नुहोस्: 来ない → 来なくてもいいです।" },
+                            { en: "It answers 〜なければなりませんか: いいえ、〜なくてもいいです.", bn: "〜なければなりませんか-এর উত্তরে আসে: いいえ、〜なくてもいいです।", ne: "यसले 〜なければなりませんか को उत्तर दिन्छ: いいえ、〜なくてもいいです।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "明日は休みですから、早く起き＿＿もいいです。", reading: "あしたはやすみですから、はやくおき＿＿もいいです。", choices: ["ないで", "なくては", "なくて", "ないと"], answer: 2, en: "Tomorrow is a holiday, so you don't have to get up early.", bn: "কাল ছুটি, তাই তাড়াতাড়ি না উঠলেও চলবে।", ne: "भोलि बिदा भएकाले चाँडै उठ्नु पर्दैन।" },
+                            { type: "order", parts: ["名前は", "書かなくても", "いい", "です"], reading: "なまえはかかなくてもいいです。", en: "You don't have to write your name.", bn: "নাম না লিখলেও চলবে।", ne: "नाम लेख्नु पर्दैन।" }
+                        ],
+                        examples: [
+                            { jp: "あした来なくてもいいです。", reading: "あしたこなくてもいいです。", en: "You don't have to come tomorrow.", bn: "কাল না এলেও চলবে।", ne: "भोलि आउनु पर्दैन।" },
+                            { jp: "靴を脱がなくてもいいです。", reading: "くつをぬがなくてもいいです。", en: "You don't have to take off your shoes.", bn: "জুতা না খুললেও চলবে।", ne: "जुत्ता फुकाल्नु पर्दैन।" },
+                            { jp: "心配しなくてもいいです。", reading: "しんぱいしなくてもいいです。", en: "You don't need to worry.", bn: "চিন্তা না করলেও চলবে।", ne: "चिन्ता गर्नु पर्दैन।" }
+                        ]
+                    },
+                    {
+                        pattern: "N(object)は",
+                        meanings: { en: "Make a direct object the topic of the sentence by replacing を with は.", bn: "を-এর জায়গায় は ব্যবহার করে সরাসরি কর্মকে বাক্যের বিষয় (topic) বানানো।", ne: "を लाई は ले बदलेर प्रत्यक्ष कर्मलाई वाक्यको विषय बनाउने।" },
+                        connection: ["名詞（目的語）+ は"],
+                        notes: [
+                            { en: "は here shows contrast or the topic: 荷物はここに置いてください.", bn: "এখানে は বিষয় বা তুলনা বোঝায়: 荷物はここに置いてください।", ne: "यहाँ は ले तुलना वा विषय देखाउँछ: 荷物はここに置いてください।" },
+                            { en: "を disappears — don't write をは. With other particles, add は: 東京には.", bn: "を বাদ পড়ে — をは লিখবেন না। অন্য particle-এর সাথে は যোগ হয়: 東京には।", ne: "を हराउँछ — をは नलेख्नुहोस्। अरू कणमा は थप्नुहोस्: 東京には।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "傘＿＿ここに置いてください。", reading: "かさ＿＿ここにおいてください。", choices: ["を", "が", "は", "で"], answer: 2, en: "Please leave your umbrella here.", bn: "ছাতাটা এখানে রাখুন।", ne: "कृपया छाता यहाँ राख्नुहोस्।" },
+                            { type: "order", parts: ["宿題は", "もう", "し", "ました"], reading: "しゅくだいはもうしました。", en: "As for my homework, I've already done it.", bn: "বাড়ির কাজ তো করে ফেলেছি।", ne: "गृहकार्य त मैले गरिसकें।" }
+                        ],
+                        examples: [
+                            { jp: "荷物はここに置いてください。", reading: "にもつはここにおいてください。", en: "Please put your luggage here.", bn: "মালপত্র এখানে রাখুন।", ne: "कृपया सामान यहाँ राख्नुहोस्।" },
+                            { jp: "昼ご飯は会社の食堂で食べます。", reading: "ひるごはんはかいしゃのしょくどうでたべます。", en: "As for lunch, I have it in the company cafeteria.", bn: "দুপুরের খাবার কোম্পানির ক্যান্টিনে খাই।", ne: "दिउँसोको खाना म कम्पनीको क्यान्टिनमा खान्छु।" },
+                            { jp: "肉は食べません。", reading: "にくはたべません。", en: "I don't eat meat.", bn: "মাংস (অন্তত) খাই না।", ne: "म मासु खान्नँ।" }
+                        ]
+                    },
+                    {
+                        pattern: "N(time)までにV",
+                        meanings: { en: "Mark the deadline by which an action must be done.", bn: "যে সময়সীমার মধ্যে একটি কাজ শেষ করতে হবে তা চিহ্নিত করে।", ne: "कुनै काम कहिलेसम्ममा सक्नुपर्छ, त्यो समयसीमा चिनाउने।" },
+                        connection: ["時間 + までに + 動詞"],
+                        notes: [
+                            { en: "まで = until (the action continues); までに = by (done once before then).", bn: "まで = পর্যন্ত (কাজ চলতে থাকে); までに = মধ্যে (তার আগে একবার করা)।", ne: "まで = सम्म (काम लगातार चल्छ); までに = भित्र (त्यो समयअघि एक पटक गरिन्छ)।" },
+                            { en: "五時まで働きます (work until 5) vs 五時までに帰ります (go home by 5).", bn: "五時まで働きます (পাঁচটা পর্যন্ত কাজ) আর 五時までに帰ります (পাঁচটার মধ্যে বাড়ি ফেরা)।", ne: "五時まで働きます (पाँच बजेसम्म काम गर्नु) र 五時までに帰ります (पाँच बजेभित्र घर फर्कनु)।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "五時＿＿この仕事を終わってください。", reading: "ごじ＿＿このしごとをおわってください。", choices: ["までに", "まで", "から", "に"], answer: 0, en: "Please finish this work by five.", bn: "পাঁচটার মধ্যে এই কাজটা শেষ করুন।", ne: "कृपया यो काम पाँच बजेभित्र सक्नुहोस्।" },
+                            { type: "order", parts: ["金曜日までに", "本を", "返して", "ください"], reading: "きんようびまでにほんをかえしてください。", alts: ["本を金曜日までに返してください"], en: "Please return the book by Friday.", bn: "শুক্রবারের মধ্যে বইটা ফেরত দিন।", ne: "कृपया शुक्रबारभित्र किताब फिर्ता गर्नुहोस्।" }
+                        ],
+                        examples: [
+                            { jp: "会議は五時までに終わります。", reading: "かいぎはごじまでにおわります。", en: "The meeting will be over by five.", bn: "মিটিং পাঁচটার মধ্যে শেষ হবে।", ne: "बैठक पाँच बजेभित्र सकिन्छ।" },
+                            { jp: "土曜日までに本を返さなければなりません。", reading: "どようびまでにほんをかえさなければなりません。", en: "I must return the book by Saturday.", bn: "শনিবারের মধ্যে বই ফেরত দিতেই হবে।", ne: "मैले शनिबारभित्र किताब फिर्ता गर्नैपर्छ।" },
+                            { jp: "レポートは金曜日までに出してください。", reading: "レポートはきんようびまでにだしてください。", en: "Please submit the report by Friday.", bn: "রিপোর্ট শুক্রবারের মধ্যে জমা দিন।", ne: "कृपया शुक्रबारभित्र प्रतिवेदन बुझाउनुहोस्।" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "body-health-resultant-states",
+                title: "The Dictionary Form",
+                items: [
+                    {
+                        pattern: "N／Vdictionary formこと＋が＋できます",
+                        meanings: { en: "Express ability or possibility, with a noun or a nominalized verb phrase.", bn: "একটি বিশেষ্য বা বিশেষ্যীভূত ক্রিয়া-বাক্যাংশ দিয়ে সামর্থ্য বা সম্ভাবনা প্রকাশ করা।", ne: "नाम वा नाममा बदलिएको क्रियावाक्यसँग क्षमता वा सम्भावना बुझाउने।" },
+                        connection: ["名詞 + が + できます", "動詞（辞書形）+ こと + が + できます"],
+                        notes: [
+                            { en: "The ability is marked with が: 漢字を読むことができます — 読む has を, できます has が.", bn: "সামর্থ্যটা が দিয়ে: 漢字を読むことができます — 読む-এর সাথে を, できます-এর সাথে が।", ne: "क्षमतालाई が ले चिनाउँछ: 漢字を読むことができます — 読む सँग を, できます सँग が।" },
+                            { en: "N4 teaches a shorter 'potential form': 読めます = 読むことができます.", bn: "N4-এ ছোট রূপ (potential form) শিখবেন: 読めます = 読むことができます।", ne: "N4 मा छोटो 'सम्भाव्य रूप' सिकिन्छ: 読めます = 読むことができます।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "わたしはピアノを弾く＿＿ができます。", reading: "わたしはピアノをひく＿＿ができます。", choices: ["の", "もの", "と", "こと"], answer: 3, en: "I can play the piano.", bn: "আমি পিয়ানো বাজাতে পারি।", ne: "म पियानो बजाउन सक्छु।" },
+                            { type: "order", parts: ["ここで", "カードを", "使うことが", "できます"], reading: "ここでカードをつかうことができます。", alts: ["カードをここで使うことができます"], en: "You can use a card here.", bn: "এখানে কার্ড ব্যবহার করা যায়।", ne: "यहाँ कार्ड प्रयोग गर्न सकिन्छ।" }
+                        ],
+                        examples: [
+                            { jp: "ミラーさんは日本語ができます。", reading: "ミラーさんはにほんごができます。", en: "Mr. Miller can speak Japanese.", bn: "মিলার সান জাপানি পারেন।", ne: "मिलरजी जापानी बोल्न सक्नुहुन्छ।" },
+                            { jp: "ミラーさんは漢字を読むことができます。", reading: "ミラーさんはかんじをよむことができます。", en: "Mr. Miller can read Kanji.", bn: "মিলার সান কাঞ্জি পড়তে পারেন।", ne: "मिलरजी कान्जी पढ्न सक्नुहुन्छ।" },
+                            { jp: "カードで払うことができます。", reading: "カードではらうことができます。", en: "You can pay by credit card.", bn: "কার্ড দিয়ে টাকা দিতে পারবেন।", ne: "क्रेडिट कार्डबाट भुक्तानी गर्न सकिन्छ।" }
+                        ]
+                    },
+                    {
+                        pattern: "わたしの趣味は{N／Vdictionary formこと}です",
+                        reading: "わたしのしゅみは{N／Vdictionary formこと}です",
+                        meanings: { en: "State a hobby, optionally describing it more concretely with a nominalized verb phrase.", bn: "একটি শখ বলা, চাইলে একটি বিশেষ্যীভূত ক্রিয়া-বাক্যাংশ দিয়ে আরও সুনির্দিষ্টভাবে বর্ণনা করা যায়।", ne: "शोख बताउने; चाहे भने नाममा बदलिएको क्रियावाक्यले अझ स्पष्ट पार्ने।" },
+                        connection: ["わたしの趣味は + 名詞 + です", "わたしの趣味は + 動詞（辞書形）+ こと + です"],
+                        notes: [
+                            { en: "こと turns a verb phrase into a noun: 音楽を聞く → 音楽を聞くこと (listening to music).", bn: "こと ক্রিয়াকে বিশেষ্য বানায়: 音楽を聞く → 音楽を聞くこと (গান শোনা)।", ne: "こと ले क्रियावाक्यलाई नाम बनाउँछ: 音楽を聞く → 音楽を聞くこと (संगीत सुन्नु)।" },
+                            { en: "Being specific sounds more natural: 趣味は映画です is fine, 趣味は古い映画を見ることです is better.", bn: "নির্দিষ্ট করে বললে স্বাভাবিক শোনায়: 趣味は映画です চলে, 趣味は古い映画を見ることです আরও ভালো।", ne: "स्पष्ट भन्दा बढी स्वाभाविक सुनिन्छ: 趣味は映画です ठीक छ, 趣味は古い映画を見ることです झन् राम्रो।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "わたしの趣味は本を読む＿＿です。", reading: "わたしのしゅみはほんをよむ＿＿です。", choices: ["こと", "の", "もの", "が"], answer: 0, en: "My hobby is reading books.", bn: "আমার শখ বই পড়া।", ne: "मेरो शोख किताब पढ्नु हो।" },
+                            { type: "order", parts: ["趣味は", "料理を", "作ること", "です"], reading: "しゅみはりょうりをつくることです。", en: "My hobby is cooking.", bn: "আমার শখ রান্না করা।", ne: "मेरो शोख खाना पकाउनु हो।" }
+                        ],
+                        examples: [
+                            { jp: "わたしの趣味は音楽です。", reading: "わたしのしゅみはおんがくです。", en: "My hobby is music.", bn: "আমার শখ গান।", ne: "मेरो शोख संगीत हो।" },
+                            { jp: "わたしの趣味は音楽を聞くことです。", reading: "わたしのしゅみはおんがくをきくことです。", en: "My hobby is listening to music.", bn: "আমার শখ গান শোনা।", ne: "मेरो शोख संगीत सुन्नु हो।" },
+                            { jp: "わたしの趣味は写真を撮ることです。", reading: "わたしのしゅみはしゃしんをとることです。", en: "My hobby is taking photographs.", bn: "আমার শখ ছবি তোলা।", ne: "मेरो शोख फोटो खिच्नु हो।" }
+                        ]
+                    },
+                    {
+                        pattern: "V1dictionary形／Nの／Quantifier(期間)＋まえに、V2",
+                        reading: "V1dictionaryけい／Nの／Quantifier(きかん)＋まえに、V2",
                         meanings: { en: "State that V2 happens before V1 — the first verb stays in dictionary form regardless of tense.", bn: "V1-এর আগে V2 ঘটে তা বলা — কালনির্বিশেষে প্রথম ক্রিয়াটি অভিধান রূপেই থাকে।", ne: "V2, V1 भन्दा अघि हुन्छ भनेर बताउने — पहिलो क्रिया कालजेसुकै भए पनि शब्दकोश रूपमै रहन्छ।" },
                         connection: ["動詞（辞書形）+ まえに、〜", "名詞 + の + まえに、〜", "期間 + まえに、〜"],
                         notes: [
@@ -1889,24 +2103,6 @@ const grammarData = {
                             { jp: "日本へ来るまえに、日本語を勉強しました。", reading: "にほんへくるまえに、にほんごをべんきょうしました。", en: "I studied Japanese before I came to Japan.", bn: "জাপানে আসার আগে জাপানি পড়েছিলাম।", ne: "जापान आउनुअघि मैले जापानी पढें।" },
                             { jp: "食事のまえに、手を洗います。", reading: "しょくじのまえに、てをあらいます。", en: "I wash my hands before eating.", bn: "খাওয়ার আগে হাত ধুই।", ne: "म खानुअघि हात धुन्छु।" },
                             { jp: "田中さんは一時間まえに、出かけました。", reading: "たなかさんはいちじかんまえに、でかけました。", en: "Mr. Tanaka left an hour ago.", bn: "তানাকা সান এক ঘণ্টা আগে বেরিয়ে গেছেন।", ne: "तानाकाजी एक घण्टाअघि निस्कनुभयो।" }
-                        ]
-                    },
-                    {
-                        pattern: "V辞書形／ない形＋と、〜", reading: "Vじしょけい／ないけい＋と、〜",
-                        meanings: { en: "と connects two sentences to show that S2 inevitably happens as a result of S1 — cannot be used with will/hope/invitation/request in S2.", bn: "と দুটি বাক্যকে যুক্ত করে দেখায় যে S1-এর ফলে S2 অনিবার্যভাবে ঘটে — S2-তে ইচ্ছা/আশা/আমন্ত্রণ/অনুরোধ ব্যবহার করা যায় না।", ne: "と ले दुई वाक्य जोडेर S1 को परिणामस्वरूप S2 अवश्य हुन्छ भनेर देखाउँछ — S2 मा इच्छा, आशा, निम्तो वा अनुरोध प्रयोग गर्न मिल्दैन।" },
-                        connection: ["動詞（辞書形／ない形）+ と、〜"],
-                        notes: [
-                            { en: "Used for natural results, machines and directions.", bn: "স্বাভাবিক ফলাফল, যন্ত্র আর পথনির্দেশে ব্যবহার হয়।", ne: "प्राकृतिक परिणाम, मेसिन र बाटो बताउन प्रयोग हुन्छ।" },
-                            { en: "The second part cannot be a wish, request or invitation — use 〜たら there.", bn: "দ্বিতীয় অংশে ইচ্ছা, অনুরোধ বা আমন্ত্রণ চলে না — সেখানে 〜たら।", ne: "दोस्रो भाग इच्छा, अनुरोध वा निम्तो हुन सक्दैन — त्यहाँ 〜たら प्रयोग गर्नुहोस्।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "春になる＿＿、暖かくなります。", reading: "はるになる＿＿、あたたかくなります。", choices: ["から", "と", "まえに", "が"], answer: 1, en: "When spring comes, it gets warm.", bn: "বসন্ত এলে উষ্ণ হয়।", ne: "वसन्त आएपछि न्यानो हुन्छ।" },
-                            { type: "order", parts: ["この道を", "まっすぐ行くと、", "公園が", "あります"], reading: "このみちをまっすぐいくと、こうえんがあります。", en: "Go straight along this road and you'll find a park.", bn: "এই রাস্তা ধরে সোজা গেলে একটা পার্ক পাবেন।", ne: "यो बाटो सिधा जानुभयो भने पार्क भेटिन्छ।" }
-                        ],
-                        examples: [
-                            { jp: "このボタンを押すと、お釣りが出ます。", reading: "このボタンをおすと、おつりがでます。", en: "Press this button, and the change will come out.", bn: "এই বোতামটা চাপলে খুচরা টাকা বেরিয়ে আসে।", ne: "यो बटन थिच्नुभयो भने खुद्रा पैसा निस्कन्छ।" },
-                            { jp: "右へ曲がると、郵便局があります。", reading: "みぎへまがると、ゆうびんきょくがあります。", en: "Turn to the right, and you will find the post office.", bn: "ডানে ঘুরলেই পোস্ট অফিস পাবেন।", ne: "दायाँ मोडिनुभयो भने हुलाक कार्यालय भेटिन्छ।" },
-                            { jp: "まっすぐ行くと、駅があります。", reading: "まっすぐいくと、えきがあります。", en: "Go straight, and you'll come to the station.", bn: "সোজা গেলেই স্টেশন পাবেন।", ne: "सिधा जानुभयो भने स्टेसन आइपुगिन्छ।" }
                         ]
                     },
                     {
@@ -1930,8 +2126,8 @@ const grammarData = {
                 ]
             },
             {
-                id: "travel-life-events-experience",
-                title: "Travel, Life Events & Experience",
+                id: "errands-verbs-connecting",
+                title: "The た-Form and Experiences",
                 items: [
                     {
                         pattern: "Vた-formことがあります",
@@ -1986,33 +2182,16 @@ const grammarData = {
                             { jp: "日本語が上手になりました。", reading: "にほんごがじょうずになりました。", en: "My Japanese has become good.", bn: "জাপানিতে দক্ষ হয়ে গেছি।", ne: "मेरो जापानी भाषा राम्रो भयो।" },
                             { jp: "元気になりました。", reading: "げんきになりました。", en: "I've gotten better.", bn: "সুস্থ হয়ে গেছি।", ne: "म निको भएँ।" }
                         ]
-                    },
-                    {
-                        pattern: "V辞書形／ない形／い-adj／な-adjな／Nの＋とき、〜", reading: "Vじしょけい／ないけい／い-adj／な-adjな／Nの＋とき、〜",
-                        meanings: { en: "とき connects two clauses to say when the state/action of the main clause happens — the form before とき matches noun-modification rules.", bn: "とき দুটি বাক্যাংশকে যুক্ত করে বলে যে মূল বাক্যাংশের অবস্থা/কাজ কখন ঘটে — とき-এর আগের রূপ বিশেষ্য-পরিবর্তনের নিয়ম অনুসরণ করে।", ne: "とき ले दुई उपवाक्य जोडेर मुख्य उपवाक्यको अवस्था वा काम कहिले हुन्छ भनेर बताउँछ — とき अघिको रूप नाम-विशेषणका नियमअनुसार हुन्छ।" },
-                        connection: ["動詞（辞書形／ない形／た形）+ とき、〜", "い形容詞（〜い）+ とき、〜", "な形容詞 + な + とき、〜", "名詞 + の + とき、〜"],
-                        notes: [
-                            { en: "The form before とき follows the noun-modifying rules: 暇なとき, 子供のとき.", bn: "とき-এর আগে বিশেষ্য-বিশেষণ নিয়ম মানে: 暇なとき, 子供のとき।", ne: "とき अघिको रूप नाम-विशेषणका नियम पछ्याउँछ: 暇なとき, 子供のとき।" },
-                            { en: "The tense before とき shows order: 行くとき (before going), 行ったとき (after arriving).", bn: "とき-এর আগের কাল ক্রম বোঝায়: 行くとき (যাওয়ার আগে), 行ったとき (পৌঁছানোর পরে)।", ne: "とき अघिको कालले क्रम देखाउँछ: 行くとき (जानुअघि), 行ったとき (पुगेपछि)।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "暇＿＿とき、何をしますか。", reading: "ひま＿＿とき、なにをしますか。", choices: ["の", "だ", "な", "に"], answer: 2, en: "What do you do when you're free?", bn: "অবসর সময়ে কী করেন?", ne: "फुर्सद हुँदा तपाईं के गर्नुहुन्छ?" },
-                            { type: "order", parts: ["子供の", "とき、", "よく", "泣きました"], reading: "こどものとき、よくなきました。", en: "I often cried when I was a child.", bn: "ছোটবেলায় প্রায়ই কাঁদতাম।", ne: "सानो छँदा म धेरै रुन्थें।" }
-                        ],
-                        examples: [
-                            { jp: "図書館で本を借りるとき、カードが要ります。", reading: "としょかんでほんをかりるとき、カードがいります。", en: "When you borrow books from the library, you need a card.", bn: "লাইব্রেরি থেকে বই ধার নেওয়ার সময় কার্ড লাগে।", ne: "पुस्तकालयबाट किताब सापट लिँदा कार्ड चाहिन्छ।" },
-                            { jp: "暇なとき、うちへ遊びに来ませんか。", reading: "ひまなとき、うちへあそびにきませんか。", en: "Won't you come to my place when you are free?", bn: "ফ্রি থাকলে আমার বাসায় বেড়াতে আসবেন না?", ne: "फुर्सद हुँदा मेरो घर आउनुहुन्न?" },
-                            { jp: "子供のとき、よく川で泳ぎました。", reading: "こどものとき、よくかわでおよぎました。", en: "I used to swim in a river when I was a child.", bn: "ছোটবেলায় প্রায়ই নদীতে সাঁতার কাটতাম।", ne: "सानो छँदा म नदीमा पौडी खेल्थें।" }
-                        ]
                     }
                 ]
             },
             {
-                id: "opinions-society-politeness",
-                title: "Opinions, Society & Politeness",
+                id: "position-adverbs-ability-emphasis",
+                title: "Polite and Plain Style",
                 items: [
                     {
-                        pattern: "丁寧体／普通体", reading: "ていねいたい／ふつうたい",
+                        pattern: "丁寧体／普通体",
+                        reading: "ていねいたい／ふつうたい",
                         meanings: { en: "Japanese has two speech styles: polite (です／ます) and plain (だ／辞書形). Polite style suits most conversation; plain style suits close friends, family and writing.", bn: "জাপানি ভাষায় দুটি কথন-শৈলী আছে: নম্র (です／ます) এবং সাধারণ (だ／辞書形)। নম্র শৈলী বেশিরভাগ কথোপকথনের জন্য উপযুক্ত; সাধারণ শৈলী ঘনিষ্ঠ বন্ধু, পরিবার ও লেখার জন্য উপযুক্ত।", ne: "जापानीमा बोल्ने दुई शैली छन्: नम्र (です／ます) र सामान्य (だ／辞書形)। धेरैजसो कुराकानीमा नम्र शैली उपयुक्त हुन्छ; सामान्य शैली नजिकका साथी, परिवार र लेखनमा उपयुक्त हुन्छ।" },
                         connection: ["丁寧体：あした東京へ行きます。", "普通体：あした東京へ行く。"],
                         notes: [
@@ -2030,7 +2209,8 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "普通体の会話", reading: "ふつうたいのかいわ",
+                        pattern: "普通体の会話",
+                        reading: "ふつうたいのかいわ",
                         meanings: { en: "In plain-style conversation, the question particle か and many other particles are often dropped, and です becomes だ (often also dropped).", bn: "সাধারণ শৈলীর কথোপকথনে প্রশ্নবাচক অব্যয় か এবং আরও অনেক অব্যয় প্রায়ই বাদ পড়ে, এবং です হয়ে যায় だ (যা প্রায়ই বাদও দেওয়া হয়)।", ne: "सामान्य शैलीको कुराकानीमा प्रश्नवाचक कण か र अरू धेरै कण प्रायः हटाइन्छन्, र です चाहिँ だ हुन्छ (जुन पनि प्रायः हटाइन्छ)।" },
                         connection: ["Vる？（かを省略、上昇イントネーション）", "N／な形＋だ／だよ／よ（女性はだを省略しがち）"],
                         notes: [
@@ -2046,48 +2226,12 @@ const grammarData = {
                             { jp: "今晩暇？…うん、暇。／ううん、暇じゃない。", reading: "こんばんひま？…うん、ひま。／ううん、ひまじゃない。", en: "Are you free tonight? ...Yes, I am. / No, I'm not.", bn: "আজ রাতে ফ্রি? …হ্যাঁ, ফ্রি। / না, ফ্রি না।", ne: "आज बेलुका फुर्सद छ? …अँ, छ। / अहँ, छैन।" },
                             { jp: "辞書、持ってる？…うん、持ってる。", reading: "じしょ、もってる？…うん、もってる。", en: "Do you have a dictionary? ...Yes, I do.", bn: "অভিধান আছে তোমার কাছে? …হ্যাঁ, আছে।", ne: "तिमीसँग शब्दकोश छ? …अँ, छ।" }
                         ]
-                    },
-                    {
-                        pattern: "文＋N（名詞修飾）", reading: "ぶん＋N（めいししゅうしょく）",
-                        meanings: { en: "A whole sentence can modify a noun, with its predicate in the plain form (な for な-adjectives, の for nouns) — placed directly before the noun.", bn: "একটি সম্পূর্ণ বাক্য একটি বিশেষ্যকে বিশেষায়িত করতে পারে, যার predicate সাধারণ রূপে থাকে (な-বিশেষণের জন্য な, বিশেষ্যের জন্য の) — বিশেষ্যের ঠিক আগে বসে।", ne: "पूरै वाक्यले नामको विशेषता बताउन सक्छ, जसको विधेय सामान्य रूपमा हुन्छ (な-विशेषणमा な, नाममा の) — नामको ठीक अघि राखिन्छ।" },
-                        connection: ["動詞（普通形）+ 名詞", "い形容詞（普通形）+ 名詞", "な形容詞 + な + 名詞", "名詞1 + の + 名詞2"],
-                        notes: [
-                            { en: "The modifying sentence comes before the noun — the opposite of English 'the cake that Mr. Miller made'.", bn: "বিশেষণ-বাক্য বিশেষ্যের আগে বসে, বাংলার মতোই: 'মিলার সানের বানানো কেক'।", ne: "विशेषता बताउने वाक्य नामअघि आउँछ — नेपालीमा जस्तै: 'मिलरजीले बनाएको केक'।" },
-                            { en: "Use plain forms inside: ミラーさんが作ったケーキ, not 作りましたケーキ.", bn: "ভেতরে সাধারণ রূপ: ミラーさんが作ったケーキ, 作りましたケーキ নয়।", ne: "भित्र सामान्य रूप प्रयोग गर्नुहोस्: ミラーさんが作ったケーキ, 作りましたケーキ होइन।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "これは母が＿＿セーターです。", reading: "これはははが＿＿セーターです。", choices: ["作りました", "作った", "作って", "作ったの"], answer: 1, en: "This is a sweater my mother made.", bn: "এটা মায়ের বানানো সোয়েটার।", ne: "यो आमाले बनाइदिनुभएको स्वेटर हो।" },
-                            { type: "order", parts: ["昨日", "見た", "映画は", "おもしろかったです"], reading: "きのうみたえいがはおもしろかったです。", en: "The movie I saw yesterday was interesting.", bn: "গতকাল দেখা সিনেমাটা মজার ছিল।", ne: "हिजो हेरेको सिनेमा रमाइलो थियो।" }
-                        ],
-                        examples: [
-                            { jp: "これはミラーさんが作ったケーキです。", reading: "これはミラーさんがつくったケーキです。", en: "This is the cake which Mr. Miller baked.", bn: "এটা মিলার সানের বানানো কেক।", ne: "यो मिलरजीले बनाउनुभएको केक हो।" },
-                            { jp: "わたしはカリナさんがかいた絵が好きです。", reading: "わたしはカリナさんがかいたえがすきです。", en: "I like the picture that Ms. Karina drew.", bn: "কারিনা সানের আঁকা ছবিটা আমার পছন্দ।", ne: "मलाई कारिनाजीले बनाउनुभएको चित्र मन पर्छ।" },
-                            { jp: "きれいで、静かなうちに住んでいます。", reading: "きれいで、しずかなうちにすんでいます。", en: "I live in a house that is clean and quiet.", bn: "পরিষ্কার আর শান্ত একটা বাসায় থাকি।", ne: "म सफा र शान्त घरमा बस्छु।" }
-                        ]
-                    },
-                    {
-                        pattern: "N(従属節の主語)が", reading: "N(じゅうぞくせつのしゅご)が",
-                        meanings: { en: "In a clause that modifies a noun, the subject of that clause is marked with が, not は.", bn: "বিশেষ্য-বিশেষায়ণকারী বাক্যাংশে সেই বাক্যাংশের কর্তা は নয়, が দিয়ে চিহ্নিত করা হয়।", ne: "नामको विशेषता बताउने उपवाक्यमा त्यस उपवाक्यको कर्तालाई は होइन が ले चिनाइन्छ।" },
-                        connection: ["N1（従属節の主語）+ が + 動詞／形容詞 + N2"],
-                        notes: [
-                            { en: "は cannot appear inside the modifying clause; it changes to が (or の).", bn: "বিশেষণ-বাক্যের ভেতরে は বসে না; が (বা の) হয়।", ne: "विशेषता बताउने उपवाक्यभित्र は आउन सक्दैन; त्यो が (वा の) मा बदलिन्छ।" },
-                            { en: "The topic of the whole sentence still uses は: わたしは[カリナさんがかいた]絵が好きです.", bn: "পুরো বাক্যের বিষয় এখনো は: わたしは[カリナさんがかいた]絵が好きです।", ne: "पूरै वाक्यको विषयमा भने は नै लाग्छ: わたしは[カリナさんがかいた]絵が好きです।" }
-                        ],
-                        exercises: [
-                            { type: "fill", jp: "これはミラーさん＿＿撮った写真です。", reading: "これはミラーさん＿＿とったしゃしんです。", choices: ["は", "を", "が", "に"], answer: 2, en: "This is a photo Mr. Miller took.", bn: "এটা মিলার সানের তোলা ছবি।", ne: "यो मिलरजीले खिच्नुभएको फोटो हो।" },
-                            { type: "order", parts: ["わたしは", "田中さんが", "書いた", "本を読みました"], reading: "わたしはたなかさんがかいたほんをよみました。", en: "I read the book Mr. Tanaka wrote.", bn: "আমি তানাকা সানের লেখা বইটা পড়েছি।", ne: "मैले तानाकाजीले लेख्नुभएको किताब पढें।" }
-                        ],
-                        examples: [
-                            { jp: "これはミラーさんが住んでいたうちです。", reading: "これはミラーさんがすんでいたうちです。", en: "This is the house where Mr. Miller lived.", bn: "এটা সেই বাসা, যেখানে মিলার সান থাকতেন।", ne: "यो मिलरजी बस्नुभएको घर हो।" },
-                            { jp: "あなたは彼が生まれた所を知っていますか。", reading: "あなたはかれがうまれたところをしっていますか。", en: "Do you know the place where he was born?", bn: "উনি যেখানে জন্মেছেন, সে জায়গাটা কি আপনি জানেন?", ne: "उहाँ जन्मनुभएको ठाउँ तपाईंलाई थाहा छ?" },
-                            { jp: "わたしは友達と映画を見る約束があります。", reading: "わたしはともだちとえいがをみるやくそくがあります。", en: "I have an arrangement to see a movie with a friend of mine.", bn: "বন্ধুর সাথে সিনেমা দেখার কথা (প্রতিশ্রুতি) আছে।", ne: "मेरो एक साथीसँग सिनेमा हेर्ने कार्यक्रम छ।" }
-                        ]
                     }
                 ]
             },
             {
-                id: "family-honorifics-reported-speech",
-                title: "Family Honorifics & Reported Speech",
+                id: "travel-life-events-experience",
+                title: "Opinions and Reported Speech",
                 items: [
                     {
                         pattern: "plain formとおもいます",
@@ -2126,6 +2270,42 @@ const grammarData = {
                         ]
                     },
                     {
+                        pattern: "V／い-adj／な-adj plain form＋でしょう？",
+                        meanings: { en: "Say でしょう with rising intonation to confirm that the listener agrees or shares the same knowledge.", bn: "শ্রোতা সহমত কিনা বা একই তথ্য জানে কিনা তা নিশ্চিত করতে ঊর্ধ্বগামী স্বরে でしょう বলা।", ne: "सुन्ने सहमत छ वा उसलाई पनि थाहा छ भनेर पुष्टि गर्न でしょう आरोही स्वरमा भन्ने।" },
+                        connection: ["普通形 + でしょう？", "名詞 + だ + でしょう？"],
+                        notes: [
+                            { en: "Rising intonation = checking; falling = 'probably' (N4).", bn: "উঁচু সুর = যাচাই; নিচু সুর = 'সম্ভবত' (N4)।", ne: "आरोही स्वर = पुष्टि गर्नु; अवरोही स्वर = 'होला' (N4)।" },
+                            { en: "Casual: でしょ？ or just だろ？ (men).", bn: "ঘরোয়া: でしょ？ বা だろ？ (ছেলেরা)।", ne: "अनौपचारिक: でしょ？ वा केवल だろ？ (पुरुष)।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "明日は休み＿＿？…ええ、休みです。", reading: "あしたはやすみ＿＿？…ええ、やすみです。", choices: ["でした", "ですね", "でしょう", "だろうか"], answer: 2, en: "Tomorrow's a holiday, right? …Yes, it is.", bn: "কাল ছুটি, তাই না? …হ্যাঁ, ছুটি।", ne: "भोलि बिदा हो, होइन? …हो, बिदा हो।" },
+                            { type: "order", parts: ["その", "かばん", "高かった", "でしょう"], reading: "そのかばんたかかったでしょう。", en: "That bag must have been expensive, right?", bn: "ব্যাগটা নিশ্চয়ই দামি ছিল, তাই না?", ne: "त्यो झोला महँगो थियो होला, होइन?" }
+                        ],
+                        examples: [
+                            { jp: "あしたパーティーに行くでしょう？…ええ、行きます。", reading: "あしたパーティーにいくでしょう？…ええ、いきます。", en: "You are going to the party tomorrow, aren't you? ...Yes, I am.", bn: "কাল পার্টিতে যাবে, তাই না? …হ্যাঁ, যাব।", ne: "भोलि पार्टीमा जानुहुन्छ, होइन? …हो, जान्छु।" },
+                            { jp: "北海道は寒かったでしょう？…いいえ、そんなに寒くなかったです。", reading: "ほっかいどうはさむかったでしょう？…いいえ、そんなにさむくなかったです。", en: "It was cold in Hokkaido, wasn't it? ...No, it wasn't that cold.", bn: "হোক্কাইদোতে ঠান্ডা ছিল, তাই না? …না, অতটা ঠান্ডা ছিল না।", ne: "होक्काइदोमा चिसो थियो, होइन? …अहँ, त्यति चिसो थिएन।" },
+                            { jp: "パソコンは便利でしょう？", reading: "パソコンはべんりでしょう？", en: "Personal computers are useful, aren't they?", bn: "কম্পিউটার কাজের জিনিস, তাই না?", ne: "कम्प्युटर उपयोगी हुन्छ, होइन?" }
+                        ]
+                    },
+                    {
+                        pattern: "N1(place)でN2があります",
+                        meanings: { en: "When N2 is an event (party, concert, festival, accident etc.), あります means 'to take place'.", bn: "N2 যখন একটি অনুষ্ঠান (পার্টি, কনসার্ট, উৎসব, দুর্ঘটনা ইত্যাদি), তখন あります-এর অর্থ \"অনুষ্ঠিত হওয়া\"।", ne: "N2 कुनै कार्यक्रम (पार्टी, कन्सर्ट, चाड, दुर्घटना आदि) हुँदा あります को अर्थ 'हुनु / आयोजना हुनु' हो।" },
+                        connection: ["場所 + で + 行事 + が + あります"],
+                        notes: [
+                            { en: "The place of an event takes で, not に: 京都でお祭りがあります.", bn: "অনুষ্ঠানের জায়গায় で, に নয়: 京都でお祭りがあります।", ne: "कार्यक्रम हुने ठाउँमा に होइन で लाग्छ: 京都でお祭りがあります।" },
+                            { en: "Compare 京都にお寺があります (a thing exists) — that one uses に.", bn: "তুলনা: 京都にお寺があります (জিনিস আছে) — সেখানে に।", ne: "京都にお寺があります (वस्तु अवस्थित छ) सँग तुलना गर्नुहोस् — त्यसमा に लाग्छ।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "来週、学校＿＿テストがあります。", reading: "らいしゅう、がっこう＿＿テストがあります。", choices: ["に", "で", "を", "へ"], answer: 1, en: "There is a test at school next week.", bn: "আগামী সপ্তাহে স্কুলে পরীক্ষা আছে।", ne: "अर्को हप्ता स्कुलमा परीक्षा छ।" },
+                            { type: "order", parts: ["公園で", "お祭りが", "あり", "ます"], reading: "こうえんでおまつりがあります。", en: "There is a festival in the park.", bn: "পার্কে একটা উৎসব হবে।", ne: "पार्कमा चाड छ।" }
+                        ],
+                        examples: [
+                            { jp: "東京で日本とブラジルのサッカーの試合があります。", reading: "とうきょうでにほんとブラジルのサッカーのしあいがあります。", en: "A football game between Japan and Brazil will be held in Tokyo.", bn: "টোকিওতে জাপান আর ব্রাজিলের ফুটবল খেলা হবে।", ne: "टोकियोमा जापान र ब्राजिलबीच फुटबल खेल हुनेछ।" },
+                            { jp: "来月、京都でお祭りがあります。", reading: "らいげつ、きょうとでおまつりがあります。", en: "There will be a festival in Kyoto next month.", bn: "আগামী মাসে কিয়োতোতে উৎসব হবে।", ne: "अर्को महिना क्योतोमा चाड हुन्छ।" },
+                            { jp: "会社でパーティーがありました。", reading: "かいしゃでパーティーがありました。", en: "There was a party at the company.", bn: "কোম্পানিতে পার্টি হয়েছিল।", ne: "कम्पनीमा पार्टी भयो।" }
+                        ]
+                    },
+                    {
                         pattern: "N(occasion)で／NでもV",
                         meanings: { en: "で marks the occasion an action takes place on; でも gives one example among similar options when suggesting something.", bn: "で যে উপলক্ষে একটি কাজ ঘটে তা চিহ্নিত করে; でも কিছু প্রস্তাব করার সময় একই ধরনের বিকল্পের মধ্য থেকে একটি উদাহরণ দেয়।", ne: "で ले काम हुने अवसर चिनाउँछ; でも ले केही सुझाव दिँदा उस्तै विकल्पहरूमध्ये एउटा उदाहरण दिन्छ।" },
                         connection: ["行事 + で", "名詞（例）+ でも + 動詞"],
@@ -2144,28 +2324,135 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "V／い-adj／な-adj plain form＋でしょう？",
-                        meanings: { en: "Say でしょう with rising intonation to confirm that the listener agrees or shares the same knowledge.", bn: "শ্রোতা সহমত কিনা বা একই তথ্য জানে কিনা তা নিশ্চিত করতে ঊর্ধ্বগামী স্বরে でしょう বলা।", ne: "सुन्ने सहमत छ वा उसलाई पनि थाहा छ भनेर पुष्टि गर्न でしょう आरोही स्वरमा भन्ने।" },
-                        connection: ["普通形 + でしょう？", "名詞 + だ + でしょう？"],
+                        pattern: "Vない-formないと……",
+                        meanings: { en: "An abbreviated form of Vない-formないといけません, implying 'I have to ~' by trailing off.", bn: "Vない-form + ないといけません-এর সংক্ষিপ্ত রূপ, বাক্য অসমাপ্ত রেখে \"আমাকে ~ করতে হবে\" বোঝায়।", ne: "Vない-रूपないといけません को छोटो रूप; वाक्य अधुरो छाडेर 'मैले … गर्नैपर्छ' भन्ने अर्थ दिन्छ।" },
+                        connection: ["動詞（ない形）+ ないと……"],
                         notes: [
-                            { en: "Rising intonation = checking; falling = 'probably' (N4).", bn: "উঁচু সুর = যাচাই; নিচু সুর = 'সম্ভবত' (N4)।", ne: "आरोही स्वर = पुष्टि गर्नु; अवरोही स्वर = 'होला' (N4)।" },
-                            { en: "Casual: でしょ？ or just だろ？ (men).", bn: "ঘরোয়া: でしょ？ বা だろ？ (ছেলেরা)।", ne: "अनौपचारिक: でしょ？ वा केवल だろ？ (पुरुष)।" }
+                            { en: "Used mostly when talking to yourself or leaving politely: もう帰らないと…", bn: "বেশিরভাগ নিজের মনে বা ভদ্রভাবে বিদায় নিতে: もう帰らないと…", ne: "प्रायः आफैंसँग बोल्दा वा नम्रतापूर्वक बिदा लिँदा प्रयोग हुन्छ: もう帰らないと…" },
+                            { en: "The full form is 〜ないといけません; both mean 'have to'.", bn: "পূর্ণ রূপ 〜ないといけません; দুটোরই অর্থ 'করতেই হবে'।", ne: "पूरा रूप 〜ないといけません हो; दुवैको अर्थ 'गर्नैपर्छ'।" }
                         ],
                         exercises: [
-                            { type: "fill", jp: "明日は休み＿＿？…ええ、休みです。", reading: "あしたはやすみ＿＿？…ええ、やすみです。", choices: ["でした", "ですね", "でしょう", "だろうか"], answer: 2, en: "Tomorrow's a holiday, right? …Yes, it is.", bn: "কাল ছুটি, তাই না? …হ্যাঁ, ছুটি।", ne: "भोलि बिदा हो, होइन? …हो, बिदा हो।" },
-                            { type: "order", parts: ["その", "かばん", "高かった", "でしょう"], reading: "そのかばんたかかったでしょう。", en: "That bag must have been expensive, right?", bn: "ব্যাগটা নিশ্চয়ই দামি ছিল, তাই না?", ne: "त्यो झोला महँगो थियो होला, होइन?" }
+                            { type: "fill", jp: "もう十時だ。帰ら＿＿……。", reading: "もうじゅうじだ。かえら＿＿……。", choices: ["ないと", "なくて", "ないで", "なければ"], answer: 0, en: "It's already ten. I have to go home…", bn: "দশটা বেজে গেছে। বাসায় ফিরতে হবে…।", ne: "दस बजिसक्यो। घर जानैपर्छ…" },
+                            { type: "order", parts: ["あ、", "宿題を", "しないと", "……"], reading: "あ、しゅくだいをしないと……。", en: "Oh, I have to do my homework…", bn: "ও, বাড়ির কাজটা করতে হবে…।", ne: "ए, गृहकार्य गर्नैपर्छ…" }
                         ],
                         examples: [
-                            { jp: "あしたパーティーに行くでしょう？…ええ、行きます。", reading: "あしたパーティーにいくでしょう？…ええ、いきます。", en: "You are going to the party tomorrow, aren't you? ...Yes, I am.", bn: "কাল পার্টিতে যাবে, তাই না? …হ্যাঁ, যাব।", ne: "भोलि पार्टीमा जानुहुन्छ, होइन? …हो, जान्छु।" },
-                            { jp: "北海道は寒かったでしょう？…いいえ、そんなに寒くなかったです。", reading: "ほっかいどうはさむかったでしょう？…いいえ、そんなにさむくなかったです。", en: "It was cold in Hokkaido, wasn't it? ...No, it wasn't that cold.", bn: "হোক্কাইদোতে ঠান্ডা ছিল, তাই না? …না, অতটা ঠান্ডা ছিল না।", ne: "होक्काइदोमा चिसो थियो, होइन? …अहँ, त्यति चिसो थिएन।" },
-                            { jp: "パソコンは便利でしょう？", reading: "パソコンはべんりでしょう？", en: "Personal computers are useful, aren't they?", bn: "কম্পিউটার কাজের জিনিস, তাই না?", ne: "कम्प्युटर उपयोगी हुन्छ, होइन?" }
+                            { jp: "もう帰らないと……。", reading: "もうかえらないと……。", en: "I have to go home now.", bn: "এবার বাড়ি ফিরতে হবে…।", ne: "अब म घर जानैपर्छ।" },
+                            { jp: "薬を飲まないと……。", reading: "くすりをのまないと……。", en: "I have to take my medicine.", bn: "ওষুধ খেতে হবে…।", ne: "मैले औषधि खानैपर्छ।" },
+                            { jp: "そろそろ準備しないと……。", reading: "そろそろじゅんびしないと……。", en: "I should start getting ready soon.", bn: "এবার প্রস্তুতি শুরু করতে হবে…।", ne: "अब तयारी सुरु गर्नुपर्छ।" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "opinions-society-politeness",
+                title: "Describing Nouns with Sentences",
+                items: [
+                    {
+                        pattern: "文＋N（名詞修飾）",
+                        reading: "ぶん＋N（めいししゅうしょく）",
+                        meanings: { en: "A whole sentence can modify a noun, with its predicate in the plain form (な for な-adjectives, の for nouns) — placed directly before the noun.", bn: "একটি সম্পূর্ণ বাক্য একটি বিশেষ্যকে বিশেষায়িত করতে পারে, যার predicate সাধারণ রূপে থাকে (な-বিশেষণের জন্য な, বিশেষ্যের জন্য の) — বিশেষ্যের ঠিক আগে বসে।", ne: "पूरै वाक्यले नामको विशेषता बताउन सक्छ, जसको विधेय सामान्य रूपमा हुन्छ (な-विशेषणमा な, नाममा の) — नामको ठीक अघि राखिन्छ।" },
+                        connection: ["動詞（普通形）+ 名詞", "い形容詞（普通形）+ 名詞", "な形容詞 + な + 名詞", "名詞1 + の + 名詞2"],
+                        notes: [
+                            { en: "The modifying sentence comes before the noun — the opposite of English 'the cake that Mr. Miller made'.", bn: "বিশেষণ-বাক্য বিশেষ্যের আগে বসে, বাংলার মতোই: 'মিলার সানের বানানো কেক'।", ne: "विशेषता बताउने वाक्य नामअघि आउँछ — नेपालीमा जस्तै: 'मिलरजीले बनाएको केक'।" },
+                            { en: "Use plain forms inside: ミラーさんが作ったケーキ, not 作りましたケーキ.", bn: "ভেতরে সাধারণ রূপ: ミラーさんが作ったケーキ, 作りましたケーキ নয়।", ne: "भित्र सामान्य रूप प्रयोग गर्नुहोस्: ミラーさんが作ったケーキ, 作りましたケーキ होइन।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "これは母が＿＿セーターです。", reading: "これはははが＿＿セーターです。", choices: ["作りました", "作った", "作って", "作ったの"], answer: 1, en: "This is a sweater my mother made.", bn: "এটা মায়ের বানানো সোয়েটার।", ne: "यो आमाले बनाइदिनुभएको स्वेटर हो।" },
+                            { type: "order", parts: ["昨日", "見た", "映画は", "おもしろかったです"], reading: "きのうみたえいがはおもしろかったです。", en: "The movie I saw yesterday was interesting.", bn: "গতকাল দেখা সিনেমাটা মজার ছিল।", ne: "हिजो हेरेको सिनेमा रमाइलो थियो।" }
+                        ],
+                        examples: [
+                            { jp: "これはミラーさんが作ったケーキです。", reading: "これはミラーさんがつくったケーキです。", en: "This is the cake which Mr. Miller baked.", bn: "এটা মিলার সানের বানানো কেক।", ne: "यो मिलरजीले बनाउनुभएको केक हो।" },
+                            { jp: "わたしはカリナさんがかいた絵が好きです。", reading: "わたしはカリナさんがかいたえがすきです。", en: "I like the picture that Ms. Karina drew.", bn: "কারিনা সানের আঁকা ছবিটা আমার পছন্দ।", ne: "मलाई कारिनाजीले बनाउनुभएको चित्र मन पर्छ।" },
+                            { jp: "きれいで、静かなうちに住んでいます。", reading: "きれいで、しずかなうちにすんでいます。", en: "I live in a house that is clean and quiet.", bn: "পরিষ্কার আর শান্ত একটা বাসায় থাকি।", ne: "म सफा र शान्त घरमा बस्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "V辞書形＋時間／約束／用事",
+                        reading: "Vじしょけい＋じかん／やくそく／ようじ",
+                        meanings: { en: "A dictionary-form verb before 時間, 約束 or 用事 tells what the time, appointment or errand is for.", bn: "অভিধান রূপের ক্রিয়া 時間, 約束 বা 用事-এর আগে বসে বোঝায় সময়, কথা দেওয়া সাক্ষাৎ বা কাজটা কিসের।", ne: "शब्दकोश रूपको क्रिया 時間, 約束 वा 用事 अघि आएर त्यो समय, भेटघाट वा काम केको हो भन्ने जनाउँछ।" },
+                        connection: ["動詞（辞書形）+ 時間／約束／用事"],
+                        notes: [
+                            { en: "A polite way to turn down an invitation: すみません、今日は友達と会う約束があります。", bn: "দাওয়াত ভদ্রভাবে ফেরানোর উপায়: すみません、今日は友達と会う約束があります।", ne: "निम्तो नम्रतापूर्वक अस्वीकार गर्ने तरिका: すみません、今日は友達と会う約束があります।" },
+                            { en: "This is noun modification: the verb comes before the noun, just as in Bengali.", bn: "এটা বিশেষ্যকে বর্ণনা করা: ক্রিয়া বিশেষ্যের আগে বসে, বাংলার মতোই।", ne: "यो नाम विशेषण हो: क्रिया नामअघि आउँछ, नेपाली जस्तै।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "忙しくて、新聞を＿＿時間がありません。", reading: "いそがしくて、しんぶんを＿＿じかんがありません。", choices: ["読む", "読みます", "読んで", "読んだ"], answer: 0, en: "I'm busy and have no time to read the newspaper.", bn: "ব্যস্ত, তাই পত্রিকা পড়ার সময় নেই।", ne: "व्यस्त भएकाले पत्रिका पढ्ने समय छैन।" },
+                            { type: "order", parts: ["明日は", "病院へ", "行く", "用事が", "あります"], reading: "あしたはびょういんへいくようじがあります。", en: "Tomorrow I have to go to the hospital.", bn: "কাল হাসপাতালে যাওয়ার কাজ আছে।", ne: "भोलि अस्पताल जानुपर्ने काम छ।" }
+                        ],
+                        examples: [
+                            { jp: "朝ご飯を食べる時間がありません。", reading: "あさごはんをたべるじかんがありません。", en: "I have no time to eat breakfast.", bn: "সকালের নাস্তা খাওয়ার সময় নেই।", ne: "बिहानको खाना खाने समय छैन।" },
+                            { jp: "今日は友達と映画を見る約束があります。", reading: "きょうはともだちとえいがをみるやくそくがあります。", en: "Today I've arranged to see a movie with a friend.", bn: "আজ বন্ধুর সাথে সিনেমা দেখার কথা আছে।", ne: "आज साथीसँग फिल्म हेर्ने सल्लाह छ।" },
+                            { jp: "銀行へ行く用事があります。", reading: "ぎんこうへいくようじがあります。", en: "I have an errand at the bank.", bn: "ব্যাংকে যাওয়ার একটা কাজ আছে।", ne: "बैंक जानुपर्ने काम छ।" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "family-honorifics-reported-speech",
+                title: "When and If: とき・と",
+                items: [
+                    {
+                        pattern: "V辞書形／ない形／い-adj／な-adjな／Nの＋とき、〜",
+                        reading: "Vじしょけい／ないけい／い-adj／な-adjな／Nの＋とき、〜",
+                        meanings: { en: "とき connects two clauses to say when the state/action of the main clause happens — the form before とき matches noun-modification rules.", bn: "とき দুটি বাক্যাংশকে যুক্ত করে বলে যে মূল বাক্যাংশের অবস্থা/কাজ কখন ঘটে — とき-এর আগের রূপ বিশেষ্য-পরিবর্তনের নিয়ম অনুসরণ করে।", ne: "とき ले दुई उपवाक्य जोडेर मुख्य उपवाक्यको अवस्था वा काम कहिले हुन्छ भनेर बताउँछ — とき अघिको रूप नाम-विशेषणका नियमअनुसार हुन्छ।" },
+                        connection: ["動詞（辞書形／ない形／た形）+ とき、〜", "い形容詞（〜い）+ とき、〜", "な形容詞 + な + とき、〜", "名詞 + の + とき、〜"],
+                        notes: [
+                            { en: "The form before とき follows the noun-modifying rules: 暇なとき, 子供のとき.", bn: "とき-এর আগে বিশেষ্য-বিশেষণ নিয়ম মানে: 暇なとき, 子供のとき।", ne: "とき अघिको रूप नाम-विशेषणका नियम पछ्याउँछ: 暇なとき, 子供のとき।" },
+                            { en: "The tense before とき shows order: 行くとき (before going), 行ったとき (after arriving).", bn: "とき-এর আগের কাল ক্রম বোঝায়: 行くとき (যাওয়ার আগে), 行ったとき (পৌঁছানোর পরে)।", ne: "とき अघिको कालले क्रम देखाउँछ: 行くとき (जानुअघि), 行ったとき (पुगेपछि)।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "暇＿＿とき、何をしますか。", reading: "ひま＿＿とき、なにをしますか。", choices: ["の", "だ", "な", "に"], answer: 2, en: "What do you do when you're free?", bn: "অবসর সময়ে কী করেন?", ne: "फुर्सद हुँदा तपाईं के गर्नुहुन्छ?" },
+                            { type: "order", parts: ["子供の", "とき、", "よく", "泣きました"], reading: "こどものとき、よくなきました。", en: "I often cried when I was a child.", bn: "ছোটবেলায় প্রায়ই কাঁদতাম।", ne: "सानो छँदा म धेरै रुन्थें।" }
+                        ],
+                        examples: [
+                            { jp: "図書館で本を借りるとき、カードが要ります。", reading: "としょかんでほんをかりるとき、カードがいります。", en: "When you borrow books from the library, you need a card.", bn: "লাইব্রেরি থেকে বই ধার নেওয়ার সময় কার্ড লাগে।", ne: "पुस्तकालयबाट किताब सापट लिँदा कार्ड चाहिन्छ।" },
+                            { jp: "暇なとき、うちへ遊びに来ませんか。", reading: "ひまなとき、うちへあそびにきませんか。", en: "Won't you come to my place when you are free?", bn: "ফ্রি থাকলে আমার বাসায় বেড়াতে আসবেন না?", ne: "फुर्सद हुँदा मेरो घर आउनुहुन्न?" },
+                            { jp: "子供のとき、よく川で泳ぎました。", reading: "こどものとき、よくかわでおよぎました。", en: "I used to swim in a river when I was a child.", bn: "ছোটবেলায় প্রায়ই নদীতে সাঁতার কাটতাম।", ne: "सानो छँदा म नदीमा पौडी खेल्थें।" }
+                        ]
+                    },
+                    {
+                        pattern: "V辞書形／ない形＋と、〜",
+                        reading: "Vじしょけい／ないけい＋と、〜",
+                        meanings: { en: "と connects two sentences to show that S2 inevitably happens as a result of S1 — cannot be used with will/hope/invitation/request in S2.", bn: "と দুটি বাক্যকে যুক্ত করে দেখায় যে S1-এর ফলে S2 অনিবার্যভাবে ঘটে — S2-তে ইচ্ছা/আশা/আমন্ত্রণ/অনুরোধ ব্যবহার করা যায় না।", ne: "と ले दुई वाक्य जोडेर S1 को परिणामस्वरूप S2 अवश्य हुन्छ भनेर देखाउँछ — S2 मा इच्छा, आशा, निम्तो वा अनुरोध प्रयोग गर्न मिल्दैन।" },
+                        connection: ["動詞（辞書形／ない形）+ と、〜"],
+                        notes: [
+                            { en: "Used for natural results, machines and directions.", bn: "স্বাভাবিক ফলাফল, যন্ত্র আর পথনির্দেশে ব্যবহার হয়।", ne: "प्राकृतिक परिणाम, मेसिन र बाटो बताउन प्रयोग हुन्छ।" },
+                            { en: "The second part cannot be a wish, request or invitation — use 〜たら there.", bn: "দ্বিতীয় অংশে ইচ্ছা, অনুরোধ বা আমন্ত্রণ চলে না — সেখানে 〜たら।", ne: "दोस्रो भाग इच्छा, अनुरोध वा निम्तो हुन सक्दैन — त्यहाँ 〜たら प्रयोग गर्नुहोस्।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "春になる＿＿、暖かくなります。", reading: "はるになる＿＿、あたたかくなります。", choices: ["から", "と", "まえに", "が"], answer: 1, en: "When spring comes, it gets warm.", bn: "বসন্ত এলে উষ্ণ হয়।", ne: "वसन्त आएपछि न्यानो हुन्छ।" },
+                            { type: "order", parts: ["この道を", "まっすぐ行くと、", "公園が", "あります"], reading: "このみちをまっすぐいくと、こうえんがあります。", en: "Go straight along this road and you'll find a park.", bn: "এই রাস্তা ধরে সোজা গেলে একটা পার্ক পাবেন।", ne: "यो बाटो सिधा जानुभयो भने पार्क भेटिन्छ।" }
+                        ],
+                        examples: [
+                            { jp: "このボタンを押すと、お釣りが出ます。", reading: "このボタンをおすと、おつりがでます。", en: "Press this button, and the change will come out.", bn: "এই বোতামটা চাপলে খুচরা টাকা বেরিয়ে আসে।", ne: "यो बटन थिच्नुभयो भने खुद्रा पैसा निस्कन्छ।" },
+                            { jp: "右へ曲がると、郵便局があります。", reading: "みぎへまがると、ゆうびんきょくがあります。", en: "Turn to the right, and you will find the post office.", bn: "ডানে ঘুরলেই পোস্ট অফিস পাবেন।", ne: "दायाँ मोडिनुभयो भने हुलाक कार्यालय भेटिन्छ।" },
+                            { jp: "まっすぐ行くと、駅があります。", reading: "まっすぐいくと、えきがあります。", en: "Go straight, and you'll come to the station.", bn: "সোজা গেলেই স্টেশন পাবেন।", ne: "सिधा जानुभयो भने स्टेसन आइपुगिन्छ।" }
+                        ]
+                    },
+                    {
+                        pattern: "N(place)をV(移動動詞)",
+                        reading: "N(place)をV(いどうどうし)",
+                        meanings: { en: "Use を to mark the place a person or thing passes through, with a verb of movement.", bn: "গতিবাচক ক্রিয়ার সাথে を ব্যবহার করে সেই স্থান চিহ্নিত করে যার মধ্য দিয়ে কেউ বা কিছু অতিক্রম করে।", ne: "गतिबोधक क्रियासँग कोही वा केही पार गर्ने ठाउँ を ले चिनाउने।" },
+                        connection: ["場所 + を + 歩きます／渡ります／散歩します 等"],
+                        notes: [
+                            { en: "を here means 'through / along / across', not an object: 公園を散歩します.", bn: "এখানে を মানে 'ভেতর দিয়ে / ধরে / পার হয়ে', কর্ম নয়: 公園を散歩します।", ne: "यहाँ を को अर्थ 'हुँदै / भएर / पारि' हो, कर्म होइन: 公園を散歩します।" },
+                            { en: "Leaving a place also takes を: 家を出ます, 電車を降ります.", bn: "কোনো জায়গা ছেড়ে যাওয়াতেও を: 家を出ます, 電車を降ります।", ne: "कुनै ठाउँबाट निस्कँदा पनि を लाग्छ: 家を出ます, 電車を降ります।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "毎朝、公園＿＿散歩します。", reading: "まいあさ、こうえん＿＿さんぽします。", choices: ["を", "に", "へ", "が"], answer: 0, en: "I take a walk in the park every morning.", bn: "প্রতিদিন সকালে পার্কে হাঁটি।", ne: "म हरेक बिहान पार्कमा घुम्छु।" },
+                            { type: "order", parts: ["あの", "橋を", "渡り", "ます"], reading: "あのはしをわたります。", en: "I cross that bridge.", bn: "ওই সেতুটা পার হই।", ne: "म त्यो पुल पार गर्छु।" }
+                        ],
+                        examples: [
+                            { jp: "公園を散歩します。", reading: "こうえんをさんぽします。", en: "I take a walk in the park.", bn: "পার্কে হাঁটি।", ne: "म पार्कमा घुम्छु।" },
+                            { jp: "道を渡ります。", reading: "みちをわたります。", en: "I cross the road.", bn: "রাস্তা পার হই।", ne: "म बाटो काट्छु।" },
+                            { jp: "交差点を右へ曲がります。", reading: "こうさてんをみぎへまがります。", en: "I turn to the right at the intersection.", bn: "মোড়ে গিয়ে ডানে ঘুরি।", ne: "म चोकमा दायाँ मोडिन्छु।" }
                         ]
                     }
                 ]
             },
             {
                 id: "counting-giving-receiving",
-                title: "Native Counting & Giving/Receiving Actions",
+                title: "Doing Things for Others: くれます",
                 items: [
                     {
                         pattern: "くれます",
@@ -2204,7 +2491,8 @@ const grammarData = {
                         ]
                     },
                     {
-                        pattern: "疑問詞が V", reading: "ぎもんしが V",
+                        pattern: "疑問詞が V",
+                        reading: "ぎもんしが V",
                         meanings: { en: "When the subject itself is being asked about, the interrogative is marked with が.", bn: "কর্তা সম্পর্কে যখন প্রশ্ন করা হয়, তখন প্রশ্নবাচক শব্দটি が দিয়ে চিহ্নিত করা হয়।", ne: "कर्ताबारे नै सोधिँदा प्रश्नवाचक शब्दलाई が ले चिनाइन्छ।" },
                         connection: ["だれ／なに／どの人 + が + 動詞"],
                         notes: [
@@ -2225,7 +2513,7 @@ const grammarData = {
             },
             {
                 id: "everyday-essentials-conditionals",
-                title: "Everyday Essentials & Conditionals",
+                title: "Conditionals: たら・ても",
                 items: [
                     {
                         pattern: "plain past formら、〜",
@@ -2279,6 +2567,43 @@ const grammarData = {
                             { jp: "雨が降っても、洗濯します。", reading: "あめがふっても、せんたくします。", en: "Even if it rains, I'll do the laundry.", bn: "বৃষ্টি হলেও কাপড় ধোব।", ne: "पानी परे पनि म लुगा धुन्छु।" },
                             { jp: "いくら高くても、買います。", reading: "いくらたかくても、かいます。", en: "However expensive it is, I will buy it.", bn: "যত দামিই হোক, কিনব।", ne: "जति महँगो भए पनि म किन्छु।" },
                             { jp: "日曜日でも、働きます。", reading: "にちようびでも、はたらきます。", en: "Even if it is Sunday, I will work.", bn: "রবিবার হলেও কাজ করব।", ne: "आइतबार भए पनि म काम गर्छु।" }
+                        ]
+                    },
+                    {
+                        pattern: "もし〜たら",
+                        meanings: { en: "もし ('if') at the start of a たら sentence makes the condition clearer and more hypothetical.", bn: "たら বাক্যের শুরুতে もし ('যদি') বসিয়ে শর্তটাকে আরও স্পষ্ট ও কাল্পনিক করা হয়।", ne: "たら वाक्यको सुरुमा もし ('यदि') राखेर सर्तलाई अझ स्पष्ट र काल्पनिक बनाइन्छ।" },
+                        connection: ["もし + 〜たら、〜"],
+                        notes: [
+                            { en: "もし is optional, but with it the sentence still needs たら: ×もし雨が降ります、….", bn: "もし না দিলেও চলে, কিন্তু দিলে শেষে たら লাগবেই: ×もし雨が降ります、…।", ne: "もし नराखे पनि हुन्छ, तर राखेपछि たら चाहिन्छ: ×もし雨が降ります、…।" },
+                            { en: "It works like Bengali 'যদি… তাহলে': もし時間があったら = 'যদি সময় থাকে'.", bn: "বাংলার 'যদি… তাহলে'-এর মতো: もし時間があったら = 'যদি সময় থাকে'।", ne: "नेपाली 'यदि… भने' जस्तै: もし時間があったら = 'यदि समय भयो भने'।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "＿＿時間があったら、手伝ってください。", reading: "＿＿じかんがあったら、てつだってください。", choices: ["もし", "まだ", "もう", "ぜひ"], answer: 0, en: "If you have time, please help me.", bn: "যদি সময় থাকে, একটু সাহায্য করুন।", ne: "यदि समय छ भने, सहयोग गर्नुहोस्।" },
+                            { type: "order", parts: ["もし", "安かったら", "買います"], reading: "もしやすかったらかいます。", en: "If it's cheap, I'll buy it.", bn: "যদি সস্তা হয়, কিনব।", ne: "यदि सस्तो भए किन्छु।" }
+                        ],
+                        examples: [
+                            { jp: "もし1億円あったら、大きい家を買いたいです。", reading: "もしいちおくえんあったら、おおきいいえをかいたいです。", en: "If I had 100 million yen, I'd want to buy a big house.", bn: "যদি ১০ কোটি ইয়েন থাকত, একটা বড় বাড়ি কিনতে চাইতাম।", ne: "यदि १० करोड येन भए, ठूलो घर किन्न चाहन्थें।" },
+                            { jp: "もし雨が降ったら、試合は中止です。", reading: "もしあめがふったら、しあいはちゅうしです。", en: "If it rains, the match will be cancelled.", bn: "যদি বৃষ্টি হয়, খেলা বাতিল।", ne: "यदि पानी पर्‍यो भने खेल रद्द हुन्छ।" },
+                            { jp: "もしわからなかったら、聞いてください。", reading: "もしわからなかったら、きいてください。", en: "If you don't understand, please ask.", bn: "যদি না বোঝেন, জিজ্ঞেস করুন।", ne: "यदि बुझ्नुभएन भने सोध्नुहोस्।" }
+                        ]
+                    },
+                    {
+                        pattern: "N(従属節の主語)が",
+                        reading: "N(じゅうぞくせつのしゅご)が",
+                        meanings: { en: "In a clause that modifies a noun, the subject of that clause is marked with が, not は.", bn: "বিশেষ্য-বিশেষায়ণকারী বাক্যাংশে সেই বাক্যাংশের কর্তা は নয়, が দিয়ে চিহ্নিত করা হয়।", ne: "नामको विशेषता बताउने उपवाक्यमा त्यस उपवाक्यको कर्तालाई は होइन が ले चिनाइन्छ।" },
+                        connection: ["N1（従属節の主語）+ が + 動詞／形容詞 + N2"],
+                        notes: [
+                            { en: "は cannot appear inside the modifying clause; it changes to が (or の).", bn: "বিশেষণ-বাক্যের ভেতরে は বসে না; が (বা の) হয়।", ne: "विशेषता बताउने उपवाक्यभित्र は आउन सक्दैन; त्यो が (वा の) मा बदलिन्छ।" },
+                            { en: "The topic of the whole sentence still uses は: わたしは[カリナさんがかいた]絵が好きです.", bn: "পুরো বাক্যের বিষয় এখনো は: わたしは[カリナさんがかいた]絵が好きです।", ne: "पूरै वाक्यको विषयमा भने は नै लाग्छ: わたしは[カリナさんがかいた]絵が好きです।" }
+                        ],
+                        exercises: [
+                            { type: "fill", jp: "これはミラーさん＿＿撮った写真です。", reading: "これはミラーさん＿＿とったしゃしんです。", choices: ["は", "を", "が", "に"], answer: 2, en: "This is a photo Mr. Miller took.", bn: "এটা মিলার সানের তোলা ছবি।", ne: "यो मिलरजीले खिच्नुभएको फोटो हो।" },
+                            { type: "order", parts: ["わたしは", "田中さんが", "書いた", "本を読みました"], reading: "わたしはたなかさんがかいたほんをよみました。", en: "I read the book Mr. Tanaka wrote.", bn: "আমি তানাকা সানের লেখা বইটা পড়েছি।", ne: "मैले तानाकाजीले लेख्नुभएको किताब पढें।" }
+                        ],
+                        examples: [
+                            { jp: "これはミラーさんが住んでいたうちです。", reading: "これはミラーさんがすんでいたうちです。", en: "This is the house where Mr. Miller lived.", bn: "এটা সেই বাসা, যেখানে মিলার সান থাকতেন।", ne: "यो मिलरजी बस्नुभएको घर हो।" },
+                            { jp: "あなたは彼が生まれた所を知っていますか。", reading: "あなたはかれがうまれたところをしっていますか。", en: "Do you know the place where he was born?", bn: "উনি যেখানে জন্মেছেন, সে জায়গাটা কি আপনি জানেন?", ne: "उहाँ जन्मनुभएको ठाउँ तपाईंलाई थाहा छ?" },
+                            { jp: "わたしは友達と映画を見る約束があります。", reading: "わたしはともだちとえいがをみるやくそくがあります。", en: "I have an arrangement to see a movie with a friend of mine.", bn: "বন্ধুর সাথে সিনেমা দেখার কথা (প্রতিশ্রুতি) আছে।", ne: "मेरो एक साथीसँग सिनेमा हेर्ने कार्यक्रम छ।" }
                         ]
                     }
                 ]

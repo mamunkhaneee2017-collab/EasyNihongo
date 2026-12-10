@@ -103,6 +103,7 @@
                 <div>
                     <h2 class="toc-title">${esc(ui("toc.title", "Contents — {level} Grammar", { level: level.toUpperCase() }))}</h2>
                     <p class="toc-sub">${esc(ui("toc.summary", "{c} chapters · {n} grammar points", { c: flat.chapters.length, n: total }))}</p>
+                    ${level === "n5" ? `<p class="toc-book">${esc(ui("toc.bookNote", "Chapters 1–25 follow the lesson order of Minna no Nihongo I."))}</p>` : ""}
                 </div>
                 <button type="button" class="btn btn-outline toc-print"><i class="fa-solid fa-print"></i> ${esc(ui("toc.print", "Print / PDF"))}</button>
             </div>`;

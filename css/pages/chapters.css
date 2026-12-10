@@ -165,3 +165,4 @@ body{background:#fff !important;}
 .toc-list a:hover::after{opacity:1;}
 .toc-list a:hover .toc-pattern{color:var(--brand-dark);}
 @media print{.toc-ch-open{display:none;}}
+.toc-book{margin:6px 0 0;font-size:13px;color:var(--brand-dark);font-weight:600;}

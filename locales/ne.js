@@ -1014,6 +1014,7 @@ window.NE_STRINGS = {
     "toc.tabContents": "विषयसूची",
     "toc.tabCards": "अध्याय कार्ड",
     "toc.open": "खोल्नुहोस्",
+    "toc.bookNote": "अध्याय १–२५ Minna no Nihongo I पुस्तकको पाठ क्रम अनुसार छन्।",
     "courses.badge.n5": "सुरुवाती",
     "courses.badge.n4": "प्रारम्भिक",
     "courses.badge.n3": "मध्यम",
