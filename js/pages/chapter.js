@@ -339,6 +339,12 @@
         grid.parentNode.insertBefore(section, grid);
     })();
 
+    /* ---------------- RELATED ONOMATOPOEIA (js/onomatopoeia-related.js) ---------------- */
+
+    if (type !== "kanji" && window.EasyNihongoOnoRelated) {
+        window.EasyNihongoOnoRelated.mount("chapter", level + ":" + chapter.id, document.getElementById("conversationStorySection"));
+    }
+
     /* ---------------- AUDIO (Web Speech API) ---------------- */
 
     const speechSupported = window.EasyNihongoSpeech && window.EasyNihongoSpeech.isSupported();

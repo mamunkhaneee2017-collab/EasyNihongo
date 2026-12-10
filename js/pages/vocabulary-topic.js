@@ -122,6 +122,12 @@
         window.EasyNihongoVocabView.init(grid, document.querySelector(".chapter-hero-top"));
     }
 
+    /* ---------------- RELATED ONOMATOPOEIA (js/onomatopoeia-related.js) ---------------- */
+
+    if (window.EasyNihongoOnoRelated) {
+        window.EasyNihongoOnoRelated.mount("topic", topic.id, document.getElementById("topicQuizSection"));
+    }
+
     /* ---------------- AUDIO (Web Speech API) ---------------- */
 
     const speechSupported = window.EasyNihongoSpeech && window.EasyNihongoSpeech.isSupported();

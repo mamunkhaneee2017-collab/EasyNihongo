@@ -19,11 +19,19 @@
         return String(str || "").replace(/"/g, "&quot;");
     }
 
+    // JLPT words that are onomatopoeia (data/vocabulary/onomatopoeia-related.js)
+    let onoSet = null;
+    function isOnomatopoeia(word) {
+        if (!onoSet) onoSet = new Set(window.onomatopoeiaJlptWords || []);
+        return !!word && onoSet.has(word);
+    }
+
     function renderVocabularyItem(item) {
         return `
             <div class="lesson-item-main">
                 <span class="lesson-word">${item.word}</span>
                 ${item.reading ? `<span class="lesson-reading">${item.reading}</span>` : ""}
+                ${isOnomatopoeia(item.word) ? `<a class="ono-word-badge" href="onomatopoeia.html?q=${encodeURIComponent(item.word)}" lang="ja" title="Onomatopoeia">オノマトペ</a>` : ""}
             </div>
             <p class="meaning" data-i18n-en="${escapeAttr(item.meanings.en)}" data-i18n-bn="${escapeAttr(item.meanings.bn)}" data-i18n-ne="${escapeAttr(item.meanings.ne || item.meanings.en)}">${item.meanings.en}</p>
             ${item.example ? `

@@ -32,6 +32,15 @@
 
     const PAGE = 60;
     const state = { tier: "all", group: "all", q: "", shown: PAGE };
+    // Pre-set filters from the URL (?group=food, ?tier=1, ?q=word) —
+    // used by the related boxes and badges on chapter / topic pages.
+    try {
+        const params = new URLSearchParams(location.search);
+        const g = params.get("group"), tr = params.get("tier"), q = params.get("q");
+        if (g && groups.some((x) => x.id === g)) state.group = g;
+        if (tr && /^[1-4]$/.test(tr)) state.tier = tr;
+        if (q) { state.q = q.trim(); if (searchEl) searchEl.value = state.q; }
+    } catch (e) { /* old browser */ }
     let all = core.slice();
     let moreLoaded = false;
 

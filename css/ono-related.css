@@ -1,0 +1,126 @@
+/* ==========================================
+   RELATED ONOMATOPOEIA BOX + CARD BADGE
+   (js/onomatopoeia-related.js, js/vocab-card.js)
+========================================== */
+
+.ono-related{
+    margin:32px 0 8px;
+    border:1px solid var(--border);
+    border-left:5px solid var(--logo-green, #16a34a);
+    border-radius:16px;
+    background:var(--surface, #fff);
+    padding:20px;
+}
+.ono-related-head h2{
+    margin:0 0 4px;
+    font-size:20px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:8px;
+    color:var(--text);
+}
+.ono-related-head h2 [lang="ja"]{ color:var(--logo-green, #16a34a); }
+.ono-related-head p{
+    margin:0 0 16px;
+    color:var(--text-muted);
+    font-size:14px;
+}
+.ono-related-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+    gap:10px;
+    margin:0 0 16px;
+    padding:0;
+    list-style:none;
+}
+.ono-related-item{
+    border:1px solid var(--border);
+    border-top:3px solid var(--tier-color, var(--border));
+    border-radius:12px;
+    padding:10px 12px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    background:var(--surface-2, transparent);
+}
+.ono-related-top{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px 8px;
+}
+.ono-related-word{
+    font-size:20px;
+    font-weight:700;
+    color:var(--text);
+    white-space:nowrap;
+}
+.ono-related-level{
+    font-size:11px;
+    font-weight:600;
+    padding:2px 7px;
+    border-radius:999px;
+    background:var(--tier-color, #94a3b8);
+    color:#fff;
+    white-space:nowrap;
+}
+.ono-related-audio{
+    margin-left:auto;
+    flex:none;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:transparent;
+    color:var(--text);
+    cursor:pointer;
+}
+.ono-related-audio:hover{ background:var(--surface-2, #f1f5f9); }
+.ono-related-meaning{
+    margin:0;
+    font-size:14px;
+    line-height:1.5;
+    color:var(--text);
+}
+.ono-related-uses{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px;
+}
+.ono-related-uses span{
+    font-size:12px;
+    padding:1px 6px;
+    border-radius:6px;
+    border:1px dashed var(--logo-green, #16a34a);
+    color:var(--logo-green, #16a34a);
+}
+.ono-related-all{ display:inline-flex; gap:8px; align-items:center; }
+
+.ono-related-item.tier-1{ --tier-color:#16a34a; }
+.ono-related-item.tier-2{ --tier-color:#2563eb; }
+.ono-related-item.tier-3{ --tier-color:#a855f7; }
+.ono-related-item.tier-4{ --tier-color:#94a3b8; }
+
+/* Small オノマトペ badge on vocabulary cards */
+.ono-word-badge{
+    display:inline-block;
+    margin-left:6px;
+    font-size:11px;
+    font-weight:600;
+    padding:2px 8px;
+    border-radius:999px;
+    background:color-mix(in srgb, #16a34a 14%, transparent);
+    color:#16a34a;
+    text-decoration:none;
+    vertical-align:middle;
+}
+.ono-word-badge:hover{ text-decoration:underline; }
+
+@media (max-width:600px){
+    .ono-related{ padding:14px; }
+    .ono-related-list{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:380px){
+    .ono-related-list{ grid-template-columns:1fr; }
+}
