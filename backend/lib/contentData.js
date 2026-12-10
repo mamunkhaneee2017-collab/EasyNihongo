@@ -8,6 +8,8 @@
 ========================================== */
 
 const path = require("path");
+const fs = require("fs");
+const vm = require("vm");
 
 const DATA_DIR = path.join(__dirname, "..", "..", "data");
 
@@ -62,6 +64,30 @@ const FLAT = { hiragana: hiraganaData, katakana: katakanaData };
 // through flattenLevel/LEVEL_KEYED.
 const TOPIC_KEYED = {};
 vocabularyTopicsData.forEach((topic) => { TOPIC_KEYED[topic.id] = topic; });
+
+// Onomatopoeia (pages/onomatopoeia.html): browser-only files that set
+// window.onomatopoeiaCore / window.onomatopoeiaMore, run in a sandbox.
+// Words are addressed by their order number n (1–1352), not array index.
+const ONO = new Map();
+(function loadOnomatopoeia() {
+    const ctx = { window: {} };
+    vm.createContext(ctx);
+    ["onomatopoeia-data.js", "onomatopoeia-more-data.js"].forEach((f) => {
+        const file = path.join(DATA_DIR, "vocabulary", f);
+        vm.runInContext(fs.readFileSync(file, "utf8"), ctx, { filename: file });
+    });
+    (ctx.window.onomatopoeiaCore || []).concat(ctx.window.onomatopoeiaMore || []).forEach((w) => ONO.set(w.n, w));
+})();
+
+function onoItemExists(n) {
+    return Number.isInteger(n) && ONO.has(n);
+}
+
+function resolveOnoItem(n) {
+    const w = ONO.get(n);
+    if (!w) return null;
+    return { word: w.w, meaning: w.m ? w.m.en : "", number: w.n };
+}
 
 function levelItemCount(contentType, level) {
     const source = LEVEL_KEYED[contentType];
@@ -187,5 +213,7 @@ module.exports = {
     topicItemExists,
     resolveFlatItem,
     resolveLevelItem,
-    resolveTopicItem
+    resolveTopicItem,
+    onoItemExists,
+    resolveOnoItem
 };

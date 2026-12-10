@@ -24,7 +24,8 @@
         kanji: "Kanji",
         vocabulary: "Vocabulary",
         "vocabulary-topic": "Vocabulary (Topic)",
-        grammar: "Grammar"
+        grammar: "Grammar",
+        onomatopoeia: "Onomatopoeia"
     };
     const TYPE_ICON = {
         hiragana: "fa-a",
@@ -32,7 +33,8 @@
         kanji: "fa-torii-gate",
         vocabulary: "fa-language",
         "vocabulary-topic": "fa-layer-group",
-        grammar: "fa-pen"
+        grammar: "fa-pen",
+        onomatopoeia: "fa-volume-high"
     };
 
     function primaryText(fav) {
@@ -48,6 +50,9 @@
     function detailHref(fav) {
         if (fav.contentType === "hiragana" || fav.contentType === "katakana") {
             return `character.html?type=${fav.contentType}&char=${encodeURIComponent(fav.character)}`;
+        }
+        if (fav.contentType === "onomatopoeia") {
+            return `onomatopoeia.html?q=${encodeURIComponent(fav.word)}`;
         }
         if (fav.contentType === "vocabulary-topic") {
             return `vocabulary-topic.html?topic=${fav.level}`;

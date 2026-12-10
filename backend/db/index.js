@@ -188,6 +188,47 @@ if (progressTopicRow && !progressTopicRow.sql.includes("'vocabulary-topic'")) {
     }
 }
 
+// The onomatopoeia page gained favorites and Mark-as-Learned, so both
+// tables must accept content_type='onomatopoeia' (level = '', item_index =
+// the word's number n). Same one-time, row-preserving rebuild as above.
+function allowOnomatopoeia(table, createSql) {
+    const row = db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = ?").get(table);
+    if (!row || row.sql.includes("'onomatopoeia'")) return;
+    db.exec("BEGIN;");
+    try {
+        db.exec(`
+            ${createSql}
+            INSERT INTO ${table}_new SELECT * FROM ${table};
+            DROP TABLE ${table};
+            ALTER TABLE ${table}_new RENAME TO ${table};
+        `);
+        db.exec("COMMIT;");
+    } catch (err) {
+        db.exec("ROLLBACK;");
+        throw err;
+    }
+}
+allowOnomatopoeia("favorites", `
+    CREATE TABLE favorites_new (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        content_type TEXT NOT NULL CHECK(content_type IN ('hiragana','katakana','vocabulary','vocabulary-topic','grammar','kanji','onomatopoeia')),
+        level TEXT NOT NULL DEFAULT '',
+        item_index INTEGER NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        UNIQUE(user_id, content_type, level, item_index)
+    );`);
+allowOnomatopoeia("progress_items", `
+    CREATE TABLE progress_items_new (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        content_type TEXT NOT NULL CHECK(content_type IN ('kanji','grammar','hiragana','katakana','vocabulary','vocabulary-topic','onomatopoeia')),
+        level TEXT NOT NULL,
+        item_index INTEGER NOT NULL,
+        completed_at TEXT NOT NULL DEFAULT (datetime('now')),
+        UNIQUE(user_id, content_type, level, item_index)
+    );`);
+
 // Footer/contact social icons: Facebook, Instagram, YouTube, LinkedIn.
 // Social links start empty — the icons show as "coming soon" placeholders
 // until the site's own accounts exist and are entered in the admin panel.

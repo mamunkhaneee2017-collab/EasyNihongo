@@ -9,6 +9,9 @@ const router = express.Router();
 const FLAT_TYPES = ["hiragana", "katakana"];
 const LEVEL_TYPES = ["kanji", "grammar", "vocabulary"];
 const TOPIC_TYPES = ["vocabulary-topic"];
+// Onomatopoeia words: one list, addressed by the word's number n, so
+// level is always '' (like the flat kana types).
+const ONO = "onomatopoeia";
 
 /* ---------------- FAVORITES (hiragana/katakana + vocabulary/grammar/kanji + vocabulary-topic) ---------------- */
 
@@ -24,7 +27,7 @@ const TOPIC_TYPES = ["vocabulary-topic"];
 router.get("/favorites", requireAuth, (req, res) => {
     const { contentType, level } = req.query;
 
-    if (FLAT_TYPES.includes(contentType)) {
+    if (FLAT_TYPES.includes(contentType) || contentType === ONO) {
         const rows = db
             .prepare(`SELECT item_index FROM favorites WHERE user_id = ? AND content_type = ? AND level = ''`)
             .all(req.session.user.id, contentType);
@@ -49,12 +52,15 @@ router.post("/favorite", requireAuth, (req, res) => {
     const isFlat = FLAT_TYPES.includes(contentType);
     const isLevel = LEVEL_TYPES.includes(contentType) && !!level;
     const isTopic = TOPIC_TYPES.includes(contentType) && !!level;
+    const isOno = contentType === ONO;
 
-    if (!isFlat && !isLevel && !isTopic) {
-        return res.status(400).json({ error: "contentType must be hiragana/katakana, or kanji/grammar/vocabulary/vocabulary-topic with a level." });
+    if (!isFlat && !isLevel && !isTopic && !isOno) {
+        return res.status(400).json({ error: "contentType must be hiragana/katakana/onomatopoeia, or kanji/grammar/vocabulary/vocabulary-topic with a level." });
     }
 
-    const exists = isFlat
+    const exists = isOno
+        ? content.onoItemExists(index)
+        : isFlat
         ? content.flatItemExists(contentType, index)
         : isTopic
         ? content.topicItemExists(level, index)
@@ -63,7 +69,7 @@ router.post("/favorite", requireAuth, (req, res) => {
         return res.status(400).json({ error: "That item does not exist." });
     }
 
-    const levelKey = isFlat ? "" : level;
+    const levelKey = isFlat || isOno ? "" : level;
     const existing = db
         .prepare(`SELECT id FROM favorites WHERE user_id = ? AND content_type = ? AND level = ? AND item_index = ?`)
         .get(userId, contentType, levelKey, index);
@@ -86,6 +92,13 @@ router.post("/favorite", requireAuth, (req, res) => {
 
 router.get("/completed", requireAuth, (req, res) => {
     const { contentType, level } = req.query;
+
+    if (contentType === ONO) {
+        const rows = db
+            .prepare(`SELECT item_index FROM progress_items WHERE user_id = ? AND content_type = ? AND level = ''`)
+            .all(req.session.user.id, ONO);
+        return res.json({ itemIndexes: rows.map((r) => r.item_index) });
+    }
 
     // Topics list page: every topic's learned indexes in one request,
     // keyed by topic id ({ byTopic: { kitchen: [0, 3], ... } }).
@@ -130,11 +143,16 @@ router.post("/complete", requireAuth, (req, res) => {
     const index = parseInt(itemIndex, 10);
 
     const isTopic = TOPIC_TYPES.includes(contentType);
-    if (!(LEVEL_TYPES.includes(contentType) || isTopic) || !level) {
-        return res.status(400).json({ error: "contentType (kanji/grammar/vocabulary/vocabulary-topic) and level are required." });
+    const isOno = contentType === ONO;
+    if (!isOno && (!(LEVEL_TYPES.includes(contentType) || isTopic) || !level)) {
+        return res.status(400).json({ error: "contentType (kanji/grammar/vocabulary/vocabulary-topic) and level are required, or contentType onomatopoeia." });
     }
-    // Topic items are indexed within their topic (level = topic id).
-    const exists = isTopic ? content.topicItemExists(level, index) : content.levelItemExists(contentType, level, index);
+    const levelKey = isOno ? "" : level;
+    // Topic items are indexed within their topic (level = topic id);
+    // onomatopoeia by word number.
+    const exists = isOno
+        ? content.onoItemExists(index)
+        : isTopic ? content.topicItemExists(level, index) : content.levelItemExists(contentType, level, index);
     if (!exists) {
         return res.status(400).json({ error: "That item does not exist." });
     }
@@ -144,7 +162,7 @@ router.post("/complete", requireAuth, (req, res) => {
         .prepare(
             `SELECT id FROM progress_items WHERE user_id = ? AND content_type = ? AND level = ? AND item_index = ?`
         )
-        .get(userId, contentType, level, index);
+        .get(userId, contentType, levelKey, index);
 
     if (existing) {
         db.prepare(`DELETE FROM progress_items WHERE id = ?`).run(existing.id);
@@ -155,7 +173,7 @@ router.post("/complete", requireAuth, (req, res) => {
 
     db.prepare(
         `INSERT INTO progress_items (user_id, content_type, level, item_index) VALUES (?, ?, ?, ?)`
-    ).run(userId, contentType, level, index);
+    ).run(userId, contentType, levelKey, index);
 
     activity.logActivity(userId, 0);
     activity.addXp(userId, 5);
@@ -180,6 +198,8 @@ router.get("/favorites/all", requireAuth, (req, res) => {
             let display = null;
             if (FLAT_TYPES.includes(row.content_type)) {
                 display = content.resolveFlatItem(row.content_type, row.item_index);
+            } else if (row.content_type === ONO) {
+                display = content.resolveOnoItem(row.item_index);
             } else if (row.content_type === "vocabulary-topic") {
                 display = content.resolveTopicItem(row.level, row.item_index);
             } else {

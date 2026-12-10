@@ -232,3 +232,108 @@
     .ono-list{ grid-template-columns:1fr; }
     .ono-word{ font-size:22px; }
 }
+
+/* ---------- my progress: panel, filter chips, star / learned ---------- */
+
+.ono-progress[hidden], .ono-chips[hidden]{ display:none; }
+.ono-progress{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    box-shadow:var(--shadow-sm);
+    padding:16px 18px;
+    margin:0 0 18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+.ono-prog-top{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+.ono-prog-title{
+    margin:0;
+    font-size:17px;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.ono-prog-title i{ color:var(--logo-green); }
+.ono-continue{ display:inline-flex; align-items:center; gap:8px; }
+.ono-prog-label{ font-size:14px; color:var(--text); }
+.ono-prog-label .fa-star{ color:#f59e0b; }
+.ono-prog-pct{ font-weight:700; color:var(--logo-green); }
+.ono-prog-bar{
+    height:10px;
+    border-radius:999px;
+    background:var(--surface-2);
+    overflow:hidden;
+}
+.ono-prog-bar span{
+    display:block;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg, #16a34a, #22c55e);
+    transition:width .3s ease;
+}
+.ono-prog-tiers{ display:flex; flex-wrap:wrap; gap:6px; }
+.ono-prog-tier{
+    font-size:12px;
+    padding:3px 9px;
+    border-radius:999px;
+    background:color-mix(in srgb, var(--tier-color) 12%, transparent);
+    color:var(--text);
+}
+.ono-prog-tier b{ color:var(--tier-color); font-weight:700; }
+.ono-prog-login{ margin:0; font-size:14px; color:var(--text-muted); line-height:1.6; }
+.ono-prog-login a{ font-weight:600; color:var(--logo-green); margin-left:4px; }
+
+.ono-prog-chip.prog-fav i{ color:#f59e0b; }
+.ono-prog-chip.prog-learned i{ color:#16a34a; }
+.ono-prog-chip.active i{ color:inherit; }
+
+.ono-fav{
+    flex-shrink:0;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text-muted);
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+    font-size:17px;
+    transition:transform .15s ease, color .15s ease;
+}
+.ono-fav:hover{ color:#f59e0b; transform:scale(1.06); }
+.ono-fav.active{ color:#f59e0b; border-color:#fcd34d; background:#fffbeb; }
+
+.ono-actions{ display:flex; justify-content:flex-end; }
+.ono-learn{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:14px;
+    font-weight:600;
+    padding:7px 14px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
+    cursor:pointer;
+}
+.ono-learn:hover{ border-color:#16a34a; color:#16a34a; }
+.ono-learn.active{ background:#16a34a; border-color:#16a34a; color:#fff; }
+.ono-fav:disabled, .ono-learn:disabled{ opacity:.6; cursor:wait; }
+
+.ono-card.is-learned{ background:color-mix(in srgb, #16a34a 5%, var(--surface)); }
+.ono-card.ono-flash{ animation:onoFlash 2s ease; }
+@keyframes onoFlash{
+    0%, 60%{ box-shadow:0 0 0 4px color-mix(in srgb, var(--tier-color) 45%, transparent); }
+    100%{ box-shadow:var(--shadow-sm); }
+}

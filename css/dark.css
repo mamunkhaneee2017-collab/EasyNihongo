@@ -692,3 +692,12 @@ body.dark .gp-q{
     color:#f9fafb;
 
 }
+
+/* onomatopoeia page: star / learned buttons */
+body.dark .ono-fav,
+body.dark .ono-learn{
+    background:#1f2937;
+    border-color:#4b5563;
+}
+body.dark .ono-fav.active{ background:#3b2f0b; border-color:#b45309; }
+body.dark .ono-learn.active{ background:#15803d; border-color:#15803d; }

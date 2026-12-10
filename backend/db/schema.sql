@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS quiz_attempts (
 CREATE TABLE IF NOT EXISTS progress_items (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    content_type TEXT NOT NULL CHECK(content_type IN ('kanji','grammar','hiragana','katakana','vocabulary','vocabulary-topic')),
+    content_type TEXT NOT NULL CHECK(content_type IN ('kanji','grammar','hiragana','katakana','vocabulary','vocabulary-topic','onomatopoeia')),
     level TEXT NOT NULL,
     item_index INTEGER NOT NULL,
     completed_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS progress_items (
 CREATE TABLE IF NOT EXISTS favorites (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    content_type TEXT NOT NULL CHECK(content_type IN ('hiragana','katakana','vocabulary','vocabulary-topic','grammar','kanji')),
+    content_type TEXT NOT NULL CHECK(content_type IN ('hiragana','katakana','vocabulary','vocabulary-topic','grammar','kanji','onomatopoeia')),
     level TEXT NOT NULL DEFAULT '',
     item_index INTEGER NOT NULL,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
