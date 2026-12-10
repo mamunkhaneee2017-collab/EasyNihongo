@@ -16,7 +16,16 @@
     if (!grid || typeof vocabularyTopicsData === "undefined") return;
 
     function render(byTopic) {
-        grid.innerHTML = vocabularyTopicsData.map((topic, i) => {
+        // Onomatopoeia list (pages/onomatopoeia.html) shown first, as its own card.
+        const onoCard = `
+                <a href="onomatopoeia.html" class="chapter-card">
+                    <div class="chapter-card-number"><i class="fa-solid fa-volume-high"></i></div>
+                    <div class="chapter-card-body">
+                        <h3><span data-i18n="ono.title">Onomatopoeia</span> <span lang="ja">オノマトペ</span></h3>
+                        <p data-i18n="ono.cardDesc">1,350+ sound &amp; mimetic words, JLPT first</p>
+                    </div>
+                </a>`;
+        grid.innerHTML = onoCard + vocabularyTopicsData.map((topic, i) => {
             const total = topic.items.length;
             const completed = (byTopic[topic.id] || []).filter((idx) => idx >= 0 && idx < total).length;
             const percent = total ? Math.round((completed / total) * 100) : 0;
@@ -41,7 +50,11 @@
     fetch("/api/progress/completed?contentType=vocabulary-topic", { credentials: "same-origin" })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
-            if (data && data.byTopic) render(data.byTopic);
+            if (data && data.byTopic) {
+                render(data.byTopic);
+                // the re-render brings back English text in the onomatopoeia card
+                if (window.EasyNihongoI18n) window.EasyNihongoI18n.refresh();
+            }
         })
         .catch(() => {});
 

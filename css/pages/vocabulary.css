@@ -509,3 +509,9 @@ color:#d1d5db;
     gap:10px;
 
 }
+.topic-browse-actions{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+}

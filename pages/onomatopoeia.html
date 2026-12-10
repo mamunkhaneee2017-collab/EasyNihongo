@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ef4444">
+
+<meta name="description" content="Japanese onomatopoeia (オノマトペ) — 1,300+ sound and mimetic words ordered by JLPT importance, with meanings in English, Bangla and Nepali, patterns and examples.">
+<meta name="author" content="Md Mamun Khan">
+
+<title>Onomatopoeia (オノマトペ) | Easy Japanese</title>
+
+<link rel="icon" type="image/jpeg" href="../assets/icons/logo1.jpg">
+<link rel="manifest" href="../manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/reset.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/navbar.css">
+<link rel="stylesheet" href="../css/footer.css">
+<link rel="stylesheet" href="../css/pages/chapter.css">
+<link rel="stylesheet" href="../css/grammar-charts.css">
+<link rel="stylesheet" href="../css/pages/onomatopoeia.css">
+<link rel="stylesheet" href="../css/dark.css">
+
+</head>
+
+<body data-page="vocabulary">
+
+<a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
+
+<div id="site-header"></div>
+<script src="../components/header.js"></script>
+
+<main id="main-content">
+
+<section class="chapter-hero">
+    <div class="container chapter-hero-top">
+        <div>
+            <span class="hero-eyebrow" lang="ja">オノマトペ</span>
+            <h1 data-i18n="ono.title">Onomatopoeia</h1>
+            <p class="ono-subtitle" data-i18n="ono.subtitle">Sound and mimetic words — the most important for the JLPT first, rarer ones at the end.</p>
+        </div>
+    </div>
+    <div class="container">
+        <a href="vocabulary-topics.html" class="back-to-chapters"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="topics.backToTopics">Back to topics</span></a>
+    </div>
+</section>
+
+<section class="chapter-content-section">
+    <div class="container">
+
+        <section class="grammar-charts" id="onoIntro">
+            <!-- Intro chart (what onomatopoeia is, patterns) — js/pages/onomatopoeia.js -->
+        </section>
+
+        <div class="ono-toolbar">
+            <label class="ono-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="onoSearch" placeholder="Search a word or meaning…" data-i18n-placeholder="ono.searchPh" autocomplete="off">
+            </label>
+            <div class="ono-chips" id="onoTierChips" role="group" aria-label="Importance"></div>
+            <div class="ono-chips ono-group-chips" id="onoGroupChips" role="group" aria-label="Meaning group"></div>
+            <p class="ono-count" id="onoCount" aria-live="polite"></p>
+        </div>
+
+        <div class="ono-list" id="onoList"></div>
+
+        <div class="ono-more-wrap">
+            <button class="btn btn-primary" id="onoMoreBtn" hidden></button>
+        </div>
+
+        <p class="ono-credit">
+            <i class="fa-solid fa-circle-info"></i>
+            <span data-i18n="ono.credit">Word list, readings and English meanings of the extended list: JMdict © Electronic Dictionary Research and Development Group, used under CC BY-SA 4.0. This onomatopoeia list is shared under the same licence.</span>
+            <a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener">EDRDG licence</a>
+        </p>
+
+    </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+<script src="../components/footer.js"></script>
+
+<script src="../data/vocabulary/onomatopoeia-data.js"></script>
+<script src="../js/speech.js"></script>
+<script src="../js/grammar-charts.js"></script>
+<script src="../js/pages/onomatopoeia.js"></script>
+<script src="../locales/en.js"></script>
+<script src="../locales/bn.js"></script>
+<script src="../locales/ja.js"></script>
+<script src="../locales/ne.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/utils.js"></script>
+
+</body>
+</html>

@@ -14,7 +14,7 @@
    registration call.
 ========================================== */
 
-const CACHE_NAME = "easyjapanese-shell-v27";
+const CACHE_NAME = "easyjapanese-shell-v28";
 
 const APP_SHELL = [
     "index.html",

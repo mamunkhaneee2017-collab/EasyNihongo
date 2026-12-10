@@ -55,6 +55,11 @@
             <i class="fa-solid fa-layer-group"></i>
             <h3 data-i18n="topics.eyebrow">Browse by Topic</h3>
             <p data-i18n="lv.topicsDesc">Everyday, Kitchen, IT, Hospital &amp; more</p>
+        </a>
+        <a href="onomatopoeia.html" class="level-hub-card">
+            <span class="level-hub-kana-char">ワン</span>
+            <h3 data-i18n="ono.title">Onomatopoeia</h3>
+            <p data-i18n="ono.cardDesc">1,350+ sound &amp; mimetic words, JLPT first</p>
         </a>`;
 
     // Hiragana/Katakana are the kana alphabet itself, not per-level content
