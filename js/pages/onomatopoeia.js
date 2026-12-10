@@ -222,6 +222,39 @@
         document.body.appendChild(s);
     }
 
+    /* ---------- quiz (js/quiz-engine.js) ---------- */
+
+    // 10 questions from the words the current filter shows (tier +
+    // meaning group + search); the JLPT + common words when fewer than
+    // 4 match.
+    function quizScope() {
+        let words = all.filter(matches);
+        // "All" levels → quiz the important words (JLPT + common) when
+        // there are enough of them; pick a tier chip for the rarer ones.
+        if (state.tier === "all") {
+            const main = words.filter((w) => w.t <= 2);
+            if (main.length >= 10) words = main;
+        }
+        let key = `ono:${state.tier}:${state.group}`;
+        if (state.q) key += ":q";
+        if (words.length < 4) { words = all.filter((w) => w.t <= 2); key = "ono:all:all"; }
+        const parts = [];
+        if (state.tier !== "all") { const tr = TIERS.find((x) => x.id === state.tier); if (tr) parts.push(t(tr.key, tr.en)); }
+        if (state.group !== "all" && groupById[state.group]) parts.push(pick(groupById[state.group]));
+        return { words, key, title: t("ono.title", "Onomatopoeia") + (parts.length ? " · " + parts.join(" · ") : "") };
+    }
+    const quiz = window.EasyNihongoQuiz;
+    const quizSection = document.getElementById("onoQuizSection");
+    if (quiz && quizSection) {
+        let repaint = null;
+        const start = () => {
+            const s = quizScope();
+            quiz.openOnoQuiz(s.words, { key: s.key, title: s.title, onClose: () => repaint && repaint() });
+        };
+        repaint = quiz.renderCta(quizSection, { key: "ono:all:all", titleKey: "ono.quizTitle", descKey: "ono.quizDesc", onStart: start });
+        if (/[?&]quiz=1/.test(location.search)) setTimeout(() => quizSection.scrollIntoView({ block: "center" }), 300);
+    }
+
     renderIntro();
     renderChips();
     render();

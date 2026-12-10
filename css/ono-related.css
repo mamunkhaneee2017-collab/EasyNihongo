@@ -124,3 +124,5 @@
 @media (max-width:380px){
     .ono-related-list{ grid-template-columns:1fr; }
 }
+
+.ono-related-actions{ display:flex; flex-wrap:wrap; gap:10px; }

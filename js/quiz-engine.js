@@ -237,9 +237,38 @@ window.EasyNihongoQuiz = (function () {
         return tier.map((e) => Object.assign({}, e, { tiers: [tier, all], topic: topic.id }));
     }
 
+    /* ---------- onomatopoeia (pages/onomatopoeia.html) ---------- */
+
+    // Onomatopoeia words ({n, w, m, ex}) as vocabulary-shaped items, so
+    // the vocabulary question builders work on them unchanged. Words are
+    // kana, so the questions are meaning / word / fill-in-the-blank.
+    const onoItemCache = new Map();
+    function onoItem(o) {
+        if (!onoItemCache.has(o.n)) {
+            onoItemCache.set(o.n, {
+                word: o.w,
+                meanings: o.m,
+                example: o.ex && o.ex.jp ? { jp: o.ex.jp, reading: o.ex.r || "", meanings: { en: o.ex.en, bn: o.ex.bn, ne: o.ex.ne } } : null
+            });
+        }
+        return onoItemCache.get(o.n);
+    }
+    function onoAll() {
+        return (window.onomatopoeiaCore || []).concat(window.onomatopoeiaMore || []);
+    }
+    function onoEntries(words) {
+        const pool = onoAll().map((o) => ({ type: "vocabulary", item: onoItem(o), ref: `ono|w|${o.n}` }));
+        const own = words.map((o) => ({ type: "vocabulary", item: onoItem(o), ref: `ono|w|${o.n}` }));
+        return own.map((e) => Object.assign({}, e, { tiers: [own, pool] }));
+    }
+
     function resolveRef(ref) {
         const [kind, scope, idxStr] = String(ref).split("|");
         const idx = parseInt(idxStr, 10);
+        if (kind === "ono") {
+            const o = onoAll().find((x) => x.n === idx);
+            return o ? onoEntries([o])[0] : null;
+        }
         if (kind === "topic") {
             const all = topicEntries(scope);
             return all[idx] || null;
@@ -1207,6 +1236,23 @@ window.EasyNihongoQuiz = (function () {
         });
     }
 
+    // Quiz on a list of onomatopoeia words (the current filter on the
+    // onomatopoeia page). opts: { key, title, badge, onClose }.
+    function openOnoQuiz(words, opts) {
+        opts = opts || {};
+        const key = opts.key || "ono:all";
+        open({
+            key,
+            kind: "topic",
+            badge: opts.badge || t("ono.quizBadge"),
+            title: opts.title || t("ono.title"),
+            href: "onomatopoeia.html",
+            count: 10,
+            onClose: opts.onClose,
+            build: () => buildQuestions(onoEntries(words), 10, key)
+        });
+    }
+
     // The call-to-action card shown under a chapter / topic.
     function renderCta(container, opts) {
         if (!container) return;
@@ -1218,7 +1264,7 @@ window.EasyNihongoQuiz = (function () {
                     <div class="qz-cta-icon"><i class="fa-solid fa-clipboard-question"></i></div>
                     <div class="qz-cta-text">
                         <h2>${esc(t(opts.titleKey || "qz.cta.title"))}</h2>
-                        <p>${esc(t("qz.cta.desc"))}</p>
+                        <p>${esc(t(opts.descKey || "qz.cta.desc"))}</p>
                         ${tries ? `<p class="qz-cta-best ${best >= PASS_PERCENT ? "pass" : ""}"><i class="fa-solid fa-trophy"></i> ${esc(t("qz.setup.best", { best, tries }))}${best >= PASS_PERCENT ? ` · <i class="fa-solid fa-circle-check"></i> ${esc(t("qz.passedBadge"))}` : ""}</p>` : ""}
                     </div>
                     <button type="button" class="btn btn-primary qz-cta-btn"><i class="fa-solid fa-play"></i> ${esc(t("qz.cta.button"))}</button>
@@ -1238,7 +1284,7 @@ window.EasyNihongoQuiz = (function () {
         levelFlat, chapterEntries, levelEntries, topicEntries, mistakeEntries,
         buildQuestions,
         open, close,
-        openChapterQuiz, openTopicQuiz, renderCta, langSwitchHtml,
+        openChapterQuiz, openTopicQuiz, openOnoQuiz, renderCta, langSwitchHtml,
         printButtonHtml, printReport
     };
 

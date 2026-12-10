@@ -63,9 +63,14 @@
                         ${(w.use || []).some((u) => USE[u]) ? `<div class="ono-related-uses" lang="ja">${w.use.filter((u) => USE[u]).map((u) => `<span>${USE[u]}</span>`).join("")}</div>` : ""}
                     </li>`).join("")}
                 </ul>
-                <a class="btn btn-outline ono-related-all" href="onomatopoeia.html?group=${encodeURIComponent(entry.g || "")}">
-                    ${esc(t(lang, "ono.seeAll", "See all onomatopoeia"))} <i class="fa-solid fa-arrow-right"></i>
-                </a>`;
+                <div class="ono-related-actions">
+                    <a class="btn btn-outline ono-related-all" href="onomatopoeia.html?group=${encodeURIComponent(entry.g || "")}">
+                        ${esc(t(lang, "ono.seeAll", "See all onomatopoeia"))} <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a class="btn btn-outline ono-related-all" href="onomatopoeia.html?group=${encodeURIComponent(entry.g || "")}&quiz=1">
+                        <i class="fa-solid fa-clipboard-question"></i> ${esc(t(lang, "ono.quizBtn", "Practice quiz"))}
+                    </a>
+                </div>`;
         }
 
         section.addEventListener("click", (e) => {
