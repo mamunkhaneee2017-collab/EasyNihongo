@@ -690,3 +690,17 @@ body.dark .review-badge{
     color:#e0e7ff;
 
 }
+
+body.dark .features{
+
+    background:#1f2937;
+
+    border-color:#374151;
+
+}
+
+body.dark .features .feature-card > i{
+
+    background:rgba(239,68,68,.18);
+
+}
