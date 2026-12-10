@@ -92,7 +92,7 @@
     const groupHeading = (group) => `
                 <h2 class="topic-group-title">
                     <span lang="ja">${group.jp}</span>
-                    <span class="topic-group-label" data-i18n-en="${escapeAttr(group.en)}" data-i18n-bn="${escapeAttr(group.bn)}">${group.en}</span>
+                    <span class="topic-group-label" data-i18n-en="${escapeAttr(group.en)}" data-i18n-bn="${escapeAttr(group.bn)}" data-i18n-ne="${escapeAttr(group.ne || group.en)}">${group.en}</span>
                     <span class="topic-group-count">${group.size}</span>
                 </h2>`;
 
@@ -211,15 +211,15 @@
     /* ---------------- CONTENT LANGUAGE ---------------- */
 
     // Content language follows the navbar language only (the in-page
-    // EN/বাং toggle was removed): bn → Bangla; en, ja and ne → English
-    // (Japanese UI keeps English meanings; Nepali content comes later).
-    const contentLangFor = (lang) => (lang === "bn" ? "bn" : "en");
+    // EN/বাং toggle was removed): bn → Bangla; ne → Nepali (English where a
+    // level has no Nepali yet); en and ja → English.
+    const contentLangFor = (lang) => (lang === "bn" || lang === "ne" ? lang : "en");
     function applyContentLang(event) {
         let lang = event && event.detail && event.detail.lang;
         if (!lang) { try { lang = localStorage.getItem("lang") || "en"; } catch (e) { lang = "en"; } }
         const cl = contentLangFor(lang);
         document.querySelectorAll(".meaning[data-i18n-en], .example-translation[data-i18n-en], .topic-group-label[data-i18n-en]").forEach((el) => {
-            el.textContent = cl === "bn" ? el.dataset.i18nBn : el.dataset.i18nEn;
+            el.textContent = (cl === "bn" && el.dataset.i18nBn) || (cl === "ne" && el.dataset.i18nNe) || el.dataset.i18nEn;
         });
     }
     try { localStorage.removeItem("contentLang"); } catch (e) { /* storage blocked */ }

@@ -54,8 +54,9 @@
         return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    // Follows the navbar language only: bn → Bangla, everything else → English.
-    let contentLang = uiLang === "bn" ? "bn" : "en";
+    // Follows the navbar language only: bn → Bangla, ne → Nepali (falling back
+    // to English), en/ja → English.
+    let contentLang = (uiLang === "bn" || uiLang === "ne" ? uiLang : "en");
 
     function mean(m) {
         if (!m) return "";
@@ -306,7 +307,7 @@
             head = `<span class="lesson-word rv-front-grammar" lang="ja">${esc(it.pattern)}</span>`;
             const ex = (it.examples || [])[0];
             extra = `${(it.connection || []).length ? `<div class="grammar-connection"><span class="section-label">接続 &middot; Connection</span><ul>${it.connection.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
-                ${ex ? exampleHtml(ex.jp, ex.reading, contentLang === "bn" ? (ex.bn || ex.en) : ex.en) : ""}`;
+                ${ex ? exampleHtml(ex.jp, ex.reading, (ex[contentLang] || ex.en)) : ""}`;
         }
         return `
             <div class="lesson-item-main">${head}</div>
@@ -448,7 +449,7 @@
 
     document.addEventListener("i18n:change", (e) => {
         uiLang = (e.detail && e.detail.lang) || uiLang;
-        contentLang = uiLang === "bn" ? "bn" : "en";
+        contentLang = (uiLang === "bn" || uiLang === "ne" ? uiLang : "en");
         rerender();
     });
 

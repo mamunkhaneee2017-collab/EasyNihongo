@@ -662,13 +662,21 @@ right:-300px;
 
 width:280px;
 
-height:calc(100vh - 80px);
+/* Anchor to both edges instead of using 100vh: on phones 100vh includes the
+   area hidden behind the browser toolbar, which cut off the last items
+   (the language list). top+bottom always fits the visible viewport, so any
+   number of future languages stays reachable by scrolling. */
+bottom:0;
+
+height:auto;
+
+max-height:calc(100dvh - 80px);
 
 background:var(--surface);
 
 flex-direction:column;
 
-padding:40px 25px;
+padding:40px 25px calc(40px + env(safe-area-inset-bottom, 0px));
 
 gap:25px;
 
@@ -687,6 +695,14 @@ overscroll-behavior:contain;
 .nav-menu.active{
 
 right:0;
+
+}
+
+/* Items keep their natural height so the drawer scrolls rather than
+   squashing the last ones (language options) out of view. */
+.nav-menu > li{
+
+flex-shrink:0;
 
 }
 

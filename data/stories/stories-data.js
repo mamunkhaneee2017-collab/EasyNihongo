@@ -95,17 +95,17 @@ const storiesData = {
                     {
                         title: "公園への道",
                         paragraphs: [
-                            { jp: "どようび、ともだちとこうえんへいきました。でんしゃにのって、それからバスにのりかえました。", en: "On Saturday, I went to the park with a friend. We rode the train, then changed to a bus.", bn: "শনিবার বন্ধুর সাথে পার্কে গেলাম। ট্রেনে চড়ে, তারপর বাসে বদলালাম।" },
-                            { jp: "こうさてんでしんごうをまって、みちをわたりました。かどをまがって、こうえんにつきました。", en: "We waited for the light at the intersection and crossed the road. We turned the corner and arrived at the park.", bn: "মোড়ে সিগন্যালের জন্য অপেক্ষা করে রাস্তা পার হলাম। কোণে ঘুরে পার্কে পৌঁছালাম।" },
-                            { jp: "こうえんでサッカーをしました。しゃしんもとりました。とてもたのしかったです。", en: "At the park we played soccer. We took photos too. It was very fun.", bn: "পার্কে ফুটবল খেললাম। ছবিও তুললাম। খুব মজা হয়েছিল।" }
+                            { jp: "どようび、ともだちとこうえんへいきました。でんしゃにのって、それからバスにのりかえました。", en: "On Saturday, I went to the park with a friend. We rode the train, then changed to a bus.", bn: "শনিবার বন্ধুর সাথে পার্কে গেলাম। ট্রেনে চড়ে, তারপর বাসে বদলালাম।", ne: "शनिबार म साथीसँग पार्क गएँ। हामी रेल चढ्यौं, त्यसपछि बस फेर्यौं।" },
+                            { jp: "こうさてんでしんごうをまって、みちをわたりました。かどをまがって、こうえんにつきました。", en: "We waited for the light at the intersection and crossed the road. We turned the corner and arrived at the park.", bn: "মোড়ে সিগন্যালের জন্য অপেক্ষা করে রাস্তা পার হলাম। কোণে ঘুরে পার্কে পৌঁছালাম।", ne: "चोकमा बत्ती पर्खेर बाटो काट्यौं। मोड घुमेर पार्क पुग्यौं।" },
+                            { jp: "こうえんでサッカーをしました。しゃしんもとりました。とてもたのしかったです。", en: "At the park we played soccer. We took photos too. It was very fun.", bn: "পার্কে ফুটবল খেললাম। ছবিও তুললাম। খুব মজা হয়েছিল।", ne: "पार्कमा हामीले फुटबल खेल्यौं। फोटो पनि खिच्यौं। धेरै रमाइलो भयो।" }
                         ]
                     },
                     {
                         title: "駐車場で",
                         paragraphs: [
-                            { jp: "たなかさんはくるまでかいしゃにいきます。まいあさ、ちゅうしゃじょうにくるまをとめます。", en: "Tanaka goes to work by car. Every morning he parks his car in the parking lot.", bn: "তানাকা গাড়িতে অফিসে যায়। প্রতি সকালে পার্কিংয়ে গাড়ি রাখে।" },
-                            { jp: "かいしゃまではしをわたって、かどをひだりへまがります。それから、まっすぐあるきます。", en: "To get to the office, he crosses a bridge and turns left at the corner. Then he walks straight.", bn: "অফিসে যেতে সেতু পার হয়ে কোণায় বামে মোড় নেয়। এরপর সোজা হাঁটে।" },
-                            { jp: "みちはこんでいますから、きをつけてうんてんします。", en: "Since the road is crowded, he drives carefully.", bn: "রাস্তা ব্যস্ত থাকে বলে সাবধানে গাড়ি চালায়।" }
+                            { jp: "たなかさんはくるまでかいしゃにいきます。まいあさ、ちゅうしゃじょうにくるまをとめます。", en: "Tanaka goes to work by car. Every morning he parks his car in the parking lot.", bn: "তানাকা গাড়িতে অফিসে যায়। প্রতি সকালে পার্কিংয়ে গাড়ি রাখে।", ne: "तानाका गाडीमा काममा जान्छन्। हरेक बिहान उनी गाडी पार्किङमा राख्छन्।" },
+                            { jp: "かいしゃまではしをわたって、かどをひだりへまがります。それから、まっすぐあるきます。", en: "To get to the office, he crosses a bridge and turns left at the corner. Then he walks straight.", bn: "অফিসে যেতে সেতু পার হয়ে কোণায় বামে মোড় নেয়। এরপর সোজা হাঁটে।", ne: "अफिस पुग्न उनी पुल तर्छन् र मोडमा बायाँ मोडिन्छन्। त्यसपछि सीधा हिँड्छन्।" },
+                            { jp: "みちはこんでいますから、きをつけてうんてんします。", en: "Since the road is crowded, he drives carefully.", bn: "রাস্তা ব্যস্ত থাকে বলে সাবধানে গাড়ি চালায়।", ne: "बाटोमा भीड हुने भएकाले उनी होसियारीसाथ गाडी चलाउँछन्।" }
                         ]
                     }
                 ]
@@ -117,17 +117,17 @@ const storiesData = {
                     {
                         title: "はしの使い方",
                         paragraphs: [
-                            { jp: "にほんりょうりはだいたいはしでたべます。はしのつかいかたはむずかしいですが、ラキブさんはまいにちれんしゅうします。", en: "Japanese food is usually eaten with chopsticks. Using chopsticks is difficult, but Rakib practices every day.", bn: "জাপানি খাবার সাধারণত চপস্টিক দিয়ে খাওয়া হয়। চপস্টিক ব্যবহার করা কঠিন, তবে রাকিব প্রতিদিন অনুশীলন করে।" },
-                            { jp: "たなかさんはラキブさんにはしのつかいかたをおしえました。", en: "Tanaka taught Rakib how to use chopsticks.", bn: "তানাকা রাকিবকে চপস্টিক ব্যবহারের নিয়ম শেখাল।" },
-                            { jp: "もうじょうずにつかうことができます。うれしいです。", en: "He can already use them well. He's happy.", bn: "সে এখন ভালোভাবে ব্যবহার করতে পারে। খুশি।" }
+                            { jp: "にほんりょうりはだいたいはしでたべます。はしのつかいかたはむずかしいですが、ラキブさんはまいにちれんしゅうします。", en: "Japanese food is usually eaten with chopsticks. Using chopsticks is difficult, but Rakib practices every day.", bn: "জাপানি খাবার সাধারণত চপস্টিক দিয়ে খাওয়া হয়। চপস্টিক ব্যবহার করা কঠিন, তবে রাকিব প্রতিদিন অনুশীলন করে।", ne: "जापानी खाना प्रायः चपस्टिकले खाइन्छ। चपस्टिक चलाउन गाह्रो छ, तर राकिब हरेक दिन अभ्यास गर्छन्।" },
+                            { jp: "たなかさんはラキブさんにはしのつかいかたをおしえました。", en: "Tanaka taught Rakib how to use chopsticks.", bn: "তানাকা রাকিবকে চপস্টিক ব্যবহারের নিয়ম শেখাল।", ne: "तानाकाले राकिबलाई चपस्टिक चलाउने तरिका सिकाए।" },
+                            { jp: "もうじょうずにつかうことができます。うれしいです。", en: "He can already use them well. He's happy.", bn: "সে এখন ভালোভাবে ব্যবহার করতে পারে। খুশি।", ne: "उनी अब राम्ररी चलाउन सक्छन्। उनी खुसी छन्।" }
                         ]
                     },
                     {
                         title: "日本語で何ですか",
                         paragraphs: [
-                            { jp: "ラキブさんはあたらしいことばをべんきょうします。むずかしいことばは、たなかさんにききます。", en: "Rakib studies new words. He asks Tanaka about the difficult ones.", bn: "রাকিব নতুন শব্দ শেখে। কঠিন শব্দগুলো তানাকাকে জিজ্ঞেস করে।" },
-                            { jp: "たなかさんはにほんじんです。すぐこたえをいいます。", en: "Tanaka is Japanese. He answers right away.", bn: "তানাকা জাপানি। সাথে সাথে উত্তর দেয়।" },
-                            { jp: "ラキブさんはあたらしいことばをノートにかきます。もうひゃっこおぼえました。", en: "Rakib writes the new words in his notebook. He's already memorized a hundred.", bn: "রাকিব নতুন শব্দগুলো নোটবুকে লেখে। ইতিমধ্যে একশোটা মনে রেখেছে।" }
+                            { jp: "ラキブさんはあたらしいことばをべんきょうします。むずかしいことばは、たなかさんにききます。", en: "Rakib studies new words. He asks Tanaka about the difficult ones.", bn: "রাকিব নতুন শব্দ শেখে। কঠিন শব্দগুলো তানাকাকে জিজ্ঞেস করে।", ne: "राकिब नयाँ शब्दहरू पढ्छन्। गाह्रा शब्दहरू तानाकालाई सोध्छन्।" },
+                            { jp: "たなかさんはにほんじんです。すぐこたえをいいます。", en: "Tanaka is Japanese. He answers right away.", bn: "তানাকা জাপানি। সাথে সাথে উত্তর দেয়।", ne: "तानाका जापानी हुन्। उनी तुरुन्तै जवाफ दिन्छन्।" },
+                            { jp: "ラキブさんはあたらしいことばをノートにかきます。もうひゃっこおぼえました。", en: "Rakib writes the new words in his notebook. He's already memorized a hundred.", bn: "রাকিব নতুন শব্দগুলো নোটবুকে লেখে। ইতিমধ্যে একশোটা মনে রেখেছে।", ne: "राकिब नयाँ शब्दहरू कापीमा लेख्छन्। उनले सय वटा शब्द कण्ठ गरिसके।" }
                         ]
                     }
                 ]
@@ -139,17 +139,17 @@ const storiesData = {
                     {
                         title: "わたしの友達",
                         paragraphs: [
-                            { jp: "わたしのともだちはしんせつなひとです。ハンサムで、いつもげんきです。", en: "My friend is a kind person. Handsome, and always energetic.", bn: "আমার বন্ধু একজন ভালো মানুষ। সুদর্শন, আর সবসময় প্রাণবন্ত।" },
-                            { jp: "いぬをかっています。いぬのなまえはポチです。とてもかわいいいぬです。", en: "He has a dog. The dog's name is Pochi. A very cute dog.", bn: "একটা কুকুর পোষে। কুকুরের নাম পোচি। খুব মিষ্টি কুকুর।" },
-                            { jp: "ともだちのへやにはいろいろなものがあります。ほんやカメラやフィルムがあります。とてもべんりなへやです。", en: "My friend's room has various things. There are books, a camera, film. A very convenient room.", bn: "বন্ধুর ঘরে নানারকম জিনিস আছে। বই, ক্যামেরা, ফিল্ম। খুব সুবিধাজনক ঘর।" }
+                            { jp: "わたしのともだちはしんせつなひとです。ハンサムで、いつもげんきです。", en: "My friend is a kind person. Handsome, and always energetic.", bn: "আমার বন্ধু একজন ভালো মানুষ। সুদর্শন, আর সবসময় প্রাণবন্ত।", ne: "मेरो साथी दयालु मान्छे हो। राम्रो देखिने, र सधैं जोसिलो।" },
+                            { jp: "いぬをかっています。いぬのなまえはポチです。とてもかわいいいぬです。", en: "He has a dog. The dog's name is Pochi. A very cute dog.", bn: "একটা কুকুর পোষে। কুকুরের নাম পোচি। খুব মিষ্টি কুকুর।", ne: "उसको एउटा कुकुर छ। कुकुरको नाम पोची हो। धेरै प्यारो कुकुर।" },
+                            { jp: "ともだちのへやにはいろいろなものがあります。ほんやカメラやフィルムがあります。とてもべんりなへやです。", en: "My friend's room has various things. There are books, a camera, film. A very convenient room.", bn: "বন্ধুর ঘরে নানারকম জিনিস আছে। বই, ক্যামেরা, ফিল্ম। খুব সুবিধাজনক ঘর।", ne: "मेरो साथीको कोठामा धेरै थोक छन्। किताब, क्यामेरा, फिल्म। धेरै सुविधाजनक कोठा।" }
                         ]
                     },
                     {
                         title: "有名な猫",
                         paragraphs: [
-                            { jp: "このまちにゆうめいなねこがいます。とてもきれいなねこです。えきのまえにいます。", en: "There's a famous cat in this town. A very pretty cat. It's in front of the station.", bn: "এই শহরে একটা বিখ্যাত বিড়াল আছে। খুব সুন্দর বিড়াল। স্টেশনের সামনে থাকে।" },
-                            { jp: "あのねこはどんなねこですか。とてもやさしいねこです。", en: "What kind of cat is it? A very gentle cat.", bn: "বিড়ালটা কেমন? খুব শান্ত, আদুরে বিড়াল।" },
-                            { jp: "こどもたちはそのねこがすきです。にぎやかなえきですが、ねこはいつもしずかです。", en: "The children love that cat. It's a busy station, but the cat is always calm.", bn: "বাচ্চারা সেই বিড়ালটাকে পছন্দ করে। স্টেশনটা প্রাণবন্ত হলেও বিড়ালটা সবসময় শান্ত।" }
+                            { jp: "このまちにゆうめいなねこがいます。とてもきれいなねこです。えきのまえにいます。", en: "There's a famous cat in this town. A very pretty cat. It's in front of the station.", bn: "এই শহরে একটা বিখ্যাত বিড়াল আছে। খুব সুন্দর বিড়াল। স্টেশনের সামনে থাকে।", ne: "यो सहरमा एउटा प्रसिद्ध बिरालो छ। धेरै राम्रो बिरालो। त्यो स्टेसनअगाडि हुन्छ।" },
+                            { jp: "あのねこはどんなねこですか。とてもやさしいねこです。", en: "What kind of cat is it? A very gentle cat.", bn: "বিড়ালটা কেমন? খুব শান্ত, আদুরে বিড়াল।", ne: "कस्तो बिरालो हो? धेरै शान्त बिरालो।" },
+                            { jp: "こどもたちはそのねこがすきです。にぎやかなえきですが、ねこはいつもしずかです。", en: "The children love that cat. It's a busy station, but the cat is always calm.", bn: "বাচ্চারা সেই বিড়ালটাকে পছন্দ করে। স্টেশনটা প্রাণবন্ত হলেও বিড়ালটা সবসময় শান্ত।", ne: "बच्चाहरूलाई त्यो बिरालो धेरै मन पर्छ। स्टेसनमा चहलपहल हुन्छ, तर बिरालो सधैं शान्त हुन्छ।" }
                         ]
                     }
                 ]
@@ -161,17 +161,17 @@ const storiesData = {
                     {
                         title: "四つの季節",
                         paragraphs: [
-                            { jp: "このくににはよっつのきせつがあります。はる、なつ、あき、ふゆです。", en: "This country has four seasons: spring, summer, autumn, and winter.", bn: "এই দেশে চারটা ঋতু আছে। বসন্ত, গ্রীষ্ম, শরৎ আর শীত।" },
-                            { jp: "はるはあたたかくて、はながさきます。なつはあつくて、あめがよくふります。", en: "Spring is warm and flowers bloom. Summer is hot and it rains often.", bn: "বসন্তে গরম আর ফুল ফোটে। গ্রীষ্মে গরম আর প্রায়ই বৃষ্টি হয়।" },
-                            { jp: "あきはすずしくて、すごしやすいです。ふゆはさむくて、ゆきがたくさんふります。", en: "Autumn is cool and comfortable. Winter is cold and there's a lot of snow.", bn: "শরৎ ঠান্ডা আর আরামদায়ক। শীতে ঠান্ডা আর প্রচুর তুষার পড়ে।" }
+                            { jp: "このくににはよっつのきせつがあります。はる、なつ、あき、ふゆです。", en: "This country has four seasons: spring, summer, autumn, and winter.", bn: "এই দেশে চারটা ঋতু আছে। বসন্ত, গ্রীষ্ম, শরৎ আর শীত।", ne: "यो देशमा चार ऋतु छन्: वसन्त, गर्मी, शरद र जाडो।" },
+                            { jp: "はるはあたたかくて、はながさきます。なつはあつくて、あめがよくふります。", en: "Spring is warm and flowers bloom. Summer is hot and it rains often.", bn: "বসন্তে গরম আর ফুল ফোটে। গ্রীষ্মে গরম আর প্রায়ই বৃষ্টি হয়।", ne: "वसन्तमा न्यानो हुन्छ र फूल फुल्छन्। गर्मीमा गर्मी हुन्छ र प्रायः पानी पर्छ।" },
+                            { jp: "あきはすずしくて、すごしやすいです。ふゆはさむくて、ゆきがたくさんふります。", en: "Autumn is cool and comfortable. Winter is cold and there's a lot of snow.", bn: "শরৎ ঠান্ডা আর আরামদায়ক। শীতে ঠান্ডা আর প্রচুর তুষার পড়ে।", ne: "शरदमा शीतल र आरामदायी हुन्छ। जाडोमा चिसो हुन्छ र धेरै हिउँ पर्छ।" }
                         ]
                     },
                     {
                         title: "どうして遅れましたか",
                         paragraphs: [
-                            { jp: "けさ、あめがたくさんふりましたから、でんしゃがおくれました。", en: "This morning it rained a lot, so the train was late.", bn: "আজ সকালে অনেক বৃষ্টি হয়েছিল, তাই ট্রেন দেরি করল।" },
-                            { jp: "せんせい：「どうしておくれましたか。」", en: "Teacher: \"Why were you late?\"", bn: "শিক্ষক: \"কেন দেরি হলো?\"" },
-                            { jp: "わたし：「てんきがわるかったですから。」でんしゃはときどきおくれます。", en: "Me: \"Because the weather was bad.\" The trains are sometimes late.", bn: "আমি: \"আবহাওয়া খারাপ ছিল বলে।\" ট্রেন মাঝে মাঝে দেরি করে।" }
+                            { jp: "けさ、あめがたくさんふりましたから、でんしゃがおくれました。", en: "This morning it rained a lot, so the train was late.", bn: "আজ সকালে অনেক বৃষ্টি হয়েছিল, তাই ট্রেন দেরি করল।", ne: "आज बिहान धेरै पानी परेकाले रेल ढिलो भयो।" },
+                            { jp: "せんせい：「どうしておくれましたか。」", en: "Teacher: \"Why were you late?\"", bn: "শিক্ষক: \"কেন দেরি হলো?\"", ne: "गुरु: \"तिमी किन ढिलो आयौ?\"" },
+                            { jp: "わたし：「てんきがわるかったですから。」でんしゃはときどきおくれます。", en: "Me: \"Because the weather was bad.\" The trains are sometimes late.", bn: "আমি: \"আবহাওয়া খারাপ ছিল বলে।\" ট্রেন মাঝে মাঝে দেরি করে।", ne: "म: \"मौसम खराब भएकाले।\" रेल कहिलेकाहीँ ढिलो हुन्छ।" }
                         ]
                     }
                 ]
@@ -183,17 +183,17 @@ const storiesData = {
                     {
                         title: "ラキブさんの食生活",
                         paragraphs: [
-                            { jp: "ラキブさんは毎朝、パンと卵を食べます。牛乳も飲みます。", reading: "ラキブさんはまいあさ、パンとたまごをたべます。ぎゅうにゅうものみます。", en: "Every morning, Rakib eats bread and eggs. He also drinks milk.", bn: "রাকিব প্রতি সকালে রুটি আর ডিম খায়। দুধও খায়।" },
-                            { jp: "昼ご飯はサンドイッチと果物だけです。肉は一週間に二回だけ食べます。", reading: "ひるごはんはサンドイッチとくだものだけです。にくはいっしゅうかんににかいだけたべます。", en: "For lunch it's just a sandwich and fruit. He eats meat only twice a week.", bn: "দুপুরে শুধু স্যান্ডউইচ আর ফল। মাংস সপ্তাহে মাত্র দুবার খায়।" },
-                            { jp: "野菜と魚が好きです。お酒は全然飲みません。アイスクリームが大好きです。", reading: "やさいとさかながすきです。おさけはぜんぜんのみません。アイスクリームがだいすきです。", en: "He likes vegetables and fish. He doesn't drink alcohol at all. He loves ice cream.", bn: "সবজি আর মাছ পছন্দ করে। মদ একেবারেই খায় না। আইসক্রিম খুব পছন্দ করে।" }
+                            { jp: "ラキブさんは毎朝、パンと卵を食べます。牛乳も飲みます。", reading: "ラキブさんはまいあさ、パンとたまごをたべます。ぎゅうにゅうものみます。", en: "Every morning, Rakib eats bread and eggs. He also drinks milk.", bn: "রাকিব প্রতি সকালে রুটি আর ডিম খায়। দুধও খায়।", ne: "हरेक बिहान राकिब रोटी र अण्डा खान्छन्। दूध पनि पिउँछन्।" },
+                            { jp: "昼ご飯はサンドイッチと果物だけです。肉は一週間に二回だけ食べます。", reading: "ひるごはんはサンドイッチとくだものだけです。にくはいっしゅうかんににかいだけたべます。", en: "For lunch it's just a sandwich and fruit. He eats meat only twice a week.", bn: "দুপুরে শুধু স্যান্ডউইচ আর ফল। মাংস সপ্তাহে মাত্র দুবার খায়।", ne: "दिउँसोको खानामा स्यान्डविच र फलफूल मात्र। मासु हप्तामा दुई पटक मात्र खान्छन्।" },
+                            { jp: "野菜と魚が好きです。お酒は全然飲みません。アイスクリームが大好きです。", reading: "やさいとさかながすきです。おさけはぜんぜんのみません。アイスクリームがだいすきです。", en: "He likes vegetables and fish. He doesn't drink alcohol at all. He loves ice cream.", bn: "সবজি আর মাছ পছন্দ করে। মদ একেবারেই খায় না। আইসক্রিম খুব পছন্দ করে।", ne: "उनलाई तरकारी र माछा मन पर्छ। रक्सी पटक्कै पिउँदैनन्। आइसक्रिम धेरै मन पर्छ।" }
                         ]
                     },
                     {
                         title: "パーティーの食べ物",
                         paragraphs: [
-                            { jp: "週末、パーティーがあります。田中さんはジュースとビールを準備します。", reading: "しゅうまつ、パーティーがあります。たなかさんはジュースとビールをじゅんびします。", en: "There's a party this weekend. Tanaka is preparing juice and beer.", bn: "সপ্তাহান্তে একটা পার্টি আছে। তানাকা জুস আর বিয়ার প্রস্তুত করছে।" },
-                            { jp: "ラキブさんは果物とサンドイッチを作ります。紅茶も入れます。", reading: "ラキブさんはくだものとサンドイッチをつくります。こうちゃもいれます。", en: "Rakib is making fruit and sandwiches. He's also making tea.", bn: "রাকিব ফল আর স্যান্ডউইচ তৈরি করছে। চাও বানাচ্ছে।" },
-                            { jp: "友達は一か月に一回だけ集まります。だから、みんな楽しみにしています。", reading: "ともだちはいっかげつにいっかいだけあつまります。だから、みんなたのしみにしています。", en: "Friends only gather once a month. So everyone is looking forward to it.", bn: "বন্ধুরা মাসে মাত্র একবার একত্র হয়। তাই সবাই অপেক্ষায় আছে।" }
+                            { jp: "週末、パーティーがあります。田中さんはジュースとビールを準備します。", reading: "しゅうまつ、パーティーがあります。たなかさんはジュースとビールをじゅんびします。", en: "There's a party this weekend. Tanaka is preparing juice and beer.", bn: "সপ্তাহান্তে একটা পার্টি আছে। তানাকা জুস আর বিয়ার প্রস্তুত করছে।", ne: "यो सप्ताहान्तमा पार्टी छ। तानाका जुस र बियर तयार गर्दैछन्।" },
+                            { jp: "ラキブさんは果物とサンドイッチを作ります。紅茶も入れます。", reading: "ラキブさんはくだものとサンドイッチをつくります。こうちゃもいれます。", en: "Rakib is making fruit and sandwiches. He's also making tea.", bn: "রাকিব ফল আর স্যান্ডউইচ তৈরি করছে। চাও বানাচ্ছে।", ne: "राकिब फलफूल र स्यान्डविच बनाउँदैछन्। चिया पनि बनाउँदैछन्।" },
+                            { jp: "友達は一か月に一回だけ集まります。だから、みんな楽しみにしています。", reading: "ともだちはいっかげつにいっかいだけあつまります。だから、みんなたのしみにしています。", en: "Friends only gather once a month. So everyone is looking forward to it.", bn: "বন্ধুরা মাসে মাত্র একবার একত্র হয়। তাই সবাই অপেক্ষায় আছে।", ne: "साथीहरू महिनामा एक पटक मात्र भेला हुन्छन्। त्यसैले सबैजना उत्सुक छन्।" }
                         ]
                     }
                 ]
@@ -205,17 +205,17 @@ const storiesData = {
                     {
                         title: "クリスマスの準備",
                         paragraphs: [
-                            { jp: "もうすぐクリスマスです。ラキブさんはプレゼントの準備をします。", reading: "もうすぐクリスマスです。ラキブさんはプレゼントのじゅんびをします。", en: "Christmas is coming soon. Rakib is preparing presents.", bn: "শীঘ্রই বড়দিন। রাকিব উপহার প্রস্তুত করছে।" },
-                            { jp: "田中さんに花をあげます。陽子さんにお菓子をあげます。", reading: "たなかさんにはなをあげます。ようこさんにおかしをあげます。", en: "He'll give flowers to Tanaka. He'll give candy to Yoko.", bn: "তানাকাকে ফুল দেবে। ইয়োকোকে মিষ্টি দেবে।" },
-                            { jp: "自分で全部準備します。荷物はたくさんありますが、楽しいです。", reading: "じぶんでぜんぶじゅんびします。にもつはたくさんありますが、たのしいです。", en: "He's preparing everything by himself. There's a lot of luggage, but it's fun.", bn: "নিজেই সব প্রস্তুত করছে। জিনিসপত্র অনেক, তবে মজার।" }
+                            { jp: "もうすぐクリスマスです。ラキブさんはプレゼントの準備をします。", reading: "もうすぐクリスマスです。ラキブさんはプレゼントのじゅんびをします。", en: "Christmas is coming soon. Rakib is preparing presents.", bn: "শীঘ্রই বড়দিন। রাকিব উপহার প্রস্তুত করছে।", ne: "चाँडै क्रिसमस आउँदैछ। राकिब उपहार तयार गर्दैछन्।" },
+                            { jp: "田中さんに花をあげます。陽子さんにお菓子をあげます。", reading: "たなかさんにはなをあげます。ようこさんにおかしをあげます。", en: "He'll give flowers to Tanaka. He'll give candy to Yoko.", bn: "তানাকাকে ফুল দেবে। ইয়োকোকে মিষ্টি দেবে।", ne: "उनी तानाकालाई फूल दिनेछन्। योकोलाई मिठाई दिनेछन्।" },
+                            { jp: "自分で全部準備します。荷物はたくさんありますが、楽しいです。", reading: "じぶんでぜんぶじゅんびします。にもつはたくさんありますが、たのしいです。", en: "He's preparing everything by himself. There's a lot of luggage, but it's fun.", bn: "নিজেই সব প্রস্তুত করছে। জিনিসপত্র অনেক, তবে মজার।", ne: "उनी सबै आफैं तयार गर्दैछन्। सामान धेरै छ, तर रमाइलो छ।" }
                         ]
                     },
                     {
                         title: "何か食べたいです",
                         paragraphs: [
-                            { jp: "田中さんはおなかがすきました。何か食べたいです。", reading: "たなかさんはおなかがすきました。なにかたべたいです。", en: "Tanaka got hungry. He wants to eat something.", bn: "তানাকার খিদে পেয়েছে। কিছু একটা খেতে চায়।" },
-                            { jp: "ラキブさんといっしょに、どこかいい店をさがしました。", reading: "ラキブさんといっしょに、どこかいいみせをさがしました。", en: "Together with Rakib, he looked for a good place somewhere.", bn: "রাকিবের সাথে মিলে কোথাও একটা ভালো দোকান খুঁজল।" },
-                            { jp: "駅の近くにいい店がありました。店の人はとても親切でした。", reading: "えきのちかくにいいみせがありました。みせのひとはとてもしんせつでした。", en: "There was a good shop near the station. The staff were very kind.", bn: "স্টেশনের কাছে একটা ভালো দোকান ছিল। দোকানের লোকজন খুব আন্তরিক ছিল।" }
+                            { jp: "田中さんはおなかがすきました。何か食べたいです。", reading: "たなかさんはおなかがすきました。なにかたべたいです。", en: "Tanaka got hungry. He wants to eat something.", bn: "তানাকার খিদে পেয়েছে। কিছু একটা খেতে চায়।", ne: "तानाकालाई भोक लाग्यो। उनी केही खान चाहन्छन्।" },
+                            { jp: "ラキブさんといっしょに、どこかいい店をさがしました。", reading: "ラキブさんといっしょに、どこかいいみせをさがしました。", en: "Together with Rakib, he looked for a good place somewhere.", bn: "রাকিবের সাথে মিলে কোথাও একটা ভালো দোকান খুঁজল।", ne: "राकिबसँग मिलेर उनले कतै राम्रो ठाउँ खोजे।" },
+                            { jp: "駅の近くにいい店がありました。店の人はとても親切でした。", reading: "えきのちかくにいいみせがありました。みせのひとはとてもしんせつでした。", en: "There was a good shop near the station. The staff were very kind.", bn: "স্টেশনের কাছে একটা ভালো দোকান ছিল। দোকানের লোকজন খুব আন্তরিক ছিল।", ne: "स्टेसन नजिक एउटा राम्रो पसल थियो। कर्मचारीहरू धेरै दयालु थिए।" }
                         ]
                     }
                 ]
@@ -227,17 +227,17 @@ const storiesData = {
                     {
                         title: "貸したり、もらったり",
                         paragraphs: [
-                            { jp: "ラキブさんはよく田中さんに物を借ります。ペンや傘をよく借ります。", reading: "ラキブさんはよくたなかさんにものをかります。ペンやかさをよくかります。", en: "Rakib often borrows things from Tanaka. He often borrows pens and umbrellas.", bn: "রাকিব প্রায়ই তানাকার কাছ থেকে জিনিস ধার নেয়। কলম আর ছাতা প্রায়ই ধার নেয়।" },
-                            { jp: "ラキブさんはいつも必ず返します。田中さんはとても親切です。", reading: "ラキブさんはいつもかならずかえします。たなかさんはとてもしんせつです。", en: "Rakib always returns them without fail. Tanaka is very kind.", bn: "রাকিব সবসময় অবশ্যই ফেরত দেয়। তানাকা খুব ভালো মানুষ।" },
-                            { jp: "先週、ラキブさんは田中さんに小さいプレゼントをあげました。", reading: "せんしゅう、ラキブさんはたなかさんにちいさいプレゼントをあげました。", en: "Last week, Rakib gave Tanaka a small present.", bn: "গত সপ্তাহে রাকিব তানাকাকে একটা ছোট উপহার দিয়েছিল।" }
+                            { jp: "ラキブさんはよく田中さんに物を借ります。ペンや傘をよく借ります。", reading: "ラキブさんはよくたなかさんにものをかります。ペンやかさをよくかります。", en: "Rakib often borrows things from Tanaka. He often borrows pens and umbrellas.", bn: "রাকিব প্রায়ই তানাকার কাছ থেকে জিনিস ধার নেয়। কলম আর ছাতা প্রায়ই ধার নেয়।", ne: "राकिब प्रायः तानाकाबाट सामान सापट लिन्छन्। कलम र छाता प्रायः सापट लिन्छन्।" },
+                            { jp: "ラキブさんはいつも必ず返します。田中さんはとても親切です。", reading: "ラキブさんはいつもかならずかえします。たなかさんはとてもしんせつです。", en: "Rakib always returns them without fail. Tanaka is very kind.", bn: "রাকিব সবসময় অবশ্যই ফেরত দেয়। তানাকা খুব ভালো মানুষ।", ne: "राकिब सधैं नबिर्सी फिर्ता गर्छन्। तानाका धेरै दयालु छन्।" },
+                            { jp: "先週、ラキブさんは田中さんに小さいプレゼントをあげました。", reading: "せんしゅう、ラキブさんはたなかさんにちいさいプレゼントをあげました。", en: "Last week, Rakib gave Tanaka a small present.", bn: "গত সপ্তাহে রাকিব তানাকাকে একটা ছোট উপহার দিয়েছিল।", ne: "गत हप्ता राकिबले तानाकालाई एउटा सानो उपहार दिए।" }
                         ]
                     },
                     {
                         title: "雨が降っています",
                         paragraphs: [
-                            { jp: "外は雨が降っています。風も強いです。", reading: "そとはあめがふっています。かぜもつよいです。", en: "It's raining outside. The wind is strong too.", bn: "বাইরে বৃষ্টি হচ্ছে। বাতাসও জোরে বইছে।" },
-                            { jp: "田中さん：「傘を貸しましょうか。」", reading: "たなかさん：「かさをかしましょうか。」", en: "Tanaka: \"Shall I lend you an umbrella?\"", bn: "তানাকা: \"একটা ছাতা দেব?\"" },
-                            { jp: "ラキブさん：「はい、お願いします。」ラキブさんは田中さんの傘を借りました。", reading: "ラキブさん：「はい、おねがいします。」ラキブさんはたなかさんのかさをかりました。", en: "Rakib: \"Yes, please.\" Rakib borrowed Tanaka's umbrella.", bn: "রাকিব: \"হ্যাঁ, দাও।\" রাকিব তানাকার ছাতা ধার নিল।" }
+                            { jp: "外は雨が降っています。風も強いです。", reading: "そとはあめがふっています。かぜもつよいです。", en: "It's raining outside. The wind is strong too.", bn: "বাইরে বৃষ্টি হচ্ছে। বাতাসও জোরে বইছে।", ne: "बाहिर पानी परिरहेको छ। हावा पनि जोडले चलिरहेको छ।" },
+                            { jp: "田中さん：「傘を貸しましょうか。」", reading: "たなかさん：「かさをかしましょうか。」", en: "Tanaka: \"Shall I lend you an umbrella?\"", bn: "তানাকা: \"একটা ছাতা দেব?\"", ne: "तानाका: \"छाता दिऊँ?\"" },
+                            { jp: "ラキブさん：「はい、お願いします。」ラキブさんは田中さんの傘を借りました。", reading: "ラキブさん：「はい、おねがいします。」ラキブさんはたなかさんのかさをかりました。", en: "Rakib: \"Yes, please.\" Rakib borrowed Tanaka's umbrella.", bn: "রাকিব: \"হ্যাঁ, দাও।\" রাকিব তানাকার ছাতা ধার নিল।", ne: "राकिब: \"हुन्छ, कृपया।\" राकिबले तानाकाको छाता सापट लिए।" }
                         ]
                     }
                 ]
@@ -249,17 +249,17 @@ const storiesData = {
                     {
                         title: "風邪をひきました",
                         paragraphs: [
-                            { jp: "ラキブさんは風邪をひきました。熱があって、頭が痛いです。", reading: "ラキブさんはかぜをひきました。ねつがあって、あたまがいたいです。", en: "Rakib caught a cold. He has a fever and a headache.", bn: "রাকিবয়ের ঠান্ডা লেগেছে। জ্বর আছে আর মাথা ব্যথা।" },
-                            { jp: "田中さんが薬を持って来ました。田中さん：「お風呂に入らないでください。」", reading: "たなかさんがくすりをもってきました。たなかさん：「おふろにはいらないでください。」", en: "Tanaka brought medicine. Tanaka: \"Please don't take a bath.\"", bn: "তানাকা ওষুধ নিয়ে এল। তানাকা: \"গোসল কোরো না।\"" },
-                            { jp: "ラキブさんは早く寝ました。次の日、体はもう大丈夫でした。", reading: "ラキブさんははやくねました。つぎのひ、からだはもうだいじょうぶでした。", en: "Rakib went to sleep early. The next day, his body was already fine.", bn: "রাকিব তাড়াতাড়ি ঘুমিয়ে পড়ল। পরদিন শরীর ঠিক হয়ে গেল।" }
+                            { jp: "ラキブさんは風邪をひきました。熱があって、頭が痛いです。", reading: "ラキブさんはかぜをひきました。ねつがあって、あたまがいたいです。", en: "Rakib caught a cold. He has a fever and a headache.", bn: "রাকিবয়ের ঠান্ডা লেগেছে। জ্বর আছে আর মাথা ব্যথা।", ne: "राकिबलाई रुघा लाग्यो। ज्वरो आएको छ र टाउको दुखेको छ।" },
+                            { jp: "田中さんが薬を持って来ました。田中さん：「お風呂に入らないでください。」", reading: "たなかさんがくすりをもってきました。たなかさん：「おふろにはいらないでください。」", en: "Tanaka brought medicine. Tanaka: \"Please don't take a bath.\"", bn: "তানাকা ওষুধ নিয়ে এল। তানাকা: \"গোসল কোরো না।\"", ne: "तानाकाले औषधि ल्याए। तानाका: \"कृपया ननुहाउनुहोस्।\"" },
+                            { jp: "ラキブさんは早く寝ました。次の日、体はもう大丈夫でした。", reading: "ラキブさんははやくねました。つぎのひ、からだはもうだいじょうぶでした。", en: "Rakib went to sleep early. The next day, his body was already fine.", bn: "রাকিব তাড়াতাড়ি ঘুমিয়ে পড়ল। পরদিন শরীর ঠিক হয়ে গেল।", ne: "राकिब चाँडै सुते। भोलिपल्ट उनको शरीर ठीक भइसकेको थियो।" }
                         ]
                     },
                     {
                         title: "背が高い人",
                         paragraphs: [
-                            { jp: "田中さんの友達は背が高くて、髪が長いです。", reading: "たなかさんのともだちはせがたかくて、かみがながいです。", en: "Tanaka's friend is tall and has long hair.", bn: "তানাকার বন্ধু লম্বা আর তার চুল লম্বা।" },
-                            { jp: "目が明るくて、頭がいいです。体も丈夫です。", reading: "めがあかるくて、あたまがいいです。からだもじょうぶです。", en: "His eyes are bright and he's smart. His body is also strong.", bn: "চোখ উজ্জ্বল আর মাথা ভালো। শরীরও শক্তসমর্থ।" },
-                            { jp: "でも、最近忙しくて、少し疲れています。休むことが大切です。", reading: "でも、さいきんいそがしくて、すこしつかれています。やすむことがたいせつです。", en: "But he's been busy lately and is a bit tired. Resting is important.", bn: "তবে সম্প্রতি ব্যস্ত থাকায় একটু ক্লান্ত। বিশ্রাম নেওয়া গুরুত্বপূর্ণ।" }
+                            { jp: "田中さんの友達は背が高くて、髪が長いです。", reading: "たなかさんのともだちはせがたかくて、かみがながいです。", en: "Tanaka's friend is tall and has long hair.", bn: "তানাকার বন্ধু লম্বা আর তার চুল লম্বা।", ne: "तानाकाको साथी अग्लो छ र उसको कपाल लामो छ।" },
+                            { jp: "目が明るくて、頭がいいです。体も丈夫です。", reading: "めがあかるくて、あたまがいいです。からだもじょうぶです。", en: "His eyes are bright and he's smart. His body is also strong.", bn: "চোখ উজ্জ্বল আর মাথা ভালো। শরীরও শক্তসমর্থ।", ne: "उसका आँखा चम्किला छन् र ऊ बुद्धिमान् छ। शरीर पनि बलियो छ।" },
+                            { jp: "でも、最近忙しくて、少し疲れています。休むことが大切です。", reading: "でも、さいきんいそがしくて、すこしつかれています。やすむことがたいせつです。", en: "But he's been busy lately and is a bit tired. Resting is important.", bn: "তবে সম্প্রতি ব্যস্ত থাকায় একটু ক্লান্ত। বিশ্রাম নেওয়া গুরুত্বপূর্ণ।", ne: "तर पछिल्लो समय ऊ व्यस्त छ र अलि थाकेको छ। आराम गर्नु महत्त्वपूर्ण छ।" }
                         ]
                     }
                 ]
@@ -271,17 +271,17 @@ const storiesData = {
                     {
                         title: "忙しい一日",
                         paragraphs: [
-                            { jp: "今日は会議があって、それから出張の準備をして、報告書を書きました。", reading: "きょうはかいぎがあって、それからしゅっちょうのじゅんびをして、ほうこくしょをかきました。", en: "Today there was a meeting, then I prepared for a business trip, then I wrote a report.", bn: "আজ একটা মিটিং ছিল, এরপর ব্যবসায়িক ভ্রমণের প্রস্তুতি নিলাম, তারপর রিপোর্ট লিখলাম।" },
-                            { jp: "会議室で上着を脱いで、資料を集めました。忙しくて、疲れました。", reading: "かいぎしつでうわぎをぬいで、しりょうをあつめました。いそがしくて、つかれました。", en: "In the meeting room I took off my jacket and gathered materials. It was busy and I got tired.", bn: "মিটিং রুমে কোট খুলে তথ্য জোগাড় করলাম। ব্যস্ত থাকায় ক্লান্ত হয়ে গেলাম।" },
-                            { jp: "でも、仕事が終わってから、歌を歌って、ピアノを弾きました。", reading: "でも、しごとがおわってから、うたをうたって、ピアノをひきました。", en: "But after work, I sang songs and played the piano.", bn: "তবে কাজ শেষ হওয়ার পর গান গাইলাম, পিয়ানো বাজালাম।" }
+                            { jp: "今日は会議があって、それから出張の準備をして、報告書を書きました。", reading: "きょうはかいぎがあって、それからしゅっちょうのじゅんびをして、ほうこくしょをかきました。", en: "Today there was a meeting, then I prepared for a business trip, then I wrote a report.", bn: "আজ একটা মিটিং ছিল, এরপর ব্যবসায়িক ভ্রমণের প্রস্তুতি নিলাম, তারপর রিপোর্ট লিখলাম।", ne: "आज बैठक भयो, त्यसपछि व्यापारिक भ्रमणको तयारी गरें, अनि प्रतिवेदन लेखें।" },
+                            { jp: "会議室で上着を脱いで、資料を集めました。忙しくて、疲れました。", reading: "かいぎしつでうわぎをぬいで、しりょうをあつめました。いそがしくて、つかれました。", en: "In the meeting room I took off my jacket and gathered materials. It was busy and I got tired.", bn: "মিটিং রুমে কোট খুলে তথ্য জোগাড় করলাম। ব্যস্ত থাকায় ক্লান্ত হয়ে গেলাম।", ne: "बैठक कोठामा ज्याकेट फुकालेर सामग्री जम्मा गरें। व्यस्त भएकाले थाकें।" },
+                            { jp: "でも、仕事が終わってから、歌を歌って、ピアノを弾きました。", reading: "でも、しごとがおわってから、うたをうたって、ピアノをひきました。", en: "But after work, I sang songs and played the piano.", bn: "তবে কাজ শেষ হওয়ার পর গান গাইলাম, পিয়ানো বাজালাম।", ne: "तर काम सकिएपछि गीत गाएँ र पियानो बजाएँ।" }
                         ]
                     },
                     {
                         title: "忘れ物",
                         paragraphs: [
-                            { jp: "ラキブさんは傘を忘れました。鍵もなくしました。", reading: "ラキブさんはかさをわすれました。かぎもなくしました。", en: "Rakib forgot his umbrella. He also lost his key.", bn: "রাকিব ছাতা ভুলে গিয়েছিল। চাবিও হারিয়ে ফেলেছিল।" },
-                            { jp: "心配して、部屋を探しました。捨てていませんでしたから、見つかりました。", reading: "しんぱいして、へやをさがしました。すてていませんでしたから、みつかりました。", en: "He worried and searched the room. Since he hadn't thrown it away, he found it.", bn: "চিন্তিত হয়ে ঘরে খুঁজল। ফেলে দেয়নি বলে খুঁজে পেল।" },
-                            { jp: "見学の日に鍵を換えて、ここに置きました。", reading: "けんがくのひにかぎをかえて、ここにおきました。", en: "On the day of the tour, he had changed the key and put it here.", bn: "দেখতে আসার দিন চাবি বদলে এখানে রেখেছিল।" }
+                            { jp: "ラキブさんは傘を忘れました。鍵もなくしました。", reading: "ラキブさんはかさをわすれました。かぎもなくしました。", en: "Rakib forgot his umbrella. He also lost his key.", bn: "রাকিব ছাতা ভুলে গিয়েছিল। চাবিও হারিয়ে ফেলেছিল।", ne: "राकिबले छाता बिर्से। साँचो पनि हराए।" },
+                            { jp: "心配して、部屋を探しました。捨てていませんでしたから、見つかりました。", reading: "しんぱいして、へやをさがしました。すてていませんでしたから、みつかりました。", en: "He worried and searched the room. Since he hadn't thrown it away, he found it.", bn: "চিন্তিত হয়ে ঘরে খুঁজল। ফেলে দেয়নি বলে খুঁজে পেল।", ne: "उनी चिन्तित भएर कोठा खोजे। फालेका नभएकाले भेटिहाले।" },
+                            { jp: "見学の日に鍵を換えて、ここに置きました。", reading: "けんがくのひにかぎをかえて、ここにおきました。", en: "On the day of the tour, he had changed the key and put it here.", bn: "দেখতে আসার দিন চাবি বদলে এখানে রেখেছিল।", ne: "भ्रमणको दिन उनले साँचो फेरेर यहीँ राखेका रहेछन्।" }
                         ]
                     }
                 ]
@@ -293,17 +293,17 @@ const storiesData = {
                     {
                         title: "写真を撮ること",
                         paragraphs: [
-                            { jp: "わたしの趣味は写真を撮ることです。近くの公園でよく撮ります。", reading: "わたしのしゅみはしゃしんをとることです。ちかくのこうえんでよくとります。", en: "My hobby is taking photos. I often take them at the nearby park.", bn: "আমার শখ ছবি তোলা। কাছের পার্কে প্রায়ই তুলি।" },
-                            { jp: "食事のまえに、いつも写真を撮ります。それから、食べます。", reading: "しょくじのまえに、いつもしゃしんをとります。それから、たべます。", en: "Before eating, I always take a photo. After that, I eat.", bn: "খাওয়ার আগে সবসময় ছবি তুলি। এরপর খাই।" },
-                            { jp: "ちょっと変ですが、これはわたしの初めての趣味です。だいたい毎日、写真を撮ります。", reading: "ちょっとへんですが、これはわたしのはじめてのしゅみです。だいたいまいにち、しゃしんをとります。", en: "It's a bit strange, but this is my first hobby. I take photos almost every day.", bn: "একটু অদ্ভুত হলেও, এটাই আমার প্রথম শখ। প্রায় প্রতিদিন ছবি তুলি।" }
+                            { jp: "わたしの趣味は写真を撮ることです。近くの公園でよく撮ります。", reading: "わたしのしゅみはしゃしんをとることです。ちかくのこうえんでよくとります。", en: "My hobby is taking photos. I often take them at the nearby park.", bn: "আমার শখ ছবি তোলা। কাছের পার্কে প্রায়ই তুলি।", ne: "मेरो शोख फोटो खिच्नु हो। म प्रायः नजिकैको पार्कमा खिच्छु।" },
+                            { jp: "食事のまえに、いつも写真を撮ります。それから、食べます。", reading: "しょくじのまえに、いつもしゃしんをとります。それから、たべます。", en: "Before eating, I always take a photo. After that, I eat.", bn: "খাওয়ার আগে সবসময় ছবি তুলি। এরপর খাই।", ne: "खाना खानुअघि म सधैं फोटो खिच्छु। त्यसपछि खान्छु।" },
+                            { jp: "ちょっと変ですが、これはわたしの初めての趣味です。だいたい毎日、写真を撮ります。", reading: "ちょっとへんですが、これはわたしのはじめてのしゅみです。だいたいまいにち、しゃしんをとります。", en: "It's a bit strange, but this is my first hobby. I take photos almost every day.", bn: "একটু অদ্ভুত হলেও, এটাই আমার প্রথম শখ। প্রায় প্রতিদিন ছবি তুলি।", ne: "अलि अनौठो छ, तर यो मेरो पहिलो शोख हो। म लगभग हरेक दिन फोटो खिच्छु।" }
                         ]
                     },
                     {
                         title: "机の右と左",
                         paragraphs: [
-                            { jp: "田中さんの部屋には机があります。机の右にパソコンがあります。", reading: "たなかさんのへやにはつくえがあります。つくえのみぎにパソコンがあります。", en: "There's a desk in Tanaka's room. There's a computer to the right of the desk.", bn: "তানাকার ঘরে একটা টেবিল আছে। টেবিলের ডানে কম্পিউটার আছে।" },
-                            { jp: "左には本がたくさんあります。後ろに窓があります。", reading: "ひだりにはほんがたくさんあります。うしろにまどがあります。", en: "To the left, there are many books. There's a window behind.", bn: "বামে অনেক বই আছে। পেছনে জানালা আছে।" },
-                            { jp: "田中さんはいつも机の前に座ります。ときどき音楽を聞きながら勉強します。", reading: "たなかさんはいつもつくえのまえにすわります。ときどきおんがくをききながらべんきょうします。", en: "Tanaka always sits in front of the desk. He sometimes studies while listening to music.", bn: "তানাকা সবসময় টেবিলের সামনে বসে। মাঝেমধ্যে গান শুনতে শুনতে পড়ে।" }
+                            { jp: "田中さんの部屋には机があります。机の右にパソコンがあります。", reading: "たなかさんのへやにはつくえがあります。つくえのみぎにパソコンがあります。", en: "There's a desk in Tanaka's room. There's a computer to the right of the desk.", bn: "তানাকার ঘরে একটা টেবিল আছে। টেবিলের ডানে কম্পিউটার আছে।", ne: "तानाकाको कोठामा टेबल छ। टेबलको दायाँपट्टि कम्प्युटर छ।" },
+                            { jp: "左には本がたくさんあります。後ろに窓があります。", reading: "ひだりにはほんがたくさんあります。うしろにまどがあります。", en: "To the left, there are many books. There's a window behind.", bn: "বামে অনেক বই আছে। পেছনে জানালা আছে।", ne: "बायाँपट्टि धेरै किताबहरू छन्। पछाडि झ्याल छ।" },
+                            { jp: "田中さんはいつも机の前に座ります。ときどき音楽を聞きながら勉強します。", reading: "たなかさんはいつもつくえのまえにすわります。ときどきおんがくをききながらべんきょうします。", en: "Tanaka always sits in front of the desk. He sometimes studies while listening to music.", bn: "তানাকা সবসময় টেবিলের সামনে বসে। মাঝেমধ্যে গান শুনতে শুনতে পড়ে।", ne: "तानाका सधैं टेबलअगाडि बस्छन्। कहिलेकाहीँ संगीत सुन्दै पढ्छन्।" }
                         ]
                     }
                 ]
@@ -315,17 +315,17 @@ const storiesData = {
                     {
                         title: "初めての旅行",
                         paragraphs: [
-                            { jp: "去年、ラキブさんは初めて外国へ行きました。飛行機で空港に着きました。", reading: "きょねん、ラキブさんははじめてがいこくへいきました。ひこうきでくうこうにつきました。", en: "Last year, Rakib went abroad for the first time. He arrived at the airport by plane.", bn: "গত বছর রাকিব প্রথমবার বিদেশ গিয়েছিল। প্লেনে বিমানবন্দরে পৌঁছেছিল।" },
-                            { jp: "海を見たり、すき焼きを食べたりしました。世界はとても広いです。", reading: "うみをみたり、すきやきをたべたりしました。せかいはとてもひろいです。", en: "He saw the ocean, ate sukiyaki, and so on. The world is very big.", bn: "সমুদ্র দেখল, সুকিয়াকি খেল, আরও কত কী। পৃথিবীটা সত্যিই অনেক বড়।" },
-                            { jp: "田舎のお祭りにも行きました。生け花のグループにも会いました。いいチャンスでした。", reading: "いなかのおまつりにもいきました。いけばなのグループにもあいました。いいチャンスでした。", en: "He also went to a countryside festival. He also met a flower-arranging group. It was a great chance.", bn: "গ্রামের উৎসবেও গিয়েছিল। ফুল সাজানোর একটা দলের সাথেও দেখা হয়েছিল। খুব ভালো সুযোগ ছিল।" }
+                            { jp: "去年、ラキブさんは初めて外国へ行きました。飛行機で空港に着きました。", reading: "きょねん、ラキブさんははじめてがいこくへいきました。ひこうきでくうこうにつきました。", en: "Last year, Rakib went abroad for the first time. He arrived at the airport by plane.", bn: "গত বছর রাকিব প্রথমবার বিদেশ গিয়েছিল। প্লেনে বিমানবন্দরে পৌঁছেছিল।", ne: "गत वर्ष राकिब पहिलो पटक विदेश गए। उनी हवाईजहाजबाट विमानस्थल पुगे।" },
+                            { jp: "海を見たり、すき焼きを食べたりしました。世界はとても広いです。", reading: "うみをみたり、すきやきをたべたりしました。せかいはとてもひろいです。", en: "He saw the ocean, ate sukiyaki, and so on. The world is very big.", bn: "সমুদ্র দেখল, সুকিয়াকি খেল, আরও কত কী। পৃথিবীটা সত্যিই অনেক বড়।", ne: "उनले समुद्र हेरे, सुकियाकी खाए, आदि। संसार धेरै ठूलो छ।" },
+                            { jp: "田舎のお祭りにも行きました。生け花のグループにも会いました。いいチャンスでした。", reading: "いなかのおまつりにもいきました。いけばなのグループにもあいました。いいチャンスでした。", en: "He also went to a countryside festival. He also met a flower-arranging group. It was a great chance.", bn: "গ্রামের উৎসবেও গিয়েছিল। ফুল সাজানোর একটা দলের সাথেও দেখা হয়েছিল। খুব ভালো সুযোগ ছিল।", ne: "उनी गाउँको चाडमा पनि गए। फूल सजाउने समूहलाई पनि भेटे। राम्रो अवसर थियो।" }
                         ]
                     },
                     {
                         title: "留学の経験",
                         paragraphs: [
-                            { jp: "田中さんは大使館で働きたいです。留学したことがあります。", reading: "たなかさんはたいしかんではたらきたいです。りゅうがくしたことがあります。", en: "Tanaka wants to work at an embassy. He has studied abroad.", bn: "তানাকা দূতাবাসে কাজ করতে চায়। বিদেশে পড়াশোনা করার অভিজ্ঞতা আছে।" },
-                            { jp: "留学して、日本語が上手になりました。紅葉もたくさん見ました。", reading: "りゅうがくして、にほんごがじょうずになりました。もみじもたくさんみました。", en: "By studying abroad, his Japanese improved. He also saw a lot of autumn leaves.", bn: "বিদেশে পড়ে জাপানি ভাষায় দক্ষ হয়েছিল। শরতের রঙিন পাতাও অনেক দেখেছিল।" },
-                            { jp: "パーティーにも参加したり、天ぷらを作ったりしました。楽しい経験でした。", reading: "パーティーにもさんかしたり、てんぷらをつくったりしました。たのしいけいけんでした。", en: "He also joined parties, made tempura, and so on. It was a fun experience.", bn: "পার্টিতেও অংশ নিয়েছিল, টেম্পুরাও বানিয়েছিল, ইত্যাদি। মজার একটা অভিজ্ঞতা ছিল।" }
+                            { jp: "田中さんは大使館で働きたいです。留学したことがあります。", reading: "たなかさんはたいしかんではたらきたいです。りゅうがくしたことがあります。", en: "Tanaka wants to work at an embassy. He has studied abroad.", bn: "তানাকা দূতাবাসে কাজ করতে চায়। বিদেশে পড়াশোনা করার অভিজ্ঞতা আছে।", ne: "तानाका दूतावासमा काम गर्न चाहन्छन्। उनले विदेशमा पढेका छन्।" },
+                            { jp: "留学して、日本語が上手になりました。紅葉もたくさん見ました。", reading: "りゅうがくして、にほんごがじょうずになりました。もみじもたくさんみました。", en: "By studying abroad, his Japanese improved. He also saw a lot of autumn leaves.", bn: "বিদেশে পড়ে জাপানি ভাষায় দক্ষ হয়েছিল। শরতের রঙিন পাতাও অনেক দেখেছিল।", ne: "विदेशमा पढेर उनको जापानी भाषा सुध्रियो। उनले धेरै शरदका रङ्गीन पातहरू पनि हेरे।" },
+                            { jp: "パーティーにも参加したり、天ぷらを作ったりしました。楽しい経験でした。", reading: "パーティーにもさんかしたり、てんぷらをつくったりしました。たのしいけいけんでした。", en: "He also joined parties, made tempura, and so on. It was a fun experience.", bn: "পার্টিতেও অংশ নিয়েছিল, টেম্পুরাও বানিয়েছিল, ইত্যাদি। মজার একটা অভিজ্ঞতা ছিল।", ne: "पार्टीहरूमा पनि सहभागी भए, तेम्पुरा बनाए, आदि। रमाइलो अनुभव थियो।" }
                         ]
                     }
                 ]
@@ -337,17 +337,17 @@ const storiesData = {
                     {
                         title: "友達との会話",
                         paragraphs: [
-                            { jp: "田中さんとラキブさんは友達です。二人で話すとき、普通体を使います。", reading: "たなかさんとラキブさんはともだちです。ふたりではなすとき、ふつうたいをつかいます。", en: "Tanaka and Rakib are friends. When they talk together, they use plain style.", bn: "তানাকা আর রাকিব বন্ধু। দুজন কথা বলার সময় সাধারণ ভাষা ব্যবহার করে।" },
-                            { jp: "たとえば、「今晩暇？」「うん、暇。」です。", reading: "たとえば、「こんばんひま？」「うん、ひま。」です。", en: "For example: \"Free tonight?\" \"Yeah, I am.\"", bn: "যেমন: \"আজ রাতে ফ্রি?\" \"হ্যাঁ, ফ্রি।\"" },
-                            { jp: "でも、先生と話すときは丁寧体を使います。意見を言うときも丁寧に言います。", reading: "でも、せんせいとはなすときはていねいたいをつかいます。いけんをいうときもていねいにいいます。", en: "But when talking with the teacher, they use polite style. They also state opinions politely.", bn: "তবে শিক্ষকের সাথে কথা বলার সময় ভদ্র ভাষা ব্যবহার করে। মতামত বলার সময়ও ভদ্রভাবে বলে।" }
+                            { jp: "田中さんとラキブさんは友達です。二人で話すとき、普通体を使います。", reading: "たなかさんとラキブさんはともだちです。ふたりではなすとき、ふつうたいをつかいます。", en: "Tanaka and Rakib are friends. When they talk together, they use plain style.", bn: "তানাকা আর রাকিব বন্ধু। দুজন কথা বলার সময় সাধারণ ভাষা ব্যবহার করে।", ne: "तानाका र राकिब साथी हुन्। सँगै कुरा गर्दा उनीहरू साधारण शैली प्रयोग गर्छन्।" },
+                            { jp: "たとえば、「今晩暇？」「うん、暇。」です。", reading: "たとえば、「こんばんひま？」「うん、ひま。」です。", en: "For example: \"Free tonight?\" \"Yeah, I am.\"", bn: "যেমন: \"আজ রাতে ফ্রি?\" \"হ্যাঁ, ফ্রি।\"", ne: "जस्तै: \"आज बेलुका फुर्सद छ?\" \"अँ, छ।\"" },
+                            { jp: "でも、先生と話すときは丁寧体を使います。意見を言うときも丁寧に言います。", reading: "でも、せんせいとはなすときはていねいたいをつかいます。いけんをいうときもていねいにいいます。", en: "But when talking with the teacher, they use polite style. They also state opinions politely.", bn: "তবে শিক্ষকের সাথে কথা বলার সময় ভদ্র ভাষা ব্যবহার করে। মতামত বলার সময়ও ভদ্রভাবে বলে।", ne: "तर गुरुसँग कुरा गर्दा उनीहरू नम्र शैली प्रयोग गर्छन्। राय पनि नम्रतापूर्वक राख्छन्।" }
                         ]
                     },
                     {
                         title: "アルバイトの経験",
                         paragraphs: [
-                            { jp: "ラキブさんはアルバイトをしています。仕事はとても役に立ちます。", reading: "ラキブさんはアルバイトをしています。しごとはとてもやくにたちます。", en: "Rakib is doing a part-time job. The work is very useful.", bn: "রাকিব খণ্ডকালীন কাজ করছে। কাজটা খুব কাজে লাগে।" },
-                            { jp: "最近、交通のニュースをよく見ます。試合の意見も交換します。", reading: "さいきん、こうつうのニュースをよくみます。しあいのいけんもこうかんします。", en: "Lately he often watches traffic news. He also exchanges opinions about matches.", bn: "সম্প্রতি ট্রাফিকের খবর প্রায়ই দেখে। খেলার মতামতও বিনিময় করে।" },
-                            { jp: "来年もこのアルバイトを続けたいです。", reading: "らいねんもこのアルバイトをつづけたいです。", en: "He wants to continue this part-time job next year too.", bn: "আগামী বছরও সে এই কাজটা চালিয়ে যেতে চায়।" }
+                            { jp: "ラキブさんはアルバイトをしています。仕事はとても役に立ちます。", reading: "ラキブさんはアルバイトをしています。しごとはとてもやくにたちます。", en: "Rakib is doing a part-time job. The work is very useful.", bn: "রাকিব খণ্ডকালীন কাজ করছে। কাজটা খুব কাজে লাগে।", ne: "राकिब पार्ट-टाइम काम गर्दैछन्। काम धेरै उपयोगी छ।" },
+                            { jp: "最近、交通のニュースをよく見ます。試合の意見も交換します。", reading: "さいきん、こうつうのニュースをよくみます。しあいのいけんもこうかんします。", en: "Lately he often watches traffic news. He also exchanges opinions about matches.", bn: "সম্প্রতি ট্রাফিকের খবর প্রায়ই দেখে। খেলার মতামতও বিনিময় করে।", ne: "पछिल्लो समय उनी प्रायः यातायातको समाचार हेर्छन्। खेलबारे पनि राय साटासाट गर्छन्।" },
+                            { jp: "来年もこのアルバイトを続けたいです。", reading: "らいねんもこのアルバイトをつづけたいです。", en: "He wants to continue this part-time job next year too.", bn: "আগামী বছরও সে এই কাজটা চালিয়ে যেতে চায়।", ne: "उनी अर्को वर्ष पनि यो पार्ट-टाइम काम जारी राख्न चाहन्छन्।" }
                         ]
                     }
                 ]
@@ -359,17 +359,17 @@ const storiesData = {
                     {
                         title: "田中さんの家族の話",
                         paragraphs: [
-                            { jp: "田中さんにはお兄さんと妹さんがいます。お兄さんはもう結婚したと言いました。", reading: "たなかさんにはおにいさんといもうとさんがいます。おにいさんはもうけっこんしたといいました。", en: "Tanaka has an older brother and a younger sister. Her older brother said he's already married.", bn: "তানাকার বড় ভাই আর ছোট বোন আছে। বড় ভাই বলেছিল যে সে ইতিমধ্যে বিয়ে করেছে।" },
-                            { jp: "お兄さんの奥さんは先生です。とても親切な人だと思います。", reading: "おにいさんのおくさんはせんせいです。とてもしんせつなひとだとおもいます。", en: "Her older brother's wife is a teacher. She thinks she's a very kind person.", bn: "বড় ভাইয়ের স্ত্রী একজন শিক্ষিকা। খুব ভালো মানুষ বলে মনে হয়।" },
-                            { jp: "来週、会社でパーティーがあります。田中さんのご主人も来ると言っていました。", reading: "らいしゅう、かいしゃでパーティーがあります。たなかさんのごしゅじんもくるといっていました。", en: "There's a party at the company next week. Tanaka's husband said he'd come too.", bn: "আগামী সপ্তাহে অফিসে পার্টি আছে। তানাকার স্বামীও আসবেন বলেছিলেন।" }
+                            { jp: "田中さんにはお兄さんと妹さんがいます。お兄さんはもう結婚したと言いました。", reading: "たなかさんにはおにいさんといもうとさんがいます。おにいさんはもうけっこんしたといいました。", en: "Tanaka has an older brother and a younger sister. Her older brother said he's already married.", bn: "তানাকার বড় ভাই আর ছোট বোন আছে। বড় ভাই বলেছিল যে সে ইতিমধ্যে বিয়ে করেছে।", ne: "तानाकाको एक दाजु र एक बहिनी छन्। उनका दाजुले बिहे गरिसकें भनेका थिए।" },
+                            { jp: "お兄さんの奥さんは先生です。とても親切な人だと思います。", reading: "おにいさんのおくさんはせんせいです。とてもしんせつなひとだとおもいます。", en: "Her older brother's wife is a teacher. She thinks she's a very kind person.", bn: "বড় ভাইয়ের স্ত্রী একজন শিক্ষিকা। খুব ভালো মানুষ বলে মনে হয়।", ne: "दाजुकी श्रीमती शिक्षिका हुन्। उनलाई ती धेरै दयालु मान्छे लाग्छ।" },
+                            { jp: "来週、会社でパーティーがあります。田中さんのご主人も来ると言っていました。", reading: "らいしゅう、かいしゃでパーティーがあります。たなかさんのごしゅじんもくるといっていました。", en: "There's a party at the company next week. Tanaka's husband said he'd come too.", bn: "আগামী সপ্তাহে অফিসে পার্টি আছে। তানাকার স্বামীও আসবেন বলেছিলেন।", ne: "अर्को हप्ता कम्पनीमा पार्टी छ। तानाकाका श्रीमान्ले पनि आउँछु भने।" }
                         ]
                     },
                     {
                         title: "会議での話",
                         paragraphs: [
-                            { jp: "会議で田中さんが意見を言いました。「値段が高すぎると思います」と言いました。", reading: "かいぎでたなかさんがいけんをいいました。「ねだんがたかすぎるとおもいます」といいました。", en: "Tanaka gave her opinion at the meeting. She said, \"I think the price is too high.\"", bn: "মিটিংয়ে তানাকা মতামত দিল। বলল, \"দামটা খুব বেশি মনে হচ্ছে।\"" },
-                            { jp: "ラキブさんも「そうですね」と言いました。二人とも同じ意見でした。", reading: "ラキブさんも「そうですね」といいました。ふたりともおなじいけんでした。", en: "Rakib also said, \"That's right.\" Both had the same opinion.", bn: "রাকিবও বলল, \"ঠিক বলেছেন।\" দুজনেরই একই মতামত ছিল।" },
-                            { jp: "会議でもビールでもいいから、話し合いましょう、と課長は言いました。", reading: "かいぎでもビールでもいいから、はなしあいましょう、とかちょうはいいました。", en: "The section chief said, \"Whether at the meeting or over beer, let's talk it over.\"", bn: "সেকশন চিফ বললেন, \"মিটিংয়ে হোক বা বিয়ারের ওপর, আলোচনা করে নেওয়া যাক।\"" }
+                            { jp: "会議で田中さんが意見を言いました。「値段が高すぎると思います」と言いました。", reading: "かいぎでたなかさんがいけんをいいました。「ねだんがたかすぎるとおもいます」といいました。", en: "Tanaka gave her opinion at the meeting. She said, \"I think the price is too high.\"", bn: "মিটিংয়ে তানাকা মতামত দিল। বলল, \"দামটা খুব বেশি মনে হচ্ছে।\"", ne: "तानाकाले बैठकमा आफ्नो राय राखिन्। उनले भनिन्, \"मलाई मूल्य धेरै महँगो लाग्छ।\"" },
+                            { jp: "ラキブさんも「そうですね」と言いました。二人とも同じ意見でした。", reading: "ラキブさんも「そうですね」といいました。ふたりともおなじいけんでした。", en: "Rakib also said, \"That's right.\" Both had the same opinion.", bn: "রাকিবও বলল, \"ঠিক বলেছেন।\" দুজনেরই একই মতামত ছিল।", ne: "राकिबले पनि भने, \"ठीक हो।\" दुवैको राय एउटै थियो।" },
+                            { jp: "会議でもビールでもいいから、話し合いましょう、と課長は言いました。", reading: "かいぎでもビールでもいいから、はなしあいましょう、とかちょうはいいました。", en: "The section chief said, \"Whether at the meeting or over beer, let's talk it over.\"", bn: "সেকশন চিফ বললেন, \"মিটিংয়ে হোক বা বিয়ারের ওপর, আলোচনা করে নেওয়া যাক।\"", ne: "शाखा प्रमुखले भने, \"बैठकमा होस् वा बियर खाँदै, छलफल गरौं।\"" }
                         ]
                     }
                 ]
@@ -381,17 +381,17 @@ const storiesData = {
                     {
                         title: "陽子さんの誕生日",
                         paragraphs: [
-                            { jp: "陽子さんの誕生日は二十日です。友達がプレゼントをくれました。", reading: "ようこさんのたんじょうびははつかです。ともだちがプレゼントをくれました。", en: "Yoko's birthday is the twentieth. Friends gave her presents.", bn: "ইয়োকোর জন্মদিন কুড়ি তারিখে। বন্ধুরা তাকে উপহার দিয়েছিল।" },
-                            { jp: "ラキブさんは花をあげました。田中さんはケーキを三つ買ってくれました。", reading: "ラキブさんははなをあげました。たなかさんはケーキをみっつかってくれました。", en: "Rakib gave her flowers. Tanaka bought three cakes for her.", bn: "রাকিব ফুল দিয়েছিল। তানাকা তিনটা কেক কিনে দিয়েছিল।" },
-                            { jp: "「だれが料理を作りましたか」と聞くと、「わたしが作りました」と山田さんが答えました。", reading: "「だれがりょうりをつくりましたか」ときくと、「わたしがつくりました」とやまださんがこたえました。", en: "When asked, \"Who made the food?\" Yamada answered, \"I made it.\"", bn: "\"কে রান্না করেছিল?\" জিজ্ঞেস করলে ইয়ামাদা বলল, \"আমি করেছিলাম।\"" }
+                            { jp: "陽子さんの誕生日は二十日です。友達がプレゼントをくれました。", reading: "ようこさんのたんじょうびははつかです。ともだちがプレゼントをくれました。", en: "Yoko's birthday is the twentieth. Friends gave her presents.", bn: "ইয়োকোর জন্মদিন কুড়ি তারিখে। বন্ধুরা তাকে উপহার দিয়েছিল।", ne: "योकोको जन्मदिन बीस गते हो। साथीहरूले उनलाई उपहार दिए।" },
+                            { jp: "ラキブさんは花をあげました。田中さんはケーキを三つ買ってくれました。", reading: "ラキブさんははなをあげました。たなかさんはケーキをみっつかってくれました。", en: "Rakib gave her flowers. Tanaka bought three cakes for her.", bn: "রাকিব ফুল দিয়েছিল। তানাকা তিনটা কেক কিনে দিয়েছিল।", ne: "राकिबले उनलाई फूल दिए। तानाकाले उनका लागि तीन वटा केक किने।" },
+                            { jp: "「だれが料理を作りましたか」と聞くと、「わたしが作りました」と山田さんが答えました。", reading: "「だれがりょうりをつくりましたか」ときくと、「わたしがつくりました」とやまださんがこたえました。", en: "When asked, \"Who made the food?\" Yamada answered, \"I made it.\"", bn: "\"কে রান্না করেছিল?\" জিজ্ঞেস করলে ইয়ামাদা বলল, \"আমি করেছিলাম।\"", ne: "\"खाना कसले बनायो?\" भनेर सोध्दा यामादाले जवाफ दिए, \"मैले बनाएँ।\"" }
                         ]
                     },
                     {
                         title: "十日間の旅行",
                         paragraphs: [
-                            { jp: "田中さんは十日間、旅行に行きます。一日から十日までです。", reading: "たなかさんはとおかかん、りょこうにいきます。ついたちからとおかまでです。", en: "Tanaka is going on a ten-day trip. From the first to the tenth.", bn: "তানাকা দশ দিনের একটা ভ্রমণে যাচ্ছে। এক তারিখ থেকে দশ তারিখ পর্যন্ত।" },
-                            { jp: "母がセーターを送ってくれました。友達も手伝ってくれました。", reading: "ははがセーターをおくってくれました。ともだちもてつだってくれました。", en: "His mother sent him a sweater. Friends also helped him.", bn: "মা একটা সোয়েটার পাঠিয়েছিল। বন্ধুরাও সাহায্য করেছিল।" },
-                            { jp: "だれが空港まで送りますか。ラキブさんが送ってくれることになりました。", reading: "だれがくうこうまでおくりますか。ラキブさんがおくってくれることになりました。", en: "Who will drive him to the airport? It was decided that Rakib would.", bn: "কে বিমানবন্দর পর্যন্ত পৌঁছে দেবে? ঠিক হলো রাকিব দিয়ে দেবে।" }
+                            { jp: "田中さんは十日間、旅行に行きます。一日から十日までです。", reading: "たなかさんはとおかかん、りょこうにいきます。ついたちからとおかまでです。", en: "Tanaka is going on a ten-day trip. From the first to the tenth.", bn: "তানাকা দশ দিনের একটা ভ্রমণে যাচ্ছে। এক তারিখ থেকে দশ তারিখ পর্যন্ত।", ne: "तानाका दस दिनको यात्रामा जाँदैछन्। एक गतेदेखि दस गतेसम्म।" },
+                            { jp: "母がセーターを送ってくれました。友達も手伝ってくれました。", reading: "ははがセーターをおくってくれました。ともだちもてつだってくれました。", en: "His mother sent him a sweater. Friends also helped him.", bn: "মা একটা সোয়েটার পাঠিয়েছিল। বন্ধুরাও সাহায্য করেছিল।", ne: "उनकी आमाले स्वेटर पठाइदिनुभयो। साथीहरूले पनि सहयोग गरे।" },
+                            { jp: "だれが空港まで送りますか。ラキブさんが送ってくれることになりました。", reading: "だれがくうこうまでおくりますか。ラキブさんがおくってくれることになりました。", en: "Who will drive him to the airport? It was decided that Rakib would.", bn: "কে বিমানবন্দর পর্যন্ত পৌঁছে দেবে? ঠিক হলো রাকিব দিয়ে দেবে।", ne: "उनलाई गाडीमा विमानस्थल कसले पुर्याउने? राकिबले पुर्याउने निधो भयो।" }
                         ]
                     }
                 ]
@@ -403,17 +403,17 @@ const storiesData = {
                     {
                         title: "郵便局での用事",
                         paragraphs: [
-                            { jp: "今日、郵便局へ行きます。用事は切手とはがきと封筒を買うことです。", reading: "きょう、ゆうびんきょくへいきます。ようじはきってとはがきとふうとうをかうことです。", en: "Today I'm going to the post office. My errand is to buy stamps, postcards, and envelopes.", bn: "আজ পোস্ট অফিসে যাচ্ছি। কাজ হলো স্ট্যাম্প, পোস্টকার্ড আর খাম কেনা।" },
-                            { jp: "安かったら、たくさん買います。雨が降っても、行きます。", reading: "やすかったら、たくさんかいます。あめがふっても、いきます。", en: "If they're cheap, I'll buy a lot. Even if it rains, I'll go.", bn: "সস্তা হলে অনেক কিনব। বৃষ্টি হলেও যাব।" },
-                            { jp: "郵便局のとなりの店でりんごを買ったら、うちへ帰ります。", reading: "ゆうびんきょくのとなりのみせでりんごをかったら、うちへかえります。", en: "After buying apples at the shop next to the post office, I'll go home.", bn: "পোস্ট অফিসের পাশের দোকান থেকে আপেল কিনে বাসায় ফিরব।" }
+                            { jp: "今日、郵便局へ行きます。用事は切手とはがきと封筒を買うことです。", reading: "きょう、ゆうびんきょくへいきます。ようじはきってとはがきとふうとうをかうことです。", en: "Today I'm going to the post office. My errand is to buy stamps, postcards, and envelopes.", bn: "আজ পোস্ট অফিসে যাচ্ছি। কাজ হলো স্ট্যাম্প, পোস্টকার্ড আর খাম কেনা।", ne: "आज म हुलाक कार्यालय जाँदैछु। मेरो काम हुलाक टिकट, पोस्टकार्ड र खाम किन्नु हो।" },
+                            { jp: "安かったら、たくさん買います。雨が降っても、行きます。", reading: "やすかったら、たくさんかいます。あめがふっても、いきます。", en: "If they're cheap, I'll buy a lot. Even if it rains, I'll go.", bn: "সস্তা হলে অনেক কিনব। বৃষ্টি হলেও যাব।", ne: "सस्तो भए धेरै किन्छु। पानी परे पनि जान्छु।" },
+                            { jp: "郵便局のとなりの店でりんごを買ったら、うちへ帰ります。", reading: "ゆうびんきょくのとなりのみせでりんごをかったら、うちへかえります。", en: "After buying apples at the shop next to the post office, I'll go home.", bn: "পোস্ট অফিসের পাশের দোকান থেকে আপেল কিনে বাসায় ফিরব।", ne: "हुलाक कार्यालयको छेउको पसलमा स्याउ किनेपछि घर जान्छु।" }
                         ]
                     },
                     {
                         title: "もし時間があったら",
                         paragraphs: [
-                            { jp: "もし時間があったら、映画のチケットを買いたいです。", reading: "もしじかんがあったら、えいがのチケットをかいたいです。", en: "If I have time, I want to buy movie tickets.", bn: "সময় থাকলে সিনেমার টিকিট কিনতে চাই।" },
-                            { jp: "友達と映画を見たら、一緒にご飯を食べます。安くても、おいしい店がいいです。", reading: "ともだちとえいがをみたら、いっしょにごはんをたべます。やすくても、おいしいみせがいいです。", en: "After watching a movie with a friend, we'll eat together. Even if it's cheap, a delicious shop is best.", bn: "বন্ধুর সাথে সিনেমা দেখলে একসাথে খাব। সস্তা হলেও সুস্বাদু দোকানই ভালো।" },
-                            { jp: "用事が多くても、友達との時間はいつも楽しみです。", reading: "ようじがおおくても、ともだちとのじかんはいつもたのしみです。", en: "Even when I have a lot to do, time with friends is always something to look forward to.", bn: "কাজ বেশি থাকলেও বন্ধুদের সাথে সময় কাটানো সবসময়ই আনন্দের।" }
+                            { jp: "もし時間があったら、映画のチケットを買いたいです。", reading: "もしじかんがあったら、えいがのチケットをかいたいです。", en: "If I have time, I want to buy movie tickets.", bn: "সময় থাকলে সিনেমার টিকিট কিনতে চাই।", ne: "समय भए म सिनेमाको टिकट किन्न चाहन्छु।" },
+                            { jp: "友達と映画を見たら、一緒にご飯を食べます。安くても、おいしい店がいいです。", reading: "ともだちとえいがをみたら、いっしょにごはんをたべます。やすくても、おいしいみせがいいです。", en: "After watching a movie with a friend, we'll eat together. Even if it's cheap, a delicious shop is best.", bn: "বন্ধুর সাথে সিনেমা দেখলে একসাথে খাব। সস্তা হলেও সুস্বাদু দোকানই ভালো।", ne: "साथीसँग सिनेमा हेरेपछि सँगै खाना खान्छौं। सस्तो भए पनि मिठो पसल नै सबैभन्दा राम्रो।" },
+                            { jp: "用事が多くても、友達との時間はいつも楽しみです。", reading: "ようじがおおくても、ともだちとのじかんはいつもたのしみです。", en: "Even when I have a lot to do, time with friends is always something to look forward to.", bn: "কাজ বেশি থাকলেও বন্ধুদের সাথে সময় কাটানো সবসময়ই আনন্দের।", ne: "गर्नुपर्ने काम धेरै हुँदा पनि साथीहरूसँगको समय सधैं रमाइलो हुन्छ।" }
                         ]
                     }
                 ]
@@ -430,17 +430,17 @@ const storiesData = {
             {
                 title: "図書館のルール",
                 paragraphs: [
-                    { jp: "大学の図書館にはルールがあります。本を借りたら、二週間以内に返さなければなりません。", reading: "だいがくのとしょかんにはルールがあります。ほんをかりたら、にしゅうかんいないにかえさなければなりません。", en: "The university library has rules. If you borrow a book, you must return it within two weeks.", bn: "বিশ্ববিদ্যালয়ের লাইব্রেরিতে কিছু নিয়ম আছে। বই ধার নিলে দুই সপ্তাহের মধ্যে ফেরত দিতেই হবে।" },
-                    { jp: "図書館の中で電話をかけてはいけません。でも、静かに話すのはいいです。", reading: "としょかんのなかででんわをかけてはいけません。でも、しずかにはなすのはいいです。", en: "You must not make phone calls inside the library. But it's fine to talk quietly.", bn: "লাইব্রেরির ভেতরে ফোনে কথা বলা যাবে না। তবে চুপচাপ কথা বলা যায়।" },
-                    { jp: "学生証を見せなくてもいいですが、持って来てください。ラキブさんは毎日、図書館で勉強しています。", reading: "がくせいしょうをみせなくてもいいですが、もってきてください。ラキブさんはまいにち、としょかんでべんきょうしています。", en: "You don't have to show your student ID, but please bring it. Rakib studies at the library every day.", bn: "শিক্ষার্থী পরিচয়পত্র না দেখালেও চলবে, তবে সাথে নিয়ে এসো। রাকিব প্রতিদিন লাইব্রেরিতে পড়াশোনা করে।" }
+                    { jp: "大学の図書館にはルールがあります。本を借りたら、二週間以内に返さなければなりません。", reading: "だいがくのとしょかんにはルールがあります。ほんをかりたら、にしゅうかんいないにかえさなければなりません。", en: "The university library has rules. If you borrow a book, you must return it within two weeks.", bn: "বিশ্ববিদ্যালয়ের লাইব্রেরিতে কিছু নিয়ম আছে। বই ধার নিলে দুই সপ্তাহের মধ্যে ফেরত দিতেই হবে।", ne: "विश्वविद्यालयको पुस्तकालयका नियम छन्। किताब सापट लिए दुई हप्ताभित्र फिर्ता गर्नैपर्छ।" },
+                    { jp: "図書館の中で電話をかけてはいけません。でも、静かに話すのはいいです。", reading: "としょかんのなかででんわをかけてはいけません。でも、しずかにはなすのはいいです。", en: "You must not make phone calls inside the library. But it's fine to talk quietly.", bn: "লাইব্রেরির ভেতরে ফোনে কথা বলা যাবে না। তবে চুপচাপ কথা বলা যায়।", ne: "पुस्तकालयभित्र फोन गर्नु हुँदैन। तर बिस्तारै कुरा गरे हुन्छ।" },
+                    { jp: "学生証を見せなくてもいいですが、持って来てください。ラキブさんは毎日、図書館で勉強しています。", reading: "がくせいしょうをみせなくてもいいですが、もってきてください。ラキブさんはまいにち、としょかんでべんきょうしています。", en: "You don't have to show your student ID, but please bring it. Rakib studies at the library every day.", bn: "শিক্ষার্থী পরিচয়পত্র না দেখালেও চলবে, তবে সাথে নিয়ে এসো। রাকিব প্রতিদিন লাইব্রেরিতে পড়াশোনা করে।", ne: "विद्यार्थी परिचयपत्र देखाउनु पर्दैन, तर साथमा ल्याउनुहोस्। राकिब हरेक दिन पुस्तकालयमा पढ्छन्।" }
                 ]
             },
             {
                 title: "宿題を忘れずに",
                 paragraphs: [
-                    { jp: "田中先生のクラスでは、宿題を毎日出さなければなりません。忘れたら、次の日に二つ出さなければなりません。", reading: "たなかせんせいのクラスでは、しゅくだいをまいにちださなければなりません。わすれたら、つぎのひにふたつださなければなりません。", en: "In Tanaka-sensei's class, you must submit homework every day. If you forget, you must submit two the next day.", bn: "তানাকা শিক্ষকের ক্লাসে প্রতিদিন হোমওয়ার্ক জমা দিতেই হয়। ভুলে গেলে পরদিন দুটো জমা দিতে হয়।" },
-                    { jp: "テストのとき、辞書を使ってもいいですが、友達と話してはいけません。", reading: "テストのとき、じしょをつかってもいいですが、ともだちとはなしてはいけません。", en: "During the test, you may use a dictionary, but you must not talk with friends.", bn: "পরীক্ষার সময় অভিধান ব্যবহার করা যায়, তবে বন্ধুর সাথে কথা বলা যাবে না।" },
-                    { jp: "病気のときは、休んでもいいです。でも、先生にメールを送らなければなりません。", reading: "びょうきのときは、やすんでもいいです。でも、せんせいにメールをおくらなければなりません。", en: "When you're sick, you may take a day off. But you must send the teacher an email.", bn: "অসুস্থ হলে ছুটি নেওয়া যায়। তবে শিক্ষককে ইমেইল পাঠাতেই হবে।" }
+                    { jp: "田中先生のクラスでは、宿題を毎日出さなければなりません。忘れたら、次の日に二つ出さなければなりません。", reading: "たなかせんせいのクラスでは、しゅくだいをまいにちださなければなりません。わすれたら、つぎのひにふたつださなければなりません。", en: "In Tanaka-sensei's class, you must submit homework every day. If you forget, you must submit two the next day.", bn: "তানাকা শিক্ষকের ক্লাসে প্রতিদিন হোমওয়ার্ক জমা দিতেই হয়। ভুলে গেলে পরদিন দুটো জমা দিতে হয়।", ne: "तानाका गुरुको कक्षामा हरेक दिन गृहकार्य बुझाउनैपर्छ। बिर्से भोलिपल्ट दुईवटा बुझाउनैपर्छ।" },
+                    { jp: "テストのとき、辞書を使ってもいいですが、友達と話してはいけません。", reading: "テストのとき、じしょをつかってもいいですが、ともだちとはなしてはいけません。", en: "During the test, you may use a dictionary, but you must not talk with friends.", bn: "পরীক্ষার সময় অভিধান ব্যবহার করা যায়, তবে বন্ধুর সাথে কথা বলা যাবে না।", ne: "परीक्षामा शब्दकोश प्रयोग गर्न पाइन्छ, तर साथीसँग कुरा गर्नु हुँदैन।" },
+                    { jp: "病気のときは、休んでもいいです。でも、先生にメールを送らなければなりません。", reading: "びょうきのときは、やすんでもいいです。でも、せんせいにメールをおくらなければなりません。", en: "When you're sick, you may take a day off. But you must send the teacher an email.", bn: "অসুস্থ হলে ছুটি নেওয়া যায়। তবে শিক্ষককে ইমেইল পাঠাতেই হবে।", ne: "बिरामी हुँदा बिदा लिए हुन्छ। तर शिक्षकलाई इमेल पठाउनैपर्छ।" }
                 ]
             }
         ]
@@ -452,17 +452,17 @@ const storiesData = {
             {
                 title: "駅に着いたら",
                 paragraphs: [
-                    { jp: "駅に着いたら、電話してください。迎えに行きます。", reading: "えきについたら、でんわしてください。むかえにいきます。", en: "When you arrive at the station, please call me. I'll come pick you up.", bn: "স্টেশনে পৌঁছালে ফোন কোরো। আমি নিতে আসব।" },
-                    { jp: "このボタンを押すと、電気がつきます。分からなかったら、聞いてください。", reading: "このボタンをおすと、でんきがつきます。わからなかったら、きいてください。", en: "If you press this button, the light turns on. If you don't understand, please ask.", bn: "এই বোতাম চাপলে বাতি জ্বলে ওঠে। না বুঝলে জিজ্ঞেস কোরো।" },
-                    { jp: "去年、もっと早く準備すればよかったと思いました。今年は、忘れ物をしたら困りますから、リストを作りました。", reading: "きょねん、もっとはやくじゅんびすればよかったとおもいました。ことしは、わすれものをしたらこまりますから、リストをつくりました。", en: "Last year, I thought I should have prepared earlier. This year, since it would be a problem if I forgot something, I made a list.", bn: "গত বছর মনে হয়েছিল আরও আগে প্রস্তুতি নিলে ভালো হতো। এবার জিনিস ভুলে গেলে সমস্যা হবে বলে একটা লিস্ট বানিয়েছি।" }
+                    { jp: "駅に着いたら、電話してください。迎えに行きます。", reading: "えきについたら、でんわしてください。むかえにいきます。", en: "When you arrive at the station, please call me. I'll come pick you up.", bn: "স্টেশনে পৌঁছালে ফোন কোরো। আমি নিতে আসব।", ne: "स्टेसन आइपुगेपछि मलाई फोन गर्नुहोस्। म लिन आउँछु।" },
+                    { jp: "このボタンを押すと、電気がつきます。分からなかったら、聞いてください。", reading: "このボタンをおすと、でんきがつきます。わからなかったら、きいてください。", en: "If you press this button, the light turns on. If you don't understand, please ask.", bn: "এই বোতাম চাপলে বাতি জ্বলে ওঠে। না বুঝলে জিজ্ঞেস কোরো।", ne: "यो बटन थिच्यो भने बत्ती बल्छ। नबुझे सोध्नुहोस्।" },
+                    { jp: "去年、もっと早く準備すればよかったと思いました。今年は、忘れ物をしたら困りますから、リストを作りました。", reading: "きょねん、もっとはやくじゅんびすればよかったとおもいました。ことしは、わすれものをしたらこまりますから、リストをつくりました。", en: "Last year, I thought I should have prepared earlier. This year, since it would be a problem if I forgot something, I made a list.", bn: "গত বছর মনে হয়েছিল আরও আগে প্রস্তুতি নিলে ভালো হতো। এবার জিনিস ভুলে গেলে সমস্যা হবে বলে একটা লিস্ট বানিয়েছি।", ne: "गत वर्ष, अलि पहिले तयारी गरेको भए हुन्थ्यो जस्तो लाग्यो। यस वर्ष केही बिर्सें भने समस्या हुने भएकाले सूची बनाएँ।" }
                 ]
             },
             {
                 title: "疲れたらどうしますか",
                 paragraphs: [
-                    { jp: "仕事で疲れたら、どうしますか。田中さんは音楽を聞いて休みます。", reading: "しごとでつかれたら、どうしますか。たなかさんはおんがくをきいてやすみます。", en: "What do you do when you get tired from work? Tanaka listens to music and rests.", bn: "কাজে ক্লান্ত হলে কী করো? তানাকা গান শুনে বিশ্রাম নেয়।" },
-                    { jp: "疲れたら、少し休んだらどうですか、とラキブさんに言いました。", reading: "つかれたら、すこしやすんだらどうですか、とラキブさんにいいました。", en: "\"If you get tired, why don't you rest a little?\" she said to Rakib.", bn: "\"ক্লান্ত লাগলে একটু বিশ্রাম নিলে কেমন হয়?\" রাকিবকে বলল।" },
-                    { jp: "天気がいい日に公園を歩くと、気持ちがよくなります。もっと早く相談すればよかったです。", reading: "てんきがいいひにこうえんをあるくと、きもちがよくなります。もっとはやくそうだんすればよかったです。", en: "Walking in the park on a nice day makes you feel better. I should have talked to him sooner.", bn: "ভালো আবহাওয়ার দিনে পার্কে হাঁটলে মনটা ভালো হয়ে যায়। আরও আগে পরামর্শ করা উচিত ছিল।" }
+                    { jp: "仕事で疲れたら、どうしますか。田中さんは音楽を聞いて休みます。", reading: "しごとでつかれたら、どうしますか。たなかさんはおんがくをきいてやすみます。", en: "What do you do when you get tired from work? Tanaka listens to music and rests.", bn: "কাজে ক্লান্ত হলে কী করো? তানাকা গান শুনে বিশ্রাম নেয়।", ne: "कामले थाक्दा तपाईं के गर्नुहुन्छ? तानाकाजी संगीत सुनेर आराम गर्नुहुन्छ।" },
+                    { jp: "疲れたら、少し休んだらどうですか、とラキブさんに言いました。", reading: "つかれたら、すこしやすんだらどうですか、とラキブさんにいいました。", en: "\"If you get tired, why don't you rest a little?\" she said to Rakib.", bn: "\"ক্লান্ত লাগলে একটু বিশ্রাম নিলে কেমন হয়?\" রাকিবকে বলল।", ne: "'थाक्यौ भने अलिकति आराम गर न?' उनले राकिबलाई भनिन्।" },
+                    { jp: "天気がいい日に公園を歩くと、気持ちがよくなります。もっと早く相談すればよかったです。", reading: "てんきがいいひにこうえんをあるくと、きもちがよくなります。もっとはやくそうだんすればよかったです。", en: "Walking in the park on a nice day makes you feel better. I should have talked to him sooner.", bn: "ভালো আবহাওয়ার দিনে পার্কে হাঁটলে মনটা ভালো হয়ে যায়। আরও আগে পরামর্শ করা উচিত ছিল।", ne: "राम्रो दिनमा पार्कमा हिँड्दा मन हलुका हुन्छ। उनीसँग अलि चाँडै कुरा गरेको भए हुन्थ्यो।" }
                 ]
             }
         ]
@@ -474,17 +474,17 @@ const storiesData = {
             {
                 title: "日本語が上手になりたいなら",
                 paragraphs: [
-                    { jp: "日本語が上手になりたいなら、毎日練習しましょう。練習すれば、必ず上手になります。", reading: "にほんごがじょうずになりたいなら、まいにちれんしゅうしましょう。れんしゅうすれば、かならずじょうずになります。", en: "If you want to get good at Japanese, let's practice every day. If you practice, you'll definitely get better.", bn: "জাপানি ভাষায় দক্ষ হতে চাইলে চলো প্রতিদিন অনুশীলন করি। অনুশীলন করলে অবশ্যই উন্নতি হবে।" },
-                    { jp: "時間があれば、映画を見るのもいい勉強になります。難しくても、諦めないでください。", reading: "じかんがあれば、えいがをみるのもいいべんきょうになります。むずかしくても、あきらめないでください。", en: "If you have time, watching movies is also good study. Even if it's difficult, please don't give up.", bn: "সময় থাকলে সিনেমা দেখাও ভালো একটা পড়াশোনা হয়। কঠিন হলেও হাল ছেড়ো না।" },
-                    { jp: "分からないことがあるなら、いつでも聞いてください。雨の日でも、クラスは休みません。", reading: "わからないことがあるなら、いつでもきいてください。あめのひでも、クラスはやすみません。", en: "If there's something you don't understand, please ask anytime. Even on rainy days, class doesn't stop.", bn: "না বুঝলে যেকোনো সময় জিজ্ঞেস কোরো। বৃষ্টির দিনেও ক্লাস বন্ধ হয় না।" }
+                    { jp: "日本語が上手になりたいなら、毎日練習しましょう。練習すれば、必ず上手になります。", reading: "にほんごがじょうずになりたいなら、まいにちれんしゅうしましょう。れんしゅうすれば、かならずじょうずになります。", en: "If you want to get good at Japanese, let's practice every day. If you practice, you'll definitely get better.", bn: "জাপানি ভাষায় দক্ষ হতে চাইলে চলো প্রতিদিন অনুশীলন করি। অনুশীলন করলে অবশ্যই উন্নতি হবে।", ne: "जापानीमा सिपालु हुन चाहनुहुन्छ भने हरेक दिन अभ्यास गरौं। अभ्यास गर्नुभयो भने पक्कै सुधार हुन्छ।" },
+                    { jp: "時間があれば、映画を見るのもいい勉強になります。難しくても、諦めないでください。", reading: "じかんがあれば、えいがをみるのもいいべんきょうになります。むずかしくても、あきらめないでください。", en: "If you have time, watching movies is also good study. Even if it's difficult, please don't give up.", bn: "সময় থাকলে সিনেমা দেখাও ভালো একটা পড়াশোনা হয়। কঠিন হলেও হাল ছেড়ো না।", ne: "समय छ भने सिनेमा हेर्नु पनि राम्रो पढाइ हो। गाह्रो भए पनि हार नमान्नुहोस्।" },
+                    { jp: "分からないことがあるなら、いつでも聞いてください。雨の日でも、クラスは休みません。", reading: "わからないことがあるなら、いつでもきいてください。あめのひでも、クラスはやすみません。", en: "If there's something you don't understand, please ask anytime. Even on rainy days, class doesn't stop.", bn: "না বুঝলে যেকোনো সময় জিজ্ঞেস কোরো। বৃষ্টির দিনেও ক্লাস বন্ধ হয় না।", ne: "नबुझेको कुरा भए जुनसुकै बेला सोध्नुहोस्। पानी परेको दिन पनि कक्षा रोकिँदैन।" }
                 ]
             },
             {
                 title: "安ければ買います",
                 paragraphs: [
-                    { jp: "新しい教科書がほしいです。安ければ、今日買います。高ければ、来月まで待ちます。", reading: "あたらしいきょうかしょがほしいです。やすければ、きょうかいます。たかければ、らいげつまでまちます。", en: "I want a new textbook. If it's cheap, I'll buy it today. If it's expensive, I'll wait until next month.", bn: "একটা নতুন পাঠ্যবই চাই। সস্তা হলে আজই কিনব। দাম বেশি হলে আগামী মাস পর্যন্ত অপেক্ষা করব।" },
-                    { jp: "本屋に行くなら、一緒に行きましょう。忙しいなら、また今度でもいいです。", reading: "ほんやにいくなら、いっしょにいきましょう。いそがしいなら、またこんどでもいいです。", en: "If you're going to the bookstore, let's go together. If you're busy, some other time is fine too.", bn: "বইয়ের দোকানে যেতে চাইলে একসাথেই যাই। ব্যস্ত থাকলে পরে অন্য কোনো সময়ও চলবে।" },
-                    { jp: "雨が降っても、傘があれば大丈夫です。安くても、いい本を選びたいです。", reading: "あめがふっても、かさがあればだいじょうぶです。やすくても、いいほんをえらびたいです。", en: "Even if it rains, if I have an umbrella, it's fine. Even if it's cheap, I want to choose a good book.", bn: "বৃষ্টি হলেও ছাতা থাকলে ঠিক আছে। সস্তা হলেও ভালো বই বেছে নিতে চাই।" }
+                    { jp: "新しい教科書がほしいです。安ければ、今日買います。高ければ、来月まで待ちます。", reading: "あたらしいきょうかしょがほしいです。やすければ、きょうかいます。たかければ、らいげつまでまちます。", en: "I want a new textbook. If it's cheap, I'll buy it today. If it's expensive, I'll wait until next month.", bn: "একটা নতুন পাঠ্যবই চাই। সস্তা হলে আজই কিনব। দাম বেশি হলে আগামী মাস পর্যন্ত অপেক্ষা করব।", ne: "मलाई नयाँ पाठ्यपुस्तक चाहिएको छ। सस्तो भए आज किन्छु। महँगो भए अर्को महिनासम्म पर्खन्छु।" },
+                    { jp: "本屋に行くなら、一緒に行きましょう。忙しいなら、また今度でもいいです。", reading: "ほんやにいくなら、いっしょにいきましょう。いそがしいなら、またこんどでもいいです。", en: "If you're going to the bookstore, let's go together. If you're busy, some other time is fine too.", bn: "বইয়ের দোকানে যেতে চাইলে একসাথেই যাই। ব্যস্ত থাকলে পরে অন্য কোনো সময়ও চলবে।", ne: "किताब पसल जाने भए सँगै जाऔं। व्यस्त हुनुहुन्छ भने अर्को पटक भए पनि हुन्छ।" },
+                    { jp: "雨が降っても、傘があれば大丈夫です。安くても、いい本を選びたいです。", reading: "あめがふっても、かさがあればだいじょうぶです。やすくても、いいほんをえらびたいです。", en: "Even if it rains, if I have an umbrella, it's fine. Even if it's cheap, I want to choose a good book.", bn: "বৃষ্টি হলেও ছাতা থাকলে ঠিক আছে। সস্তা হলেও ভালো বই বেছে নিতে চাই।", ne: "पानी परे पनि छाता छ भने ठीक छ। सस्तो भए पनि म राम्रो किताब छान्न चाहन्छु।" }
                 ]
             }
         ]
@@ -496,17 +496,17 @@ const storiesData = {
             {
                 title: "新しい料理に挑戦",
                 paragraphs: [
-                    { jp: "ラキブさんは初めて日本料理を作ってみました。作る前に、レシピを読んでおきました。", reading: "ラキブさんははじめてにほんりょうりをつくってみました。つくるまえに、レシピをよんでおきました。", en: "Rakib tried making Japanese food for the first time. Before making it, he had read the recipe in advance.", bn: "রাকিব প্রথমবার জাপানি খাবার রান্না করে দেখল। রান্নার আগে রেসিপিটা পড়ে রেখেছিল।" },
-                    { jp: "でも、砂糖を入れすぎてしまいました。少し甘くなってしまいましたが、おいしかったです。", reading: "でも、さとうをいれすぎてしまいました。すこしあまくなってしまいましたが、おいしかったです。", en: "But he ended up putting in too much sugar. It ended up a bit too sweet, but it was delicious.", bn: "তবে চিনি একটু বেশি দিয়ে ফেলল। একটু বেশি মিষ্টি হয়ে গেল, তবে সুস্বাদু হয়েছিল।" },
-                    { jp: "料理を作り終わったら、田中さんを呼びました。二人で楽しく食べました。", reading: "りょうりをつくりおわったら、たなかさんをよびました。ふたりでたのしくたべました。", en: "When he finished making the food, he called Tanaka over. The two of them ate happily together.", bn: "রান্না শেষ হলে তানাকাকে ডাকল। দুজনে মিলে আনন্দে খেল।" }
+                    { jp: "ラキブさんは初めて日本料理を作ってみました。作る前に、レシピを読んでおきました。", reading: "ラキブさんははじめてにほんりょうりをつくってみました。つくるまえに、レシピをよんでおきました。", en: "Rakib tried making Japanese food for the first time. Before making it, he had read the recipe in advance.", bn: "রাকিব প্রথমবার জাপানি খাবার রান্না করে দেখল। রান্নার আগে রেসিপিটা পড়ে রেখেছিল।", ne: "राकिबले पहिलो पटक जापानी खाना बनाएर हेरे। बनाउनुअघि उनले विधि पहिल्यै पढेका थिए।" },
+                    { jp: "でも、砂糖を入れすぎてしまいました。少し甘くなってしまいましたが、おいしかったです。", reading: "でも、さとうをいれすぎてしまいました。すこしあまくなってしまいましたが、おいしかったです。", en: "But he ended up putting in too much sugar. It ended up a bit too sweet, but it was delicious.", bn: "তবে চিনি একটু বেশি দিয়ে ফেলল। একটু বেশি মিষ্টি হয়ে গেল, তবে সুস্বাদু হয়েছিল।", ne: "तर उनले धेरै नै चिनी हालिहाले। अलि धेरै गुलियो भयो, तर मिठो थियो।" },
+                    { jp: "料理を作り終わったら、田中さんを呼びました。二人で楽しく食べました。", reading: "りょうりをつくりおわったら、たなかさんをよびました。ふたりでたのしくたべました。", en: "When he finished making the food, he called Tanaka over. The two of them ate happily together.", bn: "রান্না শেষ হলে তানাকাকে ডাকল। দুজনে মিলে আনন্দে খেল।", ne: "खाना बनाइसकेपछि उनले तानाकाजीलाई बोलाए। ती दुईले खुसी भएर सँगै खाए।" }
                 ]
             },
             {
                 title: "引っ越しの準備",
                 paragraphs: [
-                    { jp: "来月、引っ越します。今のうちに、荷物を整理しておきます。", reading: "らいげつ、ひっこします。いまのうちに、にもつをせいりしておきます。", en: "I'm moving next month. I'll organize my things in advance while I have time now.", bn: "আগামী মাসে বাসা বদলাচ্ছি। এখনই জিনিসপত্র গুছিয়ে রাখছি।" },
-                    { jp: "古い服は捨ててしまいました。新しい部屋のかぎも、もうもらっておきました。", reading: "ふるいふくはすててしまいました。あたらしいへやのかぎも、もうもらっておきました。", en: "I threw away my old clothes. I've already received the key to the new room in advance too.", bn: "পুরনো কাপড় ফেলেই দিয়েছি। নতুন ঘরের চাবিও আগে থেকেই নিয়ে রেখেছি।" },
-                    { jp: "荷物をまとめ終わったら、少し休みたいです。新しい生活を、一度やってみたいです。", reading: "にもつをまとめおわったら、すこしやすみたいです。あたらしいせいかつを、いちどやってみたいです。", en: "Once I finish packing, I want to rest a bit. I want to try out this new life once.", bn: "জিনিসপত্র গোছানো শেষ হলে একটু বিশ্রাম নিতে চাই। নতুন জীবনটা একবার চেষ্টা করে দেখতে চাই।" }
+                    { jp: "来月、引っ越します。今のうちに、荷物を整理しておきます。", reading: "らいげつ、ひっこします。いまのうちに、にもつをせいりしておきます。", en: "I'm moving next month. I'll organize my things in advance while I have time now.", bn: "আগামী মাসে বাসা বদলাচ্ছি। এখনই জিনিসপত্র গুছিয়ে রাখছি।", ne: "म अर्को महिना घर सर्दैछु। अहिले समय हुँदै सामान मिलाएर राख्छु।" },
+                    { jp: "古い服は捨ててしまいました。新しい部屋のかぎも、もうもらっておきました。", reading: "ふるいふくはすててしまいました。あたらしいへやのかぎも、もうもらっておきました。", en: "I threw away my old clothes. I've already received the key to the new room in advance too.", bn: "পুরনো কাপড় ফেলেই দিয়েছি। নতুন ঘরের চাবিও আগে থেকেই নিয়ে রেখেছি।", ne: "मैले पुराना लुगा फालें। नयाँ कोठाको साँचो पनि पहिल्यै पाइसकेको छु।" },
+                    { jp: "荷物をまとめ終わったら、少し休みたいです。新しい生活を、一度やってみたいです。", reading: "にもつをまとめおわったら、すこしやすみたいです。あたらしいせいかつを、いちどやってみたいです。", en: "Once I finish packing, I want to rest a bit. I want to try out this new life once.", bn: "জিনিসপত্র গোছানো শেষ হলে একটু বিশ্রাম নিতে চাই। নতুন জীবনটা একবার চেষ্টা করে দেখতে চাই।", ne: "सामान बाँधिसकेपछि म अलिकति आराम गर्न चाहन्छु। यो नयाँ जीवन एक पटक भोगेर हेर्न चाहन्छु।" }
                 ]
             }
         ]
@@ -518,17 +518,17 @@ const storiesData = {
             {
                 title: "美味しそうなケーキ",
                 paragraphs: [
-                    { jp: "店の窓に、美味しそうなケーキがありました。ラキブさんは食べてみたくなりました。", reading: "みせのまどに、おいしそうなケーキがありました。ラキブさんはたべてみたくなりました。", en: "There was a cake that looked delicious in the shop window. Rakib wanted to try eating it.", bn: "দোকানের জানালায় সুস্বাদু দেখতে একটা কেক ছিল। রাকিবের খেতে ইচ্ছা করে উঠল।" },
-                    { jp: "店員さんの話によると、そのケーキはとても人気だそうです。今日中に売り切れそうです。", reading: "てんいんさんのはなしによると、そのケーキはとてもにんきだそうです。きょうじゅうにうりきれそうです。", en: "According to the shop clerk, that cake is apparently very popular. It seems like it'll sell out by the end of today.", bn: "দোকানির কথা অনুযায়ী, ওই কেকটা নাকি খুব জনপ্রিয়। শুনে মনে হচ্ছে আজকের মধ্যেই শেষ হয়ে যাবে।" },
-                    { jp: "ラキブさんは急いで一つ買いました。食べたら、急に笑い出しました。とてもおいしかったからです。", reading: "ラキブさんはいそいでひとつかいました。たべたら、きゅうにわらいだしました。とてもおいしかったからです。", en: "Rakib hurriedly bought one. When he ate it, he suddenly burst out laughing. It's because it was so delicious.", bn: "রাকিব তাড়াতাড়ি একটা কিনল। খেতেই হঠাৎ হেসে উঠল। কারণ খুবই সুস্বাদু ছিল।" }
+                    { jp: "店の窓に、美味しそうなケーキがありました。ラキブさんは食べてみたくなりました。", reading: "みせのまどに、おいしそうなケーキがありました。ラキブさんはたべてみたくなりました。", en: "There was a cake that looked delicious in the shop window. Rakib wanted to try eating it.", bn: "দোকানের জানালায় সুস্বাদু দেখতে একটা কেক ছিল। রাকিবের খেতে ইচ্ছা করে উঠল।", ne: "पसलको झ्यालमा मिठो देखिने केक थियो। राकिबलाई त्यो खाएर हेर्न मन लाग्यो।" },
+                    { jp: "店員さんの話によると、そのケーキはとても人気だそうです。今日中に売り切れそうです。", reading: "てんいんさんのはなしによると、そのケーキはとてもにんきだそうです。きょうじゅうにうりきれそうです。", en: "According to the shop clerk, that cake is apparently very popular. It seems like it'll sell out by the end of today.", bn: "দোকানির কথা অনুযায়ী, ওই কেকটা নাকি খুব জনপ্রিয়। শুনে মনে হচ্ছে আজকের মধ্যেই শেষ হয়ে যাবে।", ne: "पसलको कर्मचारीअनुसार त्यो केक निकै लोकप्रिय छ रे। आजभित्रै सकिने जस्तो छ।" },
+                    { jp: "ラキブさんは急いで一つ買いました。食べたら、急に笑い出しました。とてもおいしかったからです。", reading: "ラキブさんはいそいでひとつかいました。たべたら、きゅうにわらいだしました。とてもおいしかったからです。", en: "Rakib hurriedly bought one. When he ate it, he suddenly burst out laughing. It's because it was so delicious.", bn: "রাকিব তাড়াতাড়ি একটা কিনল। খেতেই হঠাৎ হেসে উঠল। কারণ খুবই সুস্বাদু ছিল।", ne: "राकिबले हतारिएर एउटा किने। खाँदा उनी अचानक हाँस्न थाले। किनकि निकै मिठो थियो।" }
                 ]
             },
             {
                 title: "台風が来るそうです",
                 paragraphs: [
-                    { jp: "ニュースによると、明日大きい台風が来るそうです。空が暗くて、雨が降りそうです。", reading: "ニュースによると、あしただいたいふうがくるそうです。そらがくらくて、あめがふりそうです。", en: "According to the news, a big typhoon is coming tomorrow. The sky is dark and it looks like it's going to rain.", bn: "খবরে বলা হচ্ছে, আগামীকাল একটা বড় টাইফুন আসছে। আকাশ অন্ধকার, বৃষ্টি হবে বলে মনে হচ্ছে।" },
-                    { jp: "田中さんは心配そうな顔をしていました。窓を閉めて、ドアにも鍵をかけておきました。", reading: "たなかさんはしんぱいそうなかおをしていました。まどをしめて、ドアにもかぎをかけておきました。", en: "Tanaka had a worried-looking face. She closed the windows and also locked the door in advance.", bn: "তানাকাকে চিন্তিত দেখাচ্ছিল। জানালা বন্ধ করে দরজাতেও তালা লাগিয়ে রেখেছিল।" },
-                    { jp: "風が急に強くなり、木の枝が折れそうでした。でも、次の日、台風は思ったより弱かったそうです。", reading: "かぜがきゅうにつよくなり、きのえだがおれそうでした。でも、つぎのひ、たいふうはおもったよりよわかったそうです。", en: "The wind suddenly grew strong, and tree branches looked like they might break. But the next day, they say the typhoon was weaker than expected.", bn: "বাতাস হঠাৎ জোরে বইতে শুরু করল, গাছের ডাল ভেঙে যাবে বলে মনে হচ্ছিল। তবে পরদিন শোনা গেল টাইফুনটা ধারণার চেয়ে দুর্বল ছিল।" }
+                    { jp: "ニュースによると、明日大きい台風が来るそうです。空が暗くて、雨が降りそうです。", reading: "ニュースによると、あしただいたいふうがくるそうです。そらがくらくて、あめがふりそうです。", en: "According to the news, a big typhoon is coming tomorrow. The sky is dark and it looks like it's going to rain.", bn: "খবরে বলা হচ্ছে, আগামীকাল একটা বড় টাইফুন আসছে। আকাশ অন্ধকার, বৃষ্টি হবে বলে মনে হচ্ছে।", ne: "समाचारअनुसार भोलि ठूलो आँधी आउँदैछ रे। आकाश अँध्यारो छ, पानी पर्ला जस्तो छ।" },
+                    { jp: "田中さんは心配そうな顔をしていました。窓を閉めて、ドアにも鍵をかけておきました。", reading: "たなかさんはしんぱいそうなかおをしていました。まどをしめて、ドアにもかぎをかけておきました。", en: "Tanaka had a worried-looking face. She closed the windows and also locked the door in advance.", bn: "তানাকাকে চিন্তিত দেখাচ্ছিল। জানালা বন্ধ করে দরজাতেও তালা লাগিয়ে রেখেছিল।", ne: "तानाकाजीको अनुहार चिन्तित देखिन्थ्यो। उनले झ्याल बन्द गरिन् र ढोकामा पनि पहिल्यै ताला लगाइन्।" },
+                    { jp: "風が急に強くなり、木の枝が折れそうでした。でも、次の日、台風は思ったより弱かったそうです。", reading: "かぜがきゅうにつよくなり、きのえだがおれそうでした。でも、つぎのひ、たいふうはおもったよりよわかったそうです。", en: "The wind suddenly grew strong, and tree branches looked like they might break. But the next day, they say the typhoon was weaker than expected.", bn: "বাতাস হঠাৎ জোরে বইতে শুরু করল, গাছের ডাল ভেঙে যাবে বলে মনে হচ্ছিল। তবে পরদিন শোনা গেল টাইফুনটা ধারণার চেয়ে দুর্বল ছিল।", ne: "हावा अचानक बलियो भयो, रूखका हाँगा भाँचिएलान् जस्तो देखिन्थ्यो। तर भोलिपल्ट आँधी अपेक्षाभन्दा कमजोर रहेछ भनियो।" }
                 ]
             }
         ]
@@ -540,17 +540,17 @@ const storiesData = {
             {
                 title: "有名な店らしいです",
                 paragraphs: [
-                    { jp: "この店はとても人気があるようです。いつも人がたくさん並んでいます。", reading: "このみせはとてもにんきがあるようです。いつもひとがたくさんならんでいます。", en: "This shop seems very popular. There are always a lot of people lining up.", bn: "এই দোকানটা খুব জনপ্রিয় মনে হচ্ছে। সবসময় অনেক মানুষ লাইনে দাঁড়িয়ে থাকে।" },
-                    { jp: "友達の話では、ラーメンが特に美味しいらしいです。スープは牛乳のようにまろやかだそうです。", reading: "ともだちのはなしでは、ラーメンがとくにおいしいらしいです。スープはぎゅうにゅうのようにまろやかだそうです。", en: "According to a friend, the ramen is apparently especially delicious. The soup is apparently as smooth as milk.", bn: "বন্ধুর কথা অনুযায়ী, রামেনটা নাকি বিশেষভাবে সুস্বাদু। স্যুপটা নাকি দুধের মতো মসৃণ।" },
-                    { jp: "実際に食べてみると、本当に評判どおりみたいです。まるで高級レストランのような味でした。", reading: "じっさいにたべてみると、ほんとうにひょうばんどおりみたいです。まるでこうきゅうレストランのようなあじでした。", en: "When I actually tried eating it, it really does seem to live up to its reputation. It tasted just like a high-class restaurant.", bn: "আসলে খেয়ে দেখলে সত্যিই খ্যাতি অনুযায়ী মনে হয়। যেন একটা দামি রেস্টুরেন্টের স্বাদের মতো ছিল।" }
+                    { jp: "この店はとても人気があるようです。いつも人がたくさん並んでいます。", reading: "このみせはとてもにんきがあるようです。いつもひとがたくさんならんでいます。", en: "This shop seems very popular. There are always a lot of people lining up.", bn: "এই দোকানটা খুব জনপ্রিয় মনে হচ্ছে। সবসময় অনেক মানুষ লাইনে দাঁড়িয়ে থাকে।", ne: "यो पसल निकै लोकप्रिय छ जस्तो छ। सधैं धेरै मानिस लाइनमा हुन्छन्।" },
+                    { jp: "友達の話では、ラーメンが特に美味しいらしいです。スープは牛乳のようにまろやかだそうです。", reading: "ともだちのはなしでは、ラーメンがとくにおいしいらしいです。スープはぎゅうにゅうのようにまろやかだそうです。", en: "According to a friend, the ramen is apparently especially delicious. The soup is apparently as smooth as milk.", bn: "বন্ধুর কথা অনুযায়ী, রামেনটা নাকি বিশেষভাবে সুস্বাদু। স্যুপটা নাকি দুধের মতো মসৃণ।", ne: "साथीका अनुसार रामेन विशेष गरी मिठो छ रे। सुप दूधजस्तै चिल्लो छ रे।" },
+                    { jp: "実際に食べてみると、本当に評判どおりみたいです。まるで高級レストランのような味でした。", reading: "じっさいにたべてみると、ほんとうにひょうばんどおりみたいです。まるでこうきゅうレストランのようなあじでした。", en: "When I actually tried eating it, it really does seem to live up to its reputation. It tasted just like a high-class restaurant.", bn: "আসলে খেয়ে দেখলে সত্যিই খ্যাতি অনুযায়ী মনে হয়। যেন একটা দামি রেস্টুরেন্টের স্বাদের মতো ছিল।", ne: "साँच्चै खाएर हेर्दा, यो साँच्चै आफ्नो नाम अनुसारकै रहेछ। स्वाद उच्चस्तरीय रेस्टुरेन्टकै जस्तो थियो।" }
                 ]
             },
             {
                 title: "元気がないようです",
                 paragraphs: [
-                    { jp: "今日、田中さんは元気がないようです。顔色も悪いみたいです。", reading: "きょう、たなかさんはげんきがないようです。かおいろもわるいみたいです。", en: "Today Tanaka seems to have no energy. Her complexion also looks bad.", bn: "আজ তানাকাকে প্রাণহীন মনে হচ্ছে। মুখটাও ফ্যাকাশে দেখাচ্ছে।" },
-                    { jp: "聞いた話では、風邪をひいているらしいです。子供のように、ずっと寝ていたそうです。", reading: "きいたはなしでは、かぜをひいているらしいです。こどものように、ずっとねていたそうです。", en: "From what I've heard, apparently she has a cold. Like a child, she was apparently sleeping the whole time.", bn: "শুনেছি নাকি তার ঠান্ডা লেগেছে। বাচ্চার মতো সারাদিন ঘুমিয়ে ছিল বলে শুনলাম।" },
-                    { jp: "早く元気になってほしいですから、みんなでお見舞いに行きました。", reading: "はやくげんきになってほしいですから、みんなでおみまいにいきました。", en: "We want her to get well soon, so we all went to visit her.", bn: "আমরা চাই সে তাড়াতাড়ি সুস্থ হোক, তাই সবাই মিলে দেখতে গেলাম।" }
+                    { jp: "今日、田中さんは元気がないようです。顔色も悪いみたいです。", reading: "きょう、たなかさんはげんきがないようです。かおいろもわるいみたいです。", en: "Today Tanaka seems to have no energy. Her complexion also looks bad.", bn: "আজ তানাকাকে প্রাণহীন মনে হচ্ছে। মুখটাও ফ্যাকাশে দেখাচ্ছে।", ne: "आज तानाकाजीमा जाँगर नभएजस्तो छ। अनुहारको रङ पनि राम्रो देखिँदैन।" },
+                    { jp: "聞いた話では、風邪をひいているらしいです。子供のように、ずっと寝ていたそうです。", reading: "きいたはなしでは、かぜをひいているらしいです。こどものように、ずっとねていたそうです。", en: "From what I've heard, apparently she has a cold. Like a child, she was apparently sleeping the whole time.", bn: "শুনেছি নাকি তার ঠান্ডা লেগেছে। বাচ্চার মতো সারাদিন ঘুমিয়ে ছিল বলে শুনলাম।", ne: "सुनेअनुसार, उनलाई रुघा लागेछ। बच्चाजस्तै दिनभर सुतिरहेकी थिइन् रे।" },
+                    { jp: "早く元気になってほしいですから、みんなでお見舞いに行きました。", reading: "はやくげんきになってほしいですから、みんなでおみまいにいきました。", en: "We want her to get well soon, so we all went to visit her.", bn: "আমরা চাই সে তাড়াতাড়ি সুস্থ হোক, তাই সবাই মিলে দেখতে গেলাম।", ne: "उनी छिट्टै निको होऊन् भन्ने चाहेर हामी सबै उनलाई भेट्न गयौं।" }
                 ]
             }
         ]
@@ -562,17 +562,17 @@ const storiesData = {
             {
                 title: "友達を助けてあげました",
                 paragraphs: [
-                    { jp: "ラキブさんは引っ越しのとき、友達を手伝ってあげました。田中さんも荷物を運んでくれました。", reading: "ラキブさんはひっこしのとき、ともだちをてつだってあげました。たなかさんもにもつをはこんでくれました。", en: "When moving, Rakib helped his friend. Tanaka also carried luggage for him.", bn: "বাসা বদলানোর সময় রাকিব বন্ধুকে সাহায্য করেছিল। তানাকাও জিনিসপত্র বয়ে দিয়েছিল।" },
-                    { jp: "山田さんに新しい部屋の場所を教えてもらいました。とても助かりました。", reading: "やまださんにあたらしいへやのばしょをおしえてもらいました。とてもたすかりました。", en: "He had Yamada tell him the location of the new room. It helped a lot.", bn: "ইয়ামাদার কাছ থেকে নতুন ঘরের ঠিকানা জেনে নিয়েছিল। খুব সাহায্য হয়েছিল।" },
-                    { jp: "「箱を少し持っていただけませんか」とラキブさんが頼みました。「もちろん、手伝ってほしいです」と田中さんが答えました。", reading: "「はこをすこしもっていただけませんか」とラキブさんがたのみました。「もちろん、てつだってほしいです」とたなかさんがこたえました。", en: "\"Could you please hold a few boxes?\" Rakib asked. \"Of course, I'd like to help,\" Tanaka answered.", bn: "\"বাক্সগুলো একটু ধরবেন কি?\" রাকিব অনুরোধ করল। \"অবশ্যই, সাহায্য করতে চাই\" তানাকা উত্তর দিল।" }
+                    { jp: "ラキブさんは引っ越しのとき、友達を手伝ってあげました。田中さんも荷物を運んでくれました。", reading: "ラキブさんはひっこしのとき、ともだちをてつだってあげました。たなかさんもにもつをはこんでくれました。", en: "When moving, Rakib helped his friend. Tanaka also carried luggage for him.", bn: "বাসা বদলানোর সময় রাকিব বন্ধুকে সাহায্য করেছিল। তানাকাও জিনিসপত্র বয়ে দিয়েছিল।", ne: "घर सर्दा राकिबले साथीलाई सघाए। तानाकाजीले पनि उनको सामान बोकिदिइन्।" },
+                    { jp: "山田さんに新しい部屋の場所を教えてもらいました。とても助かりました。", reading: "やまださんにあたらしいへやのばしょをおしえてもらいました。とてもたすかりました。", en: "He had Yamada tell him the location of the new room. It helped a lot.", bn: "ইয়ামাদার কাছ থেকে নতুন ঘরের ঠিকানা জেনে নিয়েছিল। খুব সাহায্য হয়েছিল।", ne: "उनले यामादाजीबाट नयाँ कोठाको ठेगाना थाहा पाए। यसले निकै सहयोग गर्यो।" },
+                    { jp: "「箱を少し持っていただけませんか」とラキブさんが頼みました。「もちろん、手伝ってほしいです」と田中さんが答えました。", reading: "「はこをすこしもっていただけませんか」とラキブさんがたのみました。「もちろん、てつだってほしいです」とたなかさんがこたえました。", en: "\"Could you please hold a few boxes?\" Rakib asked. \"Of course, I'd like to help,\" Tanaka answered.", bn: "\"বাক্সগুলো একটু ধরবেন কি?\" রাকিব অনুরোধ করল। \"অবশ্যই, সাহায্য করতে চাই\" তানাকা উত্তর দিল।", ne: "'केही बाकस समातिदिनुहुन्छ कि?' राकिबले सोधे। 'अवश्य, म सघाउन चाहन्छु,' तानाकाजीले जवाफ दिइन्।" }
                 ]
             },
             {
                 title: "誕生日のお祝い",
                 paragraphs: [
-                    { jp: "田中さんの誕生日に、みんなでケーキを買ってあげました。ラキブさんは歌を歌ってくれました。", reading: "たなかさんのたんじょうびに、みんなでケーキをかってあげました。ラキブさんはうたをうたってくれました。", en: "For Tanaka's birthday, everyone bought her a cake together. Rakib sang a song for her.", bn: "তানাকার জন্মদিনে সবাই মিলে একটা কেক কিনে দিল। রাকিব একটা গান গেয়ে শোনাল।" },
-                    { jp: "田中さんは友達にプレゼントを選んでもらいました。とても嬉しそうでした。", reading: "たなかさんはともだちにプレゼントをえらんでもらいました。とてもうれしそうでした。", en: "Tanaka had her friends choose a present for her. She looked very happy.", bn: "তানাকা বন্ধুদের কাছ থেকে একটা উপহার বেছে নিতে বলেছিল। খুব খুশি দেখাচ্ছিল।" },
-                    { jp: "「来年もパーティーをしていただけませんか」と田中さんが冗談を言いました。みんなで笑いました。", reading: "「らいねんもパーティーをしていただけませんか」とたなかさんがじょうだんをいいました。みんなでわらいました。", en: "\"Could you please have a party next year too?\" Tanaka joked. Everyone laughed.", bn: "\"আগামী বছরও একটা পার্টি করবেন কি?\" তানাকা মজা করে বলল। সবাই মিলে হেসে উঠল।" }
+                    { jp: "田中さんの誕生日に、みんなでケーキを買ってあげました。ラキブさんは歌を歌ってくれました。", reading: "たなかさんのたんじょうびに、みんなでケーキをかってあげました。ラキブさんはうたをうたってくれました。", en: "For Tanaka's birthday, everyone bought her a cake together. Rakib sang a song for her.", bn: "তানাকার জন্মদিনে সবাই মিলে একটা কেক কিনে দিল। রাকিব একটা গান গেয়ে শোনাল।", ne: "तानाकाजीको जन्मदिनमा सबैले मिलेर केक किनिदिए। राकिबले उनका लागि गीत गाइदिए।" },
+                    { jp: "田中さんは友達にプレゼントを選んでもらいました。とても嬉しそうでした。", reading: "たなかさんはともだちにプレゼントをえらんでもらいました。とてもうれしそうでした。", en: "Tanaka had her friends choose a present for her. She looked very happy.", bn: "তানাকা বন্ধুদের কাছ থেকে একটা উপহার বেছে নিতে বলেছিল। খুব খুশি দেখাচ্ছিল।", ne: "तानाकाजीले साथीहरूलाई उपहार छान्न लगाइन्। उनी निकै खुसी देखिन्थिन्।" },
+                    { jp: "「来年もパーティーをしていただけませんか」と田中さんが冗談を言いました。みんなで笑いました。", reading: "「らいねんもパーティーをしていただけませんか」とたなかさんがじょうだんをいいました。みんなでわらいました。", en: "\"Could you please have a party next year too?\" Tanaka joked. Everyone laughed.", bn: "\"আগামী বছরও একটা পার্টি করবেন কি?\" তানাকা মজা করে বলল। সবাই মিলে হেসে উঠল।", ne: "'अर्को वर्ष पनि पार्टी गरिदिनुहुन्छ कि?' तानाकाजीले ठट्टा गरिन्। सबैजना हाँसे।" }
                 ]
             }
         ]
@@ -584,17 +584,17 @@ const storiesData = {
             {
                 title: "泳げるようになりました",
                 paragraphs: [
-                    { jp: "ラキブさんは毎日練習しました。今は上手に泳げます。最初は全然泳げませんでした。", reading: "ラキブさんはまいにちれんしゅうしました。いまはじょうずにおよげます。さいしょはぜんぜんおよげませんでした。", en: "Rakib practiced every day. Now he can swim well. At first he couldn't swim at all.", bn: "রাকিব প্রতিদিন অনুশীলন করেছে। এখন সে ভালো সাঁতার কাটতে পারে। প্রথমে একদমই পারত না।" },
-                    { jp: "今は漢字を読むこともできます。少し難しい本も読めます。", reading: "いまはかんじをよむこともできます。すこしむずかしいほんもよめます。", en: "Now he can also read kanji. He can even read slightly difficult books.", bn: "এখন কাঞ্জিও পড়তে পারে। একটু কঠিন বইও পড়তে পারে।" },
-                    { jp: "海の近くに住んでいるので、波の音がいつも聞こえます。窓から海も見えます。", reading: "うみのちかくにすんでいるので、なみのおとがいつもきこえます。まどからうみもみえます。", en: "Since he lives near the sea, he can always hear the sound of the waves. He can also see the sea from the window.", bn: "সমুদ্রের কাছে থাকায় ঢেউয়ের শব্দ সবসময় শোনা যায়। জানালা থেকে সমুদ্রও দেখা যায়।" }
+                    { jp: "ラキブさんは毎日練習しました。今は上手に泳げます。最初は全然泳げませんでした。", reading: "ラキブさんはまいにちれんしゅうしました。いまはじょうずにおよげます。さいしょはぜんぜんおよげませんでした。", en: "Rakib practiced every day. Now he can swim well. At first he couldn't swim at all.", bn: "রাকিব প্রতিদিন অনুশীলন করেছে। এখন সে ভালো সাঁতার কাটতে পারে। প্রথমে একদমই পারত না।", ne: "राकिबले हरेक दिन अभ्यास गरे। अहिले उनी राम्रोसँग पौडी खेल्न सक्छन्। सुरुमा उनी पटक्कै पौडी खेल्न सक्दैनथे।" },
+                    { jp: "今は漢字を読むこともできます。少し難しい本も読めます。", reading: "いまはかんじをよむこともできます。すこしむずかしいほんもよめます。", en: "Now he can also read kanji. He can even read slightly difficult books.", bn: "এখন কাঞ্জিও পড়তে পারে। একটু কঠিন বইও পড়তে পারে।", ne: "अहिले उनी कान्जी पनि पढ्न सक्छन्। अलि गाह्रा किताब पनि पढ्न सक्छन्।" },
+                    { jp: "海の近くに住んでいるので、波の音がいつも聞こえます。窓から海も見えます。", reading: "うみのちかくにすんでいるので、なみのおとがいつもきこえます。まどからうみもみえます。", en: "Since he lives near the sea, he can always hear the sound of the waves. He can also see the sea from the window.", bn: "সমুদ্রের কাছে থাকায় ঢেউয়ের শব্দ সবসময় শোনা যায়। জানালা থেকে সমুদ্রও দেখা যায়।", ne: "समुद्र नजिकै बस्ने भएकाले उनलाई सधैं छालको आवाज सुनिन्छ। झ्यालबाट समुद्र पनि देखिन्छ।" }
                 ]
             },
             {
                 title: "運転できますか",
                 paragraphs: [
-                    { jp: "田中さんは車を運転することができます。でも、まだ夜は運転できません。", reading: "たなかさんはくるまをうんてんすることができます。でも、まだよるはうんてんできません。", en: "Tanaka is able to drive a car. But she still can't drive at night.", bn: "তানাকা গাড়ি চালাতে পারে। তবে এখনও রাতে চালাতে পারে না।" },
-                    { jp: "遠くに山が見えます。天気がいい日は、富士山も見えるそうです。", reading: "とおくにやまがみえます。てんきがいいひは、ふじさんもみえるそうです。", en: "You can see mountains in the distance. On days with good weather, apparently you can even see Mt. Fuji.", bn: "দূরে পাহাড় দেখা যায়। আবহাওয়া ভালো থাকলে নাকি ফুজি পাহাড়ও দেখা যায়।" },
-                    { jp: "静かな場所なので、鳥の声もよく聞こえます。ここでなら、ゆっくり休めます。", reading: "しずかなばしょなので、とりのこえもよくきこえます。ここでなら、ゆっくりやすめます。", en: "Since it's a quiet place, you can hear birds well too. If it's here, you can rest peacefully.", bn: "শান্ত জায়গা বলে পাখির ডাকও ভালোভাবে শোনা যায়। এখানে হলে আরামে বিশ্রাম নেওয়া যায়।" }
+                    { jp: "田中さんは車を運転することができます。でも、まだ夜は運転できません。", reading: "たなかさんはくるまをうんてんすることができます。でも、まだよるはうんてんできません。", en: "Tanaka is able to drive a car. But she still can't drive at night.", bn: "তানাকা গাড়ি চালাতে পারে। তবে এখনও রাতে চালাতে পারে না।", ne: "तानाकाजी कार चलाउन सक्छिन्। तर अझै राति चलाउन सक्दिनन्।" },
+                    { jp: "遠くに山が見えます。天気がいい日は、富士山も見えるそうです。", reading: "とおくにやまがみえます。てんきがいいひは、ふじさんもみえるそうです。", en: "You can see mountains in the distance. On days with good weather, apparently you can even see Mt. Fuji.", bn: "দূরে পাহাড় দেখা যায়। আবহাওয়া ভালো থাকলে নাকি ফুজি পাহাড়ও দেখা যায়।", ne: "टाढा पहाडहरू देखिन्छन्। मौसम राम्रो भएको दिन फुजी हिमाल पनि देखिन्छ रे।" },
+                    { jp: "静かな場所なので、鳥の声もよく聞こえます。ここでなら、ゆっくり休めます。", reading: "しずかなばしょなので、とりのこえもよくきこえます。ここでなら、ゆっくりやすめます。", en: "Since it's a quiet place, you can hear birds well too. If it's here, you can rest peacefully.", bn: "শান্ত জায়গা বলে পাখির ডাকও ভালোভাবে শোনা যায়। এখানে হলে আরামে বিশ্রাম নেওয়া যায়।", ne: "शान्त ठाउँ भएकाले चराको आवाज पनि राम्ररी सुनिन्छ। यहाँ भए शान्तिसँग आराम गर्न सकिन्छ।" }
                 ]
             }
         ]
@@ -606,17 +606,17 @@ const storiesData = {
             {
                 title: "財布を盗まれました",
                 paragraphs: [
-                    { jp: "昨日、電車の中で財布を盗まれました。とても驚きました。", reading: "きのう、でんしゃのなかでさいふをぬすまれました。とてもおどろきました。", en: "Yesterday, my wallet was stolen on the train. I was very surprised.", bn: "গতকাল ট্রেনের ভেতরে মানিব্যাগ চুরি হয়ে গিয়েছিল। খুব অবাক হয়েছিলাম।" },
-                    { jp: "駅員に色々と質問されましたが、財布はまだ見つかっていません。", reading: "えきいんにいろいろとしつもんされましたが、さいふはまだみつかっていません。", en: "The station staff asked me various questions, but the wallet still hasn't been found.", bn: "স্টেশনের কর্মীরা নানারকম প্রশ্ন করেছিলেন, তবে মানিব্যাগ এখনো পাওয়া যায়নি।" },
-                    { jp: "この駅は多くの人によって毎日使われています。もっと気をつけなければなりません。", reading: "このえきはおおくのひとによってまいにちつかわれています。もっときをつけなければなりません。", en: "This station is used by many people every day. I have to be more careful.", bn: "এই স্টেশনটা প্রতিদিন অনেক মানুষ ব্যবহার করে। আরও সাবধান থাকতে হবে।" }
+                    { jp: "昨日、電車の中で財布を盗まれました。とても驚きました。", reading: "きのう、でんしゃのなかでさいふをぬすまれました。とてもおどろきました。", en: "Yesterday, my wallet was stolen on the train. I was very surprised.", bn: "গতকাল ট্রেনের ভেতরে মানিব্যাগ চুরি হয়ে গিয়েছিল। খুব অবাক হয়েছিলাম।", ne: "हिजो रेलमा मेरो बटुवा चोरियो। म निकै छक्क परें।" },
+                    { jp: "駅員に色々と質問されましたが、財布はまだ見つかっていません。", reading: "えきいんにいろいろとしつもんされましたが、さいふはまだみつかっていません。", en: "The station staff asked me various questions, but the wallet still hasn't been found.", bn: "স্টেশনের কর্মীরা নানারকম প্রশ্ন করেছিলেন, তবে মানিব্যাগ এখনো পাওয়া যায়নি।", ne: "स्टेसनका कर्मचारीले मलाई विभिन्न प्रश्न सोधे, तर बटुवा अझै भेटिएको छैन।" },
+                    { jp: "この駅は多くの人によって毎日使われています。もっと気をつけなければなりません。", reading: "このえきはおおくのひとによってまいにちつかわれています。もっときをつけなければなりません。", en: "This station is used by many people every day. I have to be more careful.", bn: "এই স্টেশনটা প্রতিদিন অনেক মানুষ ব্যবহার করে। আরও সাবধান থাকতে হবে।", ne: "यो स्टेसन हरेक दिन धेरै मानिसले प्रयोग गर्छन्। म अझ होसियार हुनुपर्छ।" }
                 ]
             },
             {
                 title: "有名な小説",
                 paragraphs: [
-                    { jp: "この小説は世界中の人に読まれています。有名な作家によって書かれました。", reading: "このしょうせつはせかいじゅうのひとによまれています。ゆうめいなさっかによってかかれました。", en: "This novel is read by people all over the world. It was written by a famous author.", bn: "এই উপন্যাসটা সারা বিশ্বের মানুষ পড়ে। একজন বিখ্যাত লেখক এটা লিখেছিলেন।" },
-                    { jp: "子供のとき、母によく読んでもらいました。だから、この本にとても好かれています。", reading: "こどものとき、ははによくよんでもらいました。だから、このほんにとてもすかれています。", en: "As a child, my mother often read it to me. That's why this book is very much loved by me.", bn: "ছোটবেলায় মা প্রায়ই আমাকে পড়ে শোনাতেন। তাই এই বইটা খুব প্রিয়।" },
-                    { jp: "最近、この小説は映画にもされました。多くの人に見られているそうです。", reading: "さいきん、このしょうせつはえいがにもされました。おおくのひとにみられているそうです。", en: "Recently, this novel was also made into a movie. Apparently it's being watched by many people.", bn: "সম্প্রতি এই উপন্যাসটা সিনেমাও বানানো হয়েছে। শোনা যায় অনেক মানুষ এটা দেখছেন।" }
+                    { jp: "この小説は世界中の人に読まれています。有名な作家によって書かれました。", reading: "このしょうせつはせかいじゅうのひとによまれています。ゆうめいなさっかによってかかれました。", en: "This novel is read by people all over the world. It was written by a famous author.", bn: "এই উপন্যাসটা সারা বিশ্বের মানুষ পড়ে। একজন বিখ্যাত লেখক এটা লিখেছিলেন।", ne: "यो उपन्यास संसारभरका मानिसहरूले पढ्छन्। यो एक प्रसिद्ध लेखकद्वारा लेखिएको हो।" },
+                    { jp: "子供のとき、母によく読んでもらいました。だから、この本にとても好かれています。", reading: "こどものとき、ははによくよんでもらいました。だから、このほんにとてもすかれています。", en: "As a child, my mother often read it to me. That's why this book is very much loved by me.", bn: "ছোটবেলায় মা প্রায়ই আমাকে পড়ে শোনাতেন। তাই এই বইটা খুব প্রিয়।", ne: "सानो छँदा आमाले मलाई प्रायः पढेर सुनाउनुहुन्थ्यो। त्यसैले यो किताब मलाई निकै प्यारो छ।" },
+                    { jp: "最近、この小説は映画にもされました。多くの人に見られているそうです。", reading: "さいきん、このしょうせつはえいがにもされました。おおくのひとにみられているそうです。", en: "Recently, this novel was also made into a movie. Apparently it's being watched by many people.", bn: "সম্প্রতি এই উপন্যাসটা সিনেমাও বানানো হয়েছে। শোনা যায় অনেক মানুষ এটা দেখছেন।", ne: "हालै यो उपन्यासमा सिनेमा पनि बन्यो। धेरै मानिसले हेरिरहेका छन् रे।" }
                 ]
             }
         ]
@@ -628,17 +628,17 @@ const storiesData = {
             {
                 title: "子供に野菜を食べさせます",
                 paragraphs: [
-                    { jp: "田中さんは子供に毎日野菜を食べさせます。子供は野菜が好きではありませんが、頑張って食べます。", reading: "たなかさんはこどもにまいにちやさいをたべさせます。こどもはやさいがすきではありませんが、がんばってたべます。", en: "Tanaka makes her child eat vegetables every day. The child doesn't like vegetables, but tries hard to eat them.", bn: "তানাকা প্রতিদিন বাচ্চাকে সবজি খাওয়ায়। বাচ্চা সবজি পছন্দ করে না, তবে চেষ্টা করে খায়।" },
-                    { jp: "週末は、子供を公園で自由に遊ばせます。とても楽しそうです。", reading: "しゅうまつは、こどもをこうえんでじゆうにあそばせます。とてもたのしそうです。", en: "On weekends, she lets the child play freely at the park. He looks very happy.", bn: "সপ্তাহান্তে বাচ্চাকে পার্কে স্বাধীনভাবে খেলতে দেয়। খুব আনন্দিত দেখায়।" },
-                    { jp: "「今日は休ませてください」と子供が言いました。「分かりました」と田中さんは答えました。", reading: "「きょうはやすませてください」とこどもがいいました。「わかりました」とたなかさんはこたえました。", en: "\"Please let me rest today,\" the child said. \"Okay,\" Tanaka answered.", bn: "\"আজ বিশ্রাম নিতে দাও\" বাচ্চা বলল। \"ঠিক আছে\" তানাকা উত্তর দিল।" }
+                    { jp: "田中さんは子供に毎日野菜を食べさせます。子供は野菜が好きではありませんが、頑張って食べます。", reading: "たなかさんはこどもにまいにちやさいをたべさせます。こどもはやさいがすきではありませんが、がんばってたべます。", en: "Tanaka makes her child eat vegetables every day. The child doesn't like vegetables, but tries hard to eat them.", bn: "তানাকা প্রতিদিন বাচ্চাকে সবজি খাওয়ায়। বাচ্চা সবজি পছন্দ করে না, তবে চেষ্টা করে খায়।", ne: "तानाकाजी बच्चालाई हरेक दिन तरकारी खुवाउँछिन्। बच्चालाई तरकारी मन पर्दैन, तर खान मेहनत गर्छ।" },
+                    { jp: "週末は、子供を公園で自由に遊ばせます。とても楽しそうです。", reading: "しゅうまつは、こどもをこうえんでじゆうにあそばせます。とてもたのしそうです。", en: "On weekends, she lets the child play freely at the park. He looks very happy.", bn: "সপ্তাহান্তে বাচ্চাকে পার্কে স্বাধীনভাবে খেলতে দেয়। খুব আনন্দিত দেখায়।", ne: "सप्ताहान्तमा उनी बच्चालाई पार्कमा स्वतन्त्र रूपमा खेल्न दिन्छिन्। बच्चा निकै खुसी देखिन्छ।" },
+                    { jp: "「今日は休ませてください」と子供が言いました。「分かりました」と田中さんは答えました。", reading: "「きょうはやすませてください」とこどもがいいました。「わかりました」とたなかさんはこたえました。", en: "\"Please let me rest today,\" the child said. \"Okay,\" Tanaka answered.", bn: "\"আজ বিশ্রাম নিতে দাও\" বাচ্চা বলল। \"ঠিক আছে\" তানাকা উত্তর দিল।", ne: "'आज मलाई आराम गर्न दिनुहोस्,' बच्चाले भन्यो। 'हुन्छ,' तानाकाजीले जवाफ दिइन्।" }
                 ]
             },
             {
                 title: "発表させてもらいました",
                 paragraphs: [
-                    { jp: "会議で、部長は私に意見を発表させてくれました。とても緊張しました。", reading: "かいぎで、ぶちょうはわたしにいけんをはっぴょうさせてくれました。とてもきんちょうしました。", en: "At the meeting, the department head let me present my opinion. I was very nervous.", bn: "মিটিংয়ে ম্যানেজার আমাকে মতামত উপস্থাপন করতে দিয়েছিলেন। খুব নার্ভাস লাগছিল।" },
-                    { jp: "「新しいプロジェクトを担当させていただけますか」と課長に聞きました。", reading: "「あたらしいプロジェクトをたんとうさせていただけますか」とかちょうにききました。", en: "\"Could you please let me be in charge of the new project?\" I asked the section chief.", bn: "\"নতুন প্রকল্পের দায়িত্ব দেওয়া যাবে কি?\" সেকশন চিফকে জিজ্ঞেস করলাম।" },
-                    { jp: "課長は喜んで、担当させてくれました。頑張って働こうと思います。", reading: "かちょうはよろこんで、たんとうさせてくれました。がんばってはたらこうとおもいます。", en: "The section chief happily let me take charge. I'm thinking of working hard.", bn: "সেকশন চিফ খুশি হয়ে দায়িত্ব দিলেন। কঠোর পরিশ্রম করব বলে ভাবছি।" }
+                    { jp: "会議で、部長は私に意見を発表させてくれました。とても緊張しました。", reading: "かいぎで、ぶちょうはわたしにいけんをはっぴょうさせてくれました。とてもきんちょうしました。", en: "At the meeting, the department head let me present my opinion. I was very nervous.", bn: "মিটিংয়ে ম্যানেজার আমাকে মতামত উপস্থাপন করতে দিয়েছিলেন। খুব নার্ভাস লাগছিল।", ne: "बैठकमा विभाग प्रमुखले मलाई आफ्नो राय प्रस्तुत गर्न दिनुभयो। म निकै नर्भस थिएँ।" },
+                    { jp: "「新しいプロジェクトを担当させていただけますか」と課長に聞きました。", reading: "「あたらしいプロジェクトをたんとうさせていただけますか」とかちょうにききました。", en: "\"Could you please let me be in charge of the new project?\" I asked the section chief.", bn: "\"নতুন প্রকল্পের দায়িত্ব দেওয়া যাবে কি?\" সেকশন চিফকে জিজ্ঞেস করলাম।", ne: "'नयाँ परियोजनाको जिम्मा मलाई दिनुहुन्छ कि?' मैले शाखा प्रमुखलाई सोधें।" },
+                    { jp: "課長は喜んで、担当させてくれました。頑張って働こうと思います。", reading: "かちょうはよろこんで、たんとうさせてくれました。がんばってはたらこうとおもいます。", en: "The section chief happily let me take charge. I'm thinking of working hard.", bn: "সেকশন চিফ খুশি হয়ে দায়িত্ব দিলেন। কঠোর পরিশ্রম করব বলে ভাবছি।", ne: "शाखा प्रमुखले खुसीसाथ मलाई जिम्मा दिनुभयो। म मेहनत गर्ने सोच्दैछु।" }
                 ]
             }
         ]
@@ -650,17 +650,17 @@ const storiesData = {
             {
                 title: "母に野菜を食べさせられました",
                 paragraphs: [
-                    { jp: "子供のころ、母に毎日野菜を食べさせられました。あまり好きではありませんでした。", reading: "こどものころ、ははにまいにちやさいをたべさせられました。あまりすきではありませんでした。", en: "When I was a child, my mother made me eat vegetables every day. I didn't like it very much.", bn: "ছোটবেলায় মা প্রতিদিন জোর করে সবজি খাওয়াতেন। খুব একটা পছন্দ ছিল না।" },
-                    { jp: "学校でも、漢字を百回書かされました。手が疲れました。", reading: "がっこうでも、かんじをひゃっかいかかされました。てがつかれました。", en: "At school too, I was made to write kanji a hundred times. My hand got tired.", bn: "স্কুলেও কাঞ্জি একশোবার লিখতে বাধ্য করা হতো। হাত ক্লান্ত হয়ে যেত।" },
-                    { jp: "でも、その映画を見て、本当に泣かされました。感動的な話でした。", reading: "でも、そのえいがをみて、ほんとうになかされました。かんどうてきなはなしでした。", en: "But watching that movie really made me cry. It was a moving story.", bn: "তবে ওই সিনেমাটা দেখে সত্যিই কাঁদতে বাধ্য হয়েছিলাম। খুবই হৃদয়স্পর্শী গল্প ছিল।" }
+                    { jp: "子供のころ、母に毎日野菜を食べさせられました。あまり好きではありませんでした。", reading: "こどものころ、ははにまいにちやさいをたべさせられました。あまりすきではありませんでした。", en: "When I was a child, my mother made me eat vegetables every day. I didn't like it very much.", bn: "ছোটবেলায় মা প্রতিদিন জোর করে সবজি খাওয়াতেন। খুব একটা পছন্দ ছিল না।", ne: "सानो छँदा आमाले मलाई हरेक दिन तरकारी खुवाउनुहुन्थ्यो। मलाई त्यति मन पर्दैनथ्यो।" },
+                    { jp: "学校でも、漢字を百回書かされました。手が疲れました。", reading: "がっこうでも、かんじをひゃっかいかかされました。てがつかれました。", en: "At school too, I was made to write kanji a hundred times. My hand got tired.", bn: "স্কুলেও কাঞ্জি একশোবার লিখতে বাধ্য করা হতো। হাত ক্লান্ত হয়ে যেত।", ne: "स्कुलमा पनि कान्जी सय पटक लेख्न लगाइन्थ्यो। हात थाक्थ्यो।" },
+                    { jp: "でも、その映画を見て、本当に泣かされました。感動的な話でした。", reading: "でも、そのえいがをみて、ほんとうになかされました。かんどうてきなはなしでした。", en: "But watching that movie really made me cry. It was a moving story.", bn: "তবে ওই সিনেমাটা দেখে সত্যিই কাঁদতে বাধ্য হয়েছিলাম। খুবই হৃদয়স্পর্শী গল্প ছিল।", ne: "तर त्यो सिनेमाले साँच्चै मलाई रुवायो। भावुक कथा थियो।" }
                 ]
             },
             {
                 title: "驚かされることが多いです",
                 paragraphs: [
-                    { jp: "田中さんの話にはいつも驚かされます。とても面白い経験をたくさんしています。", reading: "たなかさんのはなしにはいつもおどろかされます。とてもおもしろいけいけんをたくさんしています。", en: "I'm always surprised by Tanaka's stories. She's had a lot of very interesting experiences.", bn: "তানাকার গল্পে সবসময়ই অবাক হয়ে যাই। খুব মজার অনেক অভিজ্ঞতা তার আছে।" },
-                    { jp: "先週、パーティーで歌を歌わされました。恥ずかしかったですが、楽しかったです。", reading: "せんしゅう、パーティーでうたをうたわされました。はずかしかったですが、たのしかったです。", en: "Last week, I was made to sing a song at a party. It was embarrassing, but fun.", bn: "গত সপ্তাহে পার্টিতে জোর করে গান গাওয়ানো হয়েছিল। লজ্জা লাগলেও মজা হয়েছিল।" },
-                    { jp: "子供の一言に、よく考えさせられます。子供から学ぶことも多いです。", reading: "こどものひとことに、よくかんがえさせられます。こどもからまなぶこともおおいです。", en: "Children's remarks often make me think. There's a lot to learn from children too.", bn: "বাচ্চাদের একটা কথায় প্রায়ই ভাবতে বাধ্য হই। বাচ্চাদের কাছ থেকেও অনেক কিছু শেখার আছে।" }
+                    { jp: "田中さんの話にはいつも驚かされます。とても面白い経験をたくさんしています。", reading: "たなかさんのはなしにはいつもおどろかされます。とてもおもしろいけいけんをたくさんしています。", en: "I'm always surprised by Tanaka's stories. She's had a lot of very interesting experiences.", bn: "তানাকার গল্পে সবসময়ই অবাক হয়ে যাই। খুব মজার অনেক অভিজ্ঞতা তার আছে।", ne: "तानाकाजीका कथाले म सधैं अचम्मित हुन्छु। उनका धेरै रोचक अनुभव छन्।" },
+                    { jp: "先週、パーティーで歌を歌わされました。恥ずかしかったですが、楽しかったです。", reading: "せんしゅう、パーティーでうたをうたわされました。はずかしかったですが、たのしかったです。", en: "Last week, I was made to sing a song at a party. It was embarrassing, but fun.", bn: "গত সপ্তাহে পার্টিতে জোর করে গান গাওয়ানো হয়েছিল। লজ্জা লাগলেও মজা হয়েছিল।", ne: "गत हप्ता पार्टीमा मलाई गीत गाउन लगाइयो। लाज लाग्यो, तर रमाइलो भयो।" },
+                    { jp: "子供の一言に、よく考えさせられます。子供から学ぶことも多いです。", reading: "こどものひとことに、よくかんがえさせられます。こどもからまなぶこともおおいです。", en: "Children's remarks often make me think. There's a lot to learn from children too.", bn: "বাচ্চাদের একটা কথায় প্রায়ই ভাবতে বাধ্য হই। বাচ্চাদের কাছ থেকেও অনেক কিছু শেখার আছে।", ne: "बच्चाका कुराले मलाई प्रायः सोच्न बाध्य बनाउँछन्। बच्चाबाट पनि सिक्ने कुरा धेरै छन्।" }
                 ]
             }
         ]
@@ -672,17 +672,17 @@ const storiesData = {
             {
                 title: "社長がいらっしゃいます",
                 paragraphs: [
-                    { jp: "明日、社長が会社にいらっしゃいます。みんな緊張しています。", reading: "あした、しゃちょうがかいしゃにいらっしゃいます。みんなきんちょうしています。", en: "Tomorrow, the president will come to the office. Everyone is nervous.", bn: "আগামীকাল প্রেসিডেন্ট অফিসে আসবেন। সবাই নার্ভাস।" },
-                    { jp: "「資料をもうお読みになりましたか」と部長が聞きました。", reading: "「しりょうをもうおよみになりましたか」とぶちょうがききました。", en: "\"Have you already read the materials?\" the department head asked.", bn: "\"কাগজপত্র ইতিমধ্যে পড়েছেন কি?\" ম্যানেজার জিজ্ঞেস করলেন।" },
-                    { jp: "「どうぞこちらにお座りください」と社員が案内しました。社長はにこにこしていました。", reading: "「どうぞこちらにおすわりください」としゃいんがあんないしました。しゃちょうはにこにこしていました。", en: "\"Please sit here,\" an employee showed him. The president was smiling.", bn: "\"দয়া করে এখানে বসুন\" একজন কর্মী নির্দেশ দিলেন। প্রেসিডেন্ট মিটমিট করে হাসছিলেন।" }
+                    { jp: "明日、社長が会社にいらっしゃいます。みんな緊張しています。", reading: "あした、しゃちょうがかいしゃにいらっしゃいます。みんなきんちょうしています。", en: "Tomorrow, the president will come to the office. Everyone is nervous.", bn: "আগামীকাল প্রেসিডেন্ট অফিসে আসবেন। সবাই নার্ভাস।", ne: "भोलि अध्यक्षज्यू अफिस आउनुहुन्छ। सबैजना नर्भस छन्।" },
+                    { jp: "「資料をもうお読みになりましたか」と部長が聞きました。", reading: "「しりょうをもうおよみになりましたか」とぶちょうがききました。", en: "\"Have you already read the materials?\" the department head asked.", bn: "\"কাগজপত্র ইতিমধ্যে পড়েছেন কি?\" ম্যানেজার জিজ্ঞেস করলেন।", ne: "'सामग्री पढिसक्नुभयो?' विभाग प्रमुखले सोध्नुभयो।" },
+                    { jp: "「どうぞこちらにお座りください」と社員が案内しました。社長はにこにこしていました。", reading: "「どうぞこちらにおすわりください」としゃいんがあんないしました。しゃちょうはにこにこしていました。", en: "\"Please sit here,\" an employee showed him. The president was smiling.", bn: "\"দয়া করে এখানে বসুন\" একজন কর্মী নির্দেশ দিলেন। প্রেসিডেন্ট মিটমিট করে হাসছিলেন।", ne: "'कृपया यहाँ बस्नुहोस्,' एक कर्मचारीले देखाए। अध्यक्षज्यू मुस्कुराइरहनुभएको थियो।" }
                 ]
             },
             {
                 title: "先生がおっしゃいました",
                 paragraphs: [
-                    { jp: "山田先生は、明日試験があるとおっしゃいました。学生は驚きました。", reading: "やまだせんせいは、あしたしけんがあるとおっしゃいました。がくせいはおどろきました。", en: "Yamada-sensei said that there's a test tomorrow. The students were surprised.", bn: "ইয়ামাদা শিক্ষক বললেন যে আগামীকাল পরীক্ষা আছে। শিক্ষার্থীরা অবাক হলো।" },
-                    { jp: "「静かに勉強なさってください」と先生はおっしゃいました。", reading: "「しずかにべんきょうなさってください」とせんせいはおっしゃいました。", en: "\"Please study quietly,\" the teacher said.", bn: "\"চুপচাপ পড়াশোনা করুন\" শিক্ষক বললেন।" },
-                    { jp: "先生はいつも学生のことをよくご覧になっています。とても優しい先生です。", reading: "せんせいはいつもがくせいのことをよくごらんになっています。とてもやさしいせんせいです。", en: "The teacher always watches over the students carefully. A very kind teacher.", bn: "শিক্ষক সবসময় শিক্ষার্থীদের ভালোভাবে খেয়াল রাখেন। খুবই ভালো শিক্ষক।" }
+                    { jp: "山田先生は、明日試験があるとおっしゃいました。学生は驚きました。", reading: "やまだせんせいは、あしたしけんがあるとおっしゃいました。がくせいはおどろきました。", en: "Yamada-sensei said that there's a test tomorrow. The students were surprised.", bn: "ইয়ামাদা শিক্ষক বললেন যে আগামীকাল পরীক্ষা আছে। শিক্ষার্থীরা অবাক হলো।", ne: "यामादा गुरुले भोलि परीक्षा छ भन्नुभयो। विद्यार्थीहरू छक्क परे।" },
+                    { jp: "「静かに勉強なさってください」と先生はおっしゃいました。", reading: "「しずかにべんきょうなさってください」とせんせいはおっしゃいました。", en: "\"Please study quietly,\" the teacher said.", bn: "\"চুপচাপ পড়াশোনা করুন\" শিক্ষক বললেন।", ne: "'कृपया चुपचाप पढ्नुहोस्,' शिक्षकले भन्नुभयो।" },
+                    { jp: "先生はいつも学生のことをよくご覧になっています。とても優しい先生です。", reading: "せんせいはいつもがくせいのことをよくごらんになっています。とてもやさしいせんせいです。", en: "The teacher always watches over the students carefully. A very kind teacher.", bn: "শিক্ষক সবসময় শিক্ষার্থীদের ভালোভাবে খেয়াল রাখেন। খুবই ভালো শিক্ষক।", ne: "शिक्षक सधैं विद्यार्थीहरूलाई ध्यानपूर्वक हेर्नुहुन्छ। निकै दयालु शिक्षक।" }
                 ]
             }
         ]
@@ -694,17 +694,17 @@ const storiesData = {
             {
                 title: "面接の日",
                 paragraphs: [
-                    { jp: "面接の日、ラキブさんは「ラキブと申します」と自己紹介しました。", reading: "めんせつのひ、ラキブさんは「ラキブともうします」とじこしょうかいしました。", en: "On the day of the interview, Rakib introduced himself, saying, \"My name is Rakib.\"", bn: "ইন্টারভিউয়ের দিন রাকিব \"আমার নাম রাকিব\" বলে নিজের পরিচয় দিল।" },
-                    { jp: "「資料は拝見しました」と言って、質問に答えました。", reading: "「しりょうははいけんしました」といって、しつもんにこたえました。", en: "He said, \"I have looked over the materials,\" and answered the questions.", bn: "\"কাগজপত্র দেখে নিয়েছি\" বলে প্রশ্নের উত্তর দিল।" },
-                    { jp: "面接官に「弊社のことをご存じですか」と聞かれ、「はい、存じております」と答えました。", reading: "めんせつかんに「へいしゃのことをごぞんじですか」ときかれ、「はい、ぞんじております」とこたえました。", en: "When the interviewer asked, \"Do you know about our company?\" he answered, \"Yes, I am aware of it.\"", bn: "ইন্টারভিউয়ার জিজ্ঞেস করলেন, \"আমাদের কোম্পানি সম্পর্কে জানেন কি?\" উত্তর দিল, \"হ্যাঁ, জানি।\"" }
+                    { jp: "面接の日、ラキブさんは「ラキブと申します」と自己紹介しました。", reading: "めんせつのひ、ラキブさんは「ラキブともうします」とじこしょうかいしました。", en: "On the day of the interview, Rakib introduced himself, saying, \"My name is Rakib.\"", bn: "ইন্টারভিউয়ের দিন রাকিব \"আমার নাম রাকিব\" বলে নিজের পরিচয় দিল।", ne: "अन्तर्वार्ताको दिन राकिबले 'मेरो नाम राकिब हो' भनेर आफ्नो परिचय दिए।" },
+                    { jp: "「資料は拝見しました」と言って、質問に答えました。", reading: "「しりょうははいけんしました」といって、しつもんにこたえました。", en: "He said, \"I have looked over the materials,\" and answered the questions.", bn: "\"কাগজপত্র দেখে নিয়েছি\" বলে প্রশ্নের উত্তর দিল।", ne: "उनले 'मैले सामग्री हेरिसकेको छु' भनेर प्रश्नहरूको उत्तर दिए।" },
+                    { jp: "面接官に「弊社のことをご存じですか」と聞かれ、「はい、存じております」と答えました。", reading: "めんせつかんに「へいしゃのことをごぞんじですか」ときかれ、「はい、ぞんじております」とこたえました。", en: "When the interviewer asked, \"Do you know about our company?\" he answered, \"Yes, I am aware of it.\"", bn: "ইন্টারভিউয়ার জিজ্ঞেস করলেন, \"আমাদের কোম্পানি সম্পর্কে জানেন কি?\" উত্তর দিল, \"হ্যাঁ, জানি।\"", ne: "अन्तर्वार्ताकारले 'हाम्रो कम्पनीबारे थाहा छ?' भनेर सोध्दा उनले 'हजुर, मलाई थाहा छ' भनी जवाफ दिए।" }
                 ]
             },
             {
                 title: "お客様への挨拶",
                 paragraphs: [
-                    { jp: "店員は「いらっしゃいませ」と挨拶して、「少々お待ちください」と言いました。", reading: "てんいんは「いらっしゃいませ」とあいさつして、「しょうしょうおまちください」といいました。", en: "The clerk greeted, \"Welcome,\" and said, \"Please wait a moment.\"", bn: "দোকানি \"স্বাগতম\" বলে সম্ভাষণ করে বলল, \"একটু অপেক্ষা করুন।\"" },
-                    { jp: "「こちらの資料をお持ちいたしました」と丁寧に渡しました。", reading: "「こちらのしりょうをおもちいたしました」とていねいにわたしました。", en: "\"I have brought these materials,\" they said, handing them over politely.", bn: "\"এই কাগজপত্রগুলো নিয়ে এসেছি\" বিনয়ের সাথে হাতে দিল।" },
-                    { jp: "お客様に「どうぞ召し上がってください」とお菓子を差し上げました。", reading: "おきゃくさまに「どうぞめしあがってください」とおかしをさしあげました。", en: "They offered the customer sweets, saying, \"Please go ahead and enjoy these.\"", bn: "গ্রাহককে \"দয়া করে খেয়ে নিন\" বলে মিষ্টি দিলেন।" }
+                    { jp: "店員は「いらっしゃいませ」と挨拶して、「少々お待ちください」と言いました。", reading: "てんいんは「いらっしゃいませ」とあいさつして、「しょうしょうおまちください」といいました。", en: "The clerk greeted, \"Welcome,\" and said, \"Please wait a moment.\"", bn: "দোকানি \"স্বাগতম\" বলে সম্ভাষণ করে বলল, \"একটু অপেক্ষা করুন।\"", ne: "कर्मचारीले 'स्वागत छ' भनेर अभिवादन गरे र 'कृपया एकछिन पर्खनुहोस्' भने।" },
+                    { jp: "「こちらの資料をお持ちいたしました」と丁寧に渡しました。", reading: "「こちらのしりょうをおもちいたしました」とていねいにわたしました。", en: "\"I have brought these materials,\" they said, handing them over politely.", bn: "\"এই কাগজপত্রগুলো নিয়ে এসেছি\" বিনয়ের সাথে হাতে দিল।", ne: "'यी सामग्री ल्याएको छु' भन्दै नम्रतापूर्वक हस्तान्तरण गरे।" },
+                    { jp: "お客様に「どうぞ召し上がってください」とお菓子を差し上げました。", reading: "おきゃくさまに「どうぞめしあがってください」とおかしをさしあげました。", en: "They offered the customer sweets, saying, \"Please go ahead and enjoy these.\"", bn: "গ্রাহককে \"দয়া করে খেয়ে নিন\" বলে মিষ্টি দিলেন।", ne: "'कृपया लिनुहोस्' भन्दै उनले ग्राहकलाई मिठाई दिए।" }
                 ]
             }
         ]
@@ -716,17 +716,17 @@ const storiesData = {
             {
                 title: "先生の言葉",
                 paragraphs: [
-                    { jp: "高校のとき、先生はよく「早く来い」と言いました。とても厳しかったです。", reading: "こうこうのとき、せんせいはよく「はやくこい」といいました。とてもきびしかったです。", en: "In high school, the teacher often said, \"Come quickly!\" He was very strict.", bn: "হাইস্কুলে শিক্ষক প্রায়ই বলতেন \"তাড়াতাড়ি আয়!\" খুব কঠোর ছিলেন।" },
-                    { jp: "「廊下を走るな」というルールもありました。「宿題を忘れるな」ともよく言われました。", reading: "「ろうかをはしるな」というルールもありました。「しゅくだいをわすれるな」ともよくいわれました。", en: "There was also a rule, \"Don't run in the hallway.\" I was also often told, \"Don't forget your homework.\"", bn: "\"বারান্দায় দৌড়াবি না\" এমন নিয়মও ছিল। \"হোমওয়ার্ক ভুলবি না\" এটাও প্রায়ই শুনতাম।" },
-                    { jp: "母にも「野菜を食べなさい」とよく言われました。今、懐かしく思い出します。", reading: "ははにも「やさいをたべなさい」とよくいわれました。いま、なつかしくおもいだします。", en: "My mother also often told me, \"Eat your vegetables.\" Now, I recall it fondly.", bn: "মায়ের কাছ থেকেও প্রায়ই শুনতাম \"সবজি খাও।\" এখন নস্টালজিক লাগে মনে পড়লে।" }
+                    { jp: "高校のとき、先生はよく「早く来い」と言いました。とても厳しかったです。", reading: "こうこうのとき、せんせいはよく「はやくこい」といいました。とてもきびしかったです。", en: "In high school, the teacher often said, \"Come quickly!\" He was very strict.", bn: "হাইস্কুলে শিক্ষক প্রায়ই বলতেন \"তাড়াতাড়ি আয়!\" খুব কঠোর ছিলেন।", ne: "उच्च माध्यमिकमा शिक्षक प्रायः 'छिटो आइज!' भन्नुहुन्थ्यो। उहाँ निकै कडा हुनुहुन्थ्यो।" },
+                    { jp: "「廊下を走るな」というルールもありました。「宿題を忘れるな」ともよく言われました。", reading: "「ろうかをはしるな」というルールもありました。「しゅくだいをわすれるな」ともよくいわれました。", en: "There was also a rule, \"Don't run in the hallway.\" I was also often told, \"Don't forget your homework.\"", bn: "\"বারান্দায় দৌড়াবি না\" এমন নিয়মও ছিল। \"হোমওয়ার্ক ভুলবি না\" এটাও প্রায়ই শুনতাম।", ne: "'करिडोरमा नदौड' भन्ने नियम पनि थियो। मलाई 'गृहकार्य नबिर्स' पनि प्रायः भनिन्थ्यो।" },
+                    { jp: "母にも「野菜を食べなさい」とよく言われました。今、懐かしく思い出します。", reading: "ははにも「やさいをたべなさい」とよくいわれました。いま、なつかしくおもいだします。", en: "My mother also often told me, \"Eat your vegetables.\" Now, I recall it fondly.", bn: "মায়ের কাছ থেকেও প্রায়ই শুনতাম \"সবজি খাও।\" এখন নস্টালজিক লাগে মনে পড়লে।", ne: "आमाले पनि मलाई प्रायः 'तरकारी खाऊ' भन्नुहुन्थ्यो। अहिले ती कुरा मायालु सम्झना बनेका छन्।" }
                 ]
             },
             {
                 title: "危ないから、触るな",
                 paragraphs: [
-                    { jp: "工事現場に「危ないから、入るな」という看板がありました。", reading: "こうじげんばに「あぶないから、はいるな」というかんばんがありました。", en: "At the construction site, there was a sign that said, \"It's dangerous, so don't enter.\"", bn: "নির্মাণস্থলে \"বিপজ্জনক, ঢুকবেন না\" এমন একটা সাইনবোর্ড ছিল।" },
-                    { jp: "父はいつも「電気を消せ」「静かにしろ」と大きい声で言います。", reading: "ちちはいつも「でんきをけせ」「しずかにしろ」とおおきいこえでいいます。", en: "My father always says loudly, \"Turn off the light!\" \"Be quiet!\"", bn: "বাবা সবসময় জোরে বলেন \"বাতি নিভা!\" \"চুপ থাক!\"" },
-                    { jp: "「危ないから、そこに触るな」と兄が妹に注意しました。「分かった」と妹は言いました。", reading: "「あぶないから、そこにさわるな」とあにがいもうとにちゅういしました。「わかった」といもうとはいいました。", en: "\"Don't touch that, it's dangerous,\" the older brother warned his younger sister. \"Got it,\" she said.", bn: "\"বিপজ্জনক, ওখানে ছোঁবে না\" বড় ভাই ছোট বোনকে সতর্ক করল। \"বুঝেছি\" বোন বলল।" }
+                    { jp: "工事現場に「危ないから、入るな」という看板がありました。", reading: "こうじげんばに「あぶないから、はいるな」というかんばんがありました。", en: "At the construction site, there was a sign that said, \"It's dangerous, so don't enter.\"", bn: "নির্মাণস্থলে \"বিপজ্জনক, ঢুকবেন না\" এমন একটা সাইনবোর্ড ছিল।", ne: "निर्माणस्थलमा 'खतरा छ, नपस' भन्ने सूचना थियो।" },
+                    { jp: "父はいつも「電気を消せ」「静かにしろ」と大きい声で言います。", reading: "ちちはいつも「でんきをけせ」「しずかにしろ」とおおきいこえでいいます。", en: "My father always says loudly, \"Turn off the light!\" \"Be quiet!\"", bn: "বাবা সবসময় জোরে বলেন \"বাতি নিভা!\" \"চুপ থাক!\"", ne: "मेरो बुबा सधैं ठूलो स्वरमा 'बत्ती निभाऊ!' 'चुप लाग!' भन्नुहुन्छ।" },
+                    { jp: "「危ないから、そこに触るな」と兄が妹に注意しました。「分かった」と妹は言いました。", reading: "「あぶないから、そこにさわるな」とあにがいもうとにちゅういしました。「わかった」といもうとはいいました。", en: "\"Don't touch that, it's dangerous,\" the older brother warned his younger sister. \"Got it,\" she said.", bn: "\"বিপজ্জনক, ওখানে ছোঁবে না\" বড় ভাই ছোট বোনকে সতর্ক করল। \"বুঝেছি\" বোন বলল।", ne: "'त्यो नछो, खतरा छ,' दाजुले बहिनीलाई सचेत गराए। 'बुझें,' उनले भनिन्।" }
                 ]
             }
         ]
@@ -738,17 +738,17 @@ const storiesData = {
             {
                 title: "将来の夢",
                 paragraphs: [
-                    { jp: "ラキブさんは将来、自分の会社を作ろうと思っています。今から準備するつもりです。", reading: "ラキブさんはしょうらい、じぶんのかいしゃをつくろうとおもっています。いまからじゅんびするつもりです。", en: "Rakib is thinking of starting his own company in the future. He intends to start preparing now.", bn: "রাকিব ভবিষ্যতে নিজের একটা কোম্পানি বানাবে বলে ভাবছে। এখন থেকেই প্রস্তুতি নেওয়ার ইচ্ছা করছে।" },
-                    { jp: "田中さんは大学院に進学する予定です。来年の三月に卒業する予定です。", reading: "たなかさんはだいがくいんにしんがくするよていです。らいねんのさんがつにそつぎょうするよていです。", en: "Tanaka is scheduled to go on to graduate school. She's scheduled to graduate next March.", bn: "তানাকা গ্র্যাজুয়েট স্কুলে যাওয়ার পরিকল্পনা করছে। আগামী বছরের মার্চে গ্র্যাজুয়েট হওয়ার কথা।" },
-                    { jp: "「一緒に頑張ろう」と二人は約束しました。困ったら、いつでも相談しに行こうと思っています。", reading: "「いっしょにがんばろう」とふたりはやくそくしました。こまったら、いつでもそうだんしにいこうとおもっています。", en: "\"Let's do our best together,\" the two promised each other. They're thinking of coming to each other for advice anytime they're in trouble.", bn: "\"একসাথে চেষ্টা করি\" দুজন প্রতিশ্রুতি দিল। সমস্যা হলে যেকোনো সময় পরামর্শ নিতে যাবে বলে ভাবছে।" }
+                    { jp: "ラキブさんは将来、自分の会社を作ろうと思っています。今から準備するつもりです。", reading: "ラキブさんはしょうらい、じぶんのかいしゃをつくろうとおもっています。いまからじゅんびするつもりです。", en: "Rakib is thinking of starting his own company in the future. He intends to start preparing now.", bn: "রাকিব ভবিষ্যতে নিজের একটা কোম্পানি বানাবে বলে ভাবছে। এখন থেকেই প্রস্তুতি নেওয়ার ইচ্ছা করছে।", ne: "राकिब भविष्यमा आफ्नै कम्पनी सुरु गर्ने सोच्दैछन्। उनी अहिलेदेखि नै तयारी सुरु गर्ने इरादामा छन्।" },
+                    { jp: "田中さんは大学院に進学する予定です。来年の三月に卒業する予定です。", reading: "たなかさんはだいがくいんにしんがくするよていです。らいねんのさんがつにそつぎょうするよていです。", en: "Tanaka is scheduled to go on to graduate school. She's scheduled to graduate next March.", bn: "তানাকা গ্র্যাজুয়েট স্কুলে যাওয়ার পরিকল্পনা করছে। আগামী বছরের মার্চে গ্র্যাজুয়েট হওয়ার কথা।", ne: "तानाकाजी स्नातकोत्तर पढ्ने तालिकामा छिन्। अर्को मार्चमा स्नातक हुने तालिका छ।" },
+                    { jp: "「一緒に頑張ろう」と二人は約束しました。困ったら、いつでも相談しに行こうと思っています。", reading: "「いっしょにがんばろう」とふたりはやくそくしました。こまったら、いつでもそうだんしにいこうとおもっています。", en: "\"Let's do our best together,\" the two promised each other. They're thinking of coming to each other for advice anytime they're in trouble.", bn: "\"একসাথে চেষ্টা করি\" দুজন প্রতিশ্রুতি দিল। সমস্যা হলে যেকোনো সময় পরামর্শ নিতে যাবে বলে ভাবছে।", ne: "'सँगै मेहनत गरौं,' ती दुईले एकअर्कालाई वचन दिए। समस्या परे जुनसुकै बेला एकअर्कासँग सल्लाह लिने सोचमा छन्।" }
                 ]
             },
             {
                 title: "旅行の計画",
                 paragraphs: [
-                    { jp: "夏休みに、家族で旅行に行こうと思います。海に行くつもりです。", reading: "なつやすみに、かぞくでりょこうにいこうとおもいます。うみにいくつもりです。", en: "During summer vacation, I'm thinking of going on a trip with my family. I intend to go to the sea.", bn: "গ্রীষ্মের ছুটিতে পরিবার নিয়ে ভ্রমণে যাব বলে ভাবছি। সমুদ্রে যাওয়ার ইচ্ছা করছি।" },
-                    { jp: "ホテルは、駅の近くに予約する予定です。天気がよければ、泳ごうと思っています。", reading: "ホテルは、えきのちかくによやくするよていです。てんきがよければ、およごうとおもっています。", en: "I'm planning to book a hotel near the station. If the weather's good, I'm thinking of swimming.", bn: "হোটেলটা স্টেশনের কাছেই বুক করার পরিকল্পনা করছি। আবহাওয়া ভালো থাকলে সাঁতার কাটব বলে ভাবছি।" },
-                    { jp: "帰ってきたら、写真をみんなに見せようと思います。楽しい旅行にするつもりです。", reading: "かえってきたら、しゃしんをみんなにみせようとおもいます。たのしいりょこうにするつもりです。", en: "When I get back, I'm thinking of showing everyone the photos. I intend to make it a fun trip.", bn: "ফিরে এসে সবাইকে ছবি দেখাব বলে ভাবছি। আনন্দের একটা ভ্রমণ করার ইচ্ছা করছি।" }
+                    { jp: "夏休みに、家族で旅行に行こうと思います。海に行くつもりです。", reading: "なつやすみに、かぞくでりょこうにいこうとおもいます。うみにいくつもりです。", en: "During summer vacation, I'm thinking of going on a trip with my family. I intend to go to the sea.", bn: "গ্রীষ্মের ছুটিতে পরিবার নিয়ে ভ্রমণে যাব বলে ভাবছি। সমুদ্রে যাওয়ার ইচ্ছা করছি।", ne: "गर्मी बिदामा म परिवारसँग यात्रा जाने सोच्दैछु। समुद्र जाने इरादा छ।" },
+                    { jp: "ホテルは、駅の近くに予約する予定です。天気がよければ、泳ごうと思っています。", reading: "ホテルは、えきのちかくによやくするよていです。てんきがよければ、およごうとおもっています。", en: "I'm planning to book a hotel near the station. If the weather's good, I'm thinking of swimming.", bn: "হোটেলটা স্টেশনের কাছেই বুক করার পরিকল্পনা করছি। আবহাওয়া ভালো থাকলে সাঁতার কাটব বলে ভাবছি।", ne: "स्टेसन नजिकको होटल बुक गर्ने योजना छ। मौसम राम्रो भए पौडी खेल्ने सोच्दैछु।" },
+                    { jp: "帰ってきたら、写真をみんなに見せようと思います。楽しい旅行にするつもりです。", reading: "かえってきたら、しゃしんをみんなにみせようとおもいます。たのしいりょこうにするつもりです。", en: "When I get back, I'm thinking of showing everyone the photos. I intend to make it a fun trip.", bn: "ফিরে এসে সবাইকে ছবি দেখাব বলে ভাবছি। আনন্দের একটা ভ্রমণ করার ইচ্ছা করছি।", ne: "फर्केपछि सबैलाई फोटो देखाउने सोच्दैछु। रमाइलो यात्रा बनाउने इरादा छ।" }
                 ]
             }
         ]
@@ -760,17 +760,17 @@ const storiesData = {
             {
                 title: "休みの日の過ごし方",
                 paragraphs: [
-                    { jp: "休みの日は、本を読んだり、料理をしたりします。音楽を聞きながら過ごすのが好きです。", reading: "やすみのひは、ほんをよんだり、りょうりをしたりします。おんがくをききながらすごすのがすきです。", en: "On days off, I read books, cook, and so on. I like spending time while listening to music.", bn: "ছুটির দিনে বই পড়া, রান্না করা—এসবই করি। গান শুনতে শুনতে সময় কাটাতে পছন্দ করি।" },
-                    { jp: "この店は安いし、料理もおいしいし、よく行きます。散歩したり、写真を撮ったりするのも好きです。", reading: "このみせはやすいし、りょうりもおいしいし、よくいきます。さんぽしたり、しゃしんをとったりするのもすきです。", en: "This shop is cheap and the food is delicious, so I go there often. I also like taking walks and taking photos.", bn: "এই দোকানটা সস্তাও, খাবারও সুস্বাদু, তাই প্রায়ই যাই। হাঁটাহাঁটি করা, ছবি তোলা—এসবও পছন্দ করি।" },
-                    { jp: "頭が痛いし、少し疲れているし、今日はゆっくりしたいです。今日は無理をしないつもりです。", reading: "あたまがいたいし、すこしつかれているし、きょうはゆっくりしたいです。きょうはむりをしないつもりです。", en: "My head hurts and I'm a bit tired, so I want to relax today. I don't plan to push myself today.", bn: "মাথা ব্যথা করছে, একটু ক্লান্তও লাগছে, তাই আজ একটু আরাম করতে চাই। আজ নিজেকে বেশি চাপ দেব না।" }
+                    { jp: "休みの日は、本を読んだり、料理をしたりします。音楽を聞きながら過ごすのが好きです。", reading: "やすみのひは、ほんをよんだり、りょうりをしたりします。おんがくをききながらすごすのがすきです。", en: "On days off, I read books, cook, and so on. I like spending time while listening to music.", bn: "ছুটির দিনে বই পড়া, রান্না করা—এসবই করি। গান শুনতে শুনতে সময় কাটাতে পছন্দ করি।", ne: "बिदाको दिन म किताब पढ्ने, खाना पकाउने आदि गर्छु। मलाई संगीत सुन्दै समय बिताउन मन पर्छ।" },
+                    { jp: "この店は安いし、料理もおいしいし、よく行きます。散歩したり、写真を撮ったりするのも好きです。", reading: "このみせはやすいし、りょうりもおいしいし、よくいきます。さんぽしたり、しゃしんをとったりするのもすきです。", en: "This shop is cheap and the food is delicious, so I go there often. I also like taking walks and taking photos.", bn: "এই দোকানটা সস্তাও, খাবারও সুস্বাদু, তাই প্রায়ই যাই। হাঁটাহাঁটি করা, ছবি তোলা—এসবও পছন্দ করি।", ne: "यो पसल सस्तो पनि छ, खाना मिठो पनि छ, त्यसैले म प्रायः जान्छु। मलाई टहलिने र फोटो खिच्ने पनि मन पर्छ।" },
+                    { jp: "頭が痛いし、少し疲れているし、今日はゆっくりしたいです。今日は無理をしないつもりです。", reading: "あたまがいたいし、すこしつかれているし、きょうはゆっくりしたいです。きょうはむりをしないつもりです。", en: "My head hurts and I'm a bit tired, so I want to relax today. I don't plan to push myself today.", bn: "মাথা ব্যথা করছে, একটু ক্লান্তও লাগছে, তাই আজ একটু আরাম করতে চাই। আজ নিজেকে বেশি চাপ দেব না।", ne: "टाउको पनि दुखेको छ, अलि थाकेको पनि छु, त्यसैले आज आराम गर्न चाहन्छु। आज अति नगर्ने विचार छ।" }
                 ]
             },
             {
                 title: "忙しい一週間",
                 paragraphs: [
-                    { jp: "今週は、会議があるし、宿題も多いし、とても忙しいです。", reading: "こんしゅうは、かいぎがあるし、しゅくだいもおおいし、とてもいそがしいです。", en: "This week, there's a meeting, and I also have a lot of homework, so I'm very busy.", bn: "এই সপ্তাহে মিটিং আছে, হোমওয়ার্কও অনেক, তাই খুব ব্যস্ত।" },
-                    { jp: "電車の中で本を読んだり、単語を覚えたりします。歩きながら考えることも多いです。", reading: "でんしゃのなかでほんをよんだり、たんごをおぼえたりします。あるきながらかんがえることもおおいです。", en: "On the train, I read books, memorize words, and so on. I also think a lot while walking.", bn: "ট্রেনে বই পড়া, শব্দ মুখস্থ করা—এসবই করি। হাঁটতে হাঁটতেও অনেক কিছু ভাবি।" },
-                    { jp: "忙しいし、疲れているし、週末はゆっくり休むつもりです。", reading: "いそがしいし、つかれているし、しゅうまつはゆっくりやすむつもりです。", en: "I'm busy and I'm tired, so I intend to rest peacefully on the weekend.", bn: "ব্যস্ত, ক্লান্তও, তাই সপ্তাহান্তে আরামে বিশ্রাম নেওয়ার ইচ্ছা করছি।" }
+                    { jp: "今週は、会議があるし、宿題も多いし、とても忙しいです。", reading: "こんしゅうは、かいぎがあるし、しゅくだいもおおいし、とてもいそがしいです。", en: "This week, there's a meeting, and I also have a lot of homework, so I'm very busy.", bn: "এই সপ্তাহে মিটিং আছে, হোমওয়ার্কও অনেক, তাই খুব ব্যস্ত।", ne: "यो हप्ता बैठक पनि छ, गृहकार्य पनि धेरै छ, त्यसैले म निकै व्यस्त छु।" },
+                    { jp: "電車の中で本を読んだり、単語を覚えたりします。歩きながら考えることも多いです。", reading: "でんしゃのなかでほんをよんだり、たんごをおぼえたりします。あるきながらかんがえることもおおいです。", en: "On the train, I read books, memorize words, and so on. I also think a lot while walking.", bn: "ট্রেনে বই পড়া, শব্দ মুখস্থ করা—এসবই করি। হাঁটতে হাঁটতেও অনেক কিছু ভাবি।", ne: "रेलमा म किताब पढ्ने, शब्द याद गर्ने आदि गर्छु। हिँड्दै पनि धेरै कुरा सोच्छु।" },
+                    { jp: "忙しいし、疲れているし、週末はゆっくり休むつもりです。", reading: "いそがしいし、つかれているし、しゅうまつはゆっくりやすむつもりです。", en: "I'm busy and I'm tired, so I intend to rest peacefully on the weekend.", bn: "ব্যস্ত, ক্লান্তও, তাই সপ্তাহান্তে আরামে বিশ্রাম নেওয়ার ইচ্ছা করছি।", ne: "व्यस्त पनि छु, थाकेको पनि छु, त्यसैले सप्ताहान्तमा शान्तिसँग आराम गर्ने इरादा छ।" }
                 ]
             }
         ]
@@ -782,17 +782,17 @@ const storiesData = {
             {
                 title: "諦めない気持ち",
                 paragraphs: [
-                    { jp: "一生懸命勉強したのに、試験の結果はあまりよくありませんでした。", reading: "いっしょうけんめいべんきょうしたのに、しけんのけっかはあまりよくありませんでした。", en: "Even though I studied hard, the exam results weren't very good.", bn: "প্রাণপণ পড়াশোনা করার পরও পরীক্ষার ফলাফল খুব একটা ভালো হয়নি।" },
-                    { jp: "残念でしたが、それでも、諦めませんでした。難しいけれど、来月もう一度受けるつもりです。", reading: "ざんねんでしたが、それでも、あきらめませんでした。むずかしいけれど、らいげつもういちどうけるつもりです。", en: "It was disappointing, but even so, I didn't give up. Even though it's difficult, I plan to take it again next month.", bn: "খারাপ লেগেছিল, তবু হাল ছাড়িনি। কঠিন হলেও, আগামী মাসে আবার পরীক্ষা দেওয়ার ইচ্ছা আছে।" },
-                    { jp: "天気がいいのに、家でずっと勉強していました。外に出たかったけれど、我慢しました。", reading: "てんきがいいのに、いえでずっとべんきょうしていました。そとにでたかったけれど、がまんしました。", en: "Even though the weather was nice, I was studying at home the whole time. I wanted to go outside, but I held back.", bn: "আবহাওয়া সুন্দর হওয়া সত্ত্বেও বাসায় সারাক্ষণ পড়াশোনা করছিলাম। বাইরে যেতে ইচ্ছা করলেও সামলে নিয়েছিলাম।" }
+                    { jp: "一生懸命勉強したのに、試験の結果はあまりよくありませんでした。", reading: "いっしょうけんめいべんきょうしたのに、しけんのけっかはあまりよくありませんでした。", en: "Even though I studied hard, the exam results weren't very good.", bn: "প্রাণপণ পড়াশোনা করার পরও পরীক্ষার ফলাফল খুব একটা ভালো হয়নি।", ne: "धेरै मेहनतले पढे तापनि परीक्षाको नतिजा त्यति राम्रो आएन।" },
+                    { jp: "残念でしたが、それでも、諦めませんでした。難しいけれど、来月もう一度受けるつもりです。", reading: "ざんねんでしたが、それでも、あきらめませんでした。むずかしいけれど、らいげつもういちどうけるつもりです。", en: "It was disappointing, but even so, I didn't give up. Even though it's difficult, I plan to take it again next month.", bn: "খারাপ লেগেছিল, তবু হাল ছাড়িনি। কঠিন হলেও, আগামী মাসে আবার পরীক্ষা দেওয়ার ইচ্ছা আছে।", ne: "निराश भएँ, तर तैपनि हार मानिनँ। गाह्रो भए पनि अर्को महिना फेरि दिने योजना छ।" },
+                    { jp: "天気がいいのに、家でずっと勉強していました。外に出たかったけれど、我慢しました。", reading: "てんきがいいのに、いえでずっとべんきょうしていました。そとにでたかったけれど、がまんしました。", en: "Even though the weather was nice, I was studying at home the whole time. I wanted to go outside, but I held back.", bn: "আবহাওয়া সুন্দর হওয়া সত্ত্বেও বাসায় সারাক্ষণ পড়াশোনা করছিলাম। বাইরে যেতে ইচ্ছা করলেও সামলে নিয়েছিলাম।", ne: "मौसम राम्रो भए तापनि म दिनभर घरमै पढिरहें। बाहिर जान मन थियो, तर मन थामें।" }
                 ]
             },
             {
                 title: "小さいけれど、丈夫です",
                 paragraphs: [
-                    { jp: "この部屋は小さいけれど、とても便利です。駅から近いのに、家賃は安いです。", reading: "このへやはちいさいけれど、とてもべんりです。えきからちかいのに、やちんはやすいです。", en: "This room is small, but very convenient. Even though it's close to the station, the rent is cheap.", bn: "এই ঘরটা ছোট হলেও খুব সুবিধাজনক। স্টেশনের কাছে হওয়া সত্ত্বেও ভাড়া কম।" },
-                    { jp: "古いのに、部屋の中はきれいです。それでも、少し狭いと感じることもあります。", reading: "ふるいのに、へやのなかはきれいです。それでも、すこしせまいとかんじることもあります。", en: "Even though it's old, the inside of the room is clean. Even so, sometimes I feel it's a bit cramped.", bn: "পুরনো হওয়া সত্ত্বেও ঘরের ভেতরটা পরিষ্কার। তবুও মাঝেমধ্যে একটু ছোট মনে হয়।" },
-                    { jp: "家具は少ないけれど、必要な物は全部あります。それでも、いつか広い家に住みたいです。", reading: "かぐはすくないけれど、ひつようなものはぜんぶあります。それでも、いつかひろいいえにすみたいです。", en: "There's not much furniture, but everything I need is there. Even so, someday I want to live in a spacious house.", bn: "আসবাবপত্র কম হলেও দরকারি সবকিছুই আছে। তবুও একদিন একটা বড় বাড়িতে থাকতে চাই।" }
+                    { jp: "この部屋は小さいけれど、とても便利です。駅から近いのに、家賃は安いです。", reading: "このへやはちいさいけれど、とてもべんりです。えきからちかいのに、やちんはやすいです。", en: "This room is small, but very convenient. Even though it's close to the station, the rent is cheap.", bn: "এই ঘরটা ছোট হলেও খুব সুবিধাজনক। স্টেশনের কাছে হওয়া সত্ত্বেও ভাড়া কম।", ne: "यो कोठा सानो छ, तर निकै सुविधाजनक छ। स्टेसन नजिकै भए तापनि भाडा सस्तो छ।" },
+                    { jp: "古いのに、部屋の中はきれいです。それでも、少し狭いと感じることもあります。", reading: "ふるいのに、へやのなかはきれいです。それでも、すこしせまいとかんじることもあります。", en: "Even though it's old, the inside of the room is clean. Even so, sometimes I feel it's a bit cramped.", bn: "পুরনো হওয়া সত্ত্বেও ঘরের ভেতরটা পরিষ্কার। তবুও মাঝেমধ্যে একটু ছোট মনে হয়।", ne: "पुरानो भए तापनि कोठाभित्र सफा छ। तैपनि कहिलेकाहीं अलि साँघुरो लाग्छ।" },
+                    { jp: "家具は少ないけれど、必要な物は全部あります。それでも、いつか広い家に住みたいです。", reading: "かぐはすくないけれど、ひつようなものはぜんぶあります。それでも、いつかひろいいえにすみたいです。", en: "There's not much furniture, but everything I need is there. Even so, someday I want to live in a spacious house.", bn: "আসবাবপত্র কম হলেও দরকারি সবকিছুই আছে। তবুও একদিন একটা বড় বাড়িতে থাকতে চাই।", ne: "फर्निचर धेरै छैन, तर चाहिने सबै कुरा छ। तैपनि कुनै दिन फराकिलो घरमा बस्न चाहन्छु।" }
                 ]
             }
         ]
@@ -804,17 +804,17 @@ const storiesData = {
             {
                 title: "噂を聞きました",
                 paragraphs: [
-                    { jp: "田中さんによると、山田さんは来月結婚するそうです。とても幸せだと言っていました。", reading: "たなかさんによると、やまださんはらいげつけっこんするそうです。とてもしあわせだといっていました。", en: "According to Tanaka, Yamada is getting married next month. She said she's very happy.", bn: "তানাকার মতে, ইয়ামাদা আগামী মাসে বিয়ে করছে। সে নাকি বলেছিল খুব খুশি।" },
-                    { jp: "相手はとても優しい人だということです。二人はきっと幸せになると思います。", reading: "あいてはとてもやさしいひとだということです。ふたりはきっとしあわせになるとおもいます。", en: "I hear the partner is a very kind person. I think the two of them will surely be happy.", bn: "তার সঙ্গী নাকি খুব ভালো মানুষ। মনে হয় দুজনেই নিশ্চয়ই সুখী হবে।" },
-                    { jp: "「ラキブさんも結婚するつもりだって」と誰かが言っていました。冗談でしょう。", reading: "「ラキブさんもけっこんするつもりだって」とだれかがいっていました。じょうだんでしょう。", en: "Someone said, \"I heard Rakib is planning to get married too.\" It's probably a joke.", bn: "\"রাকিবও নাকি বিয়ে করার ইচ্ছা করছে\" কেউ একজন বলছিল। মনে হয় মজা করছিল।" }
+                    { jp: "田中さんによると、山田さんは来月結婚するそうです。とても幸せだと言っていました。", reading: "たなかさんによると、やまださんはらいげつけっこんするそうです。とてもしあわせだといっていました。", en: "According to Tanaka, Yamada is getting married next month. She said she's very happy.", bn: "তানাকার মতে, ইয়ামাদা আগামী মাসে বিয়ে করছে। সে নাকি বলেছিল খুব খুশি।", ne: "तानाकाजीका अनुसार यामादाजीको अर्को महिना विवाह हुँदैछ। उहाँ निकै खुसी हुनुहुन्छ रे।" },
+                    { jp: "相手はとても優しい人だということです。二人はきっと幸せになると思います。", reading: "あいてはとてもやさしいひとだということです。ふたりはきっとしあわせになるとおもいます。", en: "I hear the partner is a very kind person. I think the two of them will surely be happy.", bn: "তার সঙ্গী নাকি খুব ভালো মানুষ। মনে হয় দুজনেই নিশ্চয়ই সুখী হবে।", ne: "उहाँको जीवनसाथी निकै दयालु व्यक्ति हुनुहुन्छ रे। ती दुई पक्कै सुखी हुनुहुनेछ जस्तो लाग्छ।" },
+                    { jp: "「ラキブさんも結婚するつもりだって」と誰かが言っていました。冗談でしょう。", reading: "「ラキブさんもけっこんするつもりだって」とだれかがいっていました。じょうだんでしょう。", en: "Someone said, \"I heard Rakib is planning to get married too.\" It's probably a joke.", bn: "\"রাকিবও নাকি বিয়ে করার ইচ্ছা করছে\" কেউ একজন বলছিল। মনে হয় মজা করছিল।", ne: "कसैले 'राकिब पनि विवाह गर्ने योजनामा छन् रे' भन्यो। सायद ठट्टा होला।" }
                 ]
             },
             {
                 title: "先生の話",
                 paragraphs: [
-                    { jp: "先生は、来週テストがあると言っていました。学生たちは少し驚きました。", reading: "せんせいは、らいしゅうテストがあるといっていました。がくせいたちはすこしおどろきました。", en: "The teacher said there would be a test next week. The students were a bit surprised.", bn: "শিক্ষক বলেছিলেন যে আগামী সপ্তাহে পরীক্ষা আছে। শিক্ষার্থীরা একটু অবাক হয়েছিল।" },
-                    { jp: "「今回のテストは難しいということです」とラキブさんが教えてくれました。", reading: "「こんかいのテストはむずかしいということです」とラキブさんがおしえてくれました。", en: "\"I hear this test is difficult,\" Rakib told me.", bn: "\"এবারের পরীক্ষাটা নাকি কঠিন\" রাকিব জানিয়ে দিল।" },
-                    { jp: "「頑張って勉強しなきゃ」って田中さんが言いました。それで、みんなで一緒に勉強しました。", reading: "「がんばってべんきょうしなきゃ」ってたなかさんがいいました。それで、みんなでいっしょにべんきょうしました。", en: "\"I've gotta study hard,\" Tanaka said. So everyone studied together.", bn: "\"পরিশ্রম করে পড়তে হবে\" তানাকা বলল। তাই সবাই মিলে একসাথে পড়াশোনা করল।" }
+                    { jp: "先生は、来週テストがあると言っていました。学生たちは少し驚きました。", reading: "せんせいは、らいしゅうテストがあるといっていました。がくせいたちはすこしおどろきました。", en: "The teacher said there would be a test next week. The students were a bit surprised.", bn: "শিক্ষক বলেছিলেন যে আগামী সপ্তাহে পরীক্ষা আছে। শিক্ষার্থীরা একটু অবাক হয়েছিল।", ne: "शिक्षकले अर्को हप्ता परीक्षा हुने भन्नुभयो। विद्यार्थीहरू अलि छक्क परे।" },
+                    { jp: "「今回のテストは難しいということです」とラキブさんが教えてくれました。", reading: "「こんかいのテストはむずかしいということです」とラキブさんがおしえてくれました。", en: "\"I hear this test is difficult,\" Rakib told me.", bn: "\"এবারের পরীক্ষাটা নাকি কঠিন\" রাকিব জানিয়ে দিল।", ne: "'यो परीक्षा गाह्रो हुन्छ रे,' राकिबले मलाई भने।" },
+                    { jp: "「頑張って勉強しなきゃ」って田中さんが言いました。それで、みんなで一緒に勉強しました。", reading: "「がんばってべんきょうしなきゃ」ってたなかさんがいいました。それで、みんなでいっしょにべんきょうしました。", en: "\"I've gotta study hard,\" Tanaka said. So everyone studied together.", bn: "\"পরিশ্রম করে পড়তে হবে\" তানাকা বলল। তাই সবাই মিলে একসাথে পড়াশোনা করল।", ne: "'मेहनतले पढ्नैपर्छ,' तानाकाजीले भनिन्। त्यसैले सबैले सँगै पढे।" }
                 ]
             }
         ]
@@ -826,17 +826,17 @@ const storiesData = {
             {
                 title: "飲みすぎました",
                 paragraphs: [
-                    { jp: "昨日の飲み会で、ラキブさんは少し飲みすぎました。今日は頭が痛いです。", reading: "きのうののみかいで、ラキブさんはすこしのみすぎました。きょうはあたまがいたいです。", en: "At yesterday's drinking party, Rakib drank a bit too much. Today his head hurts.", bn: "গতকালের পার্টিতে রাকিব একটু বেশি মদ খেয়ে ফেলেছিল। আজ মাথা ব্যথা করছে।" },
-                    { jp: "動けないほど痛いわけではありませんが、少し辛いです。水を五杯くらい飲みました。", reading: "うごけないほどいたいわけではありませんが、すこしつらいです。みずをごはいくらいのみました。", en: "It's not so painful that he can't move, but it's a bit rough. He drank about five glasses of water.", bn: "নড়তে না পারার মতো ব্যথা না হলেও একটু কষ্ট হচ্ছে। প্রায় পাঁচ গ্লাস পানি খেয়েছে।" },
-                    { jp: "彼ほどお酒に強い人はいません。でも、次はあまり飲まないと言いました。", reading: "かれほどおさけにつよいひとはいません。でも、つぎはあまりのまないといいました。", en: "There's no one who can hold their liquor as well as he can. But he said he won't drink much next time.", bn: "তার মতো মদ সহ্য করতে পারে এমন কেউ নেই। তবে সে বলেছে পরের বার বেশি খাবে না।" }
+                    { jp: "昨日の飲み会で、ラキブさんは少し飲みすぎました。今日は頭が痛いです。", reading: "きのうののみかいで、ラキブさんはすこしのみすぎました。きょうはあたまがいたいです。", en: "At yesterday's drinking party, Rakib drank a bit too much. Today his head hurts.", bn: "গতকালের পার্টিতে রাকিব একটু বেশি মদ খেয়ে ফেলেছিল। আজ মাথা ব্যথা করছে।", ne: "हिजोको भोजमा राकिबले अलि धेरै नै पिए। आज उनको टाउको दुखेको छ।" },
+                    { jp: "動けないほど痛いわけではありませんが、少し辛いです。水を五杯くらい飲みました。", reading: "うごけないほどいたいわけではありませんが、すこしつらいです。みずをごはいくらいのみました。", en: "It's not so painful that he can't move, but it's a bit rough. He drank about five glasses of water.", bn: "নড়তে না পারার মতো ব্যথা না হলেও একটু কষ্ট হচ্ছে। প্রায় পাঁচ গ্লাস পানি খেয়েছে।", ne: "हिँड्नै नसक्ने गरी दुखेको त होइन, तर अलि गाह्रो छ। उनले करिब पाँच गिलास पानी पिए।" },
+                    { jp: "彼ほどお酒に強い人はいません。でも、次はあまり飲まないと言いました。", reading: "かれほどおさけにつよいひとはいません。でも、つぎはあまりのまないといいました。", en: "There's no one who can hold their liquor as well as he can. But he said he won't drink much next time.", bn: "তার মতো মদ সহ্য করতে পারে এমন কেউ নেই। তবে সে বলেছে পরের বার বেশি খাবে না।", ne: "उनीजत्तिको रक्सी धान्न सक्ने कोही छैन। तर अर्को पटक धेरै नपिउने भने।" }
                 ]
             },
             {
                 title: "働きすぎです",
                 paragraphs: [
-                    { jp: "田中さんは最近、働きすぎだと思います。毎日十時間くらい会社にいます。", reading: "たなかさんはさいきん、はたらきすぎだとおもいます。まいにちじゅうじかんくらいかいしゃにいます。", en: "I think Tanaka has been working too much lately. She's at the office about ten hours every day.", bn: "মনে হয় তানাকা সম্প্রতি অতিরিক্ত কাজ করছে। প্রতিদিন প্রায় দশ ঘণ্টা অফিসে থাকে।" },
-                    { jp: "疲れが顔に出るほど、無理をしています。少しくらい休んでください。", reading: "つかれがかおにでるほど、むりをしています。すこしくらいやすんでください。", en: "She's pushing herself so hard that the tiredness shows on her face. Please rest at least a little.", bn: "ক্লান্তি মুখে ফুটে ওঠার মতো নিজেকে চাপ দিচ্ছে। অন্তত একটু বিশ্রাম নাও।" },
-                    { jp: "「働きすぎですよ」とラキブさんが心配して言いました。田中さんも少し休むと約束しました。", reading: "「はたらきすぎですよ」とラキブさんがしんぱいしていいました。たなかさんもすこしやすむとやくそくしました。", en: "\"You're working too much,\" Rakib said worriedly. Tanaka also promised to rest a bit.", bn: "\"অতিরিক্ত কাজ করছ\" রাকিব চিন্তিত হয়ে বলল। তানাকাও একটু বিশ্রাম নেবে বলে প্রতিশ্রুতি দিল।" }
+                    { jp: "田中さんは最近、働きすぎだと思います。毎日十時間くらい会社にいます。", reading: "たなかさんはさいきん、はたらきすぎだとおもいます。まいにちじゅうじかんくらいかいしゃにいます。", en: "I think Tanaka has been working too much lately. She's at the office about ten hours every day.", bn: "মনে হয় তানাকা সম্প্রতি অতিরিক্ত কাজ করছে। প্রতিদিন প্রায় দশ ঘণ্টা অফিসে থাকে।", ne: "मलाई लाग्छ तानाकाजीले आजकल धेरै नै काम गरिरहेकी छिन्। उनी हरेक दिन करिब दस घण्टा अफिसमा हुन्छिन्।" },
+                    { jp: "疲れが顔に出るほど、無理をしています。少しくらい休んでください。", reading: "つかれがかおにでるほど、むりをしています。すこしくらいやすんでください。", en: "She's pushing herself so hard that the tiredness shows on her face. Please rest at least a little.", bn: "ক্লান্তি মুখে ফুটে ওঠার মতো নিজেকে চাপ দিচ্ছে। অন্তত একটু বিশ্রাম নাও।", ne: "अनुहारमा थकान देखिने गरी अति गरिरहेकी छिन्। कृपया अलिकति भए पनि आराम गर्नुहोस्।" },
+                    { jp: "「働きすぎですよ」とラキブさんが心配して言いました。田中さんも少し休むと約束しました。", reading: "「はたらきすぎですよ」とラキブさんがしんぱいしていいました。たなかさんもすこしやすむとやくそくしました。", en: "\"You're working too much,\" Rakib said worriedly. Tanaka also promised to rest a bit.", bn: "\"অতিরিক্ত কাজ করছ\" রাকিব চিন্তিত হয়ে বলল। তানাকাও একটু বিশ্রাম নেবে বলে প্রতিশ্রুতি দিল।", ne: "'तपाईं धेरै नै काम गर्दै हुनुहुन्छ,' राकिबले चिन्तित भएर भने। तानाकाजीले पनि अलि आराम गर्ने वचन दिइन्।" }
                 ]
             }
         ]
@@ -848,17 +848,17 @@ const storiesData = {
             {
                 title: "使いやすいアプリ",
                 paragraphs: [
-                    { jp: "ラキブさんは新しいアプリを使ってみました。画面が見やすくて、使いやすいです。", reading: "ラキブさんはあたらしいアプリをつかってみました。がめんがみやすくて、つかいやすいです。", en: "Rakib tried using a new app. The screen is easy to see and easy to use.", bn: "রাকিব নতুন একটা অ্যাপ ব্যবহার করে দেখল। স্ক্রিনটা দেখতে সহজ, ব্যবহারও সহজ।" },
-                    { jp: "古いアプリは字が読みにくくて、設定の仕方も分かりにくかったです。", reading: "ふるいアプリはじがよみにくくて、せっていのしかたもわかりにくかったです。", en: "The old app had text that was hard to read, and the setup method was also hard to understand.", bn: "পুরনো অ্যাপটায় লেখা পড়া কষ্টকর ছিল, সেটিংস করার পদ্ধতিও বোঝা কঠিন ছিল।" },
-                    { jp: "田中さんに写真の撮り方を教えてもらいました。とても簡単で、覚えやすかったです。", reading: "たなかさんにしゃしんのとりかたをおしえてもらいました。とてもかんたんで、おぼえやすかったです。", en: "Tanaka taught him how to take photos. It was very simple and easy to remember.", bn: "তানাকার কাছে ছবি তোলার পদ্ধতি শিখে নিল। খুব সহজ, মনে রাখাও সহজ ছিল।" }
+                    { jp: "ラキブさんは新しいアプリを使ってみました。画面が見やすくて、使いやすいです。", reading: "ラキブさんはあたらしいアプリをつかってみました。がめんがみやすくて、つかいやすいです。", en: "Rakib tried using a new app. The screen is easy to see and easy to use.", bn: "রাকিব নতুন একটা অ্যাপ ব্যবহার করে দেখল। স্ক্রিনটা দেখতে সহজ, ব্যবহারও সহজ।", ne: "राकिबले नयाँ एप चलाएर हेरे। स्क्रिन हेर्न सजिलो छ र चलाउन पनि सजिलो छ।" },
+                    { jp: "古いアプリは字が読みにくくて、設定の仕方も分かりにくかったです。", reading: "ふるいアプリはじがよみにくくて、せっていのしかたもわかりにくかったです。", en: "The old app had text that was hard to read, and the setup method was also hard to understand.", bn: "পুরনো অ্যাপটায় লেখা পড়া কষ্টকর ছিল, সেটিংস করার পদ্ধতিও বোঝা কঠিন ছিল।", ne: "पुरानो एपका अक्षर पढ्न गाह्रो थिए, सेटिङ गर्ने तरिका पनि बुझ्न गाह्रो थियो।" },
+                    { jp: "田中さんに写真の撮り方を教えてもらいました。とても簡単で、覚えやすかったです。", reading: "たなかさんにしゃしんのとりかたをおしえてもらいました。とてもかんたんで、おぼえやすかったです。", en: "Tanaka taught him how to take photos. It was very simple and easy to remember.", bn: "তানাকার কাছে ছবি তোলার পদ্ধতি শিখে নিল। খুব সহজ, মনে রাখাও সহজ ছিল।", ne: "तानाकाजीले उनलाई फोटो खिच्ने तरिका सिकाइन्। निकै सरल र याद गर्न सजिलो थियो।" }
                 ]
             },
             {
                 title: "食べやすい料理",
                 paragraphs: [
-                    { jp: "このパンは柔らかくて、とても食べやすいです。子供にも食べやすい味です。", reading: "このパンはやわらかくて、とてもたべやすいです。こどもにもたべやすいあじです。", en: "This bread is soft and very easy to eat. It's a taste that's easy for children to eat too.", bn: "এই রুটিটা নরম, খেতেও খুব সহজ। বাচ্চাদেরও খেতে সহজ স্বাদ।" },
-                    { jp: "反対に、あの店の料理は硬くて、少し食べにくいです。", reading: "はんたいに、あのみせのりょうりはかたくて、すこしたべにくいです。", en: "On the other hand, that shop's food is hard and a bit difficult to eat.", bn: "বিপরীতে, ওই দোকানের খাবার শক্ত, খেতে একটু কষ্ট হয়।" },
-                    { jp: "料理の作り方が分かりやすいレシピの本を買いました。今度、作ってみたいです。", reading: "りょうりのつくりかたがわかりやすいレシピのほんをかいました。こんど、つくってみたいです。", en: "I bought a recipe book where the way of cooking is easy to understand. I want to try making it sometime.", bn: "রান্নার পদ্ধতি সহজে বোঝা যায় এমন একটা রেসিপি বই কিনলাম। কখনো বানিয়ে দেখতে চাই।" }
+                    { jp: "このパンは柔らかくて、とても食べやすいです。子供にも食べやすい味です。", reading: "このパンはやわらかくて、とてもたべやすいです。こどもにもたべやすいあじです。", en: "This bread is soft and very easy to eat. It's a taste that's easy for children to eat too.", bn: "এই রুটিটা নরম, খেতেও খুব সহজ। বাচ্চাদেরও খেতে সহজ স্বাদ।", ne: "यो रोटी नरम छ, खान निकै सजिलो छ। बच्चाहरूलाई पनि खान सजिलो हुने स्वाद हो।" },
+                    { jp: "反対に、あの店の料理は硬くて、少し食べにくいです。", reading: "はんたいに、あのみせのりょうりはかたくて、すこしたべにくいです。", en: "On the other hand, that shop's food is hard and a bit difficult to eat.", bn: "বিপরীতে, ওই দোকানের খাবার শক্ত, খেতে একটু কষ্ট হয়।", ne: "अर्कोतिर, त्यो पसलको खाना कडा छ र खान अलि गाह्रो छ।" },
+                    { jp: "料理の作り方が分かりやすいレシピの本を買いました。今度、作ってみたいです。", reading: "りょうりのつくりかたがわかりやすいレシピのほんをかいました。こんど、つくってみたいです。", en: "I bought a recipe book where the way of cooking is easy to understand. I want to try making it sometime.", bn: "রান্নার পদ্ধতি সহজে বোঝা যায় এমন একটা রেসিপি বই কিনলাম। কখনো বানিয়ে দেখতে চাই।", ne: "मैले पकाउने तरिका बुझ्न सजिलो भएको विधिको किताब किनें। कुनै बेला बनाएर हेर्न चाहन्छु।" }
                 ]
             }
         ]
@@ -870,17 +870,17 @@ const storiesData = {
             {
                 title: "福岡に引っ越すことになりました",
                 paragraphs: [
-                    { jp: "田中さんは来月から福岡で働くことになりました。急な話で、驚きました。", reading: "たなかさんはらいげつからふくおかではたらくことになりました。きゅうなはなしで、おどろきました。", en: "It's been decided that Tanaka will work in Fukuoka starting next month. It was a sudden thing, and I was surprised.", bn: "তানাকার আগামী মাস থেকে ফুকুওকায় কাজ করার সিদ্ধান্ত হয়ে গেছে। হঠাৎ ব্যাপার, অবাক হয়েছিলাম।" },
-                    { jp: "だから、今住んでいる部屋を引っ越すことにしました。荷物の整理もしました。", reading: "だから、いますんでいるへやをひっこすことにしました。にもつのせいりもしました。", en: "So, she decided to move out of the room she's living in now. She also sorted out her belongings.", bn: "তাই এখন যে ঘরে থাকছে সেটা ছেড়ে চলে যাওয়ার সিদ্ধান্ত নিল। জিনিসপত্রও গুছিয়ে নিল।" },
-                    { jp: "最近、敬語も上手に使えるようになりました。新しい生活にも、すぐ慣れると思います。", reading: "さいきん、けいごもじょうずにつかえるようになりました。あたらしいせいかつにも、すぐなれるとおもいます。", en: "Lately she's become able to use keigo well too. She thinks she'll get used to the new life quickly too.", bn: "সম্প্রতি কেইগোও ভালোভাবে ব্যবহার করতে পারছে। নতুন জীবনেও শীঘ্রই অভ্যস্ত হয়ে যাবে বলে মনে করে।" }
+                    { jp: "田中さんは来月から福岡で働くことになりました。急な話で、驚きました。", reading: "たなかさんはらいげつからふくおかではたらくことになりました。きゅうなはなしで、おどろきました。", en: "It's been decided that Tanaka will work in Fukuoka starting next month. It was a sudden thing, and I was surprised.", bn: "তানাকার আগামী মাস থেকে ফুকুওকায় কাজ করার সিদ্ধান্ত হয়ে গেছে। হঠাৎ ব্যাপার, অবাক হয়েছিলাম।", ne: "अर्को महिनादेखि तानाकाजी फुकुओकामा काम गर्ने निर्णय भयो। अचानक भएकाले म छक्क परें।" },
+                    { jp: "だから、今住んでいる部屋を引っ越すことにしました。荷物の整理もしました。", reading: "だから、いますんでいるへやをひっこすことにしました。にもつのせいりもしました。", en: "So, she decided to move out of the room she's living in now. She also sorted out her belongings.", bn: "তাই এখন যে ঘরে থাকছে সেটা ছেড়ে চলে যাওয়ার সিদ্ধান্ত নিল। জিনিসপত্রও গুছিয়ে নিল।", ne: "त्यसैले उनले अहिले बसिरहेको कोठा छोड्ने निर्णय गरिन्। आफ्ना सामान पनि मिलाइन्।" },
+                    { jp: "最近、敬語も上手に使えるようになりました。新しい生活にも、すぐ慣れると思います。", reading: "さいきん、けいごもじょうずにつかえるようになりました。あたらしいせいかつにも、すぐなれるとおもいます。", en: "Lately she's become able to use keigo well too. She thinks she'll get used to the new life quickly too.", bn: "সম্প্রতি কেইগোও ভালোভাবে ব্যবহার করতে পারছে। নতুন জীবনেও শীঘ্রই অভ্যস্ত হয়ে যাবে বলে মনে করে।", ne: "आजकल उनी केइगो पनि राम्ररी प्रयोग गर्न सक्ने भएकी छिन्। नयाँ जीवनमा पनि छिट्टै अभ्यस्त होउँला भन्ने उनलाई लाग्छ।" }
                 ]
             },
             {
                 title: "毎日運動することにしました",
                 paragraphs: [
-                    { jp: "医者に、もっと運動してくださいと言われました。だから、毎日運動することにしました。", reading: "いしゃに、もっとうんどうしてくださいといわれました。だから、まいにちうんどうすることにしました。", en: "The doctor told me to exercise more. So, I decided to exercise every day.", bn: "ডাক্তার আরও ব্যায়াম করতে বলেছেন। তাই প্রতিদিন ব্যায়াম করার সিদ্ধান্ত নিলাম।" },
-                    { jp: "最初は大変でしたが、今は楽しく運動できるようになりました。", reading: "さいしょはたいへんでしたが、いまはたのしくうんどうできるようになりました。", en: "At first it was hard, but now I've become able to exercise happily.", bn: "প্রথমে কষ্ট হলেও এখন আনন্দের সাথে ব্যায়াম করতে পারা শুরু করেছি।" },
-                    { jp: "来月から、ジムに通うことになりました。健康的な生活をしたいです。", reading: "らいげつから、ジムにかようことになりました。けんこうてきなせいかつをしたいです。", en: "Starting next month, it's been arranged that I'll go to the gym. I want to live a healthy life.", bn: "আগামী মাস থেকে জিমে যাওয়া ঠিক হয়েছে। স্বাস্থ্যকর জীবনযাপন করতে চাই।" }
+                    { jp: "医者に、もっと運動してくださいと言われました。だから、毎日運動することにしました。", reading: "いしゃに、もっとうんどうしてくださいといわれました。だから、まいにちうんどうすることにしました。", en: "The doctor told me to exercise more. So, I decided to exercise every day.", bn: "ডাক্তার আরও ব্যায়াম করতে বলেছেন। তাই প্রতিদিন ব্যায়াম করার সিদ্ধান্ত নিলাম।", ne: "डाक्टरले मलाई अझ व्यायाम गर्न भन्नुभयो। त्यसैले मैले हरेक दिन व्यायाम गर्ने निर्णय गरें।" },
+                    { jp: "最初は大変でしたが、今は楽しく運動できるようになりました。", reading: "さいしょはたいへんでしたが、いまはたのしくうんどうできるようになりました。", en: "At first it was hard, but now I've become able to exercise happily.", bn: "প্রথমে কষ্ট হলেও এখন আনন্দের সাথে ব্যায়াম করতে পারা শুরু করেছি।", ne: "सुरुमा गाह्रो थियो, तर अहिले खुसीसाथ व्यायाम गर्न सक्ने भएको छु।" },
+                    { jp: "来月から、ジムに通うことになりました。健康的な生活をしたいです。", reading: "らいげつから、ジムにかようことになりました。けんこうてきなせいかつをしたいです。", en: "Starting next month, it's been arranged that I'll go to the gym. I want to live a healthy life.", bn: "আগামী মাস থেকে জিমে যাওয়া ঠিক হয়েছে। স্বাস্থ্যকর জীবনযাপন করতে চাই।", ne: "अर्को महिनादेखि म जिम जाने व्यवस्था भएको छ। म स्वस्थ जीवन बिताउन चाहन्छु।" }
                 ]
             }
         ]
@@ -892,17 +892,17 @@ const storiesData = {
             {
                 title: "引っ越しの準備中",
                 paragraphs: [
-                    { jp: "今、荷物を整理しているところです。実は、さっき箱を全部閉じたところです。", reading: "いま、にもつをせいりしているところです。じつは、さっきはこをぜんぶとじたところです。", en: "I'm just in the middle of organizing my things right now. Actually, I just finished closing all the boxes a moment ago.", bn: "এখন জিনিসপত্র গুছাচ্ছি। আসলে এইমাত্র সব বাক্স বন্ধ করা শেষ করলাম।" },
-                    { jp: "先月、引っ越したばかりのラキブさんが手伝いに来てくれました。", reading: "せんげつ、ひっこしたばかりのラキブさんがてつだいにきてくれました。", en: "Rakib, who just moved last month, came to help.", bn: "গত মাসেই মাত্র বাসা বদলানো রাকিব সাহায্য করতে এসেছিল।" },
-                    { jp: "この箱、開けたままでした。窓も開いたままなので、閉めましょう。", reading: "このはこ、あけたままでした。まどもあいたままなので、しめましょう。", en: "This box was left open. The window is also left open, so let's close it.", bn: "এই বাক্সটা খোলাই ছিল। জানালাও খোলা রয়ে গেছে, তাই বন্ধ করি।" }
+                    { jp: "今、荷物を整理しているところです。実は、さっき箱を全部閉じたところです。", reading: "いま、にもつをせいりしているところです。じつは、さっきはこをぜんぶとじたところです。", en: "I'm just in the middle of organizing my things right now. Actually, I just finished closing all the boxes a moment ago.", bn: "এখন জিনিসপত্র গুছাচ্ছি। আসলে এইমাত্র সব বাক্স বন্ধ করা শেষ করলাম।", ne: "म अहिले सामान मिलाउँदैछु। वास्तवमा, भर्खरै सबै बाकस बन्द गरिसकें।" },
+                    { jp: "先月、引っ越したばかりのラキブさんが手伝いに来てくれました。", reading: "せんげつ、ひっこしたばかりのラキブさんがてつだいにきてくれました。", en: "Rakib, who just moved last month, came to help.", bn: "গত মাসেই মাত্র বাসা বদলানো রাকিব সাহায্য করতে এসেছিল।", ne: "गत महिना मात्र घर सरेका राकिब सघाउन आए।" },
+                    { jp: "この箱、開けたままでした。窓も開いたままなので、閉めましょう。", reading: "このはこ、あけたままでした。まどもあいたままなので、しめましょう。", en: "This box was left open. The window is also left open, so let's close it.", bn: "এই বাক্সটা খোলাই ছিল। জানালাও খোলা রয়ে গেছে, তাই বন্ধ করি।", ne: "यो बाकस खुलै छोडिएछ। झ्याल पनि खुलै छ, बन्द गरौं।" }
                 ]
             },
             {
                 title: "会議が終わったところです",
                 paragraphs: [
-                    { jp: "ちょうど会議が終わったところです。少し疲れました。", reading: "ちょうどかいぎがおわったところです。すこしつかれました。", en: "The meeting just ended. I'm a bit tired.", bn: "এইমাত্র মিটিং শেষ হলো। একটু ক্লান্ত লাগছে।" },
-                    { jp: "資料を作っているところに、電話がかかってきました。", reading: "しりょうをつくっているところに、でんわがかかってきました。", en: "While I was in the middle of making materials, a call came in.", bn: "কাগজপত্র বানানোর সময়ই একটা ফোন এলো।" },
-                    { jp: "電話に出たばかりなのに、もう会議室に呼ばれました。今日は忙しいままです。", reading: "でんわにでたばかりなのに、もうかいぎしつによばれました。きょうはいそがしいままです。", en: "I had only just answered the phone, but I was already called to the meeting room. Today remains busy.", bn: "এইমাত্র ফোন ধরেছি, তবুও মিটিং রুমে ডাকা হলো। আজ ব্যস্ততাই থেকে যাচ্ছে।" }
+                    { jp: "ちょうど会議が終わったところです。少し疲れました。", reading: "ちょうどかいぎがおわったところです。すこしつかれました。", en: "The meeting just ended. I'm a bit tired.", bn: "এইমাত্র মিটিং শেষ হলো। একটু ক্লান্ত লাগছে।", ne: "बैठक भर्खरै सकियो। म अलि थाकेको छु।" },
+                    { jp: "資料を作っているところに、電話がかかってきました。", reading: "しりょうをつくっているところに、でんわがかかってきました。", en: "While I was in the middle of making materials, a call came in.", bn: "কাগজপত্র বানানোর সময়ই একটা ফোন এলো।", ne: "म सामग्री तयार गर्दै गर्दा फोन आयो।" },
+                    { jp: "電話に出たばかりなのに、もう会議室に呼ばれました。今日は忙しいままです。", reading: "でんわにでたばかりなのに、もうかいぎしつによばれました。きょうはいそがしいままです。", en: "I had only just answered the phone, but I was already called to the meeting room. Today remains busy.", bn: "এইমাত্র ফোন ধরেছি, তবুও মিটিং রুমে ডাকা হলো। আজ ব্যস্ততাই থেকে যাচ্ছে।", ne: "भर्खरै फोन उठाएको थिएँ, तर तुरुन्तै बैठक कक्षमा बोलाइयो। आज पनि व्यस्त नै छ।" }
                 ]
             }
         ]
@@ -914,17 +914,17 @@ const storiesData = {
             {
                 title: "明日の天気",
                 paragraphs: [
-                    { jp: "明日雨が降るかどうか、まだ分かりません。曇っていますから、降るかもしれません。", reading: "あしたあめがふるかどうか、まだわかりません。くもっていますから、ふるかもしれません。", en: "I still don't know whether it will rain tomorrow or not. Since it's cloudy, it might rain.", bn: "আগামীকাল বৃষ্টি হবে কিনা এখনো জানা নেই। মেঘলা তো, তাই হতেও পারে।" },
-                    { jp: "天気予報によると、午後は晴れるはずです。朝は少し寒いでしょう。", reading: "てんきよほうによると、ごごははれるはずです。あさはすこしさむいでしょう。", en: "According to the weather forecast, it should clear up in the afternoon. It'll probably be a bit cold in the morning.", bn: "পূর্বাভাস অনুযায়ী বিকেলে রোদ ওঠার কথা। সকালে একটু ঠান্ডা থাকবে হয়তো।" },
-                    { jp: "ハイキングに行けるかどうか、まだ決まっていませんが、たぶん行けるはずです。", reading: "ハイキングにいけるかどうか、まだきまっていませんが、たぶんいけるはずです。", en: "It's still not decided whether we can go hiking or not, but we should probably be able to go.", bn: "হাইকিংয়ে যেতে পারব কিনা এখনো ঠিক না হলেও, সম্ভবত যেতে পারব।" }
+                    { jp: "明日雨が降るかどうか、まだ分かりません。曇っていますから、降るかもしれません。", reading: "あしたあめがふるかどうか、まだわかりません。くもっていますから、ふるかもしれません。", en: "I still don't know whether it will rain tomorrow or not. Since it's cloudy, it might rain.", bn: "আগামীকাল বৃষ্টি হবে কিনা এখনো জানা নেই। মেঘলা তো, তাই হতেও পারে।", ne: "भोलि पानी पर्छ कि पर्दैन अझै थाहा छैन। बादल लागेकाले पानी पर्न सक्छ।" },
+                    { jp: "天気予報によると、午後は晴れるはずです。朝は少し寒いでしょう。", reading: "てんきよほうによると、ごごははれるはずです。あさはすこしさむいでしょう。", en: "According to the weather forecast, it should clear up in the afternoon. It'll probably be a bit cold in the morning.", bn: "পূর্বাভাস অনুযায়ী বিকেলে রোদ ওঠার কথা। সকালে একটু ঠান্ডা থাকবে হয়তো।", ne: "मौसम पूर्वानुमानअनुसार दिउँसो उघ्रिनुपर्छ। बिहान अलि चिसो होला।" },
+                    { jp: "ハイキングに行けるかどうか、まだ決まっていませんが、たぶん行けるはずです。", reading: "ハイキングにいけるかどうか、まだきまっていませんが、たぶんいけるはずです。", en: "It's still not decided whether we can go hiking or not, but we should probably be able to go.", bn: "হাইকিংয়ে যেতে পারব কিনা এখনো ঠিক না হলেও, সম্ভবত যেতে পারব।", ne: "पदयात्रा जान सकिन्छ कि सकिँदैन अझै तय भएको छैन, तर सायद जान सकिनुपर्छ।" }
                 ]
             },
             {
                 title: "田中さんは来られるでしょうか",
                 paragraphs: [
-                    { jp: "田中さんが来られるかどうか、まだ分かりません。忙しいかもしれません。", reading: "たなかさんがこられるかどうか、まだわかりません。いそがしいかもしれません。", en: "I still don't know whether Tanaka can come or not. She might be busy.", bn: "তানাকা আসতে পারবে কিনা এখনো জানা নেই। হয়তো ব্যস্ত থাকতে পারে।" },
-                    { jp: "でも、もう返事をくれたはずです。たぶん、大丈夫でしょう。", reading: "でも、もうへんじをくれたはずです。たぶん、だいじょうぶでしょう。", en: "But she should have already given a reply. It's probably fine.", bn: "তবে ততক্ষণে উত্তর দেওয়ার কথা। সম্ভবত ঠিক আছে।" },
-                    { jp: "本当に来るかどうか、明日確認するつもりです。来られるといいですね。", reading: "ほんとうにくるかどうか、あしたかくにんするつもりです。こられるといいですね。", en: "I intend to confirm tomorrow whether she's really coming or not. It would be nice if she can come.", bn: "সত্যিই আসবে কিনা আগামীকাল নিশ্চিত করার ইচ্ছা করছি। আসতে পারলে ভালো হয়।" }
+                    { jp: "田中さんが来られるかどうか、まだ分かりません。忙しいかもしれません。", reading: "たなかさんがこられるかどうか、まだわかりません。いそがしいかもしれません。", en: "I still don't know whether Tanaka can come or not. She might be busy.", bn: "তানাকা আসতে পারবে কিনা এখনো জানা নেই। হয়তো ব্যস্ত থাকতে পারে।", ne: "तानाकाजी आउन सक्छिन् कि सक्दिनन् अझै थाहा छैन। उनी व्यस्त हुन सक्छिन्।" },
+                    { jp: "でも、もう返事をくれたはずです。たぶん、大丈夫でしょう。", reading: "でも、もうへんじをくれたはずです。たぶん、だいじょうぶでしょう。", en: "But she should have already given a reply. It's probably fine.", bn: "তবে ততক্ষণে উত্তর দেওয়ার কথা। সম্ভবত ঠিক আছে।", ne: "तर उनले जवाफ दिइसकेको हुनुपर्छ। सायद ठीकै होला।" },
+                    { jp: "本当に来るかどうか、明日確認するつもりです。来られるといいですね。", reading: "ほんとうにくるかどうか、あしたかくにんするつもりです。こられるといいですね。", en: "I intend to confirm tomorrow whether she's really coming or not. It would be nice if she can come.", bn: "সত্যিই আসবে কিনা আগামীকাল নিশ্চিত করার ইচ্ছা করছি। আসতে পারলে ভালো হয়।", ne: "उनी साँच्चै आउँछिन् कि आउँदिनन् भोलि पक्का गर्ने इरादा छ। आउन सकिन् भने राम्रो हुन्थ्यो।" }
                 ]
             }
         ]
@@ -936,17 +936,17 @@ const storiesData = {
             {
                 title: "健康のために",
                 paragraphs: [
-                    { jp: "太らないように、野菜をたくさん食べたほうがいいです。", reading: "ふとらないように、やさいをたくさんたべたほうがいいです。", en: "So as not to gain weight, you should eat plenty of vegetables.", bn: "মোটা না হওয়ার জন্য প্রচুর সবজি খাওয়া ভালো।" },
-                    { jp: "よく眠れるように、夜遅くに食べないほうがいいです。", reading: "よくねむれるように、よるおそくにたべないほうがいいです。", en: "So that you can sleep well, you'd better not eat late at night.", bn: "ভালো ঘুমের জন্য রাতে দেরিতে না খাওয়াই ভালো।" },
-                    { jp: "健康のために、毎日少し運動したほうがいいと医者に言われました。", reading: "けんこうのために、まいにちすこしうんどうしたほうがいいといしゃにいわれました。", en: "The doctor told me that for my health, I should exercise a little every day.", bn: "স্বাস্থ্যের জন্য প্রতিদিন একটু ব্যায়াম করা ভালো বলে ডাক্তার জানিয়েছিলেন।" }
+                    { jp: "太らないように、野菜をたくさん食べたほうがいいです。", reading: "ふとらないように、やさいをたくさんたべたほうがいいです。", en: "So as not to gain weight, you should eat plenty of vegetables.", bn: "মোটা না হওয়ার জন্য প্রচুর সবজি খাওয়া ভালো।", ne: "मोटाउनुहुन्न भनेर प्रशस्त तरकारी खानुपर्छ।" },
+                    { jp: "よく眠れるように、夜遅くに食べないほうがいいです。", reading: "よくねむれるように、よるおそくにたべないほうがいいです。", en: "So that you can sleep well, you'd better not eat late at night.", bn: "ভালো ঘুমের জন্য রাতে দেরিতে না খাওয়াই ভালো।", ne: "राम्रो निद्रा लागोस् भनेर राति अबेर नखानु राम्रो।" },
+                    { jp: "健康のために、毎日少し運動したほうがいいと医者に言われました。", reading: "けんこうのために、まいにちすこしうんどうしたほうがいいといしゃにいわれました。", en: "The doctor told me that for my health, I should exercise a little every day.", bn: "স্বাস্থ্যের জন্য প্রতিদিন একটু ব্যায়াম করা ভালো বলে ডাক্তার জানিয়েছিলেন।", ne: "डाक्टरले स्वास्थ्यका लागि हरेक दिन अलिकति व्यायाम गर्नुपर्छ भन्नुभयो।" }
                 ]
             },
             {
                 title: "試験のアドバイス",
                 paragraphs: [
-                    { jp: "忘れないように、今からノートにまとめたほうがいいです。", reading: "わすれないように、いまからノートにまとめたほうがいいです。", en: "So as not to forget, you should summarize it in your notebook starting now.", bn: "ভুলে না যাওয়ার জন্য এখন থেকেই নোটবুকে গুছিয়ে রাখা ভালো।" },
-                    { jp: "試験の前の日は、遅くまで勉強しないほうがいいですよ。", reading: "しけんのまえのひは、おそくまでべんきょうしないほうがいいですよ。", en: "The day before the exam, you shouldn't study late.", bn: "পরীক্ষার আগের দিন রাত করে পড়াশোনা না করাই ভালো।" },
-                    { jp: "分かるように、田中さんは丁寧に説明してくれました。おかげで、少し安心しました。", reading: "わかるように、たなかさんはていねいにせつめいしてくれました。おかげで、すこしあんしんしました。", en: "So that I would understand, Tanaka explained carefully. Thanks to that, I felt a bit relieved.", bn: "বোঝার জন্য তানাকা বিস্তারিতভাবে ব্যাখ্যা করে দিল। তার কারণে একটু স্বস্তি পেলাম।" }
+                    { jp: "忘れないように、今からノートにまとめたほうがいいです。", reading: "わすれないように、いまからノートにまとめたほうがいいです。", en: "So as not to forget, you should summarize it in your notebook starting now.", bn: "ভুলে না যাওয়ার জন্য এখন থেকেই নোটবুকে গুছিয়ে রাখা ভালো।", ne: "नबिर्सनका लागि अहिलेदेखि नै कापीमा सारांश लेख्नुपर्छ।" },
+                    { jp: "試験の前の日は、遅くまで勉強しないほうがいいですよ。", reading: "しけんのまえのひは、おそくまでべんきょうしないほうがいいですよ。", en: "The day before the exam, you shouldn't study late.", bn: "পরীক্ষার আগের দিন রাত করে পড়াশোনা না করাই ভালো।", ne: "परीक्षाको अघिल्लो दिन अबेरसम्म पढ्नु हुँदैन।" },
+                    { jp: "分かるように、田中さんは丁寧に説明してくれました。おかげで、少し安心しました。", reading: "わかるように、たなかさんはていねいにせつめいしてくれました。おかげで、すこしあんしんしました。", en: "So that I would understand, Tanaka explained carefully. Thanks to that, I felt a bit relieved.", bn: "বোঝার জন্য তানাকা বিস্তারিতভাবে ব্যাখ্যা করে দিল। তার কারণে একটু স্বস্তি পেলাম।", ne: "मैले बुझूँ भनेर तानाकाजीले ध्यानपूर्वक बुझाइन्। त्यसैको कारण म अलि ढुक्क भएँ।" }
                 ]
             }
         ]
@@ -958,17 +958,17 @@ const storiesData = {
             {
                 title: "三年間の日本語学習",
                 paragraphs: [
-                    { jp: "ラキブさんは三年前から日本語を勉強し始めました。今もまだ勉強し続けています。", reading: "ラキブさんはさんねんまえからにほんごをべんきょうしはじめました。いまもまだべんきょうしつづけています。", en: "Rakib started studying Japanese three years ago. He's still continuing to study even now.", bn: "রাকিব তিন বছর আগে থেকে জাপানি ভাষা শেখা শুরু করেছিল। এখনও পড়াশোনা চালিয়ে যাচ্ছে।" },
-                    { jp: "妹も日本語を習いたがっています。漢字とか、文法とか、色々教えてあげたいです。", reading: "いもうともにほんごをならいたがっています。かんじとか、ぶんぽうとか、いろいろおしえてあげたいです。", en: "His little sister wants to learn Japanese too. He wants to teach her various things like kanji and grammar.", bn: "তার ছোট বোনও জাপানি শিখতে চাইছে। কাঞ্জি, ব্যাকরণ—নানা কিছু শেখাতে চায়।" },
-                    { jp: "この三年間、本当にたくさんのことを学びました。これからも一緒に勉強し続けようと思っています。", reading: "このさんねんかん、ほんとうにたくさんのことをまなびました。これからもいっしょにべんきょうしつづけようとおもっています。", en: "Over these three years, he's really learned a lot. He's thinking of continuing to study together from now on too.", bn: "এই তিন বছরে সত্যিই অনেক কিছু শিখেছে। এখন থেকেও একসাথে পড়াশোনা চালিয়ে যাবে বলে ভাবছে।" }
+                    { jp: "ラキブさんは三年前から日本語を勉強し始めました。今もまだ勉強し続けています。", reading: "ラキブさんはさんねんまえからにほんごをべんきょうしはじめました。いまもまだべんきょうしつづけています。", en: "Rakib started studying Japanese three years ago. He's still continuing to study even now.", bn: "রাকিব তিন বছর আগে থেকে জাপানি ভাষা শেখা শুরু করেছিল। এখনও পড়াশোনা চালিয়ে যাচ্ছে।", ne: "राकिबले तीन वर्षअघि जापानी पढ्न थाले। अहिले पनि पढाइ जारी राखेका छन्।" },
+                    { jp: "妹も日本語を習いたがっています。漢字とか、文法とか、色々教えてあげたいです。", reading: "いもうともにほんごをならいたがっています。かんじとか、ぶんぽうとか、いろいろおしえてあげたいです。", en: "His little sister wants to learn Japanese too. He wants to teach her various things like kanji and grammar.", bn: "তার ছোট বোনও জাপানি শিখতে চাইছে। কাঞ্জি, ব্যাকরণ—নানা কিছু শেখাতে চায়।", ne: "उनकी बहिनी पनि जापानी सिक्न चाहन्छिन्। उनी बहिनीलाई कान्जी र व्याकरणजस्ता विभिन्न कुरा सिकाउन चाहन्छन्।" },
+                    { jp: "この三年間、本当にたくさんのことを学びました。これからも一緒に勉強し続けようと思っています。", reading: "このさんねんかん、ほんとうにたくさんのことをまなびました。これからもいっしょにべんきょうしつづけようとおもっています。", en: "Over these three years, he's really learned a lot. He's thinking of continuing to study together from now on too.", bn: "এই তিন বছরে সত্যিই অনেক কিছু শিখেছে। এখন থেকেও একসাথে পড়াশোনা চালিয়ে যাবে বলে ভাবছে।", ne: "यी तीन वर्षमा उनले साँच्चै धेरै सिके। अबदेखि पनि सँगै पढाइ जारी राख्ने सोचमा छन्।" }
                 ]
             },
             {
                 title: "新しいことに挑戦したがる子供",
                 paragraphs: [
-                    { jp: "田中さんの子供はいつも新しいことに挑戦したがります。最近、ピアノを習い始めました。", reading: "たなかさんのこどもはいつもあたらしいことにちょうせんしたがります。さいきん、ピアノをならいはじめました。", en: "Tanaka's child always wants to try new things. Recently, they started learning piano.", bn: "তানাকার বাচ্চা সবসময় নতুন কিছু চেষ্টা করতে চায়। সম্প্রতি পিয়ানো শেখা শুরু করেছে।" },
-                    { jp: "難しいですが、諦めないで練習し続けています。ダンスとか、水泳とか、他にもやりたがっています。", reading: "むずかしいですが、あきらめないでれんしゅうしつづけています。ダンスとか、すいえいとか、ほかにもやりたがっています。", en: "It's difficult, but they keep practicing without giving up. They also want to do other things like dance and swimming.", bn: "কঠিন হলেও হাল না ছেড়ে অনুশীলন চালিয়ে যাচ্ছে। নাচ, সাঁতার—আরও অনেক কিছু করতে চায়।" },
-                    { jp: "子供は新しいことを覚えたがりますから、田中さんも一緒に楽しみ続けています。", reading: "こどもはあたらしいことをおぼえたがりますから、たなかさんもいっしょにたのしみつづけています。", en: "Since children want to learn new things, Tanaka continues to enjoy it together with them.", bn: "বাচ্চারা নতুন কিছু শিখতে চায় বলে তানাকাও একসাথে উপভোগ করে চলেছে।" }
+                    { jp: "田中さんの子供はいつも新しいことに挑戦したがります。最近、ピアノを習い始めました。", reading: "たなかさんのこどもはいつもあたらしいことにちょうせんしたがります。さいきん、ピアノをならいはじめました。", en: "Tanaka's child always wants to try new things. Recently, they started learning piano.", bn: "তানাকার বাচ্চা সবসময় নতুন কিছু চেষ্টা করতে চায়। সম্প্রতি পিয়ানো শেখা শুরু করেছে।", ne: "तानाकाजीको बच्चा सधैं नयाँ कुरा गरेर हेर्न चाहन्छ। हालै उसले पियानो सिक्न थाल्यो।" },
+                    { jp: "難しいですが、諦めないで練習し続けています。ダンスとか、水泳とか、他にもやりたがっています。", reading: "むずかしいですが、あきらめないでれんしゅうしつづけています。ダンスとか、すいえいとか、ほかにもやりたがっています。", en: "It's difficult, but they keep practicing without giving up. They also want to do other things like dance and swimming.", bn: "কঠিন হলেও হাল না ছেড়ে অনুশীলন চালিয়ে যাচ্ছে। নাচ, সাঁতার—আরও অনেক কিছু করতে চায়।", ne: "गाह्रो छ, तर हार नमानी अभ्यास जारी राखेको छ। ऊ नाच र पौडीजस्ता अरू कुरा पनि गर्न चाहन्छ।" },
+                    { jp: "子供は新しいことを覚えたがりますから、田中さんも一緒に楽しみ続けています。", reading: "こどもはあたらしいことをおぼえたがりますから、たなかさんもいっしょにたのしみつづけています。", en: "Since children want to learn new things, Tanaka continues to enjoy it together with them.", bn: "বাচ্চারা নতুন কিছু শিখতে চায় বলে তানাকাও একসাথে উপভোগ করে চলেছে।", ne: "बच्चाहरू नयाँ कुरा सिक्न चाहने भएकाले तानाकाजी पनि उनीहरूसँगै रमाइलो गरिरहन्छिन्।" }
                 ]
             }
         ]

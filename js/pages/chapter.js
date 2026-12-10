@@ -92,7 +92,7 @@
             ? `
             <div class="grammar-notes">
                 <span class="section-label">ポイント &middot; Notes</span>
-                <ul>${item.notes.map((n) => `<li class="grammar-note" data-i18n-en="${escapeAttr(n.en)}" data-i18n-bn="${escapeAttr(n.bn)}">${n.en}</li>`).join("")}</ul>
+                <ul>${item.notes.map((n) => `<li class="grammar-note" data-i18n-en="${escapeAttr(n.en)}" data-i18n-bn="${escapeAttr(n.bn)}" data-i18n-ne="${escapeAttr(n.ne || n.en)}">${n.en}</li>`).join("")}</ul>
             </div>` : "";
 
         const examplesHtml = (item.examples || []).map((ex) => `
@@ -100,7 +100,7 @@
                 <div class="lesson-example-text">
                     <p class="example-jp">${ex.jp}</p>
                     ${ex.reading ? `<p class="example-reading">${ex.reading}</p>` : ""}
-                    <p class="example-translation" data-i18n-en="${escapeAttr(ex.en)}" data-i18n-bn="${escapeAttr(ex.bn || ex.en)}">${ex.en}</p>
+                    <p class="example-translation" data-i18n-en="${escapeAttr(ex.en)}" data-i18n-bn="${escapeAttr(ex.bn || ex.en)}" data-i18n-ne="${escapeAttr(ex.ne || ex.en)}">${ex.en}</p>
                 </div>
                 <button class="audio-btn" data-speak="${escapeAttr(ex.jp)}" title="Listen" data-i18n-title="learn.listen"><i class="fa-solid fa-volume-high"></i></button>
             </div>`).join("");
@@ -110,7 +110,7 @@
                 <span class="lesson-word">${item.pattern}</span>
                 ${readingSpan(item.reading, "lesson-reading")}
             </div>
-            <p class="meaning" data-i18n-en="${escapeAttr(item.meanings.en)}" data-i18n-bn="${escapeAttr(item.meanings.bn)}">${item.meanings.en}</p>
+            <p class="meaning" data-i18n-en="${escapeAttr(item.meanings.en)}" data-i18n-bn="${escapeAttr(item.meanings.bn)}" data-i18n-ne="${escapeAttr(item.meanings.ne || item.meanings.en)}">${item.meanings.en}</p>
             ${connectionHtml}
             ${notesHtml}
             ${examplesHtml}
@@ -139,7 +139,7 @@
             <div class="gp-answer" hidden>
                 <p class="example-jp">${fullJp}</p>
                 ${ex.reading ? `<p class="example-reading">${ex.reading.replace("＿＿", ex.type === "fill" ? ex.choices[ex.answer] : "")}</p>` : ""}
-                <p class="example-translation" data-i18n-en="${escapeAttr(ex.en)}" data-i18n-bn="${escapeAttr(ex.bn || ex.en)}">${ex.en}</p>
+                <p class="example-translation" data-i18n-en="${escapeAttr(ex.en)}" data-i18n-bn="${escapeAttr(ex.bn || ex.en)}" data-i18n-ne="${escapeAttr(ex.ne || ex.en)}">${ex.en}</p>
             </div>`;
     }
 
@@ -245,7 +245,7 @@
 
     function renderKanjiItem(item) {
         const examplesHtml = (item.examples || [])
-            .map((ex) => `<li><span class="kanji-example-word">${ex.word}</span> ${ex.reading ? `<span class="kanji-example-reading">(${ex.reading})</span>` : ""} — <span class="kanji-example-meaning" data-i18n-en="${escapeAttr(ex.meanings.en)}" data-i18n-bn="${escapeAttr(ex.meanings.bn)}">${ex.meanings.en}</span></li>`)
+            .map((ex) => `<li><span class="kanji-example-word">${ex.word}</span> ${ex.reading ? `<span class="kanji-example-reading">(${ex.reading})</span>` : ""} — <span class="kanji-example-meaning" data-i18n-en="${escapeAttr(ex.meanings.en)}" data-i18n-bn="${escapeAttr(ex.meanings.bn)}" data-i18n-ne="${escapeAttr(ex.meanings.ne || ex.meanings.en)}">${ex.meanings.en}</span></li>`)
             .join("");
 
         const sentence = item.exampleSentence;
@@ -254,7 +254,7 @@
                 <div class="lesson-example-text">
                     <p class="example-jp">${sentence.jp}</p>
                     ${sentence.reading ? `<p class="example-reading">${sentence.reading}</p>` : ""}
-                    <p class="example-translation" data-i18n-en="${escapeAttr(sentence.meanings.en)}" data-i18n-bn="${escapeAttr(sentence.meanings.bn)}">${sentence.meanings.en}</p>
+                    <p class="example-translation" data-i18n-en="${escapeAttr(sentence.meanings.en)}" data-i18n-bn="${escapeAttr(sentence.meanings.bn)}" data-i18n-ne="${escapeAttr(sentence.meanings.ne || sentence.meanings.en)}">${sentence.meanings.en}</p>
                 </div>
                 <button class="audio-btn" data-speak="${escapeAttr(sentence.jp)}" title="Listen" data-i18n-title="learn.listen"><i class="fa-solid fa-volume-high"></i></button>
             </div>` : "";
@@ -264,7 +264,7 @@
                 <span class="lesson-word kanji-char-lg">${item.char}</span>
             </div>
             <div class="kanji-readings"><strong>On:</strong> ${item.on} &nbsp;&nbsp; <strong>Kun:</strong> ${item.kun}</div>
-            <p class="meaning" data-i18n-en="${escapeAttr(item.meanings.en)}" data-i18n-bn="${escapeAttr(item.meanings.bn)}">${item.meanings.en}</p>
+            <p class="meaning" data-i18n-en="${escapeAttr(item.meanings.en)}" data-i18n-bn="${escapeAttr(item.meanings.bn)}" data-i18n-ne="${escapeAttr(item.meanings.ne || item.meanings.en)}">${item.meanings.en}</p>
             <p class="kanji-stroke-count">${item.strokes} strokes</p>
             <a class="btn btn-outline kanji-stroke-link" href="character.html?type=kanji&level=${level}&char=${encodeURIComponent(item.char)}&chapter=${chapterNum}">
                 <i class="fa-solid fa-pen-fancy"></i> View Stroke Order
@@ -321,6 +321,83 @@
             .join("");
         if (type === "grammar") initPractice(grid);
     }
+
+    /* ---------------- REFERENCE CHARTS ---------------- */
+
+    // Textbook-style charts (data/grammar/grammar-charts-n*.js) keyed by
+    // chapter id. Shown above the cards on grammar and vocabulary pages.
+    // Translated bits carry data-i18n-* and are swapped by applyContentLang.
+    function renderCharts() {
+        const charts = type !== "kanji" && window.grammarCharts && window.grammarCharts[level] && window.grammarCharts[level][chapter.id];
+        if (!grid || !Array.isArray(charts) || !charts.length) return;
+
+        const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        // {漢字|かな} → ruby, [[x]] → highlight
+        const jpHtml = (s) => esc(s)
+            .replace(/\{([^{}|]+)\|([^{}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>")
+            .replace(/\[\[(.+?)\]\]/g, '<mark class="gc-hl">$1</mark>');
+        const tr = (o, tag = "span", cls = "") => o
+            ? `<${tag} class="gc-tr ${cls}" data-i18n-en="${esc(o.en)}" data-i18n-bn="${esc(o.bn || "")}" data-i18n-ne="${esc(o.ne || "")}">${esc(o.en)}</${tag}>`
+            : "";
+        const cell = (c) => {
+            if (c == null || c === "") return "";
+            if (typeof c === "string") return `<span class="gc-jp" lang="ja">${jpHtml(c)}</span>`;
+            if (c.jp) return `<span class="gc-jp" lang="ja">${jpHtml(c.jp)}</span>${tr(c, "small", "gc-sub")}`;
+            return tr(c);
+        };
+        const plainJp = (s) => String(s || "").replace(/\{([^{}|]+)\|[^{}]+\}/g, "$1").replace(/\[\[|\]\]/g, "");
+
+        const table = (t) => {
+            const width = t.cols.length;
+            const head = t.cols.map((c) => `<th scope="col">${cell(c)}</th>`).join("");
+            const body = t.rows.map((r) => Array.isArray(r)
+                ? `<tr>${r.map((c, i) => i === 0 && r[0] !== "" && typeof c === "object" && !Array.isArray(c) ? `<th scope="row">${cell(c)}</th>` : `<td>${cell(c)}</td>`).join("")}</tr>`
+                : `<tr class="gc-section"><th colspan="${width}" scope="rowgroup">${cell(r.section)}</th></tr>`).join("");
+            return `
+                <figure class="gc-table-wrap">
+                    ${t.caption ? `<figcaption>${tr(t.caption)}</figcaption>` : ""}
+                    <div class="gc-scroll" tabindex="0"><table class="gc-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+                </figure>`;
+        };
+
+        const chartHtml = (c, i) => `
+            <details class="gc-chart"${i === 0 ? " open" : ""}>
+                <summary>
+                    <span class="gc-icon"><i class="fa-solid ${esc(c.icon || "fa-table")}"></i></span>
+                    <span class="gc-heading">
+                        <span class="gc-jp-title" lang="ja">${jpHtml(c.jp)}</span>
+                        ${tr(c.title, "span", "gc-title")}
+                    </span>
+                    <i class="fa-solid fa-chevron-down gc-chevron" aria-hidden="true"></i>
+                </summary>
+                <div class="gc-body">
+                    ${c.def ? `<div class="gc-box gc-def"><h4><i class="fa-solid fa-book-open"></i> <span data-i18n="charts.definition">Definition</span></h4>${tr(c.def, "p")}</div>` : ""}
+                    ${c.points && c.points.length ? `<div class="gc-box gc-points"><h4><i class="fa-solid fa-list-check"></i> <span data-i18n="charts.howItWorks">How it works</span></h4><ul>${c.points.map((p) => tr(p, "li")).join("")}</ul></div>` : ""}
+                    ${c.usage && c.usage.length ? `<div class="gc-box gc-usage"><h4><i class="fa-solid fa-user-group"></i> <span data-i18n="charts.usage">When &amp; with whom</span></h4><ul>${c.usage.map((p) => tr(p, "li")).join("")}</ul></div>` : ""}
+                    ${(c.tables || []).map(table).join("")}
+                    ${c.examples && c.examples.length ? `
+                        <div class="gc-box gc-examples"><h4><i class="fa-solid fa-comment-dots"></i> <span data-i18n="charts.examples">Examples</span></h4>
+                        <ul>${c.examples.map((ex) => `
+                            <li>
+                                <div class="gc-ex-line">
+                                    <span class="gc-ex-jp" lang="ja">${jpHtml(ex.jp)}</span>
+                                    <button class="audio-btn gc-audio" data-speak="${escapeAttr(plainJp(ex.jp))}" title="Listen" data-i18n-title="learn.listen"><i class="fa-solid fa-volume-high"></i></button>
+                                </div>
+                                ${ex.reading ? `<div class="gc-ex-reading" lang="ja">${esc(ex.reading)}</div>` : ""}
+                                ${tr(ex, "div", "gc-ex-tr")}
+                            </li>`).join("")}</ul></div>` : ""}
+                    ${c.tip ? `<div class="gc-box gc-tip"><i class="fa-solid fa-lightbulb"></i> ${tr(c.tip, "p")}</div>` : ""}
+                </div>
+            </details>`;
+
+        const section = document.createElement("section");
+        section.className = "grammar-charts";
+        section.innerHTML = `
+            <h2 class="gc-section-title"><i class="fa-solid fa-chart-simple"></i> <span data-i18n="charts.heading">Reference charts</span></h2>
+            ${charts.map(chartHtml).join("")}`;
+        grid.parentNode.insertBefore(section, grid);
+    }
+    renderCharts();
 
     /* ---------------- AUDIO (Web Speech API) ---------------- */
 
@@ -395,7 +472,7 @@
                             <span class="conversation-speaker">${line.speaker}</span>
                             <p class="conversation-jp">${line.jp}</p>
                             ${line.reading ? `<p class="conversation-reading">${line.reading}</p>` : ""}
-                            <p class="conversation-translation" data-i18n-en="${escapeAttr(line.en)}" data-i18n-bn="${escapeAttr(line.bn)}">${line.en}</p>
+                            <p class="conversation-translation" data-i18n-en="${escapeAttr(line.en)}" data-i18n-bn="${escapeAttr(line.bn)}" data-i18n-ne="${escapeAttr(line.ne || line.en)}">${line.en}</p>
                         </div>`).join("")}
                 </div>
             </div>` : "";
@@ -407,7 +484,7 @@
                     <div class="story-paragraph">
                         <p class="story-jp">${p.jp}</p>
                         ${p.reading ? `<p class="story-reading">${p.reading}</p>` : ""}
-                        <p class="story-translation" data-i18n-en="${escapeAttr(p.en)}" data-i18n-bn="${escapeAttr(p.bn)}">${p.en}</p>
+                        <p class="story-translation" data-i18n-en="${escapeAttr(p.en)}" data-i18n-bn="${escapeAttr(p.bn)}" data-i18n-ne="${escapeAttr(p.ne || p.en)}">${p.en}</p>
                     </div>`).join("")}
             </div>`).join("") : "";
 
@@ -509,15 +586,15 @@
     /* ---------------- CONTENT LANGUAGE ---------------- */
 
     // Content language follows the navbar language only (the in-page
-    // EN/বাং toggle was removed): bn → Bangla; en, ja and ne → English
-    // (Japanese UI keeps English meanings; Nepali content comes later).
-    const contentLangFor = (lang) => (lang === "bn" ? "bn" : "en");
+    // EN/বাং toggle was removed): bn → Bangla; ne → Nepali (English where a
+    // level has no Nepali yet); en and ja → English.
+    const contentLangFor = (lang) => (lang === "bn" || lang === "ne" ? lang : "en");
     function applyContentLang(event) {
         let lang = event && event.detail && event.detail.lang;
         if (!lang) { try { lang = localStorage.getItem("lang") || "en"; } catch (e) { lang = "en"; } }
         const cl = contentLangFor(lang);
-        document.querySelectorAll(".meaning[data-i18n-en], .grammar-note[data-i18n-en], .example-translation[data-i18n-en], .conversation-translation[data-i18n-en], .story-translation[data-i18n-en], .kanji-example-meaning[data-i18n-en]").forEach((el) => {
-            el.textContent = cl === "bn" ? el.dataset.i18nBn : el.dataset.i18nEn;
+        document.querySelectorAll(".meaning[data-i18n-en], .grammar-note[data-i18n-en], .example-translation[data-i18n-en], .conversation-translation[data-i18n-en], .story-translation[data-i18n-en], .kanji-example-meaning[data-i18n-en], .gc-tr[data-i18n-en]").forEach((el) => {
+            el.textContent = (cl === "bn" && el.dataset.i18nBn) || (cl === "ne" && el.dataset.i18nNe) || el.dataset.i18nEn;
         });
     }
     try { localStorage.removeItem("contentLang"); } catch (e) { /* storage blocked */ }
