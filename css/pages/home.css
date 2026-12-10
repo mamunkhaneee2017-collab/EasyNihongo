@@ -5,10 +5,10 @@
 .hero{
 
     padding:90px 0;
-    background:linear-gradient(
+   background: linear-gradient(
         135deg,
-        #fff7ed,
-        #ffffff
+        #f8fafc,
+        #e3f2fd
     );
 
 }
@@ -344,7 +344,7 @@
 
 .features{
     padding:100px 0;
-    background:#ffffff;
+    background:#f8fafc;
 }
 
 .section-title{
@@ -889,15 +889,15 @@ body.dark .hero-showcase .hero-frame{
 
 /* ===================================
    WHY CHOOSE (features) — right under the hero,
-   made to stand out: tinted band, Japanese
+   made to stand out: Japanese
    eyebrow, 4 × 2 card grid, accent top border.
 =================================== */
 
 .features{
     padding:80px 0 90px;
-    background:linear-gradient(180deg,#fef2f2 0%,#fff7ed 100%);
-    border-top:1px solid #fee2e2;
-    border-bottom:1px solid #fee2e2;
+    background:var(--bg); /* site page background, same as the FAQ */
+    border-top:1px solid #e5e7eb;
+    border-bottom:1px solid #e5e7eb;
 }
 
 .features .section-title{
