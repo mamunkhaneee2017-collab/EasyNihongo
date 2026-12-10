@@ -26,7 +26,7 @@ const vocabularyTopicsData = [
         id: "everyday",
         title: "Everyday Life",
         icon: "fa-solid fa-house",
-        chapterRef: "everyday-actions-howto",
+        chapterRef: "adjectives-comparison",
         items: [
             { word: "起きる", reading: "おきる", meanings: { en: "To wake up", bn: "ঘুম থেকে ওঠা", ne: "उठ्नु" }, example: { jp: "毎朝六時に起きます。", reading: "まいあさろくじにおきます。", meanings: { en: "I wake up at six every morning.", bn: "আমি প্রতিদিন সকাল ছয়টায় ঘুম থেকে উঠি।", ne: "म हरेक बिहान छ बजे उठ्छु।" } } },
             { word: "寝る", reading: "ねる", meanings: { en: "To sleep", bn: "ঘুমানো", ne: "सुत्नु" }, example: { jp: "夜十一時に寝ます。", reading: "よるじゅういちじにねます。", meanings: { en: "I go to bed at eleven at night.", bn: "আমি রাত এগারোটায় ঘুমাই।", ne: "म राति एघार बजे सुत्छु।" } } },
@@ -46,7 +46,7 @@ const vocabularyTopicsData = [
         id: "kitchen",
         title: "Kitchen",
         icon: "fa-solid fa-kitchen-set",
-        chapterRef: "home-furniture-existence",
+        chapterRef: "getting-around-time-sequencing",
         items: [
             { word: "台所", reading: "だいどころ", meanings: { en: "Kitchen", bn: "রান্নাঘর", ne: "भान्सा" }, example: { jp: "母は台所で料理をしています。", reading: "はははだいどころでりょうりをしています。", meanings: { en: "My mother is cooking in the kitchen.", bn: "মা রান্নাঘরে রান্না করছেন।", ne: "मेरी आमा भान्सामा खाना पकाउँदै हुनुहुन्छ।" } } },
             { word: "冷蔵庫", reading: "れいぞうこ", meanings: { en: "Refrigerator", bn: "ফ্রিজ", ne: "फ्रिज" }, example: { jp: "牛乳は冷蔵庫の中にあります。", reading: "ぎゅうにゅうはれいぞうこのなかにあります。", meanings: { en: "The milk is in the refrigerator.", bn: "দুধ ফ্রিজের ভেতরে আছে।", ne: "दूध फ्रिजमा छ।" } } },
@@ -66,7 +66,7 @@ const vocabularyTopicsData = [
         id: "games",
         title: "Games & Hobbies",
         icon: "fa-solid fa-gamepad",
-        chapterRef: "hobbies-skills-ability",
+        chapterRef: "shopping-money-clothing",
         items: [
             { word: "ゲーム", meanings: { en: "Game", bn: "খেলা (গেম)", ne: "खेल (गेम)" }, example: { jp: "弟は毎日ゲームをしています。", reading: "おとうとはまいにちゲームをしています。", meanings: { en: "My younger brother plays games every day.", bn: "আমার ছোট ভাই প্রতিদিন গেম খেলে।", ne: "मेरो भाइ हरेक दिन गेम खेल्छ।" } } },
             { word: "遊ぶ", reading: "あそぶ", meanings: { en: "To play", bn: "খেলা করা", ne: "खेल्नु" }, example: { jp: "公園で友だちと遊びます。", reading: "こうえんでともだちとあそびます。", meanings: { en: "I play with my friends in the park.", bn: "আমি পার্কে বন্ধুদের সাথে খেলি।", ne: "म पार्कमा साथीहरूसँग खेल्छु।" } } },
@@ -86,7 +86,7 @@ const vocabularyTopicsData = [
         id: "farm",
         title: "Farm & Nature",
         icon: "fa-solid fa-tractor",
-        chapterRef: "weather-seasons-reasons",
+        chapterRef: "everyday-actions-howto",
         items: [
             { word: "農場", reading: "のうじょう", meanings: { en: "Farm", bn: "খামার", ne: "फार्म, खेत" }, example: { jp: "おじいさんは農場で働いています。", reading: "おじいさんはのうじょうではたらいています。", meanings: { en: "My grandfather works on a farm.", bn: "আমার দাদা খামারে কাজ করেন।", ne: "मेरा हजुरबुबा खेतमा काम गर्नुहुन्छ।" } } },
             { word: "野菜", reading: "やさい", meanings: { en: "Vegetable", bn: "সবজি", ne: "तरकारी" }, example: { jp: "毎日野菜を食べましょう。", reading: "まいにちやさいをたべましょう。", meanings: { en: "Let's eat vegetables every day.", bn: "চলো প্রতিদিন সবজি খাই।", ne: "हरेक दिन तरकारी खाऔं।" } } },
@@ -106,7 +106,7 @@ const vocabularyTopicsData = [
         id: "it",
         title: "IT & Technology",
         icon: "fa-solid fa-laptop",
-        chapterRef: "home-furniture-existence",
+        chapterRef: "family-desu",
         items: [
             { word: "コンピューター", meanings: { en: "Computer", bn: "কম্পিউটার", ne: "कम्प्युटर" }, example: { jp: "会社でコンピューターを使います。", reading: "かいしゃでコンピューターをつかいます。", meanings: { en: "I use a computer at work.", bn: "আমি অফিসে কম্পিউটার ব্যবহার করি।", ne: "म काममा कम्प्युटर प्रयोग गर्छु।" } } },
             { word: "パソコン", meanings: { en: "Personal computer", bn: "পিসি", ne: "पर्सनल कम्प्युटर" }, example: { jp: "新しいパソコンを買いました。", reading: "あたらしいパソコンをかいました。", meanings: { en: "I bought a new PC.", bn: "আমি একটি নতুন কম্পিউটার কিনেছি।", ne: "मैले नयाँ कम्प्युटर किनें।" } } },
@@ -126,7 +126,7 @@ const vocabularyTopicsData = [
         id: "hospital",
         title: "Hospital & Health",
         icon: "fa-solid fa-hospital",
-        chapterRef: "body-health-resultant-states",
+        chapterRef: "giving-lending-events",
         items: [
             { word: "病院", reading: "びょういん", meanings: { en: "Hospital", bn: "হাসপাতাল", ne: "अस्पताल" }, example: { jp: "病院は駅の近くにあります。", reading: "びょういんはえきのちかくにあります。", meanings: { en: "The hospital is near the station.", bn: "হাসপাতালটি স্টেশনের কাছে।", ne: "अस्पताल स्टेसन नजिकै छ।" } } },
             { word: "医者", reading: "いしゃ", meanings: { en: "Doctor", bn: "ডাক্তার", ne: "डाक्टर" }, example: { jp: "兄は医者になりたいです。", reading: "あにはいしゃになりたいです。", meanings: { en: "My older brother wants to become a doctor.", bn: "আমার বড় ভাই ডাক্তার হতে চায়।", ne: "मेरो दाइ डाक्टर बन्न चाहनुहुन्छ।" } } },
@@ -146,7 +146,7 @@ const vocabularyTopicsData = [
         id: "hotel",
         title: "Hotel & Travel",
         icon: "fa-solid fa-hotel",
-        chapterRef: "travel-life-events-experience",
+        chapterRef: "everyday-actions-howto",
         items: [
             { word: "ホテル", meanings: { en: "Hotel", bn: "হোটেল", ne: "होटल" }, example: { jp: "駅の前のホテルに泊まります。", reading: "えきのまえのホテルにとまります。", meanings: { en: "I will stay at the hotel in front of the station.", bn: "আমি স্টেশনের সামনের হোটেলে থাকব।", ne: "म स्टेसन अगाडिको होटलमा बस्छु।" } } },
             { word: "予約", reading: "よやく", meanings: { en: "Reservation", bn: "বুকিং", ne: "बुकिङ / आरक्षण" }, example: { jp: "レストランを予約しました。", reading: "レストランをよやくしました。", meanings: { en: "I made a reservation at the restaurant.", bn: "আমি রেস্তোরাঁয় বুকিং দিয়েছি।", ne: "मैले रेस्टुरेन्टमा बुकिङ गरें।" } } },
@@ -166,7 +166,7 @@ const vocabularyTopicsData = [
         id: "convenience-store",
         title: "Convenience Store",
         icon: "fa-solid fa-store",
-        chapterRef: "shopping-money-clothing",
+        chapterRef: "describing-people-things",
         items: [
             { word: "コンビニ", meanings: { en: "Convenience store", bn: "কনভিনিয়েন্স স্টোর", ne: "कन्भिनियन्स स्टोर" }, example: { jp: "家の近くにコンビニがあります。", reading: "いえのちかくにコンビニがあります。", meanings: { en: "There is a convenience store near my house.", bn: "আমার বাসার কাছে একটা কনভেনিয়েন্স স্টোর আছে।", ne: "मेरो घरनजिक सुविधा पसल छ।" } } },
             { word: "レジ", meanings: { en: "Cash register / checkout", bn: "ক্যাশ কাউন্টার", ne: "क्यास काउन्टर" }, example: { jp: "レジでお金をはらいます。", reading: "レジでおかねをはらいます。", meanings: { en: "I pay at the register.", bn: "আমি ক্যাশ কাউন্টারে টাকা দিই।", ne: "म काउन्टरमा पैसा तिर्छु।" } } },
@@ -186,7 +186,7 @@ const vocabularyTopicsData = [
         id: "supermarket",
         title: "Supermarket",
         icon: "fa-solid fa-cart-shopping",
-        chapterRef: "food-drink-frequency",
+        chapterRef: "hobbies-skills-ability",
         items: [
             { word: "スーパー", meanings: { en: "Supermarket", bn: "সুপারমার্কেট", ne: "सुपरमार्केट" }, example: { jp: "スーパーは九時に開きます。", reading: "スーパーはくじにあきます。", meanings: { en: "The supermarket opens at nine.", bn: "সুপারমার্কেট নয়টায় খোলে।", ne: "सुपरमार्केट नौ बजे खुल्छ।" } } },
             { word: "買い物", reading: "かいもの", meanings: { en: "Shopping", bn: "কেনাকাটা", ne: "किनमेल" }, example: { jp: "週末に買い物に行きます。", reading: "しゅうまつにかいものにいきます。", meanings: { en: "I go shopping on weekends.", bn: "আমি সপ্তাহান্তে কেনাকাটা করতে যাই।", ne: "म सप्ताहन्तमा किनमेल गर्न जान्छु।" } } },
@@ -206,7 +206,7 @@ const vocabularyTopicsData = [
         id: "countries-languages",
         title: "Countries & Languages",
         icon: "fa-solid fa-earth-asia",
-        chapterRef: "everyday-actions-howto",
+        chapterRef: "greetings-self-intro-numbers",
         items: [
             { word: "アメリカ", meanings: { en: "U.S.A.", bn: "যুক্তরাষ্ট্র", ne: "अमेरिका" }, example: { jp: "アメリカから来ました。", reading: "アメリカからきました。", meanings: { en: "I came from the U.S.A.", bn: "আমি আমেরিকা থেকে এসেছি।", ne: "म अमेरिकाबाट आएँ।" } } },
             { word: "イギリス", meanings: { en: "U.K.", bn: "যুক্তরাজ্য", ne: "बेलायत" }, example: { jp: "イギリスで英語を勉強しました。", reading: "イギリスでえいごをべんきょうしました。", meanings: { en: "I studied English in the U.K.", bn: "আমি যুক্তরাজ্যে ইংরেজি শিখেছি।", ne: "मैले बेलायतमा अंग्रेजी पढें।" } } },
@@ -230,7 +230,7 @@ const vocabularyTopicsData = [
         id: "department-store",
         title: "Department Store",
         icon: "fa-solid fa-building",
-        chapterRef: "shopping-money-clothing",
+        chapterRef: "daily-routine-time-dates",
         items: [
             { word: "屋上", reading: "おくじょう", meanings: { en: "Rooftop", bn: "ছাদ", ne: "छत" }, example: { jp: "デパートの屋上にレストランがあります。", reading: "デパートのおくじょうにレストランがあります。", meanings: { en: "There is a restaurant on the department store rooftop.", bn: "ডিপার্টমেন্ট স্টোরের ছাদে একটি রেস্তোরাঁ আছে।", ne: "डिपार्टमेन्ट स्टोरको छतमा रेस्टुरेन्ट छ।" } } },
             { word: "時計", reading: "とけい", meanings: { en: "Watch / clock", bn: "ঘড়ি", ne: "घडी" }, example: { jp: "新しい時計を買いました。", reading: "あたらしいとけいをかいました。", meanings: { en: "I bought a new watch.", bn: "আমি একটি নতুন ঘড়ি কিনেছি।", ne: "मैले नयाँ घडी किनें।" } } },
@@ -254,7 +254,7 @@ const vocabularyTopicsData = [
         id: "vegetables-fruits",
         title: "Vegetables & Fruits",
         icon: "fa-solid fa-carrot",
-        chapterRef: "food-drink-frequency",
+        chapterRef: "transportation-directions-movement",
         items: [
             { word: "きゅうり", meanings: { en: "Cucumber", bn: "শসা", ne: "काँक्रो" }, example: { jp: "サラダにきゅうりを入れます。", reading: "サラダにきゅうりをいれます。", meanings: { en: "I put cucumber in the salad.", bn: "আমি সালাদে শসা দিই।", ne: "मैले सलादमा काँक्रो हालें।" } } },
             { word: "トマト", meanings: { en: "Tomato", bn: "টমেটো", ne: "गोलभेंडा" }, example: { jp: "このトマトは赤くておいしいです。", reading: "このトマトはあかくておいしいです。", meanings: { en: "This tomato is red and tasty.", bn: "এই টমেটোটা লাল আর মজার।", ne: "यो गोलभेडा रातो र मीठो छ।" } } },
@@ -276,7 +276,7 @@ const vocabularyTopicsData = [
         id: "meat-fish",
         title: "Meat & Fish",
         icon: "fa-solid fa-drumstick-bite",
-        chapterRef: "food-drink-frequency",
+        chapterRef: "hobbies-skills-ability",
         items: [
             { word: "牛肉", reading: "ぎゅうにく", meanings: { en: "Beef", bn: "গরুর মাংস", ne: "गाईको मासु" }, example: { jp: "牛肉でカレーを作りました。", reading: "ぎゅうにくでカレーをつくりました。", meanings: { en: "I made curry with beef.", bn: "আমি গরুর মাংস দিয়ে কারি রান্না করেছি।", ne: "मैले गाईको मासुबाट करी बनाएँ।" } } },
             { word: "鶏肉", reading: "とりにく", meanings: { en: "Chicken", bn: "মুরগির মাংস", ne: "कुखुराको मासु" }, example: { jp: "鶏肉はやすくておいしいです。", reading: "とりにくはやすくておいしいです。", meanings: { en: "Chicken is cheap and tasty.", bn: "মুরগির মাংস সস্তা আর মজার।", ne: "कुखुराको मासु सस्तो र मीठो हुन्छ।" } } },
@@ -294,7 +294,7 @@ const vocabularyTopicsData = [
         id: "color-taste",
         title: "Color & Taste",
         icon: "fa-solid fa-palette",
-        chapterRef: "adjectives-comparison",
+        chapterRef: "objects-places-demonstratives",
         items: [
             { word: "白", reading: "しろ", meanings: { en: "White", bn: "সাদা", ne: "सेतो" }, example: { jp: "白いシャツを着ています。", reading: "しろいシャツをきています。", meanings: { en: "I am wearing a white shirt.", bn: "আমি একটি সাদা শার্ট পরে আছি।", ne: "मैले सेतो सर्ट लगाएको छु।" } } },
             { word: "黒", reading: "くろ", meanings: { en: "Black", bn: "কালো", ne: "कालो" }, example: { jp: "黒いかばんを買いました。", reading: "くろいかばんをかいました。", meanings: { en: "I bought a black bag.", bn: "আমি একটি কালো ব্যাগ কিনেছি।", ne: "मैले कालो झोला किनें।" } } },
@@ -315,7 +315,7 @@ const vocabularyTopicsData = [
         id: "music-sports-movies",
         title: "Music, Sports & Movies",
         icon: "fa-solid fa-music",
-        chapterRef: "hobbies-skills-ability",
+        chapterRef: "shopping-money-clothing",
         items: [
             { word: "ポップス", meanings: { en: "Pop (music)", bn: "পপ সঙ্গীত", ne: "पप (संगीत)" }, example: { jp: "妹はポップスをよく聞きます。", reading: "いもうとはポップスをよくききます。", meanings: { en: "My younger sister often listens to pop music.", bn: "আমার ছোট বোন প্রায়ই পপ গান শোনে।", ne: "मेरी बहिनी प्रायः पप संगीत सुन्छिन्।" } } },
             { word: "ロック", meanings: { en: "Rock (music)", bn: "রক সঙ্গীত", ne: "रक (संगीत)" }, example: { jp: "ロックのコンサートに行きました。", reading: "ロックのコンサートにいきました。", meanings: { en: "I went to a rock concert.", bn: "আমি একটি রক কনসার্টে গিয়েছিলাম।", ne: "म रक कन्सर्टमा गएँ।" } } },
@@ -335,7 +335,7 @@ const vocabularyTopicsData = [
         id: "inside-house",
         title: "Inside the House",
         icon: "fa-solid fa-door-open",
-        chapterRef: "home-furniture-existence",
+        chapterRef: "getting-around-time-sequencing",
         items: [
             { word: "玄関", reading: "げんかん", meanings: { en: "Entrance hall", bn: "প্রবেশপথ", ne: "प्रवेशद्वार (घरको)" }, example: { jp: "玄関で靴をぬいでください。", reading: "げんかんでくつをぬいでください。", meanings: { en: "Please take off your shoes at the entrance.", bn: "প্রবেশপথে জুতা খুলে রাখুন।", ne: "कृपया प्रवेशद्वारमा जुत्ता फुकाल्नुहोस्।" } } },
             { word: "居間", reading: "いま", meanings: { en: "Living room", bn: "বসার ঘর", ne: "बैठक कोठा" }, example: { jp: "家族は居間でテレビを見ています。", reading: "かぞくはいまでテレビをみています。", meanings: { en: "My family is watching TV in the living room.", bn: "পরিবারের সবাই বসার ঘরে টিভি দেখছে।", ne: "मेरो परिवार बैठक कोठामा टिभी हेर्दैछ।" } } },
@@ -355,7 +355,7 @@ const vocabularyTopicsData = [
         id: "restaurant-menu",
         title: "Restaurant Menu",
         icon: "fa-solid fa-utensils",
-        chapterRef: "food-drink-frequency",
+        chapterRef: "describing-people-things",
         items: [
             { word: "定食", reading: "ていしょく", meanings: { en: "Set meal", bn: "সেট মিল", ne: "सेट खाना" }, example: { jp: "昼ごはんに定食を食べました。", reading: "ひるごはんにていしょくをたべました。", meanings: { en: "I had a set meal for lunch.", bn: "দুপুরে আমি সেট মিল খেয়েছি।", ne: "मैले दिउँसो सेट खाना खाएँ।" } } },
             { word: "カレーライス", meanings: { en: "Curry and rice", bn: "কারি রাইস", ne: "करी र भात" }, example: { jp: "カレーライスを一つお願いします。", reading: "カレーライスをひとつおねがいします。", meanings: { en: "One curry and rice, please.", bn: "একটা কারি রাইস দিন, প্লিজ।", ne: "एउटा करी र भात दिनुहोस्।" } } },
@@ -396,7 +396,7 @@ const vocabularyTopicsData = [
         id: "occupations",
         title: "Occupations",
         icon: "fa-solid fa-briefcase",
-        chapterRef: "errands-verbs-connecting",
+        chapterRef: "greetings-self-intro-numbers",
         items: [
             { word: "公務員", reading: "こうむいん", meanings: { en: "Civil servant", bn: "সরকারি কর্মচারী", ne: "सरकारी कर्मचारी" }, example: { jp: "父は市役所の公務員です。", reading: "ちちはしやくしょのこうむいんです。", meanings: { en: "My father is a civil servant at city hall.", bn: "আমার বাবা সিটি হলের সরকারি কর্মচারী।", ne: "मेरा बुबा नगरपालिकाका सरकारी कर्मचारी हुनुहुन्छ।" } } },
             { word: "店員", reading: "てんいん", meanings: { en: "Shop clerk", bn: "দোকান কর্মী", ne: "पसले, पसलको कर्मचारी" }, example: { jp: "店員さんに道を聞きました。", reading: "てんいんさんにみちをききました。", meanings: { en: "I asked the shop clerk for directions.", bn: "আমি দোকানের কর্মীর কাছে পথ জিজ্ঞেস করেছি।", ne: "मैले पसलेलाई बाटो सोधें।" } } },
@@ -418,7 +418,7 @@ const vocabularyTopicsData = [
         id: "body-symptoms",
         title: "Body & Symptoms",
         icon: "fa-solid fa-user-injured",
-        chapterRef: "body-health-resultant-states",
+        chapterRef: "giving-lending-events",
         items: [
             { word: "頭", reading: "あたま", meanings: { en: "Head", bn: "মাথা", ne: "टाउको" }, example: { jp: "頭が痛いです。", reading: "あたまがいたいです。", meanings: { en: "I have a headache.", bn: "আমার মাথা ব্যথা করছে।", ne: "मलाई टाउको दुखेको छ।" } } },
             { word: "髪", reading: "かみ", meanings: { en: "Hair", bn: "চুল", ne: "कपाल" }, example: { jp: "妹は髪が長いです。", reading: "いもうとはかみがながいです。", meanings: { en: "My younger sister has long hair.", bn: "আমার ছোট বোনের চুল লম্বা।", ne: "मेरी बहिनीको कपाल लामो छ।" } } },
@@ -439,7 +439,7 @@ const vocabularyTopicsData = [
         id: "physical-actions",
         title: "Physical Actions",
         icon: "fa-solid fa-person-running",
-        chapterRef: "everyday-actions-howto",
+        chapterRef: "weather-seasons-reasons",
         items: [
             { word: "飛ぶ", reading: "とぶ", meanings: { en: "To fly", bn: "ওড়া", ne: "उड्नु" }, example: { jp: "鳥が空を飛んでいます。", reading: "とりがそらをとんでいます。", meanings: { en: "A bird is flying in the sky.", bn: "একটি পাখি আকাশে উড়ছে।", ne: "आकाशमा चरा उडिरहेको छ।" } } },
             { word: "跳ぶ", reading: "とぶ", meanings: { en: "To jump", bn: "লাফানো", ne: "उफ्रनु" }, example: { jp: "カエルが高く跳びました。", reading: "カエルがたかくとびました。", meanings: { en: "The frog jumped high.", bn: "ব্যাঙটি উঁচুতে লাফ দিয়েছে।", ne: "भ्यागुतो अग्लो उफ्र्यो।" } } },
@@ -458,7 +458,7 @@ const vocabularyTopicsData = [
         id: "traditional-culture",
         title: "Traditional Culture",
         icon: "fa-solid fa-torii-gate",
-        chapterRef: "travel-life-events-experience",
+        chapterRef: "errands-verbs-connecting",
         items: [
             { word: "茶道", reading: "さどう", meanings: { en: "Tea ceremony", bn: "চা অনুষ্ঠান", ne: "चिया समारोह" }, example: { jp: "京都で茶道を体験しました。", reading: "きょうとでさどうをたいけんしました。", meanings: { en: "I experienced a tea ceremony in Kyoto.", bn: "কিয়োতোতে আমি চা অনুষ্ঠানের অভিজ্ঞতা নিয়েছি।", ne: "मैले क्योतोमा चिया समारोहको अनुभव लिएँ।" } } },
             { word: "華道", reading: "かどう", meanings: { en: "Flower arrangement", bn: "ফুল সাজানোর শিল্প", ne: "फूल सजावट (इकेबाना)" }, example: { jp: "母は華道を習っています。", reading: "はははかどうをならっています。", meanings: { en: "My mother is learning flower arrangement.", bn: "মা ফুল সাজানোর শিল্প শিখছেন।", ne: "मेरी आमा फूल सजावट (इकेबाना) सिक्दै हुनुहुन्छ।" } } },
@@ -477,7 +477,7 @@ const vocabularyTopicsData = [
         id: "clothes",
         title: "Clothes",
         icon: "fa-solid fa-shirt",
-        chapterRef: "shopping-money-clothing",
+        chapterRef: "opinions-society-politeness",
         items: [
             { word: "スーツ", meanings: { en: "Suit", bn: "স্যুট", ne: "सुट" }, example: { jp: "会社にスーツを着て行きます。", reading: "かいしゃにスーツをきていきます。", meanings: { en: "I wear a suit to work.", bn: "আমি অফিসে স্যুট পরে যাই।", ne: "म काममा सुट लगाउँछु।" } } },
             { word: "ワンピース", meanings: { en: "One-piece dress", bn: "ওয়ানপিস", ne: "वान-पिस (फ्रक)" }, example: { jp: "青いワンピースがかわいいです。", reading: "あおいワンピースがかわいいです。", meanings: { en: "The blue dress is cute.", bn: "নীল ওয়ানপিসটা সুন্দর।", ne: "निलो फ्रक राम्रो छ।" } } },
@@ -498,7 +498,7 @@ const vocabularyTopicsData = [
         id: "road-traffic",
         title: "Road & Traffic",
         icon: "fa-solid fa-road",
-        chapterRef: "transportation-directions-movement",
+        chapterRef: "family-honorifics-reported-speech",
         items: [
             { word: "歩道", reading: "ほどう", meanings: { en: "Sidewalk", bn: "ফুটপাত", ne: "पैदल मार्ग, फुटपाथ" }, example: { jp: "歩道を歩いてください。", reading: "ほどうをあるいてください。", meanings: { en: "Please walk on the sidewalk.", bn: "অনুগ্রহ করে ফুটপাত দিয়ে হাঁটুন।", ne: "कृपया फुटपाथमा हिँड्नुहोस्।" } } },
             { word: "車道", reading: "しゃどう", meanings: { en: "Road (for vehicles)", bn: "গাড়ির রাস্তা", ne: "सडक (सवारीका लागि)" }, example: { jp: "車道で遊ばないでください。", reading: "しゃどうであそばないでください。", meanings: { en: "Please don't play in the road.", bn: "রাস্তায় খেলবেন না।", ne: "कृपया सडकमा नखेल्नुहोस्।" } } },
