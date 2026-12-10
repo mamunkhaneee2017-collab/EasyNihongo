@@ -239,16 +239,26 @@ window.EasyNihongoQuiz = (function () {
 
     /* ---------- onomatopoeia (pages/onomatopoeia.html) ---------- */
 
-    // Onomatopoeia words ({n, w, m, ex}) as vocabulary-shaped items, so
+    // Onomatopoeia words ({n, w, m, ex, ex2}) as vocabulary-shaped items, so
     // the vocabulary question builders work on them unchanged. Words are
     // kana, so the questions are meaning / word / fill-in-the-blank.
+    // A word has up to two examples (ex, ex2): use one at random, preferring
+    // one that contains the word itself so the fill-in-the-blank mode works.
+    function onoExample(o) {
+        const exs = [o.ex, o.ex2].filter((e) => e && e.jp);
+        if (!exs.length) return null;
+        const fit = exs.filter((e) => e.jp.includes(o.w));
+        const pool = fit.length ? fit : exs;
+        const e = pool[Math.floor(Math.random() * pool.length)];
+        return { jp: e.jp, reading: e.r || "", meanings: { en: e.en, bn: e.bn, ne: e.ne } };
+    }
     const onoItemCache = new Map();
     function onoItem(o) {
         if (!onoItemCache.has(o.n)) {
             onoItemCache.set(o.n, {
                 word: o.w,
                 meanings: o.m,
-                example: o.ex && o.ex.jp ? { jp: o.ex.jp, reading: o.ex.r || "", meanings: { en: o.ex.en, bn: o.ex.bn, ne: o.ex.ne } } : null
+                example: onoExample(o)
             });
         }
         return onoItemCache.get(o.n);

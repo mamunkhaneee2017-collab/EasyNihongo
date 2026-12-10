@@ -129,15 +129,17 @@
             const lab = USE[u];
             return `<span class="ono-use">${esc(typeof lab === "string" ? lab : t(lab.key, lab.en))}</span>`;
         }).join("");
-        const ex = w.ex ? `
-            <div class="ono-ex">
-                <div class="ono-ex-line">
-                    <span class="ono-ex-jp" lang="ja">${esc(w.ex.jp)}</span>
-                    <button class="audio-btn ono-audio-sm" data-speak="${esc(w.ex.jp)}" title="${esc(t("learn.listen", "Listen"))}"><i class="fa-solid fa-volume-high"></i></button>
-                </div>
-                ${w.ex.r ? `<div class="ono-ex-reading" lang="ja">${esc(w.ex.r)}</div>` : ""}
-                <div class="ono-ex-tr">${esc(pick(w.ex))}</div>
-            </div>` : "";
+        const exBlock = (e) => e ? `
+                <div class="ono-ex">
+                    <div class="ono-ex-line">
+                        <span class="ono-ex-jp" lang="ja">${esc(e.jp)}</span>
+                        <button class="audio-btn ono-audio-sm" data-speak="${esc(e.jp)}" title="${esc(t("learn.listen", "Listen"))}"><i class="fa-solid fa-volume-high"></i></button>
+                    </div>
+                    ${e.r ? `<div class="ono-ex-reading" lang="ja">${esc(e.r)}</div>` : ""}
+                    <div class="ono-ex-tr">${esc(pick(e))}</div>
+                </div>` : "";
+        const exs = [w.ex, w.ex2].filter(Boolean);
+        const ex = exs.length ? `<div class="ono-exs">${exs.map(exBlock).join("")}</div>` : "";
         return `
             <article class="ono-card tier-${w.t}">
                 <div class="ono-head">

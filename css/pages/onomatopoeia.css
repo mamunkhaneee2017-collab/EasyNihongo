@@ -199,6 +199,7 @@
     color:var(--logo-green);
 }
 
+.ono-exs{ display:flex; flex-direction:column; gap:8px; }
 .ono-ex{
     border-left:3px solid #f59e0b;
     background:var(--surface-2);
