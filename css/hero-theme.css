@@ -1,0 +1,110 @@
+/* ==========================================
+   HERO THEME — one look for the top band of
+   every page: near-white → light blue
+   (the home page hero's colours). Change
+   --hero-bg here and every page follows.
+
+   Loaded after each page's own stylesheet
+   and before dark.css, so it overrides the
+   old red / white heroes while dark mode
+   still gets the last word.
+========================================== */
+
+:root{
+    --hero-bg:linear-gradient(135deg,#f8fafc,#e3f2fd);
+}
+
+body.dark{
+    --hero-bg:linear-gradient(135deg,#1f2937,#111827);
+}
+
+.hero,
+.chapter-hero,
+.chapters-hero,
+.character-hero,
+.level-hub-hero,
+.search-hero,
+.lesson-header,
+.contact-hero,
+.quiz-hero,
+.course-hero,
+.grammar-hero,
+.kanji-hero,
+.vocabulary-hero{
+    background:var(--hero-bg);
+}
+
+/* ---------- Heroes that used to be red with white text ---------- */
+
+.course-hero,
+.grammar-hero,
+.kanji-hero,
+.vocabulary-hero,
+.quiz-hero{
+    color:var(--text);
+}
+
+.course-hero h1,
+.grammar-hero h1,
+.kanji-hero h1,
+.vocabulary-hero h1,
+.quiz-hero h1{
+    color:var(--ink);
+}
+
+.course-hero p,
+.grammar-hero p,
+.kanji-hero p,
+.vocabulary-hero p,
+.quiz-hero p{
+    color:var(--text-muted);
+}
+
+.course-hero .hero-eyebrow,
+.grammar-hero .hero-eyebrow,
+.kanji-hero .hero-eyebrow,
+.vocabulary-hero .hero-eyebrow,
+.quiz-hero .hero-eyebrow{
+    background:rgba(239,68,68,.10);
+    color:var(--brand);
+}
+
+/* Stat cards sitting on the hero: white cards, red numbers */
+.course-hero .stat-card,
+.grammar-hero .stat-card,
+.kanji-hero .stat-card,
+.vocabulary-hero .stat-card,
+.quiz-hero .stat-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    box-shadow:0 8px 20px rgba(15,23,42,.06);
+    backdrop-filter:none;
+}
+
+.course-hero .stat-card h2,
+.grammar-hero .stat-card h2,
+.kanji-hero .stat-card h2,
+.vocabulary-hero .stat-card h2,
+.quiz-hero .stat-card h2{
+    color:var(--brand);
+}
+
+.course-hero .stat-card span,
+.course-hero .stat-card p,
+.grammar-hero .stat-card span,
+.grammar-hero .stat-card p,
+.kanji-hero .stat-card span,
+.kanji-hero .stat-card p,
+.vocabulary-hero .stat-card span,
+.vocabulary-hero .stat-card p,
+.quiz-hero .stat-card span,
+.quiz-hero .stat-card p{
+    color:var(--text-muted);
+}
+
+/* White search pills need an edge on a light background */
+.course-hero .course-search,
+.vocabulary-hero .search-box{
+    border:1px solid var(--border);
+    box-shadow:0 8px 20px rgba(15,23,42,.08);
+}

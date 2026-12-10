@@ -5,11 +5,7 @@
 .hero{
 
     padding:90px 0;
-   background: linear-gradient(
-        135deg,
-        #f8fafc,
-        #e3f2fd
-    );
+   background:var(--hero-bg); /* css/hero-theme.css */
 
 }
 
