@@ -491,7 +491,7 @@ body.dark #darkModeBtn{
 .course-filter{
 
     padding:35px 0;
-    background:var(--surface);
+    background:var(--bg);
     position:sticky;
     top:80px;
     z-index:50;
@@ -892,7 +892,7 @@ body.dark #darkModeBtn{
 
 .learning-path{
 
-    background:var(--surface);
+    background:var(--bg);
     padding:80px 0;
     border-top:1px solid var(--border);
 
