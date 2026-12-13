@@ -86,6 +86,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Lesson 3: floors and money (department store) ---------- */
         "daily-routine-time-dates": [
             {
+                page: "vocabulary",
                 icon: "fa-building",
                 usage: [
                     T("At department stores, malls, stations, hospitals and offices — asking staff or reading the floor guide (フロアガイド).", "ডিপার্টমেন্ট স্টোর, মল, স্টেশন, হাসপাতাল ও অফিসে — কর্মীকে জিজ্ঞেস করতে বা ফ্লোর গাইড (フロアガイド) পড়তে।", "डिपार्टमेन्ट स्टोर, मल, स्टेसन, अस्पताल र कार्यालयमा — कर्मचारीलाई सोध्न वा फ्लोर गाइड (フロアガイド) पढ्न।")
@@ -138,6 +139,7 @@ window.grammarCharts = window.grammarCharts || {};
                 ]
             },
             {
+                page: "vocabulary",
                 icon: "fa-yen-sign",
                 usage: [
                     T("Shopping, restaurants, train tickets, convenience stores — you hear prices every day. Ask staff: これはいくらですか。", "কেনাকাটা, রেস্তোরাঁ, ট্রেনের টিকিট, কনভেনিয়েন্স স্টোর — প্রতিদিন দাম শুনবেন। কর্মীকে জিজ্ঞেস করুন: これはいくらですか।", "किनमेल, रेस्टुरेन्ट, रेल टिकट, सुविधा पसल — हरेक दिन मूल्य सुनिन्छ। कर्मचारीलाई सोध्नुहोस्: これはいくらですか।"),
@@ -196,6 +198,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Lesson 8: adjectives (present and past) ---------- */
         "objects-places-demonstratives": [
             {
+                page: "grammar",
                 icon: "fa-table-cells",
                 usage: [
                     T("The です／でした forms are polite: use them with teachers, shop staff, at work and with anyone you don't know well.", "です／でした রূপগুলো ভদ্র: শিক্ষক, দোকানের কর্মী, কর্মস্থলে ও অপরিচিত সবার সাথে ব্যবহার করুন।", "です／でした रूप नम्र हुन्: शिक्षक, पसलका कर्मचारी, कार्यस्थलमा र नचिनेका जोसुकैसँग प्रयोग गर्नुहोस्।"),
@@ -253,6 +256,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Lesson 10: position words ---------- */
         "getting-around-time-sequencing": [
             {
+                page: "vocabulary",
                 icon: "fa-map-location-dot",
                 usage: [
                     T("Asking for and giving directions on the street, at a station, or describing where things are in a room.", "রাস্তায়, স্টেশনে পথ জিজ্ঞেস করা ও বলা, বা ঘরে জিনিস কোথায় আছে বোঝাতে।", "सडकमा, स्टेसनमा बाटो सोध्न र बताउन, वा कोठामा सामान कहाँ छ भन्न।"),
@@ -311,6 +315,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Lesson 11: numbers, time, dates, counters ---------- */
         "transportation-directions-movement": [
             {
+                page: "vocabulary",
                 icon: "fa-list-ol",
                 usage: [
                     T("Prices, phone numbers, ages, addresses and dates — numbers are everywhere in daily life.", "দাম, ফোন নম্বর, বয়স, ঠিকানা আর তারিখ — দৈনন্দিন জীবনে সংখ্যা সব জায়গায়।", "मूल्य, फोन नम्बर, उमेर, ठेगाना र मिति — दैनिक जीवनमा संख्या जताततै हुन्छ।")
@@ -382,6 +387,7 @@ window.grammarCharts = window.grammarCharts || {};
                 tip: T("Bangladesh and Nepal count in lakh and crore; Japan counts in 万. Remember: 1 lakh = 10万, 1 crore = 1,000万.", "বাংলাদেশ আর নেপালে লাখ-কোটিতে গোনা হয়, জাপানে 万-এ। মনে রাখুন: ১ লাখ = ১০万, ১ কোটি = ১,০০০万।", "बंगलादेश र नेपालमा लाख-करोडमा गनिन्छ, जापानमा 万 मा। याद राख्नुहोस्: १ लाख = १०万, १ करोड = १,०००万।")
             },
             {
+                page: "vocabulary",
                 icon: "fa-clock",
                 usage: [
                     T("Class times, train times, appointments, shop opening hours.", "ক্লাসের সময়, ট্রেনের সময়, অ্যাপয়েন্টমেন্ট, দোকান খোলার সময়।", "कक्षाको समय, रेलको समय, भेटघाट, पसल खुल्ने समय।")
@@ -436,6 +442,7 @@ window.grammarCharts = window.grammarCharts || {};
                 ]
             },
             {
+                page: "vocabulary",
                 icon: "fa-calendar-days",
                 usage: [
                     T("Birthdays, exam dates, visa and residence-card dates, appointments.", "জন্মদিন, পরীক্ষার তারিখ, ভিসা ও রেসিডেন্স কার্ডের তারিখ, অ্যাপয়েন্টমেন্ট।", "जन्मदिन, परीक्षाको मिति, भिसा र आवास कार्डको मिति, भेटघाट।")
@@ -498,6 +505,7 @@ window.grammarCharts = window.grammarCharts || {};
                 ]
             },
             {
+                page: "vocabulary",
                 icon: "fa-calendar-week",
                 usage: [
                     T("Talking about plans and what you did: yesterday, next week, last year…", "পরিকল্পনা আর আগে কী করেছেন বলতে: গতকাল, আগামী সপ্তাহ, গত বছর…", "योजना र गरेका कुरा बताउन: हिजो, अर्को हप्ता, गत वर्ष…")
@@ -542,6 +550,7 @@ window.grammarCharts = window.grammarCharts || {};
                 ]
             },
             {
+                page: "vocabulary",
                 icon: "fa-hourglass-half",
                 usage: [
                     T("Answering どのくらいかかりますか (How long does it take?) and talking about how long you have studied or lived somewhere.", "どのくらいかかりますか (কতক্ষণ লাগে?)-এর উত্তর দিতে, আর কতদিন পড়ছেন বা কোথাও থাকছেন বলতে।", "どのくらいかかりますか (कति समय लाग्छ?) को जवाफ दिन, र कति समयदेखि पढ्दै वा बस्दै हुनुहुन्छ भन्न।")
@@ -580,6 +589,7 @@ window.grammarCharts = window.grammarCharts || {};
                 ]
             },
             {
+                page: "vocabulary",
                 icon: "fa-boxes-stacked",
                 usage: [
                     T("Shopping, ordering food, the post office and the convenience store: りんごを3つください, 切手を5枚ください.", "কেনাকাটা, খাবার অর্ডার, পোস্ট অফিস আর কনভেনিয়েন্স স্টোরে: りんごを3つください, 切手を5枚ください।", "किनमेल, खाना अर्डर, हुलाक र सुविधा पसलमा: りんごを3つください, 切手を5枚ください।")
@@ -606,6 +616,7 @@ window.grammarCharts = window.grammarCharts || {};
                 tip: T("Answer a counting question with the same counter: 何枚ですか → 3枚です; いくつですか → 3つです.", "গোনার প্রশ্নের উত্তর একই শব্দে দিন: 何枚ですか → 3枚です; いくつですか → 3つです।", "गन्ने प्रश्नको जवाफ उही शब्दले दिनुहोस्: 何枚ですか → 3枚です; いくつですか → 3つです।")
             },
             {
+                page: "vocabulary",
                 icon: "fa-people-group",
                 usage: [
                     T("Family size, your age, queue numbers, how often you do something, which floor.", "পরিবারের সদস্য সংখ্যা, বয়স, সিরিয়াল নম্বর, কতবার কিছু করেন, কোন তলা।", "परिवारको संख्या, उमेर, पालो नम्बर, कति पटक गर्नुहुन्छ, कुन तला।")
@@ -634,6 +645,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Lesson 12: verb groups + dictionary form ---------- */
         "everyday-actions-howto": [
             {
+                page: "grammar",
                 icon: "fa-layer-group",
                 usage: [
                     T("You need the group every time you change a verb's form — in class, in conversation, in every test. Learn a new verb together with its group.", "ক্রিয়ার রূপ বদলাতে প্রতিবার গ্রুপ জানা দরকার — ক্লাসে, কথায়, প্রতিটি পরীক্ষায়। নতুন ক্রিয়া শেখার সময় গ্রুপসহ শিখুন।", "क्रियाको रूप बदल्दा हरेक पटक समूह चाहिन्छ — कक्षामा, कुराकानीमा, हरेक परीक्षामा। नयाँ क्रिया समूहसहित सिक्नुहोस्।")
@@ -713,6 +725,7 @@ window.grammarCharts = window.grammarCharts || {};
                     "शंका लागे शब्दकोश रूप हेर्नुहोस्: -iru/-eru मा टुंगिने क्रिया प्रायः समूह २; अरू जुनसुकै अन्त्य भए समूह १।")
             },
             {
+                page: "grammar",
                 icon: "fa-book",
                 usage: [
                     T("Dictionary form is the casual present: use it alone with friends and family (行く？), and inside polite sentences before のが好きです, ことができます, 前に.", "অভিধান রূপ হলো ঘরোয়া বর্তমান: বন্ধু ও পরিবারের সাথে একা (行く？), আর ভদ্র বাক্যের ভেতরে のが好きです, ことができます, 前に-এর আগে।", "शब्दकोश रूप अनौपचारिक वर्तमान हो: साथी र परिवारसँग एक्लै (行く？), र नम्र वाक्यभित्र のが好きです, ことができます, 前に अघि।"),
@@ -767,6 +780,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Lesson 14: て-form ---------- */
         "weather-seasons-reasons": [
             {
+                page: "grammar",
                 icon: "fa-shuffle",
                 usage: [
                     T("〜てください: polite requests to anyone (teacher → student, customer → staff). 〜て alone (見て！) is casual — friends and family only.", "〜てください: যে কাউকে ভদ্র অনুরোধ (শিক্ষক → ছাত্র, গ্রাহক → কর্মী)। শুধু 〜て (見て！) ঘরোয়া — শুধু বন্ধু ও পরিবার।", "〜てください: जोसुकैलाई नम्र अनुरोध (शिक्षक → विद्यार्थी, ग्राहक → कर्मचारी)। 〜て मात्र (見て！) अनौपचारिक — साथी र परिवारसँग मात्र।"),
@@ -817,6 +831,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Lesson 16: た-form ---------- */
         "gifts-presents-wants": [
             {
+                page: "grammar",
                 icon: "fa-clock-rotate-left",
                 usage: [
                     T("〜たことがあります: talk about experiences (日本へ行ったことがあります). 〜たり〜たりします: list a few activities.", "〜たことがあります: অভিজ্ঞতা বলতে (日本へ行ったことがあります)। 〜たり〜たりします: কয়েকটা কাজের তালিকা দিতে।", "〜たことがあります: अनुभव बताउन (日本へ行ったことがあります)। 〜たり〜たりします: केही कामको सूची दिन।"),
@@ -863,6 +878,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Lesson 17: ない-form, body, symptoms ---------- */
         "giving-lending-events": [
             {
+                page: "grammar",
                 icon: "fa-ban",
                 usage: [
                     T("The ない-form alone (行かない) is casual — with friends and family. Use ません with teachers, at work, with strangers.", "শুধু ない-রূপ (行かない) ঘরোয়া — বন্ধু ও পরিবারের সাথে। শিক্ষক, কর্মস্থল, অপরিচিতদের সাথে ません।", "ない-रूप मात्र (行かない) अनौपचारिक — साथी र परिवारसँग। शिक्षक, कार्यस्थल, अपरिचितसँग ません।"),
@@ -926,6 +942,7 @@ window.grammarCharts = window.grammarCharts || {};
                 ]
             },
             {
+                page: "vocabulary",
                 icon: "fa-person",
                 usage: [
                     T("At the doctor's or pharmacy, with the school nurse, or telling your boss why you're absent: 頭が痛いので、休みます。", "ডাক্তার বা ফার্মেসিতে, স্কুলের নার্সকে, বা বসকে অনুপস্থিতির কারণ বলতে: 頭が痛いので、休みます।", "डाक्टर वा फार्मेसीमा, विद्यालयको नर्सलाई, वा हाकिमलाई अनुपस्थितिको कारण बताउन: 頭が痛いので、休みます।")
@@ -986,6 +1003,7 @@ window.grammarCharts = window.grammarCharts || {};
                 ]
             },
             {
+                page: "vocabulary",
                 icon: "fa-stethoscope",
                 usage: [
                     T("At a hospital reception, say your symptoms so staff can send you to the right department (〜科).", "হাসপাতালের রিসেপশনে উপসর্গ বলুন যাতে কর্মীরা সঠিক বিভাগে (〜科) পাঠাতে পারে।", "अस्पतालको रिसेप्सनमा लक्षण बताउनुहोस् ताकि कर्मचारीले सही विभाग (〜科) मा पठाउन सकून्।"),
@@ -1036,6 +1054,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Lesson 20: plain style ---------- */
         "position-adverbs-ability-emphasis": [
             {
+                page: "grammar",
                 icon: "fa-table",
                 usage: [
                     T("Plain form: with friends, family, younger people; in diaries, notes and news headlines.", "সাধারণ রূপ: বন্ধু, পরিবার, ছোটদের সাথে; ডায়েরি, নোট ও সংবাদ শিরোনামে।", "सादा रूप: साथी, परिवार, सानासँग; डायरी, नोट र समाचार शीर्षकमा।"),
@@ -1101,6 +1120,7 @@ window.grammarCharts = window.grammarCharts || {};
                     "たい-रूप い-विशेषणजस्तै चल्छ: 行きたい → 行きたくない → 行きたかった।")
             },
             {
+                page: "grammar",
                 icon: "fa-comments",
                 usage: [
                     T("Casual speech is for close friends, family, classmates and people younger than you. With teachers, bosses, customers and strangers keep です／ます.", "ঘরোয়া কথা ঘনিষ্ঠ বন্ধু, পরিবার, সহপাঠী ও ছোটদের জন্য। শিক্ষক, বস, গ্রাহক ও অপরিচিতদের সাথে です／ます রাখুন।", "अनौपचारिक बोली नजिकका साथी, परिवार, सहपाठी र आफूभन्दा सानाका लागि हो। शिक्षक, हाकिम, ग्राहक र अपरिचितसँग です／ます राख्नुहोस्।")
@@ -1155,6 +1175,7 @@ window.grammarCharts = window.grammarCharts || {};
                 ]
             },
             {
+                page: "grammar",
                 icon: "fa-people-arrows",
                 usage: [
                     T("Only among close friends. Today many young women also use 'neutral' casual speech, and men's 僕/俺 differ: 僕 is softer, 俺 is rough.", "শুধু ঘনিষ্ঠ বন্ধুদের মধ্যে। আজকাল অনেক তরুণী 'নিরপেক্ষ' ঘরোয়া ভাষা বলে; পুরুষদের 僕 নরম, 俺 রুক্ষ।", "नजिकका साथीबीच मात्र। आजकल धेरै युवतीले 'तटस्थ' अनौपचारिक बोली प्रयोग गर्छन्; पुरुषको 僕 नरम, 俺 कडा हो।")
@@ -1198,6 +1219,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Lesson 22: clothes ---------- */
         "opinions-society-politeness": [
             {
+                page: "vocabulary",
                 icon: "fa-shirt",
                 usage: [
                     T("Describing what someone is wearing (〜ています): finding a person in a crowd, at a lost-and-found, talking about fashion.", "কেউ কী পরে আছে বলতে (〜ています): ভিড়ে কাউকে খোঁজা, হারানো-প্রাপ্তিতে, ফ্যাশন নিয়ে কথায়।", "कसैले के लगाएको छ भन्न (〜ています): भीडमा कसैलाई खोज्न, हराएको सामान कार्यालयमा, फेसनबारे कुरा गर्न।"),

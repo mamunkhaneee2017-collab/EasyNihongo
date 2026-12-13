@@ -538,17 +538,22 @@
 
     // Textbook-style charts (data/grammar/grammar-charts-n*.js) keyed by
     // chapter id, drawn by js/grammar-charts.js above the cards on grammar
-    // and vocabulary pages. Translated bits (.gc-tr) are swapped by
+    // and vocabulary pages, each chart on the page its `page` field names.
+    // Translated bits (.gc-tr) are swapped by
     // applyContentLang.
     (function renderCharts() {
         if (partNum !== 1) return; // reference charts open the chapter, once
         const charts = type !== "kanji" && window.grammarCharts && window.grammarCharts[level] && window.grammarCharts[level][chapter.id];
-        if (!grid || !window.EasyNihongoCharts || !Array.isArray(charts) || !charts.length) return;
+        if (!grid || !window.EasyNihongoCharts || !Array.isArray(charts)) return;
+        // Each chart names its page ("vocabulary" or "grammar"); one without
+        // a page shows on both.
+        const shown = charts.filter((c) => !c.page || c.page === type);
+        if (!shown.length) return;
         const section = document.createElement("section");
         section.className = "grammar-charts";
         section.innerHTML = `
             <h2 class="gc-section-title"><i class="fa-solid fa-chart-simple"></i> <span data-i18n="charts.heading">Reference charts</span></h2>
-            ${window.EasyNihongoCharts.render(charts)}`;
+            ${window.EasyNihongoCharts.render(shown)}`;
         grid.parentNode.insertBefore(section, grid);
     })();
 

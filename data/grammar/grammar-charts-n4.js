@@ -35,6 +35,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- たら ---------- */
         "conditionals-tara-to": [
             {
+                page: "grammar",
                 icon: "fa-code-branch",
                 jp: "〜たら",
                 title: T("The たら-Form: 'if / when' and 'when I did… I found'", "たら-রূপ: 'যদি / যখন' এবং 'করে দেখলাম…'", "たら-रूप: 'यदि / जब' र 'गरेपछि थाहा भयो…'"),
@@ -81,6 +82,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- ば ---------- */
         "conditionals-ba-nara": [
             {
+                page: "grammar",
                 icon: "fa-code-branch",
                 jp: "「〜ば」の{形|かたち}",
                 title: T("The ば-Form (Conditional)", "ば-রূপ (শর্তসূচক)", "ば-रूप (सर्तवाचक)"),
@@ -153,6 +155,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- そう (appearance) ---------- */
         "appearance-hearsay-sou": [
             {
+                page: "grammar",
                 icon: "fa-eye",
                 jp: "「〜そう」の{形|かたち}（{様態|ようたい}）",
                 title: T("〜そう: 'looks like / seems about to'", "〜そう: 'দেখে মনে হয় / হতে চলেছে'", "〜そう: 'जस्तो देखिन्छ / हुन लागेको'"),
@@ -202,6 +205,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Potential ---------- */
         "potential-form-ability": [
             {
+                page: "grammar",
                 icon: "fa-person-running",
                 jp: "{可能形|かのうけい}",
                 title: T("Potential Form — 'can do'", "সম্ভাব্যতা-রূপ — 'পারা'", "सक्ने रूप — 'गर्न सक्नु'"),
@@ -256,6 +260,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Passive ---------- */
         "passive-voice": [
             {
+                page: "grammar",
                 icon: "fa-arrow-rotate-left",
                 jp: "{受身形|うけみけい}",
                 title: T("Passive Form — 'be done (to)'", "কর্মবাচ্য রূপ — 'কারো দ্বারা …হওয়া'", "कर्मवाच्य रूप — 'कसैद्वारा …गरिनु'"),
@@ -313,6 +318,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Causative ---------- */
         "causative-form": [
             {
+                page: "grammar",
                 icon: "fa-hand-point-right",
                 jp: "{使役形|しえきけい}",
                 title: T("Causative Form — 'make / let someone do'", "প্রযোজক রূপ — 'কাউকে দিয়ে করানো / করতে দেওয়া'", "प्रेरणार्थक रूप — 'कसैलाई गराउनु / गर्न दिनु'"),
@@ -377,6 +383,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Causative-passive ---------- */
         "causative-passive": [
             {
+                page: "grammar",
                 icon: "fa-face-frown",
                 jp: "{使役受身形|しえきうけみけい}",
                 title: T("Causative-Passive — 'be made to do'", "প্রযোজক-কর্মবাচ্য — 'বাধ্য হয়ে করা'", "प्रेरणार्थक-कर्मवाच्य — 'गर्न बाध्य पारिनु'"),
@@ -430,6 +437,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Respectful keigo ---------- */
         "respectful-keigo": [
             {
+                page: "grammar",
                 icon: "fa-crown",
                 jp: "{尊敬語|そんけいご}",
                 title: T("Respectful Language (尊敬語) — raising the other person", "সম্মানসূচক ভাষা (尊敬語) — অন্যকে উঁচুতে রাখা", "आदरार्थी भाषा (尊敬語) — अर्कालाई उचाल्ने"),
@@ -495,6 +503,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Humble keigo + comparison ---------- */
         "humble-keigo": [
             {
+                page: "grammar",
                 icon: "fa-hands-praying",
                 jp: "{謙譲語|けんじょうご}",
                 title: T("Humble Language (謙譲語) — lowering yourself", "বিনয়ী ভাষা (謙譲語) — নিজেকে নিচু করা", "विनम्र भाषा (謙譲語) — आफूलाई होच्याउने"),
@@ -564,6 +573,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Volitional ---------- */
         "volitional-and-intentions": [
             {
+                page: "grammar",
                 icon: "fa-flag-checkered",
                 jp: "{意志形|いしけい}（{意向形|いこうけい}）",
                 title: T("Volitional Form — 'let's' and 'I plan to'", "ইচ্ছাসূচক রূপ — 'চলো' ও 'আমি ভাবছি…করব'", "इच्छार्थक रूप — 'गरौं' र 'म …गर्ने सोच्दैछु'"),
@@ -616,6 +626,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- ために (purpose) ---------- */
         "purpose-and-advice": [
             {
+                page: "grammar",
                 icon: "fa-bullseye",
                 jp: "〜ために　と　〜ように",
                 title: T("Purpose: 〜ために vs 〜ように", "উদ্দেশ্য: 〜ために বনাম 〜ように", "उद्देश्य: 〜ために र 〜ように"),
@@ -655,6 +666,7 @@ window.grammarCharts = window.grammarCharts || {};
         /* ---------- Ch 4: intransitive & transitive pairs (moved from N5) ---------- */
         "trying-preparing-finishing": [
             {
+                page: "grammar",
                 icon: "fa-right-left",
                 usage: [
                     T("Intransitive (が): reporting what happened — 'the door opened', 'it broke' — e.g. to a landlord or repair shop.", "অকর্মক (が): কী ঘটেছে জানাতে — 'দরজা খুলে গেল', 'ভেঙে গেল' — যেমন বাড়িওয়ালা বা মেরামতের দোকানে।", "अकर्मक (が): के भयो बताउन — 'ढोका खुल्यो', 'बिग्रियो' — जस्तै घरधनी वा मर्मत पसलमा।"),
