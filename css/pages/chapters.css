@@ -158,14 +158,15 @@ body{background:#fff !important;}
 .toc-meaning,.toc-num,.toc-reading{color:#333;}
 }
 /* Make the clickable rows look clickable */
-.toc-ch-open{margin-left:auto;font-size:13px;font-weight:600;color:var(--brand-light-text);border:1px solid var(--brand-light);background:var(--brand-light);border-radius:999px;padding:3px 12px;white-space:nowrap;}
-.toc-chapter h3 a:hover .toc-ch-open{background:var(--brand);color:#fff;}
+.toc-ch-open{margin-left:auto;font-size:13px;font-weight:600;color:#fff;border:1px solid var(--brand);background:var(--brand);border-radius:999px;padding:3px 12px;white-space:nowrap;}
+.toc-chapter h3 a:hover .toc-ch-open{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff;}
 .toc-list a{position:relative;padding-right:28px;}
 .toc-list a::after{content:"›";position:absolute;right:10px;top:6px;color:var(--text-muted);opacity:0;transition:opacity .2s;}
 .toc-list a:hover::after{opacity:1;}
 .toc-list a:hover .toc-pattern{color:var(--brand-text);}
 @media print{.toc-ch-open{display:none;}}
-.toc-book{margin:6px 0 0;font-size:13px;color:var(--brand-text);font-weight:600;}
+.toc-book{display:flex;gap:8px;align-items:flex-start;max-width:640px;margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--text-muted);font-weight:400;}
+.toc-book i{margin-top:4px;opacity:.8;}
 
 /* Finished chapter: green badge + border (js/pages/chapters.js) */
 .chapter-card{
@@ -200,6 +201,10 @@ body{background:#fff !important;}
 .toc-ch-progress.is-complete{
     color:#15803d;
     font-weight:700;
+}
+
+body.dark .toc-ch-progress.is-complete{
+    color:#4ade80;
 }
 
 .chapter-card.is-complete h3{

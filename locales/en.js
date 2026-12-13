@@ -1041,7 +1041,7 @@ window.EN_STRINGS = {
     "toc.tabContents": "Contents",
     "toc.tabCards": "Chapter cards",
     "toc.open": "Open",
-    "toc.bookNote": "Chapters 1–25 follow the lesson order of Minna no Nihongo I.",
+    "toc.bookNote": "Minna no Nihongo is used to teach Japanese in many countries, so chapters 1–25 of this level follow its lesson order, making it easy to study alongside the book. The explanations, rules, examples and exercises in every chapter are our own.",
     "courses.badge.n5": "Beginner",
     "courses.badge.n4": "Elementary",
     "courses.badge.n3": "Intermediate",

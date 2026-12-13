@@ -111,7 +111,7 @@
                 <div>
                     <h2 class="toc-title">${esc(ui("toc.title", "Contents — {level} Grammar", { level: level.toUpperCase() }))}</h2>
                     <p class="toc-sub">${esc(ui("toc.summary", "{c} chapters · {n} grammar points", { c: flat.chapters.length, n: total }))}</p>
-                    ${level === "n5" ? `<p class="toc-book">${esc(ui("toc.bookNote", "Chapters 1–25 follow the lesson order of Minna no Nihongo I."))}</p>` : ""}
+                    ${level === "n5" ? `<p class="toc-book"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>${esc(ui("toc.bookNote", "Minna no Nihongo is used to teach Japanese in many countries, so chapters 1–25 of this level follow its lesson order, making it easy to study alongside the book. The explanations, rules, examples and exercises in every chapter are our own."))}</span></p>` : ""}
                 </div>
                 <button type="button" class="btn btn-outline toc-print"><i class="fa-solid fa-print"></i> ${esc(ui("toc.print", "Print / PDF"))}</button>
             </div>`;

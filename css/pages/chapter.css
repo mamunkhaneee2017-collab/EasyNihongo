@@ -218,6 +218,13 @@
     color:#15803d;
 }
 
+/* Lighter greens so success text stays readable on dark surfaces. */
+body.dark .grammar-notes .section-label,
+body.dark .gp-feedback.is-ok,
+body.dark .chapter-complete-box.is-done .chapter-complete-icon{
+    color:#4ade80;
+}
+
 .grammar-notes ul{
     margin:0;
     padding-left:18px;
