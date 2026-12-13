@@ -1121,7 +1121,7 @@ a.path-step{
     color:inherit;
 }
 a.path-step:hover h3{
-    color:var(--brand-dark);
+    color:var(--brand-text);
 }
 .path-step.start .path-dot{
     background:var(--brand);

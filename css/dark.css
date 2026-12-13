@@ -432,6 +432,13 @@ body.dark .footer a{
 
 }
 
+/* The red contact button keeps white text (the rule above would grey it). */
+body.dark .footer a.contact-btn{
+
+    color:#ffffff;
+
+}
+
 body.dark .footer a:hover{
 
     color:#ef4444;

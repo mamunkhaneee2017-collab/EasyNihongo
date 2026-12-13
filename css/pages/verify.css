@@ -100,7 +100,7 @@ body.dark .vf-form input{ background:var(--surface-2); color:var(--text); }
 .vf-ok{ border-color:#86efac; background:rgba(22,163,74,.06); }
 .vf-ok .vf-result-head > i{ color:#16a34a; }
 .vf-bad{ border-color:#fca5a5; background:rgba(239,68,68,.06); }
-.vf-bad .vf-result-head > i{ color:#dc2626; }
+.vf-bad .vf-result-head > i{ color:var(--brand-text); }
 .vf-warn{ display:flex; gap:10px; align-items:center; border-color:#fcd34d; background:rgba(217,119,6,.07); }
 .vf-warn i{ color:#d97706; }
 .vf-warn p{ margin:0; }

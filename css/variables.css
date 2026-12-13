@@ -18,6 +18,9 @@
     --brand-dark:#dc2626;
     --brand-light:#fee2e2;
     --brand-light-text:#dc2626;
+    /* Red for text on the page background (links, labels). Lighter in
+       dark mode so it stays readable on dark surfaces. */
+    --brand-text:#dc2626;
 
     /* Logo wordmark green ("Easy") — luminance-matched to --brand so it
        reads with the same weight as the red "Japanese" half, on both the
@@ -74,6 +77,7 @@ body.dark{
 
     --brand-light:#7f1d1d;
     --brand-light-text:#fecaca;
+    --brand-text:#f87171;
 
     /* --accent-green / --accent-green-dark are NOT redefined here —
        same reasoning as --brand/--brand-dark above: a fixed, bold

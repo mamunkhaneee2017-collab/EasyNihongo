@@ -467,9 +467,11 @@ kbd{
     opacity:.45;
 }
 
-.rv-rate-btn.again{ border-color:#ef4444; color:#dc2626; }
+.rv-rate-btn.again{ border-color:#ef4444; color:var(--brand-text); }
 .rv-rate-btn.hard{ border-color:#f59e0b; color:#b45309; }
 .rv-rate-btn.good{ border-color:#10b981; color:#047857; }
+body.dark .rv-rate-btn.hard{ color:#fbbf24; }
+body.dark .rv-rate-btn.good{ color:#34d399; }
 .rv-rate-btn.easy{ border-color:#3b82f6; color:#1d4ed8; }
 
 body.dark .rv-rate-btn.again{ color:#fca5a5; }

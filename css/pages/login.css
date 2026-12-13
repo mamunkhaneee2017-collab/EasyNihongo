@@ -495,7 +495,7 @@ margin:auto;
 }
 
 .form-status.error{
-    color:var(--brand-dark);
+    color:var(--brand-text);
 }
 
 .form-status a{
