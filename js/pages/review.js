@@ -319,7 +319,8 @@
         const it = card.item;
         if (card.type === "vocabulary") return it.word;
         if (card.type === "kanji") return it.char;
-        return (it.pattern || "").replace(/[〜～「」]/g, "");
+        const sp = window.EasyNihongoSpeech;
+        return sp && sp.patternSpeech ? sp.patternSpeech(it.pattern) : (it.pattern || "").replace(/[〜～「」]/g, "");
     }
 
     function fmtInterval(days) {

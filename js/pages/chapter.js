@@ -431,12 +431,15 @@
     // too (added directly to each .lesson-example), so this card-level
     // button deliberately speaks something DIFFERENT from those — the
     // word/character/pattern itself in isolation, not a duplicate of
-    // example #1. Grammar patterns contain 〜 placeholders that read
-    // oddly aloud, so those are stripped before speaking.
+    // example #1. Grammar patterns go through patternSpeech (js/speech.js):
+    // placeholders are dropped and a particle は is read as わ.
     function speakTextFor(item) {
         if (type === "vocabulary") return item.word;
         if (type === "kanji") return item.char;
-        if (type === "grammar") return item.pattern.replace(/〜/g, "");
+        if (type === "grammar") {
+            const sp = window.EasyNihongoSpeech;
+            return sp && sp.patternSpeech ? sp.patternSpeech(item.pattern) : item.pattern.replace(/〜/g, "");
+        }
         return "";
     }
 

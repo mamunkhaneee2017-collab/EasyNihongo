@@ -181,7 +181,10 @@
     // Split at sentence ends; very long sentences also at commas.
     function chunks(text) {
         const out = [];
+        // Spaces between Japanese words (分かち書き for beginners) make a
+        // voice read a lone は as "ha", so they are removed before speaking.
         String(text).replace(/\s+/g, " ").trim()
+            .replace(/([\u3040-\u30ff\u3400-\u9fff々ー]) (?=[\u3040-\u30ff\u3400-\u9fff々ー])/g, "$1")
             .split(/(?<=[。！？!?\n])/)
             .forEach((sentence) => {
                 let s = sentence.trim();
@@ -372,6 +375,26 @@
         return quality(m) === "high" && quality(f) === "high";
     }
 
+    // A grammar pattern ("〜は〜です", "N1はN2にあります") read aloud.
+    // Placeholders (〜, N1, V, place…) are dropped. A は or へ that follows
+    // a placeholder is a particle, and with nothing before it a voice reads
+    // it as "ha"/"he", so it is written as it sounds: わ / え. Words that
+    // start with は (はず, はじめて) are left alone.
+    function patternSpeech(pattern) {
+        const GAP = "\u0001";
+        let s = String(pattern || "")
+            .replace(/\{([^}／]*)[^}]*\}/g, "$1")              // {A／B} → A
+            .replace(/（[^）]*）|\([^)]*[A-Za-z][^)]*\)/g, "")  // notes: （驚き）, (place)
+            .replace(/[()]/g, "")                               // optional kana: 限り(は)
+            .replace(/[〜～]|[A-Za-z0-9][A-Za-z0-9 \-]*/g, GAP);
+        s = s.replace(/(^|[\u0001」])は(?![ずじ])/g, "$1わ")
+            .replace(/(^|[\u0001」])へ/g, "$1え");
+        return s.replace(/[\u0001\s「」\-\[\]＋]/g, "")
+            .replace(/[／→・]/g, "、")
+            .replace(/、+/g, "、")
+            .replace(/^、|、$/g, "");
+    }
+
     function onReady(cb) {
         if (voices.length) cb(); else readyCallbacks.push(cb);
     }
@@ -380,6 +403,7 @@
         speak,
         speakSlow,
         speakLines,
+        patternSpeech,
         stop,
         playUrl,
         isSupported: () => !!synth || canUseServer,
