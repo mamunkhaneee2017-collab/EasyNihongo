@@ -178,13 +178,24 @@
 
     /* ---------------- text chunks ---------------- */
 
+    // Beginner text is written in kana with spaces between phrases
+    // (分かち書き): "えきは ちかいですが". Without kanji a voice cannot tell
+    // where words end. Read without spaces it hears "えき・はち(8)・かい"
+    // and says "ha". In such text a は or へ that ends a phrase (before a
+    // space or 、) is always the particle, so it is written as it sounds
+    // (わ / え) and the spaces are kept as word boundaries.
+    const SPACED_JP = /[^。！？!?\n]*[\u3040-\u30ff\u3400-\u9fff々ー] [\u3040-\u30ff\u3400-\u9fff々ー][^。！？!?\n]*[。！？!?]?/g;
+    function spacedParticles(sentence) {
+        return sentence
+            .replace(/([\u3040-\u30ff\u3400-\u9fff々ー])は(?=[ 、])/g, "$1わ")
+            .replace(/([\u3040-\u30ff\u3400-\u9fff々ー])へ(?=[ 、])/g, "$1え");
+    }
+
     // Split at sentence ends; very long sentences also at commas.
     function chunks(text) {
         const out = [];
-        // Spaces between Japanese words (分かち書き for beginners) make a
-        // voice read a lone は as "ha", so they are removed before speaking.
         String(text).replace(/\s+/g, " ").trim()
-            .replace(/([\u3040-\u30ff\u3400-\u9fff々ー]) (?=[\u3040-\u30ff\u3400-\u9fff々ー])/g, "$1")
+            .replace(SPACED_JP, (t) => spacedParticles(t))
             .split(/(?<=[。！？!?\n])/)
             .forEach((sentence) => {
                 let s = sentence.trim();

@@ -695,7 +695,8 @@
         if (!speech || !speech.isSupported()) return;
         let run = 0;            // bumped on every start/stop, so old callbacks give up
         let activeBar = null;
-        const sayText = (unit) => (unit.dataset.say || "").replace(/ /g, "");
+        // Spaces stay: js/speech.js uses them to read は/へ particles right.
+        const sayText = (unit) => unit.dataset.say || "";
 
         function clearState() {
             section.querySelectorAll(".listen-unit.is-speaking").forEach((u) => u.classList.remove("is-speaking"));
