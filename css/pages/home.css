@@ -951,8 +951,125 @@ body.dark .hero-showcase .hero-frame{
     }
 }
 
+/* Phones: two compact columns instead of eight full-width cards one
+   under another (the homepage was ~10,000px tall on a phone). */
 @media (max-width:576px){
     .features .feature-grid{
-        grid-template-columns:1fr;
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .features .feature-card{
+        padding:16px 12px;
+    }
+
+    .features .feature-card > i{
+        width:46px;
+        height:46px;
+        font-size:20px;
+        margin-bottom:10px;
+    }
+
+    .features .feature-card h3{
+        font-size:15px;
+        margin-bottom:6px;
+    }
+
+    .features .feature-card p{
+        font-size:12.5px;
+        line-height:1.5;
+    }
+}
+
+/* "Continue where you left off" bar under the hero (js/continue-banner.js) */
+.continue-strip{
+    padding:16px 0;
+    background:var(--surface);
+    border-bottom:1px solid var(--border, #e5e7eb);
+}
+
+.continue-strip-inner{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.continue-strip-inner > i{
+    font-size:26px;
+    color:var(--brand);
+}
+
+.continue-strip-text{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.continue-strip-label{
+    font-size:13px;
+    color:var(--text-muted);
+}
+
+.continue-strip-title{
+    font-size:16px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.continue-strip-btn{
+    flex-shrink:0;
+    padding:9px 18px;
+    border-radius:999px;
+    background:var(--brand);
+    color:white;
+    font-weight:700;
+    text-decoration:none;
+    white-space:nowrap;
+}
+
+.continue-strip-btn:hover{
+    background:var(--brand-dark);
+}
+
+@media (max-width:576px){
+    .continue-strip-inner{
+        flex-wrap:wrap;
+    }
+
+    .continue-strip-inner > i{
+        display:none;
+    }
+
+    .continue-strip-btn{
+        width:100%;
+        text-align:center;
+    }
+}
+
+/* Phones: keep the four content counts in two compact columns. */
+@media (max-width:576px){
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .stat-card{
+        padding:18px 10px;
+    }
+
+    .stat-card i{
+        font-size:28px;
+        margin-bottom:10px;
+    }
+
+    .stat-card h3{
+        font-size:26px;
+        margin-bottom:4px;
+    }
+
+    .stat-card p{
+        font-size:14px;
     }
 }

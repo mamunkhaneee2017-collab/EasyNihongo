@@ -1063,3 +1063,53 @@ body.qz-open{
     #qzPrintRoot .qz-sentence{ font-size:13pt; margin:2px 0 4px; }
     #qzPrintRoot .qz-prompt{ font-size:10pt; margin:0 0 2px; }
 }
+
+/* Listening question: big headphones instead of the word */
+.qz-listen-icon{
+    font-size:48px;
+    color:var(--brand);
+    margin:10px 0 4px;
+    text-align:center;
+}
+
+/* Typing question (kana or romaji) */
+.qz-type{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:16px 0 8px;
+}
+
+.qz-type-input{
+    flex:1;
+    min-width:180px;
+    padding:12px 14px;
+    border:2px solid var(--border, #d1d5db);
+    border-radius:10px;
+    background:var(--surface);
+    color:var(--text);
+    font-size:20px;
+}
+
+.qz-type-input:focus{
+    outline:none;
+    border-color:var(--brand);
+}
+
+.qz-type.correct .qz-type-input{
+    border-color:#16a34a;
+    background:rgba(22,163,74,.10);
+}
+
+.qz-type.incorrect .qz-type-input{
+    border-color:#dc2626;
+    background:rgba(220,38,38,.10);
+}
+
+.qz-type-preview{
+    flex-basis:100%;
+    min-height:22px;
+    margin:0;
+    font-size:16px;
+    color:var(--text-muted);
+}

@@ -101,6 +101,15 @@ function levelItemExists(contentType, level, itemIndex) {
     return Number.isInteger(itemIndex) && itemIndex >= 0 && itemIndex < source[level].items.length;
 }
 
+// { startIndex, endIndex } of chapter N (1-based data position, as in
+// chapter.html?chapter=N), or null when there is no such chapter.
+function levelChapterRange(contentType, level, chapterNum) {
+    const source = LEVEL_KEYED[contentType];
+    if (!source || !source[level] || !Number.isInteger(chapterNum)) return null;
+    const chapter = source[level].chapters[chapterNum - 1];
+    return chapter ? { startIndex: chapter.startIndex, endIndex: chapter.endIndex } : null;
+}
+
 function totalItemCount(contentType) {
     const source = LEVEL_KEYED[contentType];
     if (!source) return 0;
@@ -207,6 +216,7 @@ module.exports = {
     kanaDetailData,
     levelItemCount,
     levelItemExists,
+    levelChapterRange,
     totalItemCount,
     flatItemExists,
     quizLevelsWithContent,

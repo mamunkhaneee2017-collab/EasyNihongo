@@ -52,21 +52,27 @@
     function render(completedIndexes) {
         // Shown in teaching order (chapterOrder); links keep the data position.
         const order = typeof chapterOrder === "function" ? chapterOrder(dataSource[level]) : flat.chapters.map((_, n) => n);
+        // "56 শব্দ" / "8 patterns": the unit follows the chapter type and the
+        // site language (filled here, since a language change repaints the grid).
+        const countWord = type === "vocabulary" ? ui("lv.words", "words").toLowerCase()
+            : type === "kanji" ? ui("lv.kanji", "kanji") : ui("lv.patterns", "patterns");
         grid.innerHTML = order.map((i, shown) => {
             const chapter = flat.chapters[i];
             const completed = completedIndexes.filter((idx) => idx >= chapter.startIndex && idx <= chapter.endIndex).length;
             const percent = chapter.itemCount ? Math.round((completed / chapter.itemCount) * 100) : 0;
+            const isDone = chapter.itemCount > 0 && completed === chapter.itemCount;
 
             return `
-                <a href="chapter.html?level=${level}&type=${type}&chapter=${i + 1}" class="chapter-card">
-                    <div class="chapter-card-number">${shown + 1}</div>
+                <a href="chapter.html?level=${level}&type=${type}&chapter=${i + 1}" class="chapter-card${isDone ? " is-complete" : ""}">
+                    ${isDone ? `<span class="chapter-done-badge"><i class="fa-solid fa-circle-check"></i> ${esc(ui("complete.badge", "Complete"))}</span>` : ""}
+                    <div class="chapter-card-number">${nd(shown + 1)}</div>
                     <div class="chapter-card-body">
-                        <h3>${chapter.title}</h3>
-                        <p>${chapter.itemCount} <span data-i18n="lv.items">items</span></p>
+                        <h3>${localTitle(chapter.title)}</h3>
+                        <p>${nd(chapter.itemCount)} ${esc(countWord)}</p>
                         <div class="chapter-progress-bar">
                             <div class="chapter-progress-fill" style="width:${percent}%"></div>
                         </div>
-                        <span class="chapter-progress-label">${completed}/${chapter.itemCount} <span data-i18n="lv.learned">learned</span></span>
+                        <span class="chapter-progress-label">${nd(completed)}/${nd(chapter.itemCount)} ${esc(ui("lv.learned", "learned"))}</span>
                     </div>
                 </a>`;
         }).join("");
@@ -86,9 +92,11 @@
     const ui = (key, fallback, vars) => {
         const dict = window[getLang().toUpperCase() + "_STRINGS"] || {};
         let out = dict[key] || (window.EN_STRINGS || {})[key] || fallback;
-        Object.keys(vars || {}).forEach((k) => { out = out.split("{" + k + "}").join(vars[k]); });
+        Object.keys(vars || {}).forEach((k) => { out = out.split("{" + k + "}").join(nd(vars[k])); });
         return out;
     };
+    const localTitle = (t, lang) => (window.chapterTitle ? window.chapterTitle(t, lang || getLang()) : t);
+    const nd = (v) => (window.localDigits ? window.localDigits(v, getLang()) : v);
     let lastCompleted = [];
     let view = isToc ? "toc" : "cards";
     let toc = null;
@@ -114,7 +122,7 @@
                 const m = (it.meanings && (it.meanings[cl] || it.meanings.en)) || "";
                 const reading = it.reading ? `<span class="toc-reading">${esc(it.reading)}</span>` : "";
                 return `<li><a href="chapter.html?level=${level}&type=grammar&chapter=${i + 1}&item=${ch.startIndex + k}">
-                    <span class="toc-num">${shown + 1}.${k + 1}</span>
+                    <span class="toc-num">${nd(shown + 1)}.${nd(k + 1)}</span>
                     <span class="toc-pattern"><span lang="ja">${esc(it.pattern)}</span>${reading}</span>
                     <span class="toc-meaning">${esc(m)}</span></a></li>`;
             }).join("");
@@ -122,9 +130,9 @@
                 <section class="toc-chapter">
                     <h3><a href="chapter.html?level=${level}&type=grammar&chapter=${i + 1}">
                         <span class="toc-ch-num">${esc(ui("chapter.numberLabel", "Chapter {n}", { n: shown + 1 }))}</span>
-                        <span class="toc-ch-title">${esc(ch.title)}</span>
+                        <span class="toc-ch-title">${esc(localTitle(ch.title, getLang()))}</span>
                         <span class="toc-ch-open">${esc(ui("toc.open", "Open"))} <i class="fa-solid fa-arrow-right"></i></span></a>
-                        <span class="toc-ch-progress">${done}/${ch.itemCount}</span>
+                        <span class="toc-ch-progress${ch.itemCount && done === ch.itemCount ? " is-complete" : ""}">${ch.itemCount && done === ch.itemCount ? `<i class="fa-solid fa-circle-check"></i> ${esc(ui("complete.badge", "Complete"))}` : `${nd(done)}/${nd(ch.itemCount)}`}</span>
                     </h3>
                     <ol class="toc-list">${items}</ol>
                 </section>`;
@@ -155,8 +163,8 @@
             view = b.dataset.view;
             paintView();
         });
-        document.addEventListener("i18n:change", (e) => { uiLang = (e.detail && e.detail.lang) || uiLang; paintView(); });
     }
+    document.addEventListener("i18n:change", (e) => { uiLang = (e.detail && e.detail.lang) || uiLang; paintView(); });
 
     paintView();
 

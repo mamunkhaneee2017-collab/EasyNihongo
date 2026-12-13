@@ -2,14 +2,33 @@
         LESSON PROGRESS
 ==================================*/
 
-const progress =
-document.querySelector(".progress-fill");
+/* Share of characters the student has completed or mastered
+   (practice-writing scores, same rule as the dashboard). Shown only
+   to a logged-in student — a guest has no saved progress, so the bar
+   stays hidden rather than showing a made-up number. */
 
-window.addEventListener("load",()=>{
+(function paintLessonProgress(){
+    const section = document.getElementById("lessonProgress");
+    const fill = document.querySelector(".progress-fill");
+    const label = document.getElementById("lessonProgressPercent");
+    if (!section || !fill || typeof hiraganaData === "undefined") return;
 
-progress.style.width="20%";
-
-});
+    fetch("/api/progress/character-status?contentType=hiragana", { credentials: "same-origin" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+            if (!data || !Array.isArray(data.statuses)) return;
+            const done = data.statuses.filter((s) => s.status === "completed" || s.status === "mastered").length;
+            const percent = Math.round((done / hiraganaData.length) * 100);
+            const paint = () => {
+                label.textContent = (window.localDigits ? window.localDigits(percent) : percent) + "%";
+            };
+            paint();
+            document.addEventListener("i18n:change", paint);
+            fill.style.width = percent + "%";
+            section.hidden = false;
+        })
+        .catch(() => {});
+})();
 
 /*==========================
     SEARCH + CATEGORY FILTER

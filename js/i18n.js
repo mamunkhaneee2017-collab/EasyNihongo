@@ -71,6 +71,20 @@ window.EasyNihongoI18n = (function () {
         setLanguage(localStorage.getItem("lang") || "en");
     });
 
+    // Bangla and Nepali text uses its own digits (১২৩ / १२३). Numbers that
+    // fill a {placeholder} are converted so a sentence never mixes scripts
+    // ("মোট 5 মিনিট" → "মোট ৫ মিনিট"). Only plain numbers / percentages are
+    // touched — emails, dates and words pass through unchanged.
+    function localDigits(value, lang) {
+        lang = lang || currentLang();
+        const set = lang === "bn" ? "০১২৩৪৫৬৭৮৯" : lang === "ne" ? "०१२३४५६७८९" : null;
+        if (!set || value === null || value === undefined) return value;
+        const str = String(value);
+        if (typeof value !== "number" && !/^[\d.,/%\s–-]+$/.test(str)) return value;
+        return str.replace(/\d/g, (d) => set[d]);
+    }
+    window.localDigits = localDigits;
+
     function currentLang() {
         const lang = localStorage.getItem("lang") || "en";
         return STRINGS[lang] ? lang : "en";
@@ -82,7 +96,7 @@ window.EasyNihongoI18n = (function () {
         let s = (STRINGS[currentLang()] || {})[key];
         if (s === undefined) s = STRINGS.en[key];
         if (s === undefined) s = key;
-        if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+        if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? localDigits(vars[k]) : m));
         return s;
     }
 
@@ -91,6 +105,6 @@ window.EasyNihongoI18n = (function () {
         apply(currentLang());
     }
 
-    return { setLanguage, LANGUAGES, t, currentLang, refresh };
+    return { setLanguage, LANGUAGES, t, currentLang, refresh, localDigits };
 
 })();

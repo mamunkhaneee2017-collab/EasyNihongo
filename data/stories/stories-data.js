@@ -14,7 +14,10 @@
    entirely in hiragana/katakana (no kanji, no
    `reading` field). Kanji (always with furigana
    in `reading`) is phased back in from chapter 15
-   onward.
+   onward. Like a beginners' textbook, those
+   kana-only lines put a space after each phrase
+   (分かち書き: "わたしは ラキブです。") so a new
+   reader can see where words end.
 
    Shape: { id, title, stories: [ { title,
    paragraphs: [ { jp, reading, en, bn } ] },
@@ -34,11 +37,11 @@ const storiesData = {
                 title: "Introductions, People & Numbers",
                 stories: [
                     {
-                        title: "わたしのクラス",
+                        title: "わたしの クラス",
                         paragraphs: [
-                            { jp: "わたしはラキブです。バングラデシュじんです。にほんごがっこうのがくせいです。にじゅういっさいです。", en: "I'm Rakib. I'm from Bangladesh. I'm a student at a Japanese-language school. I'm twenty-one.", bn: "আমি রাকিব। আমি বাংলাদেশি। জাপানি ভাষা স্কুলের ছাত্র। আমার বয়স একুশ।", ne: "म राकिब हुँ। म बंगलादेशी हुँ। जापानी भाषा विद्यालयको विद्यार्थी हुँ। म एक्काइस वर्षको हुँ।" },
-                            { jp: "ビカシュさんはわたしのともだちです。ネパールじんです。ビカシュさんもがくせいです。", en: "Bikash is my friend. He's Nepali. Bikash is a student too.", bn: "বিকাশ আমার বন্ধু। ও নেপালি। বিকাশও ছাত্র।", ne: "बिकास मेरो साथी हो। ऊ नेपाली हो। बिकास पनि विद्यार्थी हो।" },
-                            { jp: "たなかさんはにほんごのせんせいです。にほんじんです。がくせいじゃありません。", en: "Ms. Tanaka is our Japanese teacher. She's Japanese. She isn't a student.", bn: "তানাকা সান জাপানি ভাষার শিক্ষক। উনি জাপানি। উনি ছাত্র নন।", ne: "तानाकाजी जापानी भाषाको शिक्षक हुनुहुन्छ। उहाँ जापानी हुनुहुन्छ। उहाँ विद्यार्थी होइन।" }
+                            { jp: "わたしは ラキブです。バングラデシュじんです。にほんごがっこうの がくせいです。にじゅういっさいです。", en: "I'm Rakib. I'm from Bangladesh. I'm a student at a Japanese-language school. I'm twenty-one.", bn: "আমি রাকিব। আমি বাংলাদেশি। জাপানি ভাষা স্কুলের ছাত্র। আমার বয়স একুশ।", ne: "म राकिब हुँ। म बंगलादेशी हुँ। जापानी भाषा विद्यालयको विद्यार्थी हुँ। म एक्काइस वर्षको हुँ।" },
+                            { jp: "ビカシュさんは わたしの ともだちです。ネパールじんです。ビカシュさんも がくせいです。", en: "Bikash is my friend. He's Nepali. Bikash is a student too.", bn: "বিকাশ আমার বন্ধু। সে নেপালি। বিকাশও ছাত্র।", ne: "बिकास मेरो साथी हो। ऊ नेपाली हो। बिकास पनि विद्यार्थी हो।" },
+                            { jp: "たなかさんは にほんごの せんせいです。にほんじんです。がくせいじゃ ありません。", en: "Ms. Tanaka is our Japanese teacher. She's Japanese. She isn't a student.", bn: "তানাকা সান জাপানি ভাষার শিক্ষক। উনি জাপানি। উনি ছাত্র নন।", ne: "तानाकाजी जापानी भाषाको शिक्षक हुनुहुन्छ। उहाँ जापानी हुनुहुन्छ। उहाँ विद्यार्थी होइन।" }
                         ]
                     }
                 ]
@@ -48,11 +51,11 @@ const storiesData = {
                 title: "Things Around Us",
                 stories: [
                     {
-                        title: "わたしのかばん",
+                        title: "わたしの かばん",
                         paragraphs: [
-                            { jp: "これはわたしのかばんです。にほんのかばんじゃありません。バングラデシュのかばんです。", en: "This is my bag. It isn't a Japanese bag. It's a Bangladeshi bag.", bn: "এটা আমার ব্যাগ। জাপানের ব্যাগ না। বাংলাদেশের ব্যাগ।", ne: "यो मेरो झोला हो। जापानको झोला होइन। बंगलादेशको झोला हो।" },
-                            { jp: "これはにほんごのほんです。それはわたしのじしょです。あのかさもわたしのです。", en: "This is a Japanese book. That is my dictionary. That umbrella over there is mine too.", bn: "এটা জাপানি ভাষার বই। ওটা আমার অভিধান। ওই ছাতাটাও আমার।", ne: "यो जापानी भाषाको किताब हो। त्यो मेरो शब्दकोश हो। उ त्यो छाता पनि मेरो हो।" },
-                            { jp: "このボールペンはわたしのじゃありません。ビカシュさんのです。", en: "This ballpoint pen isn't mine. It's Bikash's.", bn: "এই বলপেনটা আমার না। বিকাশের।", ne: "यो डटपेन मेरो होइन। बिकासको हो।" }
+                            { jp: "これは わたしの かばんです。にほんの かばんじゃ ありません。バングラデシュの かばんです。", en: "This is my bag. It isn't a Japanese bag. It's a Bangladeshi bag.", bn: "এটা আমার ব্যাগ। জাপানের ব্যাগ না। বাংলাদেশের ব্যাগ।", ne: "यो मेरो झोला हो। जापानको झोला होइन। बंगलादेशको झोला हो।" },
+                            { jp: "これは にほんごの ほんです。それは わたしの じしょです。あの かさも わたしのです。", en: "This is a Japanese book. That is my dictionary. That umbrella over there is mine too.", bn: "এটা জাপানি ভাষার বই। ওটা আমার অভিধান। ওই ছাতাটাও আমার।", ne: "यो जापानी भाषाको किताब हो। त्यो मेरो शब्दकोश हो। उ त्यो छाता पनि मेरो हो।" },
+                            { jp: "この ボールペンは わたしのじゃ ありません。ビカシュさんのです。", en: "This ballpoint pen isn't mine. It's Bikash's.", bn: "এই বলপেনটা আমার না। বিকাশের।", ne: "यो डटपेन मेरो होइन। बिकासको हो।" }
                         ]
                     }
                 ]
@@ -62,11 +65,11 @@ const storiesData = {
                 title: "Places, Floors & Prices",
                 stories: [
                     {
-                        title: "わたしのがっこう",
+                        title: "わたしの がっこう",
                         paragraphs: [
-                            { jp: "ここはわたしのにほんごがっこうです。きょうしつはさんがいです。", en: "This is my Japanese-language school. The classroom is on the third floor.", bn: "এটা আমার জাপানি ভাষা স্কুল। ক্লাসরুম তিনতলায়।", ne: "यो मेरो जापानी भाषा विद्यालय हो। कक्षाकोठा तेस्रो तलामा छ।" },
-                            { jp: "じむしょはいっかいです。しょくどうはちかいっかいです。トイレはあそこです。", en: "The office is on the ground floor. The cafeteria is in the basement. The toilet is over there.", bn: "অফিস নিচতলায়। ক্যান্টিন বেসমেন্টে। টয়লেট ওখানে।", ne: "कार्यालय भुइँ तलामा छ। क्यान्टिन भूमिगत तलामा छ। शौचालय उता छ।" },
-                            { jp: "しょくどうのカレーはさんびゃくごじゅうえんです。コーヒーはひゃくえんです。", en: "Curry in the cafeteria is 350 yen. Coffee is 100 yen.", bn: "ক্যান্টিনে কারি তিনশ পঞ্চাশ ইয়েন। কফি একশ ইয়েন।", ne: "क्यान्टिनमा करी तीन सय पचास येन हो। कफी सय येन हो।" }
+                            { jp: "ここは わたしの にほんごがっこうです。きょうしつは さんがいです。", en: "This is my Japanese-language school. The classroom is on the third floor.", bn: "এটা আমার জাপানি ভাষা স্কুল। ক্লাসরুম তিনতলায়।", ne: "यो मेरो जापानी भाषा विद्यालय हो। कक्षाकोठा तेस्रो तलामा छ।" },
+                            { jp: "じむしょは いっかいです。しょくどうは ちかいっかいです。トイレは あそこです。", en: "The office is on the ground floor. The cafeteria is in the basement. The toilet is over there.", bn: "অফিস নিচতলায়। ক্যান্টিন বেসমেন্টে। টয়লেট ওখানে।", ne: "कार्यालय भुइँ तलामा छ। क्यान्टिन भूमिगत तलामा छ। शौचालय उता छ।" },
+                            { jp: "しょくどうの カレーは さんびゃくごじゅうえんです。コーヒーは ひゃくえんです。", en: "Curry in the cafeteria is 350 yen. Coffee is 100 yen.", bn: "ক্যান্টিনে কারি তিনশ পঞ্চাশ ইয়েন। কফি একশ ইয়েন।", ne: "क्यान्टिनमा करी तीन सय पचास येन हो। कफी सय येन हो।" }
                         ]
                     }
                 ]
@@ -76,11 +79,11 @@ const storiesData = {
                 title: "Time, Days & Daily Verbs",
                 stories: [
                     {
-                        title: "ラキブさんのいちにち",
+                        title: "ラキブさんの いちにち",
                         paragraphs: [
-                            { jp: "ラキブさんはまいあさごじはんにおきます。ろくじからしちじまでべんきょうします。", en: "Rakib gets up at 5:30 every morning. He studies from six to seven.", bn: "রাকিব প্রতিদিন সকাল সাড়ে পাঁচটায় ওঠে। ছয়টা থেকে সাতটা পর্যন্ত পড়ে।", ne: "राकिब हरेक बिहान साढे पाँच बजे उठ्छन्। छ बजेदेखि सात बजेसम्म पढ्छन्।" },
-                            { jp: "がっこうはくじからじゅうにじまでです。ごごはいちじからごじまではたらきます。", en: "School is from nine to twelve. In the afternoon he works from one to five.", bn: "স্কুল নয়টা থেকে বারোটা পর্যন্ত। বিকেলে একটা থেকে পাঁচটা পর্যন্ত কাজ করে।", ne: "विद्यालय नौ बजेदेखि बाह्र बजेसम्म हुन्छ। दिउँसो एक बजेदेखि पाँच बजेसम्म काम गर्छन्।" },
-                            { jp: "きのうはにちようびでした。ラキブさんははたらきませんでした。よくやすみました。", en: "Yesterday was Sunday. Rakib didn't work. He rested well.", bn: "গতকাল রবিবার ছিল। রাকিব কাজ করেনি। ভালো করে বিশ্রাম নিয়েছে।", ne: "हिजो आइतबार थियो। राकिबले काम गरेनन्। राम्ररी आराम गरे।" }
+                            { jp: "ラキブさんは まいあさ ごじはんに おきます。ろくじから しちじまで べんきょうします。", en: "Rakib gets up at 5:30 every morning. He studies from six to seven.", bn: "রাকিব প্রতিদিন সকাল সাড়ে পাঁচটায় ওঠে। ছয়টা থেকে সাতটা পর্যন্ত পড়ে।", ne: "राकिब हरेक बिहान साढे पाँच बजे उठ्छन्। छ बजेदेखि सात बजेसम्म पढ्छन्।" },
+                            { jp: "がっこうは くじから じゅうにじまでです。ごごは いちじから ごじまで はたらきます。", en: "School is from nine to twelve. In the afternoon he works from one to five.", bn: "স্কুল নয়টা থেকে বারোটা পর্যন্ত। বিকেলে একটা থেকে পাঁচটা পর্যন্ত কাজ করে।", ne: "विद्यालय नौ बजेदेखि बाह्र बजेसम्म हुन्छ। दिउँसो एक बजेदेखि पाँच बजेसम्म काम गर्छन्।" },
+                            { jp: "きのうは にちようびでした。ラキブさんは はたらきませんでした。よく やすみました。", en: "Yesterday was Sunday. Rakib didn't work. He rested well.", bn: "গতকাল রবিবার ছিল। রাকিব কাজ করেনি। ভালো করে বিশ্রাম নিয়েছে।", ne: "हिजो आइतबार थियो। राकिबले काम गरेनन्। राम्ररी आराम गरे।" }
                         ]
                     }
                 ]
@@ -90,11 +93,11 @@ const storiesData = {
                 title: "Going & Coming: Transport and Dates",
                 stories: [
                     {
-                        title: "はじめてのおおさか",
+                        title: "はじめての おおさか",
                         paragraphs: [
-                            { jp: "せんしゅうのどようび、ラキブさんははじめておおさかへいきました。", en: "Last Saturday, Rakib went to Osaka for the first time.", bn: "গত শনিবার রাকিব প্রথমবার ওসাকা গিয়েছিল।", ne: "गत शनिबार राकिब पहिलो पटक ओसाका गए।" },
-                            { jp: "ビカシュさんといきました。しんかんせんでいきました。", en: "He went with Bikash. They went by bullet train.", bn: "বিকাশের সাথে গিয়েছিল। শিনকানসেনে করে গিয়েছিল।", ne: "बिकाससँग गए। सिन्कान्सेनमा गए।" },
-                            { jp: "よるのくじにとうきょうへかえりました。らいげつはきょうとへいきます。", en: "They came back to Tokyo at nine at night. Next month he'll go to Kyoto.", bn: "রাত নয়টায় টোকিওতে ফিরেছে। আগামী মাসে কিয়োটো যাবে।", ne: "राति नौ बजे टोकियो फर्के। अर्को महिना क्योटो जान्छन्।" }
+                            { jp: "せんしゅうの どようび、ラキブさんは はじめて おおさかへ いきました。", en: "Last Saturday, Rakib went to Osaka for the first time.", bn: "গত শনিবার রাকিব প্রথমবার ওসাকা গিয়েছিল।", ne: "गत शनिबार राकिब पहिलो पटक ओसाका गए।" },
+                            { jp: "ビカシュさんと いきました。しんかんせんで いきました。", en: "He went with Bikash. They went by bullet train.", bn: "বিকাশের সাথে গিয়েছিল। শিনকানসেনে করে গিয়েছিল।", ne: "बिकाससँग गए। सिन्कान्सेनमा गए।" },
+                            { jp: "よるの くじに とうきょうへ かえりました。らいげつは きょうとへ いきます。", en: "They came back to Tokyo at nine at night. Next month he'll go to Kyoto.", bn: "রাত নয়টায় টোকিওতে ফিরেছে। আগামী মাসে কিয়োটো যাবে।", ne: "राति नौ बजे टोकियो फर्के। अर्को महिना क्योटो जान्छन्।" }
                         ]
                     }
                 ]
@@ -104,11 +107,11 @@ const storiesData = {
                 title: "Food, Drink & Everyday Actions",
                 stories: [
                     {
-                        title: "にちようびのごご",
+                        title: "にちようびの ごご",
                         paragraphs: [
-                            { jp: "にちようび、ラキブさんはこうえんでともだちとサッカーをしました。", en: "On Sunday, Rakib played football with friends in the park.", bn: "রবিবার রাকিব পার্কে বন্ধুদের সাথে ফুটবল খেলেছে।", ne: "आइतबार राकिबले पार्कमा साथीहरूसँग फुटबल खेले।" },
-                            { jp: "それから、えきのちかくのレストランでひるごはんをたべました。ラキブさんはカレーをたべました。ビカシュさんはラーメンをたべました。", en: "Then they had lunch at a restaurant near the station. Rakib had curry. Bikash had ramen.", bn: "তারপর স্টেশনের কাছের রেস্টুরেন্টে দুপুরের খাবার খেয়েছে। রাকিব কারি খেয়েছে। বিকাশ রামেন খেয়েছে।", ne: "त्यसपछि स्टेसन नजिकको रेस्टुरेन्टमा दिउँसोको खाना खाए। राकिबले करी खाए। बिकासले रामेन खाए।" },
-                            { jp: "ビカシュさん：「あした、いっしょにとしょかんでべんきょうしませんか。」ラキブさん：「ええ、べんきょうしましょう。」", en: "Bikash: \"Shall we study together at the library tomorrow?\" Rakib: \"Yes, let's.\"", bn: "বিকাশ: \"কাল একসাথে লাইব্রেরিতে পড়বে?\" রাকিব: \"হ্যাঁ, পড়ি চলো।\"", ne: "बिकास: \"भोलि सँगै पुस्तकालयमा पढौं?\" राकिब: \"हुन्छ, पढौं।\"" }
+                            { jp: "にちようび、ラキブさんは こうえんで ともだちと サッカーを しました。", en: "On Sunday, Rakib played football with friends in the park.", bn: "রবিবার রাকিব পার্কে বন্ধুদের সাথে ফুটবল খেলেছে।", ne: "आइतबार राकिबले पार्कमा साथीहरूसँग फुटबल खेले।" },
+                            { jp: "それから、えきの ちかくの レストランで ひるごはんを たべました。ラキブさんは カレーを たべました。ビカシュさんは ラーメンを たべました。", en: "Then they had lunch at a restaurant near the station. Rakib had curry. Bikash had ramen.", bn: "তারপর স্টেশনের কাছের রেস্টুরেন্টে দুপুরের খাবার খেয়েছে। রাকিব কারি খেয়েছে। বিকাশ রামেন খেয়েছে।", ne: "त्यसपछि स्टेसन नजिकको रेस्टुरेन्टमा दिउँसोको खाना खाए। राकिबले करी खाए। बिकासले रामेन खाए।" },
+                            { jp: "ビカシュさん：「あした、いっしょに としょかんで べんきょうしませんか。」ラキブさん：「ええ、べんきょうしましょう。」", en: "Bikash: \"Shall we study together at the library tomorrow?\" Rakib: \"Yes, let's.\"", bn: "বিকাশ: \"কাল একসাথে লাইব্রেরিতে পড়বে?\" রাকিব: \"হ্যাঁ, পড়ি চলো।\"", ne: "बिकास: \"भोलि सँगै पुस्तकालयमा पढौं?\" राकिब: \"हुन्छ, पढौं।\"" }
                         ]
                     }
                 ]
@@ -118,11 +121,11 @@ const storiesData = {
                 title: "Family, Tools, Giving & Receiving",
                 stories: [
                     {
-                        title: "ははのひ",
+                        title: "ははの ひ",
                         paragraphs: [
-                            { jp: "きのうはははのひでした。ラキブさんはバングラデシュのははにでんわをかけました。", en: "Yesterday was Mother's Day. Rakib phoned his mother in Bangladesh.", bn: "গতকাল ছিল মা দিবস। রাকিব বাংলাদেশে মাকে ফোন করেছে।", ne: "हिजो आमाको दिन थियो। राकिबले बंगलादेशमा आमालाई फोन गरे।" },
-                            { jp: "ラキブさんはインターネットでははにはなをおくりました。", en: "Rakib sent his mother flowers over the internet.", bn: "রাকিব ইন্টারনেটে মাকে ফুল পাঠিয়েছে।", ne: "राकिबले इन्टरनेटबाट आमालाई फूल पठाए।" },
-                            { jp: "ラキブさんもははにてがみをもらいました。てがみはベンガルごです。ラキブさんはもうへんじをかきました。", en: "Rakib also got a letter from his mother. It's in Bengali. He has already written a reply.", bn: "রাকিবও মায়ের কাছ থেকে চিঠি পেয়েছে। চিঠিটা বাংলায়। রাকিব ইতিমধ্যে উত্তর লিখে ফেলেছে।", ne: "राकिबले पनि आमाबाट चिठी पाए। चिठी बंगाली भाषामा छ। राकिबले जवाफ लेखिसके।" }
+                            { jp: "きのうは ははの ひでした。ラキブさんは バングラデシュの ははに でんわを かけました。", en: "Yesterday was Mother's Day. Rakib phoned his mother in Bangladesh.", bn: "গতকাল ছিল মা দিবস। রাকিব বাংলাদেশে মাকে ফোন করেছে।", ne: "हिजो आमाको दिन थियो। राकिबले बंगलादेशमा आमालाई फोन गरे।" },
+                            { jp: "ラキブさんは インターネットで ははに はなを おくりました。", en: "Rakib sent his mother flowers over the internet.", bn: "রাকিব ইন্টারনেটে মাকে ফুল পাঠিয়েছে।", ne: "राकिबले इन्टरनेटबाट आमालाई फूल पठाए।" },
+                            { jp: "ラキブさんも ははに てがみを もらいました。てがみは ベンガルごです。ラキブさんは もう へんじを かきました。", en: "Rakib also got a letter from his mother. It's in Bengali. He has already written a reply.", bn: "রাকিবও মায়ের কাছ থেকে চিঠি পেয়েছে। চিঠিটা বাংলায়। রাকিব ইতিমধ্যে উত্তর লিখে ফেলেছে।", ne: "राकिबले पनि आमाबाट चिठी पाए। चिठी बंगाली भाषामा छ। राकिबले जवाफ लेखिसके।" }
                         ]
                     }
                 ]
@@ -132,11 +135,11 @@ const storiesData = {
                 title: "Describing Things: Adjectives & Colours",
                 stories: [
                     {
-                        title: "わたしのまち",
+                        title: "わたしの まち",
                         paragraphs: [
-                            { jp: "わたしのまちはちいさいですが、とてもきれいです。", en: "My town is small, but it's very clean.", bn: "আমার শহর ছোট, কিন্তু খুব পরিষ্কার।", ne: "मेरो सहर सानो छ, तर धेरै सफा छ।" },
-                            { jp: "えきのまえのスーパーはやすいです。でも、あまりおおきくないです。", en: "The supermarket in front of the station is cheap. But it's not very big.", bn: "স্টেশনের সামনের সুপারমার্কেটে দাম কম। তবে খুব একটা বড় না।", ne: "स्टेसनअगाडिको सुपरमार्केट सस्तो छ। तर त्यति ठूलो छैन।" },
-                            { jp: "まちのひとはとてもしんせつです。ふゆはさむいですが、なつはあまりあつくないです。いいまちです。", en: "The people here are very kind. Winter is cold, but summer isn't very hot. It's a nice town.", bn: "শহরের মানুষ খুব ভালো। শীতকালে ঠান্ডা, কিন্তু গরমকালে খুব একটা গরম না। ভালো শহর।", ne: "सहरका मानिस धेरै दयालु छन्। जाडो चिसो हुन्छ, तर गर्मी त्यति तातो हुँदैन। राम्रो सहर हो।" }
+                            { jp: "わたしの まちは ちいさいですが、とても きれいです。", en: "My town is small, but it's very clean.", bn: "আমার শহর ছোট, কিন্তু খুব পরিষ্কার।", ne: "मेरो सहर सानो छ, तर धेरै सफा छ।" },
+                            { jp: "えきの まえの スーパーは やすいです。でも、あまり おおきくないです。", en: "The supermarket in front of the station is cheap. But it's not very big.", bn: "স্টেশনের সামনের সুপারমার্কেটে দাম কম। তবে খুব একটা বড় না।", ne: "स्टेसनअगाडिको सुपरमार्केट सस्तो छ। तर त्यति ठूलो छैन।" },
+                            { jp: "まちの ひとは とても しんせつです。ふゆは さむいですが、なつは あまり あつくないです。いい まちです。", en: "The people here are very kind. Winter is cold, but summer isn't very hot. It's a nice town.", bn: "শহরের মানুষ খুব ভালো। শীতকালে ঠান্ডা, কিন্তু গরমকালে খুব একটা গরম না। ভালো শহর।", ne: "सहरका मानिस धेरै दयालु छन्। जाडो चिसो हुन्छ, तर गर्मी त्यति तातो हुँदैन। राम्रो सहर हो।" }
                         ]
                     }
                 ]
@@ -146,11 +149,11 @@ const storiesData = {
                 title: "Likes, Skills & Hobbies",
                 stories: [
                     {
-                        title: "ビカシュさんのりょうり",
+                        title: "ビカシュさんの りょうり",
                         paragraphs: [
-                            { jp: "ビカシュさんはりょうりがすきです。ネパールりょうりがじょうずです。", en: "Bikash likes cooking. He's good at Nepali food.", bn: "বিকাশ রান্না করতে পছন্দ করে। নেপালি রান্নায় দক্ষ।", ne: "बिकासलाई खाना पकाउन मन पर्छ। नेपाली खाना पकाउन सिपालु छ।" },
-                            { jp: "ラキブさんはりょうりがへたです。でも、ビカシュさんのモモがだいすきです。", en: "Rakib is bad at cooking. But he loves Bikash's momo.", bn: "রাকিব রান্নায় কাঁচা। তবে বিকাশের মোমো খুব পছন্দ করে।", ne: "राकिब खाना पकाउनमा कमजोर छन्। तर बिकासको मःम धेरै मन पराउँछन्।" },
-                            { jp: "ビカシュさんはにほんのうたがよくわかりますから、ときどきカラオケへいきます。ラキブさんはうたがあまりわかりません。", en: "Bikash understands Japanese songs well, so he sometimes goes to karaoke. Rakib doesn't understand songs very well.", bn: "বিকাশ জাপানি গান ভালো বোঝে, তাই মাঝে মাঝে কারাওকে যায়। রাকিব গান খুব একটা বোঝে না।", ne: "बिकास जापानी गीत राम्ररी बुझ्छ, त्यसैले कहिलेकाहीँ कराओके जान्छ। राकिब गीत त्यति बुझ्दैनन्।" }
+                            { jp: "ビカシュさんは りょうりが すきです。ネパールりょうりが じょうずです。", en: "Bikash likes cooking. He's good at Nepali food.", bn: "বিকাশ রান্না করতে পছন্দ করে। নেপালি রান্নায় দক্ষ।", ne: "बिकासलाई खाना पकाउन मन पर्छ। नेपाली खाना पकाउन सिपालु छ।" },
+                            { jp: "ラキブさんは りょうりが へたです。でも、ビカシュさんの モモが だいすきです。", en: "Rakib is bad at cooking. But he loves Bikash's momo.", bn: "রাকিব রান্নায় কাঁচা। তবে বিকাশের মোমো খুব পছন্দ করে।", ne: "राकिब खाना पकाउनमा कमजोर छन्। तर बिकासको मःम धेरै मन पराउँछन्।" },
+                            { jp: "ビカシュさんは にほんの うたが よく わかりますから、ときどき カラオケへ いきます。ラキブさんは うたが あまり わかりません。", en: "Bikash understands Japanese songs well, so he sometimes goes to karaoke. Rakib doesn't understand songs very well.", bn: "বিকাশ জাপানি গান ভালো বোঝে, তাই মাঝে মাঝে কারাওকে যায়। রাকিব গান খুব একটা বোঝে না।", ne: "बिकास जापानी गीत राम्ररी बुझ्छ, त्यसैले कहिलेकाहीँ कराओके जान्छ। राकिब गीत त्यति बुझ्दैनन्।" }
                         ]
                     }
                 ]
@@ -160,19 +163,19 @@ const storiesData = {
                 title: "Home, Places & Position",
                 stories: [
                     {
-                        title: "わたしのへや",
+                        title: "わたしの へや",
                         paragraphs: [
-                            { jp: "わたしのへやはアパートのにかいにあります。へやにつくえやベッドやほんだながあります。", en: "My room is on the second floor of the apartment building. In it there's a desk, a bed, a bookshelf and so on.", bn: "আমার ঘর অ্যাপার্টমেন্টের দোতলায়। ঘরে টেবিল, খাট, বইয়ের তাক এসব আছে।", ne: "मेरो कोठा अपार्टमेन्टको दोस्रो तलामा छ। कोठामा टेबल, खाट, किताबको दराज आदि छन्।" },
-                            { jp: "つくえのうえにパソコンがあります。ベッドのしたにかばんがあります。", en: "There's a computer on the desk. There's a bag under the bed.", bn: "টেবিলের উপর কম্পিউটার আছে। খাটের নিচে ব্যাগ আছে।", ne: "टेबलमाथि कम्प्युटर छ। खाटमुनि झोला छ।" },
-                            { jp: "まどのそとにさくらのきがあります。きのうえにちいさいとりがいます。", en: "Outside the window there's a cherry tree. There's a small bird in the tree.", bn: "জানালার বাইরে একটা চেরি গাছ আছে। গাছের উপর একটা ছোট পাখি আছে।", ne: "झ्यालबाहिर चेरीको रूख छ। रूखमाथि सानो चरा छ।" }
+                            { jp: "わたしの へやは アパートの にかいに あります。へやに つくえや ベッドや ほんだなが あります。", en: "My room is on the second floor of the apartment building. In it there's a desk, a bed, a bookshelf and so on.", bn: "আমার ঘর অ্যাপার্টমেন্টের দোতলায়। ঘরে টেবিল, খাট, বইয়ের তাক এসব আছে।", ne: "मेरो कोठा अपार्टमेन्टको दोस्रो तलामा छ। कोठामा टेबल, खाट, किताबको दराज आदि छन्।" },
+                            { jp: "つくえの うえに パソコンが あります。ベッドの したに かばんが あります。", en: "There's a computer on the desk. There's a bag under the bed.", bn: "টেবিলের উপর কম্পিউটার আছে। খাটের নিচে ব্যাগ আছে।", ne: "टेबलमाथि कम्प्युटर छ। खाटमुनि झोला छ।" },
+                            { jp: "まどの そとに さくらの きが あります。きの うえに ちいさい とりが います。", en: "Outside the window there's a cherry tree. There's a small bird in the tree.", bn: "জানালার বাইরে একটা চেরি গাছ আছে। গাছের উপর একটা ছোট পাখি আছে।", ne: "झ्यालबाहिर चेरीको रूख छ। रूखमाथि सानो चरा छ।" }
                         ]
                     },
                     {
-                        title: "ゆうめいなねこ",
+                        title: "ゆうめいな ねこ",
                         paragraphs: [
-                            { jp: "このまちにゆうめいなねこがいます。とてもきれいなねこです。えきのまえにいます。", en: "There's a famous cat in this town. A very pretty cat. It's in front of the station.", bn: "এই শহরে একটা বিখ্যাত বিড়াল আছে। খুব সুন্দর বিড়াল। স্টেশনের সামনে থাকে।", ne: "यो सहरमा एउटा प्रसिद्ध बिरालो छ। धेरै राम्रो बिरालो। त्यो स्टेसनअगाडि हुन्छ।" },
-                            { jp: "あのねこはどんなねこですか。とてもやさしいねこです。", en: "What kind of cat is it? A very gentle cat.", bn: "বিড়ালটা কেমন? খুব শান্ত, আদুরে বিড়াল।", ne: "कस्तो बिरालो हो? धेरै शान्त बिरालो।" },
-                            { jp: "こどもたちはそのねこがすきです。にぎやかなえきですが、ねこはいつもしずかです。", en: "The children love that cat. It's a busy station, but the cat is always calm.", bn: "বাচ্চারা সেই বিড়ালটাকে পছন্দ করে। স্টেশনটা প্রাণবন্ত হলেও বিড়ালটা সবসময় শান্ত।", ne: "बच्चाहरूलाई त्यो बिरालो धेरै मन पर्छ। स्टेसनमा चहलपहल हुन्छ, तर बिरालो सधैं शान्त हुन्छ।" }
+                            { jp: "この まちに ゆうめいな ねこが います。とても きれいな ねこです。えきの まえに います。", en: "There's a famous cat in this town. A very pretty cat. It's in front of the station.", bn: "এই শহরে একটা বিখ্যাত বিড়াল আছে। খুব সুন্দর বিড়াল। স্টেশনের সামনে থাকে।", ne: "यो सहरमा एउटा प्रसिद्ध बिरालो छ। धेरै राम्रो बिरालो। त्यो स्टेसनअगाडि हुन्छ।" },
+                            { jp: "あの ねこは どんな ねこですか。とても やさしい ねこです。", en: "What kind of cat is it? A very gentle cat.", bn: "বিড়ালটা কেমন? খুব শান্ত, আদুরে বিড়াল।", ne: "कस्तो बिरालो हो? धेरै शान्त बिरालो।" },
+                            { jp: "こどもたちは その ねこが すきです。にぎやかな えきですが、ねこは いつも しずかです。", en: "The children love that cat. It's a busy station, but the cat is always calm.", bn: "বাচ্চারা সেই বিড়ালটাকে পছন্দ করে। স্টেশনটা প্রাণবন্ত হলেও বিড়ালটা সবসময় শান্ত।", ne: "बच्चाहरूलाई त्यो बिरालो धेरै मन पर्छ। स्टेसनमा चहलपहल हुन्छ, तर बिरालो सधैं शान्त हुन्छ।" }
                         ]
                     }
                 ]
@@ -182,19 +185,19 @@ const storiesData = {
                 title: "Counting, Quantities & Fruit",
                 stories: [
                     {
-                        title: "わたしのかぞく",
+                        title: "わたしの かぞく",
                         paragraphs: [
-                            { jp: "わたしのかぞくはろくにんです。ちちとははと、あにがふたりと、いもうとがひとりいます。", en: "There are six people in my family: my father, my mother, two older brothers and one younger sister.", bn: "আমার পরিবারে ছয়জন। বাবা, মা, দুই বড় ভাই আর এক ছোট বোন।", ne: "मेरो परिवारमा छ जना छन्। बुबा, आमा, दुई दाइ र एउटी बहिनी।" },
-                            { jp: "いえにねこもにひきいます。くろいねこと、しろいねこです。", en: "We also have two cats at home: a black cat and a white cat.", bn: "বাড়িতে দুটো বিড়ালও আছে। একটা কালো, একটা সাদা।", ne: "घरमा दुईवटा बिरालो पनि छन्। एउटा कालो र एउटा सेतो।" },
-                            { jp: "わたしはいちねんにいっかいくにへかえります。ひこうきでろくじかんぐらいかかります。", en: "I go back to my country once a year. It takes about six hours by plane.", bn: "আমি বছরে একবার দেশে যাই। প্লেনে ছয় ঘণ্টার মতো লাগে।", ne: "म वर्षमा एकपटक देश जान्छु। हवाईजहाजमा छ घण्टा जति लाग्छ।" }
+                            { jp: "わたしの かぞくは ろくにんです。ちちと ははと、あにが ふたりと、いもうとが ひとり います。", en: "There are six people in my family: my father, my mother, two older brothers and one younger sister.", bn: "আমার পরিবারে ছয়জন। বাবা, মা, দুই বড় ভাই আর এক ছোট বোন।", ne: "मेरो परिवारमा छ जना छन्। बुबा, आमा, दुई दाइ र एउटी बहिनी।" },
+                            { jp: "いえに ねこも にひき います。くろい ねこと、しろい ねこです。", en: "We also have two cats at home: a black cat and a white cat.", bn: "বাড়িতে দুটো বিড়ালও আছে। একটা কালো, একটা সাদা।", ne: "घरमा दुईवटा बिरालो पनि छन्। एउटा कालो र एउटा सेतो।" },
+                            { jp: "わたしは いちねんに いっかい くにへ かえります。ひこうきで ろくじかんぐらい かかります。", en: "I go back to my country once a year. It takes about six hours by plane.", bn: "আমি বছরে একবার দেশে যাই। প্লেনে ছয় ঘণ্টার মতো লাগে।", ne: "म वर्षमा एकपटक देश जान्छु। हवाईजहाजमा छ घण्टा जति लाग्छ।" }
                         ]
                     },
                     {
-                        title: "ラキブさんのしょくせいかつ",
+                        title: "ラキブさんの しょくせいかつ",
                         paragraphs: [
-                            { jp: "ラキブさんはまいあさ、パンとたまごをたべます。ぎゅうにゅうものみます。", en: "Every morning, Rakib eats bread and eggs. He also drinks milk.", bn: "রাকিব প্রতি সকালে রুটি আর ডিম খায়। দুধও খায়।", ne: "हरेक बिहान राकिब रोटी र अण्डा खान्छन्। दूध पनि पिउँछन्।" },
-                            { jp: "ひるごはんはサンドイッチとくだものだけです。にくはいっしゅうかんににかいだけたべます。", en: "For lunch it's just a sandwich and fruit. He eats meat only twice a week.", bn: "দুপুরে শুধু স্যান্ডউইচ আর ফল। মাংস সপ্তাহে মাত্র দুবার খায়।", ne: "दिउँसोको खानामा स्यान्डविच र फलफूल मात्र। मासु हप्तामा दुई पटक मात्र खान्छन्।" },
-                            { jp: "やさいとさかながすきです。おさけはぜんぜんのみません。アイスクリームがだいすきです。", en: "He likes vegetables and fish. He doesn't drink alcohol at all. He loves ice cream.", bn: "সবজি আর মাছ পছন্দ করে। মদ একেবারেই খায় না। আইসক্রিম খুব পছন্দ করে।", ne: "उनलाई तरकारी र माछा मन पर्छ। रक्सी पटक्कै पिउँदैनन्। आइसक्रिम धेरै मन पर्छ।" }
+                            { jp: "ラキブさんは まいあさ、パンと たまごを たべます。ぎゅうにゅうも のみます。", en: "Every morning, Rakib eats bread and eggs. He also drinks milk.", bn: "রাকিব প্রতি সকালে রুটি আর ডিম খায়। দুধও খায়।", ne: "हरेक बिहान राकिब रोटी र अण्डा खान्छन्। दूध पनि पिउँछन्।" },
+                            { jp: "ひるごはんは サンドイッチと くだものだけです。にくは いっしゅうかんに にかいだけ たべます。", en: "For lunch it's just a sandwich and fruit. He eats meat only twice a week.", bn: "দুপুরে শুধু স্যান্ডউইচ আর ফল। মাংস সপ্তাহে মাত্র দুবার খায়।", ne: "दिउँसोको खानामा स्यान्डविच र फलफूल मात्र। मासु हप्तामा दुई पटक मात्र खान्छन्।" },
+                            { jp: "やさいと さかなが すきです。おさけは ぜんぜん のみません。アイスクリームが だいすきです。", en: "He likes vegetables and fish. He doesn't drink alcohol at all. He loves ice cream.", bn: "সবজি আর মাছ পছন্দ করে। মদ একেবারেই খায় না। আইসক্রিম খুব পছন্দ করে।", ne: "उनलाई तरकारी र माछा मन पर्छ। रक्सी पटक्कै पिउँदैनन्। आइसक्रिम धेरै मन पर्छ।" }
                         ]
                     }
                 ]
@@ -204,11 +207,11 @@ const storiesData = {
                 title: "Seasons, Weather & Travel",
                 stories: [
                     {
-                        title: "ダッカととうきょう",
+                        title: "ダッカと とうきょう",
                         paragraphs: [
-                            { jp: "きょねんのなつはとてもあつかったです。ダッカはとうきょうよりあついです。", en: "Last summer was very hot. Dhaka is hotter than Tokyo.", bn: "গত বছর গরমকাল খুব গরম ছিল। ঢাকা টোকিওর চেয়ে বেশি গরম।", ne: "गत वर्षको गर्मी धेरै तातो थियो। ढाका टोकियोभन्दा तातो छ।" },
-                            { jp: "でも、とうきょうのふゆはダッカよりずっとさむいです。ゆきもふります。", en: "But Tokyo's winter is much colder than Dhaka's. It even snows.", bn: "তবে টোকিওর শীত ঢাকার চেয়ে অনেক ঠান্ডা। বরফও পড়ে।", ne: "तर टोकियोको जाडो ढाकाभन्दा धेरै चिसो हुन्छ। हिउँ पनि पर्छ।" },
-                            { jp: "ラキブさんはきせつのなかで、はるがいちばんすきです。さくらがとてもきれいですから。", en: "Of all the seasons, Rakib likes spring best, because the cherry blossoms are so beautiful.", bn: "সব ঋতুর মধ্যে রাকিব বসন্ত সবচেয়ে পছন্দ করে, কারণ চেরি ফুল খুব সুন্দর।", ne: "सबै ऋतुमध्ये राकिबलाई वसन्त सबैभन्दा मन पर्छ, किनकि चेरी फूल धेरै सुन्दर हुन्छ।" }
+                            { jp: "きょねんの なつは とても あつかったです。ダッカは とうきょうより あついです。", en: "Last summer was very hot. Dhaka is hotter than Tokyo.", bn: "গত বছর গরমকাল খুব গরম ছিল। ঢাকা টোকিওর চেয়ে বেশি গরম।", ne: "गत वर्षको गर्मी धेरै तातो थियो। ढाका टोकियोभन्दा तातो छ।" },
+                            { jp: "でも、とうきょうの ふゆは ダッカより ずっと さむいです。ゆきも ふります。", en: "But Tokyo's winter is much colder than Dhaka's. It even snows.", bn: "তবে টোকিওর শীত ঢাকার চেয়ে অনেক ঠান্ডা। বরফও পড়ে।", ne: "तर टोकियोको जाडो ढाकाभन्दा धेरै चिसो हुन्छ। हिउँ पनि पर्छ।" },
+                            { jp: "ラキブさんは きせつの なかで、はるが いちばん すきです。さくらが とても きれいですから。", en: "Of all the seasons, Rakib likes spring best, because the cherry blossoms are so beautiful.", bn: "সব ঋতুর মধ্যে রাকিব বসন্ত সবচেয়ে পছন্দ করে, কারণ চেরি ফুল খুব সুন্দর।", ne: "सबै ऋतुमध्ये राकिबलाई वसन्त सबैभन्दा मन पर्छ, किनकि चेरी फूल धेरै सुन्दर हुन्छ।" }
                         ]
                     }
                 ]
@@ -218,11 +221,11 @@ const storiesData = {
                 title: "Town, Shops & Eating Out",
                 stories: [
                     {
-                        title: "あたらしいパソコンがほしいです",
+                        title: "あたらしい パソコンが ほしいです",
                         paragraphs: [
-                            { jp: "ラキブさんはあたらしいパソコンがほしいです。いまのパソコンはふるいですから。", en: "Rakib wants a new computer, because his current one is old.", bn: "রাকিব একটা নতুন কম্পিউটার চায়। কারণ এখনকারটা পুরনো।", ne: "राकिबलाई नयाँ कम्प्युटर चाहिएको छ, किनकि अहिलेको पुरानो भयो।" },
-                            { jp: "にちようび、あきはばらへパソコンをみにいきました。", en: "On Sunday he went to Akihabara to look at computers.", bn: "রবিবার আকিহাবারায় কম্পিউটার দেখতে গিয়েছিল।", ne: "आइतबार अकिहाबारा कम्प्युटर हेर्न गए।" },
-                            { jp: "でも、パソコンはたかかったです。ラキブさんはアルバイトのおかねで、らいげつかいたいです。", en: "But the computers were expensive. He wants to buy one next month with his part-time pay.", bn: "কিন্তু কম্পিউটার দামি ছিল। রাকিব পার্ট-টাইম কাজের টাকা দিয়ে আগামী মাসে কিনতে চায়।", ne: "तर कम्प्युटर महँगो थियो। राकिब अर्को महिना पार्टटाइम कामको पैसाले किन्न चाहन्छन्।" }
+                            { jp: "ラキブさんは あたらしい パソコンが ほしいです。いまの パソコンは ふるいですから。", en: "Rakib wants a new computer, because his current one is old.", bn: "রাকিব একটা নতুন কম্পিউটার চায়। কারণ এখনকারটা পুরনো।", ne: "राकिबलाई नयाँ कम्प्युटर चाहिएको छ, किनकि अहिलेको पुरानो भयो।" },
+                            { jp: "にちようび、あきはばらへ パソコンを みに いきました。", en: "On Sunday he went to Akihabara to look at computers.", bn: "রবিবার আকিহাবারায় কম্পিউটার দেখতে গিয়েছিল।", ne: "आइतबार अकिहाबारा कम्प्युटर हेर्न गए।" },
+                            { jp: "でも、パソコンは たかかったです。ラキブさんは アルバイトの おかねで、らいげつ かいたいです。", en: "But the computers were expensive. He wants to buy one next month with his part-time pay.", bn: "কিন্তু কম্পিউটার দামি ছিল। রাকিব পার্ট-টাইম কাজের টাকা দিয়ে আগামী মাসে কিনতে চায়।", ne: "तर कम्प्युटर महँगो थियो। राकिब अर्को महिना पार्टटाइम कामको पैसाले किन्न चाहन्छन्।" }
                         ]
                     }
                 ]
@@ -232,19 +235,19 @@ const storiesData = {
                 title: "Requests & Actions (て-Form)",
                 stories: [
                     {
-                        title: "あさのえき",
+                        title: "あさの えき",
                         paragraphs: [
-                            { jp: "いま、あさのしちじです。えきにひとがたくさんいます。みんないそいでいます。", en: "It's seven in the morning. There are lots of people at the station. Everyone is in a hurry.", bn: "এখন সকাল সাতটা। স্টেশনে অনেক মানুষ। সবাই তাড়াহুড়ো করছে।", ne: "अहिले बिहानको सात बजेको छ। स्टेसनमा धेरै मानिस छन्। सबै हतारमा छन्।" },
-                            { jp: "ラキブさんはでんしゃをまっています。アナウンス：「きいろいせんのうちがわでまってください。」", en: "Rakib is waiting for the train. Announcement: \"Please wait behind the yellow line.\"", bn: "রাকিব ট্রেনের জন্য অপেক্ষা করছে। ঘোষণা: \"হলুদ লাইনের ভেতরে অপেক্ষা করুন।\"", ne: "राकिब रेल पर्खिरहेका छन्। सूचना: \"कृपया पहेंलो रेखाभित्र पर्खनुहोस्।\"" },
-                            { jp: "でんしゃがきました。ラキブさんはでんしゃのなかでにほんごのほんをよんでいます。", en: "The train came. Rakib is reading a Japanese book on the train.", bn: "ট্রেন এসেছে। রাকিব ট্রেনে বসে জাপানি বই পড়ছে।", ne: "रेल आयो। राकिब रेलभित्र जापानी किताब पढिरहेका छन्।" }
+                            { jp: "いま、あさの しちじです。えきに ひとが たくさん います。みんな いそいで います。", en: "It's seven in the morning. There are lots of people at the station. Everyone is in a hurry.", bn: "এখন সকাল সাতটা। স্টেশনে অনেক মানুষ। সবাই তাড়াহুড়ো করছে।", ne: "अहिले बिहानको सात बजेको छ। स्टेसनमा धेरै मानिस छन्। सबै हतारमा छन्।" },
+                            { jp: "ラキブさんは でんしゃを まって います。アナウンス：「きいろい せんの うちがわで まって ください。」", en: "Rakib is waiting for the train. Announcement: \"Please wait behind the yellow line.\"", bn: "রাকিব ট্রেনের জন্য অপেক্ষা করছে। ঘোষণা: \"হলুদ লাইনের ভেতরে অপেক্ষা করুন।\"", ne: "राकिब रेल पर्खिरहेका छन्। सूचना: \"कृपया पहेंलो रेखाभित्र पर्खनुहोस्।\"" },
+                            { jp: "でんしゃが きました。ラキブさんは でんしゃの なかで にほんごの ほんを よんで います。", en: "The train came. Rakib is reading a Japanese book on the train.", bn: "ট্রেন এসেছে। রাকিব ট্রেনে বসে জাপানি বই পড়ছে।", ne: "रेल आयो। राकिब रेलभित्र जापानी किताब पढिरहेका छन्।" }
                         ]
                     },
                     {
-                        title: "あめがふっています",
+                        title: "あめが ふって います",
                         paragraphs: [
-                            { jp: "そとはあめがふっています。かぜもつよいです。", en: "It's raining outside. The wind is strong too.", bn: "বাইরে বৃষ্টি হচ্ছে। বাতাসও জোরে বইছে।", ne: "बाहिर पानी परिरहेको छ। हावा पनि जोडले चलिरहेको छ।" },
-                            { jp: "たなかさん：「かさをかしましょうか。」", en: "Tanaka: \"Shall I lend you an umbrella?\"", bn: "তানাকা: \"একটা ছাতা দেব?\"", ne: "तानाका: \"छाता दिऊँ?\"" },
-                            { jp: "ラキブさん：「はい、おねがいします。」ラキブさんはたなかさんのかさをかりました。", en: "Rakib: \"Yes, please.\" Rakib borrowed Tanaka's umbrella.", bn: "রাকিব: \"হ্যাঁ, দাও।\" রাকিব তানাকার ছাতা ধার নিল।", ne: "राकिब: \"हुन्छ, कृपया।\" राकिबले तानाकाको छाता सापट लिए।" }
+                            { jp: "そとは あめが ふって います。かぜも つよいです。", en: "It's raining outside. The wind is strong too.", bn: "বাইরে বৃষ্টি হচ্ছে। বাতাসও জোরে বইছে।", ne: "बाहिर पानी परिरहेको छ। हावा पनि जोडले चलिरहेको छ।" },
+                            { jp: "たなかさん：「かさを かしましょうか。」", en: "Tanaka: \"Shall I lend you an umbrella?\"", bn: "তানাকা: \"একটা ছাতা দেব?\"", ne: "तानाका: \"छाता दिऊँ?\"" },
+                            { jp: "ラキブさん：「はい、おねがいします。」ラキブさんは たなかさんの かさを かりました。", en: "Rakib: \"Yes, please.\" Rakib borrowed Tanaka's umbrella.", bn: "রাকিব: \"হ্যাঁ, দাও।\" রাকিব তানাকার ছাতা ধার নিল।", ne: "राकिब: \"हुन्छ, कृपया।\" राकिबले तानाकाको छाता सापट लिए।" }
                         ]
                     }
                 ]

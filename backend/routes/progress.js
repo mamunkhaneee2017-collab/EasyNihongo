@@ -181,6 +181,48 @@ router.post("/complete", requireAuth, (req, res) => {
     res.json({ completed: true });
 });
 
+/* ---------------- COMPLETE A WHOLE CHAPTER ---------------- */
+
+// "Complete chapter" button at the end of a chapter (js/pages/chapter.js),
+// shown once the student has scored 80%+ on that chapter's quiz: marks
+// every item of the chapter as learned in one go. Unlike /complete it never
+// toggles off. XP is the same 5 per item as marking items one by one, but
+// only for items not already marked, so repeating it earns nothing.
+router.post("/complete-chapter", requireAuth, (req, res) => {
+    const { contentType, level } = req.body || {};
+    const chapterNum = parseInt((req.body || {}).chapter, 10);
+    if (!LEVEL_TYPES.includes(contentType) || !level) {
+        return res.status(400).json({ error: "contentType (kanji/grammar/vocabulary) and level are required." });
+    }
+    const range = content.levelChapterRange(contentType, level, chapterNum);
+    if (!range) {
+        return res.status(400).json({ error: "That chapter does not exist." });
+    }
+
+    const userId = req.session.user.id;
+    const insert = db.prepare(
+        `INSERT OR IGNORE INTO progress_items (user_id, content_type, level, item_index) VALUES (?, ?, ?, ?)`
+    );
+    let added = 0;
+    db.exec("BEGIN;");
+    try {
+        for (let i = range.startIndex; i <= range.endIndex; i++) {
+            added += Number(insert.run(userId, contentType, level, i).changes);
+        }
+        db.exec("COMMIT;");
+    } catch (err) {
+        db.exec("ROLLBACK;");
+        throw err;
+    }
+
+    if (added) {
+        activity.logActivity(userId, 0);
+        activity.addXp(userId, added * 5);
+    }
+
+    res.json({ completed: true, added, total: range.endIndex - range.startIndex + 1 });
+});
+
 /* ---------------- MY FAVORITES (aggregate across every content type) ---------------- */
 
 // Powers the "My Favorites" page (Hiragana/Katakana/Kanji/Vocabulary/

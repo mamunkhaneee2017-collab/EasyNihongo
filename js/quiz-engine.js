@@ -55,12 +55,17 @@ window.EasyNihongoQuiz = (function () {
         return window[lang.toUpperCase() + "_STRINGS"] || {};
     }
 
+    // Bangla/Nepali digits for numbers filled into text (js/i18n.js localDigits).
+    function num(v, lang) {
+        return window.localDigits ? window.localDigits(v, lang || uiLang()) : v;
+    }
+
     function t(key, vars, lang) {
         lang = lang || uiLang();
         let s = dict(lang)[key];
         if (s === undefined) s = dict("en")[key];
         if (s === undefined) s = key;
-        if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+        if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? num(vars[k], lang) : m));
         return s;
     }
 
@@ -401,10 +406,78 @@ window.EasyNihongoQuiz = (function () {
         return `<span lang="ja">${esc(item.word)}</span>${item.reading ? `<small class="qz-opt-reading" lang="ja">${esc(item.reading)}</small>` : ""}`;
     }
 
+    /* ---------- typing answers: romaji → hiragana ----------
+       Most students have no Japanese keyboard on their phone, so a typed
+       answer may be kana or romaji ("taberu", "gakkou", "ko-hi-"). Both
+       sides are turned into hiragana, and a long-vowel mark ー into the
+       vowel it stretches, before comparing. */
+
+    const ROMAJI = (() => {
+        const m = {};
+        const rows = { "": "あいうえお", k: "かきくけこ", g: "がぎぐげご", s: "さしすせそ", z: "ざじずぜぞ", t: "たちつてと", d: "だぢづでど", n: "なにぬねの", h: "はひふへほ", b: "ばびぶべぼ", p: "ぱぴぷぺぽ", m: "まみむめも", r: "らりるれろ" };
+        Object.keys(rows).forEach((c) => "aiueo".split("").forEach((v, i) => { m[c + v] = rows[c][i]; }));
+        Object.assign(m, { ya: "や", yu: "ゆ", yo: "よ", wa: "わ", wo: "を", shi: "し", chi: "ち", tsu: "つ", fu: "ふ", ji: "じ", si: "し", ti: "ち", tu: "つ", hu: "ふ", zi: "じ", dzu: "づ", la: "ぁ", li: "ぃ", lu: "ぅ", le: "ぇ", lo: "ぉ", xa: "ぁ", xi: "ぃ", xu: "ぅ", xe: "ぇ", xo: "ぉ", xtsu: "っ", ltsu: "っ", fa: "ふぁ", fi: "ふぃ", fe: "ふぇ", fo: "ふぉ", je: "じぇ", che: "ちぇ", she: "しぇ", wi: "うぃ", we: "うぇ", va: "ゔぁ", vi: "ゔぃ", vu: "ゔ", ve: "ゔぇ", vo: "ゔぉ" });
+        const yoon = { ky: "き", gy: "ぎ", sh: "し", sy: "し", j: "じ", jy: "じ", zy: "じ", ch: "ち", ty: "ち", cy: "ち", dy: "ぢ", ny: "に", hy: "ひ", by: "び", py: "ぴ", my: "み", ry: "り" };
+        Object.keys(yoon).forEach((c) => { m[c + "a"] = yoon[c] + "ゃ"; m[c + "u"] = yoon[c] + "ゅ"; m[c + "o"] = yoon[c] + "ょ"; });
+        return m;
+    })();
+
+    function romajiToHira(input) {
+        const s = String(input || "").toLowerCase().replace(/[āâ]/g, "aa").replace(/[īî]/g, "ii").replace(/[ūû]/g, "uu").replace(/[ēê]/g, "ee").replace(/[ōô]/g, "ou");
+        let out = "";
+        let i = 0;
+        while (i < s.length) {
+            const c = s[i];
+            if (c === "-") { out += "ー"; i++; continue; }
+            if (c === "n" && (s[i + 1] === "'" )) { out += "ん"; i += 2; continue; }
+            if (c === "n" && (i + 1 >= s.length || !/[aiueoyn]/.test(s[i + 1]))) { out += "ん"; i++; continue; }
+            if (c === "n" && s[i + 1] === "n") { out += "ん"; i += (/[aiueoy]/.test(s[i + 2] || "") ? 1 : 2); continue; }
+            if (/[bcdfghjkmpqrstvwxyz]/.test(c) && s[i + 1] === c) { out += "っ"; i++; continue; }
+            if (c === "t" && s[i + 1] === "c" && s[i + 2] === "h") { out += "っ"; i++; continue; }
+            let hit = false;
+            for (const len of [4, 3, 2, 1]) {
+                const part = s.substr(i, len);
+                if (ROMAJI[part]) { out += ROMAJI[part]; i += len; hit = true; break; }
+            }
+            if (!hit) { out += c; i++; }
+        }
+        return out;
+    }
+
+    const VOWEL_OF = (() => {
+        const m = {};
+        ["あかがさざただなはばぱまやらわゃぁ", "いきぎしじちぢにひびぴみりぃ", "うくぐすずつづぬふぶぷむゆるゅぅゔ", "えけげせぜてでねへべぺめれぇ", "おこごそぞとどのほぼぽもよろをょぉ"]
+            .forEach((row, v) => row.split("").forEach((ch) => { m[ch] = "あいうえお"[v]; }));
+        return m;
+    })();
+
+    // Kana or romaji → plain hiragana for comparing typed answers.
+    function kanaKey(text) {
+        let s = String(text || "").trim().replace(/[\s　・、。]/g, "");
+        if (/[a-zA-Zāīūēō]/.test(s)) s = romajiToHira(s);
+        s = s.replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+        let out = "";
+        for (const ch of s) out += ch === "ー" ? (VOWEL_OF[out.slice(-1)] || "") : ch;
+        return out;
+    }
+
+    // The kana a student should type for a word: its reading, or the word
+    // itself when it's already kana. Null for words with other characters.
+    function typeTarget(item) {
+        const kana = item.reading || item.word || "";
+        return /^[ぁ-ゖァ-ヺー]+$/.test(kana) && kana.length <= 10 ? kana : null;
+    }
+
+    const canSpeakQuiz = () => !!(window.EasyNihongoSpeech && window.EasyNihongoSpeech.isSupported());
+
     /* ---------- vocabulary ---------- */
 
     function vocabModes(item) {
         const modes = ["meaning", "word"];
+        // Production and listening, not only recognition: type the word,
+        // or hear it and pick the meaning.
+        if (typeTarget(item)) modes.push("type");
+        if (canSpeakQuiz()) modes.push("listen");
         if (item.reading && KANJI_RE.test(item.word)) modes.push("reading");
         if (item.example && item.example.jp && item.word && item.example.jp.includes(item.word)) modes.push("blank");
         return modes;
@@ -438,6 +511,45 @@ window.EasyNihongoQuiz = (function () {
             q.explain = (lang) => `<p class="qz-why">${q.why(lang)}</p>
                 ${exampleBlock(ex.jp, ex.reading, meaning(ex.meanings, lang))}
                 ${othersBlock(q, lang, gloss)}`;
+            return q;
+        }
+
+        if (mode === "listen") {
+            d = pickDistractors(it, entry.tiers, { key: (i) => normMeaning(i.meanings && i.meanings.en) || null, clash: meaningsClash, prefer: sameClass }, 3);
+            if (!d) return null;
+            const { choices, answer } = assemble(entry, d);
+            const q = { type: "vocabulary", mode, entry, choices, answer };
+            q.speak = it.word;
+            q.autoSpeak = true;
+            q.stem = (lang) => `<p class="qz-prompt">${esc(t("qz.q.listen", null, lang))}</p>
+                <div class="qz-listen-icon"><i class="fa-solid fa-headphones"></i></div>`;
+            // After answering (review screen) the word itself is shown.
+            q.reviewStem = (lang) => `<p class="qz-prompt">${esc(t("qz.q.listen", null, lang))}</p>
+                <div class="qz-jp-big" lang="ja">${esc(it.word)}</div>
+                ${it.reading ? `<div class="qz-jp-sub" lang="ja">${esc(it.reading)}</div>` : ""}`;
+            q.option = (c, lang) => esc(meaning(c.item.meanings, lang));
+            q.why = (lang) => t("qz.exp.means", { word: esc(it.word) + (it.reading ? `（${esc(it.reading)}）` : ""), meaning: esc(meaning(it.meanings, lang)) }, lang);
+            q.explain = (lang) => `<p class="qz-why">${q.why(lang)}</p>
+                ${exampleBlock(ex.jp, ex.reading, meaning(ex.meanings, lang))}`;
+            return q;
+        }
+
+        if (mode === "type") {
+            const target = typeTarget(it);
+            if (!target) return null;
+            const q = { type: "vocabulary", mode, entry, choices: [entry], answer: 0, input: true, target };
+            q.stem = (lang) => `<p class="qz-prompt">${esc(t("qz.q.type", null, lang))}</p>
+                <div class="qz-meaning-big">${esc(meaning(it.meanings, lang))}</div>`;
+            q.option = (c) => wordWithReading(c.item);
+            // こんにちは / こんばんは are said with わ, so accept that spelling too.
+            q.check = (typed) => {
+                const k = kanaKey(typed);
+                const want = kanaKey(target);
+                return k === want || (want.endsWith("は") && k === want.slice(0, -1) + "わ");
+            };
+            q.why = (lang) => t("qz.exp.means", { word: esc(it.word) + (it.reading ? `（${esc(it.reading)}）` : ""), meaning: esc(meaning(it.meanings, lang)) }, lang);
+            q.explain = (lang) => `<p class="qz-why">${q.why(lang)}</p>
+                ${exampleBlock(ex.jp, ex.reading, meaning(ex.meanings, lang))}`;
             return q;
         }
 
@@ -802,7 +914,7 @@ window.EasyNihongoQuiz = (function () {
         if (!active) return;
         if (e.key === "Escape") { requestClose(); return; }
         if (active.screen !== "question") return;
-        if (/^[1-4]$/.test(e.key)) {
+        if (/^[1-4]$/.test(e.key) && !(e.target && e.target.closest && e.target.closest(".qz-type"))) {
             const btn = active.body.querySelectorAll(".qz-option")[parseInt(e.key, 10) - 1];
             if (btn && !btn.disabled) btn.click();
         } else if (e.key === "Enter") {
@@ -872,6 +984,7 @@ window.EasyNihongoQuiz = (function () {
         }
         s.questions = qs;
         s.answers = new Array(qs.length);
+        s.typed = [];
         s.idx = 0;
         s.startedAt = Date.now();
         s.deadline = s.timerMode === "total" ? Date.now() + qs.length * PER_QUESTION_SECONDS * 1000 : null;
@@ -930,9 +1043,15 @@ window.EasyNihongoQuiz = (function () {
             <div class="qz-stem">${q.stem(s.lang)}
                 ${canSpeak ? `<button type="button" class="audio-btn qz-speak" title="Listen"><i class="fa-solid fa-volume-high"></i></button>` : ""}
             </div>
+            ${q.input ? `
+            <form class="qz-type" autocomplete="off">
+                <input type="text" class="qz-type-input" lang="ja" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(t("qz.type.placeholder"))}" aria-label="${esc(t("qz.q.type"))}">
+                <button type="submit" class="btn btn-primary qz-type-check">${esc(t("qz.type.check"))}</button>
+                <p class="qz-type-preview" lang="ja" aria-live="polite"></p>
+            </form>` : `
             <div class="qz-options">
                 ${q.choices.map((c, i) => `<button type="button" class="qz-option" data-i="${i}"><span class="qz-opt-num">${i + 1}</span><span class="qz-opt-text">${q.option(c, s.lang)}</span></button>`).join("")}
-            </div>
+            </div>`}
             <div class="qz-feedback" hidden></div>
             <div class="qz-actions">
                 <button type="button" class="qz-quit"><i class="fa-solid fa-arrow-left"></i> ${esc(t("qz.quit"))}</button>
@@ -943,6 +1062,26 @@ window.EasyNihongoQuiz = (function () {
         s.body.querySelector(".qz-quit").addEventListener("click", requestClose);
         const speakBtn = s.body.querySelector(".qz-speak");
         if (speakBtn) speakBtn.addEventListener("click", () => window.EasyNihongoSpeech.speak(q.speak));
+        // Listening questions play the word as soon as they appear.
+        if (q.autoSpeak && canSpeak && !answered) window.EasyNihongoSpeech.speak(q.speak);
+        const typeForm = s.body.querySelector(".qz-type");
+        if (typeForm) {
+            const input = typeForm.querySelector(".qz-type-input");
+            const preview = typeForm.querySelector(".qz-type-preview");
+            // Romaji shows as kana while typing, so the student sees what is checked.
+            input.addEventListener("input", () => {
+                preview.textContent = /[a-zA-Z]/.test(input.value) ? romajiToHira(input.value) : "";
+            });
+            typeForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const typed = input.value.trim();
+                if (!typed || s.answers[s.idx] !== undefined) return;
+                s.typed = s.typed || [];
+                s.typed[s.idx] = typed;
+                answer(q.check(typed) ? q.answer : -2);
+            });
+            if (!answered) setTimeout(() => input.focus(), 50);
+        }
         if (answered) showFeedback();
         updateTimer();
     }
@@ -964,6 +1103,15 @@ window.EasyNihongoQuiz = (function () {
             if (i === q.answer) b.classList.add("correct");
             else if (i === a) b.classList.add("incorrect");
         });
+        const typeForm = s.body.querySelector(".qz-type");
+        if (typeForm) {
+            const input = typeForm.querySelector(".qz-type-input");
+            input.value = (s.typed && s.typed[s.idx]) || "";
+            input.disabled = true;
+            typeForm.querySelector(".qz-type-check").disabled = true;
+            typeForm.classList.add(a === q.answer ? "correct" : "incorrect");
+            typeForm.querySelector(".qz-type-preview").innerHTML = `${esc(t("qz.type.answer"))} <strong lang="ja">${q.option(q.choices[0], s.lang)}</strong>`;
+        }
         const fb = s.body.querySelector(".qz-feedback");
         const ok = a === q.answer;
         const head = a === -1
@@ -1074,12 +1222,13 @@ window.EasyNihongoQuiz = (function () {
                     : `<i class="fa-solid fa-xmark"></i> ${esc(t("qz.incorrect", null, lang))}`;
             return `<article class="qz-rev-item ${status}">
                 <div class="qz-rev-head"><span>${esc(t("qz.qNum", { n: i + 1 }, lang))}</span><span class="qz-rev-tag ${status}">${tag}</span></div>
-                <div class="qz-stem qz-stem-sm">${q.stem(lang)}</div>
+                <div class="qz-stem qz-stem-sm">${(q.reviewStem || q.stem)(lang)}</div>
                 <ul class="qz-rev-options">
                     ${q.choices.map((c, ci) => `<li class="${ci === q.answer ? "correct" : ci === a ? "incorrect" : ""}">
                         <span class="qz-opt-num">${ci + 1}</span><span>${q.option(c, lang)}</span>
                         ${ci === a ? `<em>${esc(t("qz.yourAnswer", null, lang))}</em>` : ""}
                     </li>`).join("")}
+                    ${q.input && a === -2 ? `<li class="incorrect"><span class="qz-opt-num">✎</span><span lang="ja">${esc((s.typed && s.typed[i]) || "")}</span><em>${esc(t("qz.yourAnswer", null, lang))}</em></li>` : ""}
                 </ul>
                 <div class="qz-exp">${q.explain(lang)}</div>
             </article>`;

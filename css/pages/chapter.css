@@ -968,3 +968,229 @@ outline:3px solid var(--brand);
 outline-offset:3px;
 transition:outline-color .6s;
 }
+
+/* Kana-only lessons (1-14) write their lines with a space after each
+   phrase (分かち書き). Wrap only at those spaces so a word such as
+   バングラデシュじん is never split across two lines; a run too long for
+   the screen may still break anywhere. */
+.jp-spaced{
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+}
+
+/* Icon key above the phone list view (js/pages/chapter.js), where the
+   ✓ / 🔊 / ☆ buttons have no text label. */
+.card-legend{
+    display:none;
+    flex-wrap:wrap;
+    gap:6px 16px;
+    margin:0 0 10px;
+    font-size:13px;
+    color:var(--text-muted);
+}
+
+.card-legend:has(+ .compact-list){
+    display:flex;
+}
+
+.card-legend i{
+    color:var(--brand);
+    margin-right:3px;
+}
+
+/* Can-do goals at the top of the summary box (data/lesson-goals.js) */
+.lesson-goals-lead{
+    margin:6px 0 4px;
+    font-weight:700;
+}
+
+.lesson-goals{
+    list-style:none;
+    margin:0 0 12px;
+    padding:0;
+}
+
+.lesson-goals li{
+    display:flex;
+    gap:8px;
+    align-items:baseline;
+    margin:4px 0;
+    line-height:1.5;
+}
+
+.lesson-goals li i{
+    color:var(--logo-green, #16a34a);
+    font-size:13px;
+}
+
+/* N5 lesson 1: "learn the kana first" note */
+.kana-first-note{
+    display:flex;
+    gap:12px;
+    margin:14px 0 0;
+    padding:12px 14px;
+    border-radius:10px;
+    background:var(--surface-2, #f3f4f6);
+}
+
+.kana-first-note > i{
+    color:var(--brand);
+    margin-top:4px;
+}
+
+.kana-first-note p{
+    margin:0 0 6px;
+    line-height:1.6;
+}
+
+.kana-first-note a{
+    display:inline-block;
+    margin-right:14px;
+    font-weight:700;
+    color:var(--brand-dark);
+    text-decoration:none;
+}
+
+/* Listen to all / shadowing (js/pages/chapter.js initListening) */
+.listen-bar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    margin:0 0 14px;
+}
+
+.listen-btn,
+.listen-stop{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:7px 14px;
+    border:1px solid var(--brand);
+    border-radius:999px;
+    background:var(--surface);
+    color:var(--brand);
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.listen-btn:hover{
+    background:var(--brand);
+    color:white;
+}
+
+.listen-stop{
+    background:var(--brand);
+    color:white;
+}
+
+.listen-btn[hidden],
+.listen-stop[hidden],
+.listen-hint[hidden]{
+    display:none;
+}
+
+.listen-hint{
+    flex-basis:100%;
+    margin:2px 0 0;
+    font-size:13px;
+    color:var(--text-muted);
+}
+
+.line-audio-btn{
+    margin-left:4px;
+    padding:2px 6px;
+    border:none;
+    border-radius:6px;
+    background:transparent;
+    color:var(--text-muted);
+    font-size:13px;
+    cursor:pointer;
+    vertical-align:middle;
+}
+
+.line-audio-btn:hover{
+    color:var(--brand);
+    background:var(--brand-light, #fee2e2);
+}
+
+.story-paragraph .line-audio-btn{
+    float:right;
+}
+
+.listen-unit{
+    transition:background .25s;
+    border-radius:8px;
+}
+
+.listen-unit.is-speaking{
+    background:var(--brand-light, #fee2e2);
+}
+
+/* "Complete chapter" box under the chapter quiz (js/pages/chapter.js paintComplete) */
+.chapter-complete-box{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    margin:0 0 24px;
+    padding:20px 22px;
+    border-radius:16px;
+    border:2px dashed var(--border, #d1d5db);
+    background:var(--surface);
+}
+
+.chapter-complete-box[hidden]{
+    display:none;
+}
+
+.chapter-complete-box.is-done{
+    border-style:solid;
+    border-color:#16a34a;
+    background:rgba(22,163,74,.07);
+}
+
+.chapter-complete-icon{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:var(--brand-light, #fee2e2);
+    color:var(--brand);
+    font-size:22px;
+}
+
+.chapter-complete-box.is-done .chapter-complete-icon{
+    background:rgba(22,163,74,.15);
+    color:#16a34a;
+}
+
+.chapter-complete-text{
+    flex:1;
+    min-width:0;
+}
+
+.chapter-complete-text h3{
+    margin:0 0 6px;
+    font-size:18px;
+}
+
+.chapter-complete-text p{
+    margin:0 0 12px;
+    color:var(--text-muted);
+    line-height:1.6;
+}
+
+.chapter-complete-text .complete-done{
+    margin:0;
+    color:#15803d;
+    font-weight:700;
+}
+
+.complete-btn[disabled]{
+    opacity:.55;
+    cursor:not-allowed;
+}

@@ -18,7 +18,9 @@
    over kana is redundant, same rule the rest of
    the site follows). Kanji (always with furigana
    in `reading`) is phased back in from chapter 15
-   onward.
+   onward. The kana-only lines put a space after
+   each phrase (分かち書き: "わたしは ラキブです。"),
+   as beginners' textbooks do.
 
    Shape: { id, title, conversation: { title,
    participants: [...], lines: [ { speaker, jp,
@@ -40,16 +42,16 @@ const conversationsData = {
                     title: "はじめまして",
                     participants: ["田中先生", "ラキブ", "ビカシュ"],
                     lines: [
-                        { speaker: "田中先生", jp: "はじめまして。たなかです。にほんごのせんせいです。", en: "Nice to meet you. I'm Tanaka, the Japanese teacher.", bn: "পরিচিত হয়ে ভালো লাগলো। আমি তানাকা, জাপানি ভাষার শিক্ষক।", ne: "भेटेर खुसी लाग्यो। म तानाका, जापानी भाषाको शिक्षक हुँ।" },
+                        { speaker: "田中先生", jp: "はじめまして。たなかです。にほんごの せんせいです。", en: "Nice to meet you. I'm Tanaka, the Japanese teacher.", bn: "পরিচিত হয়ে ভালো লাগলো। আমি তানাকা, জাপানি ভাষার শিক্ষক।", ne: "भेटेर खुसी लाग्यो। म तानाका, जापानी भाषाको शिक्षक हुँ।" },
                         { speaker: "ラキブ", jp: "はじめまして。ラキブです。バングラデシュじんです。", en: "Nice to meet you. I'm Rakib. I'm from Bangladesh.", bn: "পরিচিত হয়ে ভালো লাগলো। আমি রাকিব। আমি বাংলাদেশি।", ne: "भेटेर खुसी लाग्यो। म राकिब हुँ। म बंगलादेशी हुँ।" },
-                        { speaker: "田中先生", jp: "ラキブさんはだいがくせいですか。", en: "Are you a university student, Rakib?", bn: "রাকিব সান, আপনি কি বিশ্ববিদ্যালয়ের ছাত্র?", ne: "राकिबजी, तपाईं विश्वविद्यालयको विद्यार्थी हो?" },
-                        { speaker: "ラキブ", jp: "いいえ、だいがくせいじゃありません。にほんごがっこうのがくせいです。", en: "No, I'm not a university student. I'm a Japanese-language-school student.", bn: "না, বিশ্ববিদ্যালয়ের ছাত্র না। জাপানি ভাষা স্কুলের ছাত্র।", ne: "होइन, विश्वविद्यालयको विद्यार्थी होइन। जापानी भाषा विद्यालयको विद्यार्थी हुँ।" },
-                        { speaker: "田中先生", jp: "ビカシュさんもバングラデシュじんですか。", en: "Bikash, are you from Bangladesh too?", bn: "বিকাশ সান, আপনিও কি বাংলাদেশি?", ne: "बिकासजी, तपाईं पनि बंगलादेशी हो?" },
-                        { speaker: "ビカシュ", jp: "いいえ、ネパールじんです。カトマンズのビカシュです。", en: "No, I'm Nepali. I'm Bikash from Kathmandu.", bn: "না, আমি নেপালি। কাঠমান্ডুর বিকাশ।", ne: "होइन, म नेपाली हुँ। काठमाडौंको बिकास हुँ।" },
-                        { speaker: "田中先生", jp: "ビカシュさんはなんさいですか。", en: "How old are you, Bikash?", bn: "বিকাশ সান, আপনার বয়স কত?", ne: "बिकासजी, तपाईं कति वर्षको हुनुभयो?" },
+                        { speaker: "田中先生", jp: "ラキブさんは だいがくせいですか。", en: "Are you a university student, Rakib?", bn: "রাকিব সান, আপনি কি বিশ্ববিদ্যালয়ের ছাত্র?", ne: "राकिबजी, तपाईं विश्वविद्यालयको विद्यार्थी हो?" },
+                        { speaker: "ラキブ", jp: "いいえ、だいがくせいじゃ ありません。にほんごがっこうの がくせいです。", en: "No, I'm not a university student. I'm a Japanese-language-school student.", bn: "না, বিশ্ববিদ্যালয়ের ছাত্র না। জাপানি ভাষা স্কুলের ছাত্র।", ne: "होइन, विश्वविद्यालयको विद्यार्थी होइन। जापानी भाषा विद्यालयको विद्यार्थी हुँ।" },
+                        { speaker: "田中先生", jp: "ビカシュさんも バングラデシュじんですか。", en: "Bikash, are you from Bangladesh too?", bn: "বিকাশ সান, আপনিও কি বাংলাদেশি?", ne: "बिकासजी, तपाईं पनि बंगलादेशी हो?" },
+                        { speaker: "ビカシュ", jp: "いいえ、ネパールじんです。カトマンズの ビカシュです。", en: "No, I'm Nepali. I'm Bikash from Kathmandu.", bn: "না, আমি নেপালি। কাঠমান্ডুর বিকাশ।", ne: "होइन, म नेपाली हुँ। काठमाडौंको बिकास हुँ।" },
+                        { speaker: "田中先生", jp: "ビカシュさんは なんさいですか。", en: "How old are you, Bikash?", bn: "বিকাশ সান, আপনার বয়স কত?", ne: "बिकासजी, तपाईं कति वर्षको हुनुभयो?" },
                         { speaker: "ビカシュ", jp: "にじゅういっさいです。", en: "I'm twenty-one.", bn: "একুশ বছর।", ne: "म एक्काइस वर्षको हुँ।" },
-                        { speaker: "ラキブ", jp: "わたしもにじゅういっさいです。", en: "I'm twenty-one too.", bn: "আমিও একুশ।", ne: "म पनि एक्काइस वर्षको हुँ।" },
-                        { speaker: "ビカシュ", jp: "どうぞよろしくおねがいします。", en: "I look forward to working with you.", bn: "সবার সাথে ভালো সময় কাটুক, আশা করি।", ne: "सबैसँग चिनजान भएकोमा खुसी छु।" }
+                        { speaker: "ラキブ", jp: "わたしも にじゅういっさいです。", en: "I'm twenty-one too.", bn: "আমিও একুশ।", ne: "म पनि एक्काइस वर्षको हुँ।" },
+                        { speaker: "ビカシュ", jp: "どうぞ よろしく おねがいします。", en: "I look forward to working with you.", bn: "সবার সাথে ভালো সময় কাটুক, আশা করি।", ne: "सबैसँग चिनजान भएकोमा खुसी छु।" }
                     ]
                 }
             },
@@ -57,20 +59,20 @@ const conversationsData = {
                 id: "family-desu",
                 title: "Whose Is This?",
                 conversation: {
-                    title: "これはだれのですか",
+                    title: "これは だれのですか",
                     participants: ["田中先生", "ラキブ", "ビカシュ"],
                     lines: [
-                        { speaker: "田中先生", jp: "ラキブさん、これはラキブさんのかさですか。", en: "Rakib, is this your umbrella?", bn: "রাকিব সান, এটা কি আপনার ছাতা?", ne: "राकिबजी, यो तपाईंको छाता हो?" },
-                        { speaker: "ラキブ", jp: "いいえ、わたしのじゃありません。", en: "No, it isn't mine.", bn: "না, এটা আমার না।", ne: "होइन, मेरो होइन।" },
-                        { speaker: "ビカシュ", jp: "あ、それはわたしのです。すみません。", en: "Oh, that's mine. Sorry.", bn: "ওহ, ওটা আমার। দুঃখিত।", ne: "ओहो, त्यो मेरो हो। माफ गर्नुहोस्।" },
-                        { speaker: "田中先生", jp: "このノートもビカシュさんのですか。", en: "Is this notebook yours too, Bikash?", bn: "এই খাতাটাও কি আপনার, বিকাশ সান?", ne: "बिकासजी, यो कापी पनि तपाईंको हो?" },
-                        { speaker: "ビカシュ", jp: "はい、そうです。ありがとうございます。", en: "Yes, it is. Thank you.", bn: "হ্যাঁ, ঠিক। ধন্যবাদ।", ne: "हो, त्यही हो। धन्यवाद।" },
-                        { speaker: "ラキブ", jp: "せんせい、これ、どうぞ。バングラデシュのおみやげです。", en: "Teacher, this is for you. A souvenir from Bangladesh.", bn: "শিক্ষক, এটা আপনার জন্য। বাংলাদেশের উপহার।", ne: "गुरु, यो लिनुहोस्। बंगलादेशको उपहार हो।" },
-                        { speaker: "田中先生", jp: "ありがとうございます。これはなんですか。", en: "Thank you. What is it?", bn: "ধন্যবাদ। এটা কী?", ne: "धन्यवाद। यो के हो?" },
+                        { speaker: "田中先生", jp: "ラキブさん、これは ラキブさんの かさですか。", en: "Rakib, is this your umbrella?", bn: "রাকিব সান, এটা কি আপনার ছাতা?", ne: "राकिबजी, यो तपाईंको छाता हो?" },
+                        { speaker: "ラキブ", jp: "いいえ、わたしのじゃ ありません。", en: "No, it isn't mine.", bn: "না, এটা আমার না।", ne: "होइन, मेरो होइन।" },
+                        { speaker: "ビカシュ", jp: "あ、それは わたしのです。すみません。", en: "Oh, that's mine. Sorry.", bn: "ওহ, ওটা আমার। দুঃখিত।", ne: "ओहो, त्यो मेरो हो। माफ गर्नुहोस्।" },
+                        { speaker: "田中先生", jp: "この ノートも ビカシュさんのですか。", en: "Is this notebook yours too, Bikash?", bn: "এই খাতাটাও কি আপনার, বিকাশ সান?", ne: "बिकासजी, यो कापी पनि तपाईंको हो?" },
+                        { speaker: "ビカシュ", jp: "はい、そうです。ありがとう ございます。", en: "Yes, it is. Thank you.", bn: "হ্যাঁ, ঠিক। ধন্যবাদ।", ne: "हो, त्यही हो। धन्यवाद।" },
+                        { speaker: "ラキブ", jp: "せんせい、これ、どうぞ。バングラデシュの おみやげです。", en: "Teacher, this is for you. A souvenir from Bangladesh.", bn: "শিক্ষক, এটা আপনার জন্য। বাংলাদেশের উপহার।", ne: "गुरु, यो लिनुहोस्। बंगलादेशको उपहार हो।" },
+                        { speaker: "田中先生", jp: "ありがとう ございます。これは なんですか。", en: "Thank you. What is it?", bn: "ধন্যবাদ। এটা কী?", ne: "धन्यवाद। यो के हो?" },
                         { speaker: "ラキブ", jp: "おちゃです。", en: "It's tea.", bn: "চা।", ne: "चिया हो।" },
-                        { speaker: "田中先生", jp: "こうちゃですか、みどりのおちゃですか。", en: "Is it black tea or green tea?", bn: "লাল চা নাকি সবুজ চা?", ne: "कालो चिया हो कि हरियो चिया?" },
-                        { speaker: "ラキブ", jp: "こうちゃです。シレットのこうちゃです。", en: "Black tea. Tea from Sylhet.", bn: "লাল চা। সিলেটের চা।", ne: "कालो चिया हो। सिलेटको चिया।" },
-                        { speaker: "田中先生", jp: "そうですか。どうもありがとう。", en: "I see. Thank you very much.", bn: "তাই নাকি। অনেক ধন্যবাদ।", ne: "हो र? धेरै धन्यवाद।" }
+                        { speaker: "田中先生", jp: "こうちゃですか、みどりの おちゃですか。", en: "Is it black tea or green tea?", bn: "লাল চা নাকি সবুজ চা?", ne: "कालो चिया हो कि हरियो चिया?" },
+                        { speaker: "ラキブ", jp: "こうちゃです。シレットの こうちゃです。", en: "Black tea. Tea from Sylhet.", bn: "লাল চা। সিলেটের চা।", ne: "कालो चिया हो। सिलेटको चिया।" },
+                        { speaker: "田中先生", jp: "そうですか。どうも ありがとう。", en: "I see. Thank you very much.", bn: "তাই নাকি। অনেক ধন্যবাদ।", ne: "हो र? धेरै धन्यवाद।" }
                     ]
                 }
             },
@@ -78,19 +80,19 @@ const conversationsData = {
                 id: "daily-routine-time-dates",
                 title: "At the Shopping Mall",
                 conversation: {
-                    title: "トイレはどこですか",
+                    title: "トイレは どこですか",
                     participants: ["ラキブ", "店員"],
                     lines: [
-                        { speaker: "ラキブ", jp: "すみません、トイレはどこですか。", en: "Excuse me, where is the toilet?", bn: "মাফ করবেন, টয়লেট কোথায়?", ne: "माफ गर्नुहोस्, शौचालय कहाँ छ?" },
-                        { speaker: "店員", jp: "トイレはあそこです。", en: "The toilet is over there.", bn: "টয়লেট ওখানে।", ne: "शौचालय उता छ।" },
-                        { speaker: "ラキブ", jp: "どうも。あのう、けいたいでんわのうりばはなんがいですか。", en: "Thanks. Um, which floor is the mobile phone section?", bn: "ধন্যবাদ। আচ্ছা, মোবাইল ফোনের দোকান কয় তলায়?", ne: "धन्यवाद। अनि, मोबाइल फोन पसल कुन तलामा छ?" },
-                        { speaker: "店員", jp: "ごかいです。エレベーターはあちらです。", en: "The fifth floor. The lift is that way.", bn: "পাঁচতলায়। লিফট ওদিকে।", ne: "पाँचौं तलामा। लिफ्ट उता छ।" },
-                        { speaker: "ラキブ", jp: "すみません、そのじゅうでんきはいくらですか。", en: "Excuse me, how much is that charger?", bn: "মাফ করবেন, ওই চার্জারটার দাম কত?", ne: "माफ गर्नुहोस्, त्यो चार्जर कति हो?" },
+                        { speaker: "ラキブ", jp: "すみません、トイレは どこですか。", en: "Excuse me, where is the toilet?", bn: "মাফ করবেন, টয়লেট কোথায়?", ne: "माफ गर्नुहोस्, शौचालय कहाँ छ?" },
+                        { speaker: "店員", jp: "トイレは あそこです。", en: "The toilet is over there.", bn: "টয়লেট ওখানে।", ne: "शौचालय उता छ।" },
+                        { speaker: "ラキブ", jp: "どうも。あのう、けいたいでんわの うりばは なんがいですか。", en: "Thanks. Um, which floor is the mobile phone section?", bn: "ধন্যবাদ। আচ্ছা, মোবাইল ফোনের দোকান কয় তলায়?", ne: "धन्यवाद। अनि, मोबाइल फोन पसल कुन तलामा छ?" },
+                        { speaker: "店員", jp: "ごかいです。エレベーターは あちらです。", en: "The fifth floor. The lift is that way.", bn: "পাঁচতলায়। লিফট ওদিকে।", ne: "पाँचौं तलामा। लिफ्ट उता छ।" },
+                        { speaker: "ラキブ", jp: "すみません、その じゅうでんきは いくらですか。", en: "Excuse me, how much is that charger?", bn: "মাফ করবেন, ওই চার্জারটার দাম কত?", ne: "माफ गर्नुहोस्, त्यो चार्जर कति हो?" },
                         { speaker: "店員", jp: "これですか。にせんごひゃくえんです。", en: "This one? It's 2,500 yen.", bn: "এটা? দুই হাজার পাঁচশ ইয়েন।", ne: "यो? दुई हजार पाँच सय येन।" },
                         { speaker: "ラキブ", jp: "どこのですか。", en: "Where is it made?", bn: "কোন দেশের?", ne: "कहाँको हो?" },
                         { speaker: "店員", jp: "にほんのです。", en: "It's Japanese.", bn: "জাপানের।", ne: "जापानको हो।" },
-                        { speaker: "ラキブ", jp: "じゃ、それをください。", en: "Then I'll take that one.", bn: "তাহলে ওটা দিন।", ne: "ल, त्यो दिनुहोस्।" },
-                        { speaker: "店員", jp: "ありがとうございます。", en: "Thank you very much.", bn: "অনেক ধন্যবাদ।", ne: "धेरै धन्यवाद।" }
+                        { speaker: "ラキブ", jp: "じゃ、それを ください。", en: "Then I'll take that one.", bn: "তাহলে ওটা দিন।", ne: "ल, त्यो दिनुहोस्।" },
+                        { speaker: "店員", jp: "ありがとう ございます。", en: "Thank you very much.", bn: "অনেক ধন্যবাদ।", ne: "धेरै धन्यवाद।" }
                     ]
                 }
             },
@@ -98,20 +100,20 @@ const conversationsData = {
                 id: "adjectives-comparison",
                 title: "My Daily Schedule",
                 conversation: {
-                    title: "なんじにおきますか",
+                    title: "なんじに おきますか",
                     participants: ["田中", "ラキブ"],
                     lines: [
-                        { speaker: "田中", jp: "ラキブさん、まいあさなんじにおきますか。", en: "Rakib, what time do you get up every morning?", bn: "রাকিব সান, প্রতিদিন সকালে কয়টায় ওঠেন?", ne: "राकिबजी, हरेक बिहान कति बजे उठ्नुहुन्छ?" },
-                        { speaker: "ラキブ", jp: "ごじはんにおきます。", en: "I get up at half past five.", bn: "সাড়ে পাঁচটায় উঠি।", ne: "साढे पाँच बजे उठ्छु।" },
-                        { speaker: "田中", jp: "ごじはんですか。わたしはしちじにおきます。", en: "Half past five? I get up at seven.", bn: "সাড়ে পাঁচটা? আমি সাতটায় উঠি।", ne: "साढे पाँच? म सात बजे उठ्छु।" },
-                        { speaker: "ラキブ", jp: "たなかさん、しごとはなんじからなんじまでですか。", en: "Mr. Tanaka, what are your working hours?", bn: "তানাকা সান, আপনার কাজ কয়টা থেকে কয়টা পর্যন্ত?", ne: "तानाकाजी, तपाईंको काम कति बजेदेखि कति बजेसम्म हो?" },
-                        { speaker: "田中", jp: "くじからろくじまでです。どようびとにちようびはやすみです。", en: "From nine to six. Saturdays and Sundays are off.", bn: "নয়টা থেকে ছয়টা পর্যন্ত। শনিবার আর রবিবার ছুটি।", ne: "नौ बजेदेखि छ बजेसम्म। शनिबार र आइतबार बिदा हो।" },
-                        { speaker: "田中", jp: "ラキブさんはきのうべんきょうしましたか。", en: "Did you study yesterday, Rakib?", bn: "রাকিব সান, গতকাল পড়াশোনা করেছেন?", ne: "राकिबजी, हिजो पढ्नुभयो?" },
-                        { speaker: "ラキブ", jp: "はい、よるのはちじからじゅうじまでべんきょうしました。", en: "Yes, I studied from eight to ten at night.", bn: "হ্যাঁ, রাত আটটা থেকে দশটা পর্যন্ত পড়েছি।", ne: "हो, राति आठ बजेदेखि दस बजेसम्म पढें।" },
-                        { speaker: "田中", jp: "そうですか。わたしはきのうべんきょうしませんでした。", en: "I see. I didn't study yesterday.", bn: "তাই নাকি। আমি গতকাল পড়িনি।", ne: "हो र? म हिजो पढिनँ।" },
-                        { speaker: "ラキブ", jp: "あ、いまなんじですか。", en: "Oh, what time is it now?", bn: "ওহ, এখন কয়টা বাজে?", ne: "ओहो, अहिले कति बज्यो?" },
-                        { speaker: "田中", jp: "はちじじゅっぷんです。", en: "It's ten past eight.", bn: "আটটা দশ।", ne: "आठ बजेर दस मिनेट।" },
-                        { speaker: "ラキブ", jp: "がっこうははちじはんからです。じゃ、また。", en: "School starts at half past eight. See you!", bn: "স্কুল সাড়ে আটটা থেকে। আচ্ছা, আবার দেখা হবে।", ne: "विद्यालय साढे आठ बजेदेखि हो। ल, फेरि भेटौंला।" }
+                        { speaker: "田中", jp: "ラキブさん、まいあさ なんじに おきますか。", en: "Rakib, what time do you get up every morning?", bn: "রাকিব সান, প্রতিদিন সকালে কয়টায় ওঠেন?", ne: "राकिबजी, हरेक बिहान कति बजे उठ्नुहुन्छ?" },
+                        { speaker: "ラキブ", jp: "ごじはんに おきます。", en: "I get up at half past five.", bn: "সাড়ে পাঁচটায় উঠি।", ne: "साढे पाँच बजे उठ्छु।" },
+                        { speaker: "田中", jp: "ごじはんですか。わたしは しちじに おきます。", en: "Half past five? I get up at seven.", bn: "সাড়ে পাঁচটা? আমি সাতটায় উঠি।", ne: "साढे पाँच? म सात बजे उठ्छु।" },
+                        { speaker: "ラキブ", jp: "たなかさん、しごとは なんじから なんじまでですか。", en: "Mr. Tanaka, what are your working hours?", bn: "তানাকা সান, আপনার কাজ কয়টা থেকে কয়টা পর্যন্ত?", ne: "तानाकाजी, तपाईंको काम कति बजेदेखि कति बजेसम्म हो?" },
+                        { speaker: "田中", jp: "くじから ろくじまでです。どようびと にちようびは やすみです。", en: "From nine to six. Saturdays and Sundays are off.", bn: "নয়টা থেকে ছয়টা পর্যন্ত। শনিবার আর রবিবার ছুটি।", ne: "नौ बजेदेखि छ बजेसम्म। शनिबार र आइतबार बिदा हो।" },
+                        { speaker: "田中", jp: "ラキブさんは きのう べんきょうしましたか。", en: "Did you study yesterday, Rakib?", bn: "রাকিব সান, গতকাল পড়াশোনা করেছেন?", ne: "राकिबजी, हिजो पढ्नुभयो?" },
+                        { speaker: "ラキブ", jp: "はい、よるの はちじから じゅうじまで べんきょうしました。", en: "Yes, I studied from eight to ten at night.", bn: "হ্যাঁ, রাত আটটা থেকে দশটা পর্যন্ত পড়েছি।", ne: "हो, राति आठ बजेदेखि दस बजेसम्म पढें।" },
+                        { speaker: "田中", jp: "そうですか。わたしは きのう べんきょうしませんでした。", en: "I see. I didn't study yesterday.", bn: "তাই নাকি। আমি গতকাল পড়িনি।", ne: "हो र? म हिजो पढिनँ।" },
+                        { speaker: "ラキブ", jp: "あ、いま なんじですか。", en: "Oh, what time is it now?", bn: "ওহ, এখন কয়টা বাজে?", ne: "ओहो, अहिले कति बज्यो?" },
+                        { speaker: "田中", jp: "はちじ じゅっぷんです。", en: "It's ten past eight.", bn: "আটটা দশ।", ne: "आठ बजेर दस मिनेट।" },
+                        { speaker: "ラキブ", jp: "がっこうは はちじはんからです。じゃ、また。", en: "School starts at half past eight. See you!", bn: "স্কুল সাড়ে আটটা থেকে। আচ্ছা, আবার দেখা হবে।", ne: "विद्यालय साढे आठ बजेदेखि हो। ल, फेरि भेटौंला।" }
                     ]
                 }
             },
@@ -119,19 +121,19 @@ const conversationsData = {
                 id: "school-requests-rules",
                 title: "Weekend Plans",
                 conversation: {
-                    title: "どこへいきますか",
+                    title: "どこへ いきますか",
                     participants: ["田中", "ラキブ"],
                     lines: [
-                        { speaker: "ラキブ", jp: "たなかさん、にちようびどこへいきますか。", en: "Mr. Tanaka, where are you going on Sunday?", bn: "তানাকা সান, রবিবার কোথায় যাবেন?", ne: "तानाकाजी, आइतबार कहाँ जानुहुन्छ?" },
-                        { speaker: "田中", jp: "おおさかへいきます。", en: "I'm going to Osaka.", bn: "ওসাকা যাবো।", ne: "ओसाका जान्छु।" },
-                        { speaker: "ラキブ", jp: "なんでいきますか。", en: "How are you getting there?", bn: "কিসে করে যাবেন?", ne: "केमा जानुहुन्छ?" },
-                        { speaker: "田中", jp: "しんかんせんでいきます。", en: "By bullet train.", bn: "শিনকানসেনে করে যাবো।", ne: "सिन्कान्सेनमा जान्छु।" },
-                        { speaker: "ラキブ", jp: "だれといきますか。", en: "Who are you going with?", bn: "কার সাথে যাবেন?", ne: "कोसँग जानुहुन्छ?" },
-                        { speaker: "田中", jp: "かぞくといきます。ラキブさんは？", en: "With my family. And you, Rakib?", bn: "পরিবারের সাথে। আর আপনি, রাকিব সান?", ne: "परिवारसँग। अनि राकिबजी?" },
-                        { speaker: "ラキブ", jp: "わたしはどこへもいきません。うちでべんきょうします。", en: "I'm not going anywhere. I'll study at home.", bn: "আমি কোথাও যাবো না। বাসায় পড়ব।", ne: "म कतै जान्नँ। घरमा पढ्छु।" },
-                        { speaker: "田中", jp: "ラキブさんはいつくにへかえりますか。", en: "When are you going back to your country?", bn: "আপনি কবে দেশে ফিরবেন?", ne: "तपाईं कहिले देश फर्कनुहुन्छ?" },
-                        { speaker: "ラキブ", jp: "じゅうにがつにかえります。ひこうきでろくじかんです。", en: "In December. It's six hours by plane.", bn: "ডিসেম্বরে ফিরব। প্লেনে ছয় ঘণ্টা।", ne: "डिसेम्बरमा फर्कन्छु। हवाईजहाजमा छ घण्टा लाग्छ।" },
-                        { speaker: "田中", jp: "そうですか。バングラデシュのじゅうにがつはふゆですか。", en: "I see. Is December winter in Bangladesh?", bn: "তাই নাকি। বাংলাদেশে ডিসেম্বর কি শীতকাল?", ne: "हो र? बंगलादेशमा डिसेम्बर जाडो हो?" },
+                        { speaker: "ラキブ", jp: "たなかさん、にちようび どこへ いきますか。", en: "Mr. Tanaka, where are you going on Sunday?", bn: "তানাকা সান, রবিবার কোথায় যাবেন?", ne: "तानाकाजी, आइतबार कहाँ जानुहुन्छ?" },
+                        { speaker: "田中", jp: "おおさかへ いきます。", en: "I'm going to Osaka.", bn: "ওসাকা যাবো।", ne: "ओसाका जान्छु।" },
+                        { speaker: "ラキブ", jp: "なんで いきますか。", en: "How are you getting there?", bn: "কিসে করে যাবেন?", ne: "केमा जानुहुन्छ?" },
+                        { speaker: "田中", jp: "しんかんせんで いきます。", en: "By bullet train.", bn: "শিনকানসেনে করে যাবো।", ne: "सिन्कान्सेनमा जान्छु।" },
+                        { speaker: "ラキブ", jp: "だれと いきますか。", en: "Who are you going with?", bn: "কার সাথে যাবেন?", ne: "कोसँग जानुहुन्छ?" },
+                        { speaker: "田中", jp: "かぞくと いきます。ラキブさんは？", en: "With my family. And you, Rakib?", bn: "পরিবারের সাথে। আর আপনি, রাকিব সান?", ne: "परिवारसँग। अनि राकिबजी?" },
+                        { speaker: "ラキブ", jp: "わたしは どこへも いきません。うちで べんきょうします。", en: "I'm not going anywhere. I'll study at home.", bn: "আমি কোথাও যাবো না। বাসায় পড়ব।", ne: "म कतै जान्नँ। घरमा पढ्छु।" },
+                        { speaker: "田中", jp: "ラキブさんは いつ くにへ かえりますか。", en: "When are you going back to your country?", bn: "আপনি কবে দেশে ফিরবেন?", ne: "तपाईं कहिले देश फर्कनुहुन्छ?" },
+                        { speaker: "ラキブ", jp: "じゅうにがつに かえります。ひこうきで ろくじかんです。", en: "In December. It's six hours by plane.", bn: "ডিসেম্বরে ফিরব। প্লেনে ছয় ঘণ্টা।", ne: "डिसेम्बरमा फर्कन्छु। हवाईजहाजमा छ घण्टा लाग्छ।" },
+                        { speaker: "田中", jp: "そうですか。バングラデシュの じゅうにがつは ふゆですか。", en: "I see. Is December winter in Bangladesh?", bn: "তাই নাকি। বাংলাদেশে ডিসেম্বর কি শীতকাল?", ne: "हो र? बंगलादेशमा डिसेम्बर जाडो हो?" },
                         { speaker: "ラキブ", jp: "ええ、ふゆですよ。", en: "Yes, it's winter.", bn: "হ্যাঁ, শীতকাল।", ne: "हो, जाडो हो।" }
                     ]
                 }
@@ -140,19 +142,19 @@ const conversationsData = {
                 id: "hobbies-skills-ability",
                 title: "Shall We See a Movie?",
                 conversation: {
-                    title: "いっしょにみませんか",
+                    title: "いっしょに みませんか",
                     participants: ["田中", "ラキブ"],
                     lines: [
-                        { speaker: "田中", jp: "ラキブさん、あしたなにをしますか。", en: "Rakib, what are you doing tomorrow?", bn: "রাকিব সান, কাল কী করবেন?", ne: "राकिबजी, भोलि के गर्नुहुन्छ?" },
-                        { speaker: "ラキブ", jp: "ごぜんはとしょかんでべんきょうします。ごごはともだちとサッカーをします。", en: "In the morning I'll study at the library. In the afternoon I'll play football with friends.", bn: "সকালে লাইব্রেরিতে পড়ব। বিকেলে বন্ধুদের সাথে ফুটবল খেলব।", ne: "बिहान पुस्तकालयमा पढ्छु। दिउँसो साथीहरूसँग फुटबल खेल्छु।" },
-                        { speaker: "田中", jp: "あさっては？いっしょにえいがをみませんか。", en: "How about the day after? Would you like to see a movie together?", bn: "পরশু? একসাথে সিনেমা দেখবেন?", ne: "पर्सि नि? सँगै फिल्म हेरौं?" },
+                        { speaker: "田中", jp: "ラキブさん、あした なにを しますか。", en: "Rakib, what are you doing tomorrow?", bn: "রাকিব সান, কাল কী করবেন?", ne: "राकिबजी, भोलि के गर्नुहुन्छ?" },
+                        { speaker: "ラキブ", jp: "ごぜんは としょかんで べんきょうします。ごごは ともだちと サッカーを します。", en: "In the morning I'll study at the library. In the afternoon I'll play football with friends.", bn: "সকালে লাইব্রেরিতে পড়ব। বিকেলে বন্ধুদের সাথে ফুটবল খেলব।", ne: "बिहान पुस्तकालयमा पढ्छु। दिउँसो साथीहरूसँग फुटबल खेल्छु।" },
+                        { speaker: "田中", jp: "あさっては？ いっしょに えいがを みませんか。", en: "How about the day after? Would you like to see a movie together?", bn: "পরশু? একসাথে সিনেমা দেখবেন?", ne: "पर्सि नि? सँगै फिल्म हेरौं?" },
                         { speaker: "ラキブ", jp: "いいですね。みましょう。", en: "Sounds good. Let's go.", bn: "ভালো তো। দেখি চলুন।", ne: "राम्रो। हेरौं।" },
-                        { speaker: "ラキブ", jp: "どこであいますか。", en: "Where shall we meet?", bn: "কোথায় দেখা করব?", ne: "कहाँ भेट्ने?" },
-                        { speaker: "田中", jp: "しぶやえきであいましょう。じゅうじはどうですか。", en: "Let's meet at Shibuya Station. How about ten?", bn: "শিবুয়া স্টেশনে দেখা করি। দশটায় কেমন হয়?", ne: "सिबुया स्टेसनमा भेटौं। दस बजे कस्तो हुन्छ?" },
-                        { speaker: "ラキブ", jp: "はい、じゅうじにあいましょう。", en: "OK, let's meet at ten.", bn: "আচ্ছা, দশটায় দেখা করি।", ne: "हुन्छ, दस बजे भेटौं।" },
-                        { speaker: "ラキブ", jp: "それから、いっしょにひるごはんをたべませんか。", en: "And then shall we have lunch together?", bn: "তারপর একসাথে দুপুরের খাবার খাবেন?", ne: "त्यसपछि सँगै दिउँसोको खाना खाऔं?" },
-                        { speaker: "田中", jp: "ええ。えきのちかくのハラルのレストランでたべましょう。", en: "Sure. Let's eat at the halal restaurant near the station.", bn: "হ্যাঁ। স্টেশনের কাছের হালাল রেস্টুরেন্টে খাই।", ne: "हुन्छ। स्टेसन नजिकको हलाल रेस्टुरेन्टमा खाऔं।" },
-                        { speaker: "ラキブ", jp: "ありがとうございます。じゃ、あさって。", en: "Thank you. See you the day after tomorrow.", bn: "ধন্যবাদ। তাহলে পরশু দেখা হবে।", ne: "धन्यवाद। ल, पर्सि भेटौं।" }
+                        { speaker: "ラキブ", jp: "どこで あいますか。", en: "Where shall we meet?", bn: "কোথায় দেখা করব?", ne: "कहाँ भेट्ने?" },
+                        { speaker: "田中", jp: "しぶやえきで あいましょう。じゅうじは どうですか。", en: "Let's meet at Shibuya Station. How about ten?", bn: "শিবুয়া স্টেশনে দেখা করি। দশটায় কেমন হয়?", ne: "सिबुया स्टेसनमा भेटौं। दस बजे कस्तो हुन्छ?" },
+                        { speaker: "ラキブ", jp: "はい、じゅうじに あいましょう。", en: "OK, let's meet at ten.", bn: "আচ্ছা, দশটায় দেখা করি।", ne: "हुन्छ, दस बजे भेटौं।" },
+                        { speaker: "ラキブ", jp: "それから、いっしょに ひるごはんを たべませんか。", en: "And then shall we have lunch together?", bn: "তারপর একসাথে দুপুরের খাবার খাবেন?", ne: "त्यसपछि सँगै दिउँसोको खाना खाऔं?" },
+                        { speaker: "田中", jp: "ええ。えきの ちかくの ハラルの レストランで たべましょう。", en: "Sure. Let's eat at the halal restaurant near the station.", bn: "হ্যাঁ। স্টেশনের কাছের হালাল রেস্টুরেন্টে খাই।", ne: "हुन्छ। स्टेसन नजिकको हलाल रेस्टुरेन्टमा खाऔं।" },
+                        { speaker: "ラキブ", jp: "ありがとう ございます。じゃ、あさって。", en: "Thank you. See you the day after tomorrow.", bn: "ধন্যবাদ। তাহলে পরশু দেখা হবে।", ne: "धन्यवाद। ल, पर्सि भेटौं।" }
                     ]
                 }
             },
@@ -160,19 +162,19 @@ const conversationsData = {
                 id: "home-furniture-existence",
                 title: "Chopsticks and Hands",
                 conversation: {
-                    title: "にほんごでなんですか",
+                    title: "にほんごで なんですか",
                     participants: ["田中", "ラキブ"],
                     lines: [
-                        { speaker: "ラキブ", jp: "たなかさん、これはにほんごでなんですか。", en: "Mr. Tanaka, what is this called in Japanese?", bn: "তানাকা সান, এটাকে জাপানিতে কী বলে?", ne: "तानाकाजी, यसलाई जापानीमा के भनिन्छ?" },
-                        { speaker: "田中", jp: "「はし」です。にほんじんははしでごはんをたべます。", en: "\"Hashi\" — chopsticks. Japanese people eat rice with chopsticks.", bn: "\"হাশি\" (চপস্টিক)। জাপানিরা চপস্টিক দিয়ে ভাত খায়।", ne: "\"हासी\" (चपस्टिक)। जापानीहरू चपस्टिकले भात खान्छन्।" },
-                        { speaker: "田中", jp: "バングラデシュじんはなんでたべますか。", en: "What do Bangladeshi people eat with?", bn: "বাংলাদেশিরা কী দিয়ে খায়?", ne: "बंगलादेशीहरू केले खान्छन्?" },
-                        { speaker: "ラキブ", jp: "てでたべます。", en: "We eat with our hands.", bn: "হাত দিয়ে খাই।", ne: "हातले खान्छौं।" },
-                        { speaker: "田中", jp: "そうですか。「ありがとう」はベンガルごでなんですか。", en: "I see. How do you say \"thank you\" in Bengali?", bn: "তাই নাকি। \"আরিগাতো\" বাংলায় কী?", ne: "हो र? \"धन्यवाद\" लाई बंगालीमा के भनिन्छ?" },
+                        { speaker: "ラキブ", jp: "たなかさん、これは にほんごで なんですか。", en: "Mr. Tanaka, what is this called in Japanese?", bn: "তানাকা সান, এটাকে জাপানিতে কী বলে?", ne: "तानाकाजी, यसलाई जापानीमा के भनिन्छ?" },
+                        { speaker: "田中", jp: "「はし」です。にほんじんは はしで ごはんを たべます。", en: "\"Hashi\" — chopsticks. Japanese people eat rice with chopsticks.", bn: "\"হাশি\" (চপস্টিক)। জাপানিরা চপস্টিক দিয়ে ভাত খায়।", ne: "\"हासी\" (चपस्टिक)। जापानीहरू चपस्टिकले भात खान्छन्।" },
+                        { speaker: "田中", jp: "バングラデシュじんは なんで たべますか。", en: "What do Bangladeshi people eat with?", bn: "বাংলাদেশিরা কী দিয়ে খায়?", ne: "बंगलादेशीहरू केले खान्छन्?" },
+                        { speaker: "ラキブ", jp: "てで たべます。", en: "We eat with our hands.", bn: "হাত দিয়ে খাই।", ne: "हातले खान्छौं।" },
+                        { speaker: "田中", jp: "そうですか。「ありがとう」は ベンガルごで なんですか。", en: "I see. How do you say \"thank you\" in Bengali?", bn: "তাই নাকি। \"আরিগাতো\" বাংলায় কী?", ne: "हो र? \"धन्यवाद\" लाई बंगालीमा के भनिन्छ?" },
                         { speaker: "ラキブ", jp: "「ドンノバード」です。", en: "\"Dhonnobad.\"", bn: "\"ধন্যবাদ\"।", ne: "\"धोन्नोबाद\"।" },
-                        { speaker: "田中", jp: "そのかばん、だれにもらいましたか。", en: "Who did you get that bag from?", bn: "ওই ব্যাগটা কার কাছ থেকে পেয়েছেন?", ne: "त्यो झोला कसबाट पाउनुभयो?" },
-                        { speaker: "ラキブ", jp: "ははにもらいました。たんじょうびのプレゼントです。", en: "From my mother. It was a birthday present.", bn: "মায়ের কাছ থেকে। জন্মদিনের উপহার।", ne: "आमाबाट पाएँ। जन्मदिनको उपहार हो।" },
-                        { speaker: "田中", jp: "ラキブさん、もうしゅくだいをしましたか。", en: "Rakib, have you done your homework yet?", bn: "রাকিব সান, বাড়ির কাজ করেছেন?", ne: "राकिबजी, गृहकार्य गरिसक्नुभयो?" },
-                        { speaker: "ラキブ", jp: "いいえ、まだです。これからします。", en: "No, not yet. I'll do it now.", bn: "না, এখনো না। এখন করব।", ne: "अहँ, अझै छैन। अब गर्छु।" }
+                        { speaker: "田中", jp: "その かばん、だれに もらいましたか。", en: "Who did you get that bag from?", bn: "ওই ব্যাগটা কার কাছ থেকে পেয়েছেন?", ne: "त्यो झोला कसबाट पाउनुभयो?" },
+                        { speaker: "ラキブ", jp: "ははに もらいました。たんじょうびの プレゼントです。", en: "From my mother. It was a birthday present.", bn: "মায়ের কাছ থেকে। জন্মদিনের উপহার।", ne: "आमाबाट पाएँ। जन्मदिनको उपहार हो।" },
+                        { speaker: "田中", jp: "ラキブさん、もう しゅくだいを しましたか。", en: "Rakib, have you done your homework yet?", bn: "রাকিব সান, বাড়ির কাজ করেছেন?", ne: "राकिबजी, गृहकार्य गरिसक्नुभयो?" },
+                        { speaker: "ラキブ", jp: "いいえ、まだです。これから します。", en: "No, not yet. I'll do it now.", bn: "না, এখনো না। এখন করব।", ne: "अहँ, अझै छैन। अब गर्छु।" }
                     ]
                 }
             },
@@ -180,18 +182,18 @@ const conversationsData = {
                 id: "objects-places-demonstratives",
                 title: "Life in Japan",
                 conversation: {
-                    title: "にほんのせいかつはどうですか",
+                    title: "にほんの せいかつは どうですか",
                     participants: ["田中", "ラキブ"],
                     lines: [
-                        { speaker: "田中", jp: "ラキブさん、にほんのせいかつはどうですか。", en: "Rakib, how is life in Japan?", bn: "রাকিব সান, জাপানের জীবন কেমন?", ne: "राकिबजी, जापानको जीवन कस्तो छ?" },
-                        { speaker: "ラキブ", jp: "とてもたのしいです。でも、ちょっとさむいです。", en: "It's a lot of fun. But it's a bit cold.", bn: "খুব মজার। তবে একটু ঠান্ডা।", ne: "धेरै रमाइलो छ। तर अलि जाडो छ।" },
-                        { speaker: "田中", jp: "アパートはどうですか。", en: "How is your apartment?", bn: "অ্যাপার্টমেন্ট কেমন?", ne: "अपार्टमेन्ट कस्तो छ?" },
-                        { speaker: "ラキブ", jp: "しずかです。でも、あまりひろくないです。", en: "It's quiet. But it's not very big.", bn: "শান্ত। তবে খুব একটা বড় না।", ne: "शान्त छ। तर त्यति फराकिलो छैन।" },
-                        { speaker: "田中", jp: "どんなまちですか。", en: "What kind of town is it?", bn: "কেমন শহর?", ne: "कस्तो सहर हो?" },
-                        { speaker: "ラキブ", jp: "きれいなまちです。えきはちかいですが、スーパーはとおいです。", en: "It's a clean town. The station is close, but the supermarket is far.", bn: "পরিষ্কার শহর। স্টেশন কাছে, কিন্তু সুপারমার্কেট দূরে।", ne: "सफा सहर हो। स्टेसन नजिक छ, तर सुपरमार्केट टाढा छ।" },
-                        { speaker: "田中", jp: "にほんのたべものはどうですか。", en: "How is Japanese food?", bn: "জাপানি খাবার কেমন?", ne: "जापानी खाना कस्तो छ?" },
-                        { speaker: "ラキブ", jp: "おいしいですが、ちょっとたかいです。", en: "It's tasty, but a bit expensive.", bn: "মজার, কিন্তু একটু দামি।", ne: "मीठो छ, तर अलि महँगो छ।" },
-                        { speaker: "田中", jp: "そうですね。にほんはなんでもたかいですね。", en: "That's true. Everything is expensive in Japan.", bn: "ঠিক বলেছেন। জাপানে সবকিছুই দামি।", ne: "हो नि। जापानमा सबै कुरा महँगो छ।" }
+                        { speaker: "田中", jp: "ラキブさん、にほんの せいかつは どうですか。", en: "Rakib, how is life in Japan?", bn: "রাকিব সান, জাপানের জীবন কেমন?", ne: "राकिबजी, जापानको जीवन कस्तो छ?" },
+                        { speaker: "ラキブ", jp: "とても たのしいです。でも、ちょっと さむいです。", en: "It's a lot of fun. But it's a bit cold.", bn: "খুব মজার। তবে একটু ঠান্ডা।", ne: "धेरै रमाइलो छ। तर अलि जाडो छ।" },
+                        { speaker: "田中", jp: "アパートは どうですか。", en: "How is your apartment?", bn: "অ্যাপার্টমেন্ট কেমন?", ne: "अपार्टमेन्ट कस्तो छ?" },
+                        { speaker: "ラキブ", jp: "しずかです。でも、あまり ひろくないです。", en: "It's quiet. But it's not very big.", bn: "শান্ত। তবে খুব একটা বড় না।", ne: "शान्त छ। तर त्यति फराकिलो छैन।" },
+                        { speaker: "田中", jp: "どんな まちですか。", en: "What kind of town is it?", bn: "কেমন শহর?", ne: "कस्तो सहर हो?" },
+                        { speaker: "ラキブ", jp: "きれいな まちです。えきは ちかいですが、スーパーは とおいです。", en: "It's a clean town. The station is close, but the supermarket is far.", bn: "পরিষ্কার শহর। স্টেশন কাছে, কিন্তু সুপারমার্কেট দূরে।", ne: "सफा सहर हो। स्टेसन नजिक छ, तर सुपरमार्केट टाढा छ।" },
+                        { speaker: "田中", jp: "にほんの たべものは どうですか。", en: "How is Japanese food?", bn: "জাপানি খাবার কেমন?", ne: "जापानी खाना कस्तो छ?" },
+                        { speaker: "ラキブ", jp: "おいしいですが、ちょっと たかいです。", en: "It's tasty, but a bit expensive.", bn: "মজার, কিন্তু একটু দামি।", ne: "मीठो छ, तर अलि महँगो छ।" },
+                        { speaker: "田中", jp: "そうですね。にほんは なんでも たかいですね。", en: "That's true. Everything is expensive in Japan.", bn: "ঠিক বলেছেন। জাপানে সবকিছুই দামি।", ne: "हो नि। जापानमा सबै कुरा महँगो छ।" }
                     ]
                 }
             },
@@ -199,19 +201,19 @@ const conversationsData = {
                 id: "shopping-money-clothing",
                 title: "Likes and Skills",
                 conversation: {
-                    title: "どんなスポーツがすきですか",
+                    title: "どんな スポーツが すきですか",
                     participants: ["田中", "ラキブ"],
                     lines: [
-                        { speaker: "田中", jp: "ラキブさんはどんなスポーツがすきですか。", en: "Rakib, what sports do you like?", bn: "রাকিব সান, কোন খেলা পছন্দ করেন?", ne: "राकिबजी, तपाईंलाई कस्तो खेल मन पर्छ?" },
-                        { speaker: "ラキブ", jp: "クリケットがすきです。バングラデシュじんはみんなクリケットがだいすきです。", en: "I like cricket. All Bangladeshis love cricket.", bn: "ক্রিকেট পছন্দ করি। বাংলাদেশের সবাই ক্রিকেট খুব ভালোবাসে।", ne: "क्रिकेट मन पर्छ। सबै बंगलादेशीलाई क्रिकेट धेरै मन पर्छ।" },
-                        { speaker: "田中", jp: "そうですか。わたしはやきゅうがすきです。", en: "I see. I like baseball.", bn: "তাই নাকি। আমি বেসবল পছন্দ করি।", ne: "हो र? मलाई बेसबल मन पर्छ।" },
-                        { speaker: "田中", jp: "ラキブさん、かんじがわかりますか。", en: "Rakib, do you understand kanji?", bn: "রাকিব সান, কাঞ্জি বোঝেন?", ne: "राकिबजी, खान्जी बुझ्नुहुन्छ?" },
-                        { speaker: "ラキブ", jp: "ひらがなはよくわかりますが、かんじはすこしだけわかります。", en: "I understand hiragana well, but only a little kanji.", bn: "হিরাগানা ভালো বুঝি, কিন্তু কাঞ্জি একটু একটু বুঝি।", ne: "हिरागाना राम्ररी बुझ्छु, तर खान्जी थोरै मात्र बुझ्छु।" },
-                        { speaker: "田中", jp: "こんばんカラオケへいきませんか。", en: "Would you like to go to karaoke tonight?", bn: "আজ রাতে কারাওকে যাবেন?", ne: "आज राति कराओके जाऔं?" },
-                        { speaker: "ラキブ", jp: "すみません、こんばんはちょっと…。", en: "Sorry, tonight is a bit…", bn: "দুঃখিত, আজ রাতে একটু…", ne: "माफ गर्नुहोस्, आज राति अलि…" },
+                        { speaker: "田中", jp: "ラキブさんは どんな スポーツが すきですか。", en: "Rakib, what sports do you like?", bn: "রাকিব সান, কোন খেলা পছন্দ করেন?", ne: "राकिबजी, तपाईंलाई कस्तो खेल मन पर्छ?" },
+                        { speaker: "ラキブ", jp: "クリケットが すきです。バングラデシュじんは みんな クリケットが だいすきです。", en: "I like cricket. All Bangladeshis love cricket.", bn: "ক্রিকেট পছন্দ করি। বাংলাদেশের সবাই ক্রিকেট খুব ভালোবাসে।", ne: "क्रिकेट मन पर्छ। सबै बंगलादेशीलाई क्रिकेट धेरै मन पर्छ।" },
+                        { speaker: "田中", jp: "そうですか。わたしは やきゅうが すきです。", en: "I see. I like baseball.", bn: "তাই নাকি। আমি বেসবল পছন্দ করি।", ne: "हो र? मलाई बेसबल मन पर्छ।" },
+                        { speaker: "田中", jp: "ラキブさん、かんじが わかりますか。", en: "Rakib, do you understand kanji?", bn: "রাকিব সান, কাঞ্জি বোঝেন?", ne: "राकिबजी, खान्जी बुझ्नुहुन्छ?" },
+                        { speaker: "ラキブ", jp: "ひらがなは よく わかりますが、かんじは すこしだけ わかります。", en: "I understand hiragana well, but only a little kanji.", bn: "হিরাগানা ভালো বুঝি, কিন্তু কাঞ্জি একটু একটু বুঝি।", ne: "हिरागाना राम्ररी बुझ्छु, तर खान्जी थोरै मात्र बुझ्छु।" },
+                        { speaker: "田中", jp: "こんばん カラオケへ いきませんか。", en: "Would you like to go to karaoke tonight?", bn: "আজ রাতে কারাওকে যাবেন?", ne: "आज राति कराओके जाऔं?" },
+                        { speaker: "ラキブ", jp: "すみません、こんばんは ちょっと…。", en: "Sorry, tonight is a bit…", bn: "দুঃখিত, আজ রাতে একটু…", ne: "माफ गर्नुहोस्, आज राति अलि…" },
                         { speaker: "田中", jp: "どうしてですか。", en: "Why?", bn: "কেন?", ne: "किन?" },
-                        { speaker: "ラキブ", jp: "あしたテストですから。それに、わたしはうたがへたですから。", en: "Because I have a test tomorrow. And I'm bad at singing.", bn: "কারণ কাল পরীক্ষা। তাছাড়া আমি গান গাইতে পারি না।", ne: "किनकि भोलि परीक्षा छ। अनि म गीत गाउनमा कमजोर छु।" },
-                        { speaker: "田中", jp: "そうですか。じゃ、またこんど。", en: "I see. Next time, then.", bn: "আচ্ছা। তাহলে পরের বার।", ne: "हो र? ल, अर्को पटक।" }
+                        { speaker: "ラキブ", jp: "あした テストですから。それに、わたしは うたが へたですから。", en: "Because I have a test tomorrow. And I'm bad at singing.", bn: "কারণ কাল পরীক্ষা। তাছাড়া আমি গান গাইতে পারি না।", ne: "किनकि भोलि परीक्षा छ। अनि म गीत गाउनमा कमजोर छु।" },
+                        { speaker: "田中", jp: "そうですか。じゃ、また こんど。", en: "I see. Next time, then.", bn: "আচ্ছা। তাহলে পরের বার।", ne: "हो र? ल, अर्को पटक।" }
                     ]
                 }
             },
@@ -219,18 +221,18 @@ const conversationsData = {
                 id: "getting-around-time-sequencing",
                 title: "Is There a Convenience Store Near Here?",
                 conversation: {
-                    title: "コンビニはどこにありますか",
+                    title: "コンビニは どこに ありますか",
                     participants: ["ラキブ", "近所の人"],
                     lines: [
-                        { speaker: "ラキブ", jp: "すみません、このちかくにコンビニがありますか。", en: "Excuse me, is there a convenience store near here?", bn: "মাফ করবেন, এখানে কাছে কোনো কনভেনিয়েন্স স্টোর আছে?", ne: "माफ गर्नुहोस्, यहाँ नजिक कुनै कन्भिनियन्स स्टोर छ?" },
-                        { speaker: "近所の人", jp: "ええ、ありますよ。あのぎんこうのとなりです。", en: "Yes, there is. It's next to that bank.", bn: "হ্যাঁ, আছে। ওই ব্যাংকের পাশে।", ne: "हो, छ। त्यो बैंकको छेउमा।" },
-                        { speaker: "ラキブ", jp: "ぎんこうのとなりですね。", en: "Next to the bank, right?", bn: "ব্যাংকের পাশে, তাই তো?", ne: "बैंकको छेउमा, हैन?" },
-                        { speaker: "近所の人", jp: "ええ。コンビニのまえにポストもあります。", en: "Yes. There's also a postbox in front of the store.", bn: "হ্যাঁ। দোকানের সামনে একটা পোস্টবক্সও আছে।", ne: "हो। पसलअगाडि हुलाक बाकस पनि छ।" },
-                        { speaker: "ラキブ", jp: "コンビニになにがありますか。", en: "What do they have at the convenience store?", bn: "কনভেনিয়েন্স স্টোরে কী কী আছে?", ne: "कन्भिनियन्स स्टोरमा के के छ?" },
-                        { speaker: "近所の人", jp: "パンやのみものやくすりなどがあります。ATMもありますよ。", en: "Bread, drinks, medicine and so on. There's an ATM too.", bn: "রুটি, পানীয়, ওষুধ এসব আছে। এটিএমও আছে।", ne: "पाउरोटी, पेय पदार्थ, औषधि आदि छन्। एटिएम पनि छ।" },
-                        { speaker: "ラキブ", jp: "あのう、こうばんはどこにありますか。", en: "Um, where is the police box?", bn: "আচ্ছা, পুলিশ বক্স কোথায়?", ne: "अनि, प्रहरी चौकी कहाँ छ?" },
-                        { speaker: "近所の人", jp: "えきのまえにあります。いつもおまわりさんがいますよ。", en: "In front of the station. There's always a police officer there.", bn: "স্টেশনের সামনে। সবসময় একজন পুলিশ থাকে।", ne: "स्टेसनअगाडि छ। त्यहाँ सधैं प्रहरी हुनुहुन्छ।" },
-                        { speaker: "ラキブ", jp: "ありがとうございました。", en: "Thank you very much.", bn: "অনেক ধন্যবাদ।", ne: "धेरै धन्यवाद।" }
+                        { speaker: "ラキブ", jp: "すみません、この ちかくに コンビニが ありますか。", en: "Excuse me, is there a convenience store near here?", bn: "মাফ করবেন, এখানে কাছে কোনো কনভেনিয়েন্স স্টোর আছে?", ne: "माफ गर्नुहोस्, यहाँ नजिक कुनै कन्भिनियन्स स्टोर छ?" },
+                        { speaker: "近所の人", jp: "ええ、ありますよ。あの ぎんこうの となりです。", en: "Yes, there is. It's next to that bank.", bn: "হ্যাঁ, আছে। ওই ব্যাংকের পাশে।", ne: "हो, छ। त्यो बैंकको छेउमा।" },
+                        { speaker: "ラキブ", jp: "ぎんこうの となりですね。", en: "Next to the bank, right?", bn: "ব্যাংকের পাশে, তাই তো?", ne: "बैंकको छेउमा, हैन?" },
+                        { speaker: "近所の人", jp: "ええ。コンビニの まえに ポストも あります。", en: "Yes. There's also a postbox in front of the store.", bn: "হ্যাঁ। দোকানের সামনে একটা পোস্টবক্সও আছে।", ne: "हो। पसलअगाडि हुलाक बाकस पनि छ।" },
+                        { speaker: "ラキブ", jp: "コンビニに なにが ありますか。", en: "What do they have at the convenience store?", bn: "কনভেনিয়েন্স স্টোরে কী কী আছে?", ne: "कन्भिनियन्स स्टोरमा के के छ?" },
+                        { speaker: "近所の人", jp: "パンや のみものや くすりなどが あります。ATMも ありますよ。", en: "Bread, drinks, medicine and so on. There's an ATM too.", bn: "রুটি, পানীয়, ওষুধ এসব আছে। এটিএমও আছে।", ne: "पाउरोटी, पेय पदार्थ, औषधि आदि छन्। एटिएम पनि छ।" },
+                        { speaker: "ラキブ", jp: "あのう、こうばんは どこに ありますか。", en: "Um, where is the police box?", bn: "আচ্ছা, পুলিশ বক্স কোথায়?", ne: "अनि, प्रहरी चौकी कहाँ छ?" },
+                        { speaker: "近所の人", jp: "えきの まえに あります。いつも おまわりさんが いますよ。", en: "In front of the station. There's always a police officer there.", bn: "স্টেশনের সামনে। সবসময় একজন পুলিশ থাকে।", ne: "स्टेसनअगाडि छ। त्यहाँ सधैं प्रहरी हुनुहुन्छ।" },
+                        { speaker: "ラキブ", jp: "ありがとう ございました。", en: "Thank you very much.", bn: "অনেক ধন্যবাদ।", ne: "धेरै धन्यवाद।" }
                     ]
                 }
             },
@@ -238,19 +240,19 @@ const conversationsData = {
                 id: "transportation-directions-movement",
                 title: "At the Post Office",
                 conversation: {
-                    title: "にもつをおくります",
+                    title: "にもつを おくります",
                     participants: ["ラキブ", "局員"],
                     lines: [
-                        { speaker: "ラキブ", jp: "すみません、このにもつをバングラデシュへおくります。", en: "Excuse me, I'd like to send this parcel to Bangladesh.", bn: "মাফ করবেন, এই পার্সেলটা বাংলাদেশে পাঠাব।", ne: "माफ गर्नुहोस्, यो पार्सल बंगलादेश पठाउँछु।" },
-                        { speaker: "局員", jp: "にもつはいくつですか。", en: "How many parcels are there?", bn: "পার্সেল কয়টা?", ne: "पार्सल कतिवटा छन्?" },
+                        { speaker: "ラキブ", jp: "すみません、この にもつを バングラデシュへ おくります。", en: "Excuse me, I'd like to send this parcel to Bangladesh.", bn: "মাফ করবেন, এই পার্সেলটা বাংলাদেশে পাঠাব।", ne: "माफ गर्नुहोस्, यो पार्सल बंगलादेश पठाउँछु।" },
+                        { speaker: "局員", jp: "にもつは いくつですか。", en: "How many parcels are there?", bn: "পার্সেল কয়টা?", ne: "पार्सल कतिवटा छन्?" },
                         { speaker: "ラキブ", jp: "ひとつだけです。", en: "Just one.", bn: "শুধু একটা।", ne: "एउटा मात्र।" },
                         { speaker: "局員", jp: "こうくうびんですか、ふなびんですか。", en: "Airmail or sea mail?", bn: "বিমান ডাক না জাহাজ ডাক?", ne: "हवाई डाक कि समुद्री डाक?" },
-                        { speaker: "ラキブ", jp: "こうくうびんでいくらですか。", en: "How much is it by airmail?", bn: "বিমান ডাকে কত?", ne: "हवाई डाकमा कति हुन्छ?" },
+                        { speaker: "ラキブ", jp: "こうくうびんで いくらですか。", en: "How much is it by airmail?", bn: "বিমান ডাকে কত?", ne: "हवाई डाकमा कति हुन्छ?" },
                         { speaker: "局員", jp: "よんせんごひゃくえんです。", en: "4,500 yen.", bn: "চার হাজার পাঁচশ ইয়েন।", ne: "चार हजार पाँच सय येन।" },
-                        { speaker: "ラキブ", jp: "なんにちぐらいかかりますか。", en: "About how many days does it take?", bn: "কয় দিন লাগে?", ne: "कति दिन जति लाग्छ?" },
-                        { speaker: "局員", jp: "いっしゅうかんぐらいかかります。", en: "About one week.", bn: "এক সপ্তাহের মতো।", ne: "एक हप्ता जति लाग्छ।" },
-                        { speaker: "ラキブ", jp: "じゃ、こうくうびんでおねがいします。それから、はちじゅうえんのきってをごまいください。", en: "Then airmail, please. And five 80-yen stamps.", bn: "তাহলে বিমান ডাকে দিন। আর আশি ইয়েনের পাঁচটা ডাকটিকিট দিন।", ne: "ल, हवाई डाकबाट पठाइदिनुहोस्। अनि असी येनका पाँचवटा टिकट दिनुहोस्।" },
-                        { speaker: "局員", jp: "ごまいですね。ぜんぶでよんせんきゅうひゃくえんです。", en: "Five stamps. That's 4,900 yen in total.", bn: "পাঁচটা, তাই তো? সব মিলিয়ে চার হাজার নয়শ ইয়েন।", ne: "पाँचवटा, हैन? जम्मा चार हजार नौ सय येन।" }
+                        { speaker: "ラキブ", jp: "なんにちぐらい かかりますか。", en: "About how many days does it take?", bn: "কয় দিন লাগে?", ne: "कति दिन जति लाग्छ?" },
+                        { speaker: "局員", jp: "いっしゅうかんぐらい かかります。", en: "About one week.", bn: "এক সপ্তাহের মতো।", ne: "एक हप्ता जति लाग्छ।" },
+                        { speaker: "ラキブ", jp: "じゃ、こうくうびんで おねがいします。それから、はちじゅうえんの きってを ごまい ください。", en: "Then airmail, please. And five 80-yen stamps.", bn: "তাহলে বিমান ডাকে দিন। আর আশি ইয়েনের পাঁচটা ডাকটিকিট দিন।", ne: "ल, हवाई डाकबाट पठाइदिनुहोस्। अनि असी येनका पाँचवटा टिकट दिनुहोस्।" },
+                        { speaker: "局員", jp: "ごまいですね。ぜんぶで よんせんきゅうひゃくえんです。", en: "Five stamps. That's 4,900 yen in total.", bn: "পাঁচটা, তাই তো? সব মিলিয়ে চার হাজার নয়শ ইয়েন।", ne: "पाँचवटा, हैन? जम्मा चार हजार नौ सय येन।" }
                     ]
                 }
             },
@@ -258,19 +260,19 @@ const conversationsData = {
                 id: "everyday-actions-howto",
                 title: "After the Trip",
                 conversation: {
-                    title: "りょこうはどうでしたか",
+                    title: "りょこうは どうでしたか",
                     participants: ["田中", "ラキブ"],
                     lines: [
-                        { speaker: "田中", jp: "ラキブさん、ほっかいどうのりょこうはどうでしたか。", en: "Rakib, how was your trip to Hokkaido?", bn: "রাকিব সান, হোক্কাইদো ভ্রমণ কেমন হলো?", ne: "राकिबजी, होक्काइदोको यात्रा कस्तो भयो?" },
-                        { speaker: "ラキブ", jp: "とてもたのしかったです。でも、とてもさむかったです。", en: "It was a lot of fun. But it was very cold.", bn: "খুব মজার ছিল। কিন্তু খুব ঠান্ডা ছিল।", ne: "धेरै रमाइलो भयो। तर धेरै जाडो थियो।" },
-                        { speaker: "田中", jp: "てんきはどうでしたか。", en: "How was the weather?", bn: "আবহাওয়া কেমন ছিল?", ne: "मौसम कस्तो थियो?" },
-                        { speaker: "ラキブ", jp: "いいてんきでした。ほっかいどうはとうきょうよりずっとさむいですね。", en: "The weather was good. Hokkaido is much colder than Tokyo.", bn: "আবহাওয়া ভালো ছিল। হোক্কাইদো টোকিওর চেয়ে অনেক ঠান্ডা।", ne: "मौसम राम्रो थियो। होक्काइदो टोकियोभन्दा धेरै जाडो छ।" },
-                        { speaker: "田中", jp: "ダッカととうきょうと、どちらがあついですか。", en: "Which is hotter, Dhaka or Tokyo?", bn: "ঢাকা আর টোকিওর মধ্যে কোনটা বেশি গরম?", ne: "ढाका र टोकियोमा कुन बढी गर्मी छ?" },
-                        { speaker: "ラキブ", jp: "ダッカのほうがあついです。", en: "Dhaka is hotter.", bn: "ঢাকা বেশি গরম।", ne: "ढाका बढी गर्मी छ।" },
-                        { speaker: "田中", jp: "バングラデシュのたべもので、なにがいちばんおいしいですか。", en: "What's the most delicious Bangladeshi food?", bn: "বাংলাদেশি খাবারের মধ্যে কোনটা সবচেয়ে মজার?", ne: "बंगलादेशी खानामा कुन सबैभन्दा मीठो छ?" },
-                        { speaker: "ラキブ", jp: "ビリヤニがいちばんおいしいです。", en: "Biryani is the most delicious.", bn: "বিরিয়ানি সবচেয়ে মজার।", ne: "बिरयानी सबैभन्दा मीठो छ।" },
-                        { speaker: "田中", jp: "ビリヤニはからいですか。", en: "Is biryani spicy?", bn: "বিরিয়ানি কি ঝাল?", ne: "बिरयानी पिरो हुन्छ?" },
-                        { speaker: "ラキブ", jp: "すこしからいです。でも、にほんのカレーよりおいしいですよ。", en: "A little. But it's tastier than Japanese curry!", bn: "একটু ঝাল। তবে জাপানি কারির চেয়ে মজার!", ne: "अलिकति पिरो। तर जापानी करीभन्दा मीठो छ!" }
+                        { speaker: "田中", jp: "ラキブさん、ほっかいどうの りょこうは どうでしたか。", en: "Rakib, how was your trip to Hokkaido?", bn: "রাকিব সান, হোক্কাইদো ভ্রমণ কেমন হলো?", ne: "राकिबजी, होक्काइदोको यात्रा कस्तो भयो?" },
+                        { speaker: "ラキブ", jp: "とても たのしかったです。でも、とても さむかったです。", en: "It was a lot of fun. But it was very cold.", bn: "খুব মজার ছিল। কিন্তু খুব ঠান্ডা ছিল।", ne: "धेरै रमाइलो भयो। तर धेरै जाडो थियो।" },
+                        { speaker: "田中", jp: "てんきは どうでしたか。", en: "How was the weather?", bn: "আবহাওয়া কেমন ছিল?", ne: "मौसम कस्तो थियो?" },
+                        { speaker: "ラキブ", jp: "いい てんきでした。ほっかいどうは とうきょうより ずっと さむいですね。", en: "The weather was good. Hokkaido is much colder than Tokyo.", bn: "আবহাওয়া ভালো ছিল। হোক্কাইদো টোকিওর চেয়ে অনেক ঠান্ডা।", ne: "मौसम राम्रो थियो। होक्काइदो टोकियोभन्दा धेरै जाडो छ।" },
+                        { speaker: "田中", jp: "ダッカと とうきょうと、どちらが あついですか。", en: "Which is hotter, Dhaka or Tokyo?", bn: "ঢাকা আর টোকিওর মধ্যে কোনটা বেশি গরম?", ne: "ढाका र टोकियोमा कुन बढी गर्मी छ?" },
+                        { speaker: "ラキブ", jp: "ダッカの ほうが あついです。", en: "Dhaka is hotter.", bn: "ঢাকা বেশি গরম।", ne: "ढाका बढी गर्मी छ।" },
+                        { speaker: "田中", jp: "バングラデシュの たべもので、なにが いちばん おいしいですか。", en: "What's the most delicious Bangladeshi food?", bn: "বাংলাদেশি খাবারের মধ্যে কোনটা সবচেয়ে মজার?", ne: "बंगलादेशी खानामा कुन सबैभन्दा मीठो छ?" },
+                        { speaker: "ラキブ", jp: "ビリヤニが いちばん おいしいです。", en: "Biryani is the most delicious.", bn: "বিরিয়ানি সবচেয়ে মজার।", ne: "बिरयानी सबैभन्दा मीठो छ।" },
+                        { speaker: "田中", jp: "ビリヤニは からいですか。", en: "Is biryani spicy?", bn: "বিরিয়ানি কি ঝাল?", ne: "बिरयानी पिरो हुन्छ?" },
+                        { speaker: "ラキブ", jp: "すこし からいです。でも、にほんの カレーより おいしいですよ。", en: "A little. But it's tastier than Japanese curry!", bn: "একটু ঝাল। তবে জাপানি কারির চেয়ে মজার!", ne: "अलिकति पिरो। तर जापानी करीभन्दा मीठो छ!" }
                     ]
                 }
             },
@@ -278,19 +280,19 @@ const conversationsData = {
                 id: "describing-people-things",
                 title: "I'm Hungry",
                 conversation: {
-                    title: "なにがたべたいですか",
+                    title: "なにが たべたいですか",
                     participants: ["田中", "ラキブ"],
                     lines: [
-                        { speaker: "田中", jp: "ラキブさん、ごかぞくはおげんきですか。", en: "Rakib, is your family well?", bn: "রাকিব সান, আপনার পরিবার ভালো আছে?", ne: "राकिबजी, तपाईंको परिवार सन्चै हुनुहुन्छ?" },
-                        { speaker: "ラキブ", jp: "はい、げんきです。あ、もういちじですね。", en: "Yes, they're fine. Oh, it's already one o'clock.", bn: "হ্যাঁ, সবাই ভালো। ওহ, একটা বেজে গেছে।", ne: "हो, सन्चै हुनुहुन्छ। ओहो, एक बजिसक्यो।" },
-                        { speaker: "田中", jp: "おなかがすきましたね。なにかたべませんか。", en: "I'm hungry. Shall we eat something?", bn: "খিদে পেয়েছে। কিছু খাবেন?", ne: "भोक लाग्यो। केही खाऔं?" },
-                        { speaker: "ラキブ", jp: "ええ。なにがたべたいですか。", en: "Sure. What do you want to eat?", bn: "হ্যাঁ। কী খেতে চান?", ne: "हुन्छ। के खान मन छ?" },
-                        { speaker: "田中", jp: "わたしはラーメンがたべたいです。ラキブさんは？", en: "I want ramen. And you?", bn: "আমি রামেন খেতে চাই। আপনি?", ne: "मलाई रामेन खान मन छ। तपाईंलाई?" },
-                        { speaker: "ラキブ", jp: "わたしはカレーがたべたいです。", en: "I want curry.", bn: "আমি কারি খেতে চাই।", ne: "मलाई करी खान मन छ।" },
-                        { speaker: "田中", jp: "じゃ、えきのちかくのインドりょうりのみせへたべにいきましょう。", en: "Then let's go and eat at the Indian place near the station.", bn: "তাহলে স্টেশনের কাছের ভারতীয় রেস্টুরেন্টে খেতে যাই।", ne: "ल, स्टेसन नजिकको भारतीय खाना पसलमा खान जाऔं।" },
-                        { speaker: "ラキブ", jp: "いいですね。それから、デパートへかいものにいきたいです。", en: "Good idea. After that I want to go shopping at the department store.", bn: "ভালো তো। তারপর ডিপার্টমেন্ট স্টোরে কেনাকাটা করতে যেতে চাই।", ne: "राम्रो। त्यसपछि डिपार्टमेन्ट स्टोरमा किनमेल गर्न जान मन छ।" },
-                        { speaker: "田中", jp: "なにがほしいですか。", en: "What do you want to buy?", bn: "কী চান?", ne: "के चाहिएको छ?" },
-                        { speaker: "ラキブ", jp: "あたらしいくつがほしいです。ふゆのくつです。", en: "I want new shoes. Winter shoes.", bn: "নতুন জুতা চাই। শীতের জুতা।", ne: "नयाँ जुत्ता चाहिएको छ। जाडोको जुत्ता।" }
+                        { speaker: "田中", jp: "ラキブさん、ごかぞくは おげんきですか。", en: "Rakib, is your family well?", bn: "রাকিব সান, আপনার পরিবার ভালো আছে?", ne: "राकिबजी, तपाईंको परिवार सन्चै हुनुहुन्छ?" },
+                        { speaker: "ラキブ", jp: "はい、げんきです。あ、もう いちじですね。", en: "Yes, they're fine. Oh, it's already one o'clock.", bn: "হ্যাঁ, সবাই ভালো। ওহ, একটা বেজে গেছে।", ne: "हो, सन्चै हुनुहुन्छ। ओहो, एक बजिसक्यो।" },
+                        { speaker: "田中", jp: "おなかが すきましたね。なにか たべませんか。", en: "I'm hungry. Shall we eat something?", bn: "খিদে পেয়েছে। কিছু খাবেন?", ne: "भोक लाग्यो। केही खाऔं?" },
+                        { speaker: "ラキブ", jp: "ええ。なにが たべたいですか。", en: "Sure. What do you want to eat?", bn: "হ্যাঁ। কী খেতে চান?", ne: "हुन्छ। के खान मन छ?" },
+                        { speaker: "田中", jp: "わたしは ラーメンが たべたいです。ラキブさんは？", en: "I want ramen. And you?", bn: "আমি রামেন খেতে চাই। আপনি?", ne: "मलाई रामेन खान मन छ। तपाईंलाई?" },
+                        { speaker: "ラキブ", jp: "わたしは カレーが たべたいです。", en: "I want curry.", bn: "আমি কারি খেতে চাই।", ne: "मलाई करी खान मन छ।" },
+                        { speaker: "田中", jp: "じゃ、えきの ちかくの インドりょうりの みせへ たべに いきましょう。", en: "Then let's go and eat at the Indian place near the station.", bn: "তাহলে স্টেশনের কাছের ভারতীয় রেস্টুরেন্টে খেতে যাই।", ne: "ल, स्टेसन नजिकको भारतीय खाना पसलमा खान जाऔं।" },
+                        { speaker: "ラキブ", jp: "いいですね。それから、デパートへ かいものに いきたいです。", en: "Good idea. After that I want to go shopping at the department store.", bn: "ভালো তো। তারপর ডিপার্টমেন্ট স্টোরে কেনাকাটা করতে যেতে চাই।", ne: "राम्रो। त्यसपछि डिपार्टमेन्ट स्टोरमा किनमेल गर्न जान मन छ।" },
+                        { speaker: "田中", jp: "なにが ほしいですか。", en: "What do you want to buy?", bn: "কী চান?", ne: "के चाहिएको छ?" },
+                        { speaker: "ラキブ", jp: "あたらしい くつが ほしいです。ふゆの くつです。", en: "I want new shoes. Winter shoes.", bn: "নতুন জুতা চাই। শীতের জুতা।", ne: "नयाँ जुत्ता चाहिएको छ। जाडोको जुत्ता।" }
                     ]
                 }
             },
@@ -298,19 +300,19 @@ const conversationsData = {
                 id: "weather-seasons-reasons",
                 title: "Help at the Ticket Machine",
                 conversation: {
-                    title: "ちょっとてつだってください",
+                    title: "ちょっと てつだって ください",
                     participants: ["ラキブ", "駅員"],
                     lines: [
-                        { speaker: "ラキブ", jp: "すみませんが、ちょっとてつだってください。", en: "Excuse me, could you help me a moment?", bn: "মাফ করবেন, একটু সাহায্য করবেন?", ne: "माफ गर्नुहोस्, अलिकति सहयोग गरिदिनुहोस्।" },
+                        { speaker: "ラキブ", jp: "すみませんが、ちょっと てつだって ください。", en: "Excuse me, could you help me a moment?", bn: "মাফ করবেন, একটু সাহায্য করবেন?", ne: "माफ गर्नुहोस्, अलिकति सहयोग गरिदिनुहोस्।" },
                         { speaker: "駅員", jp: "はい、なんですか。", en: "Yes, what is it?", bn: "জি, বলুন।", ne: "हजुर, के भयो?" },
-                        { speaker: "ラキブ", jp: "しんじゅくまでいきたいです。きっぷはいくらですか。", en: "I want to go to Shinjuku. How much is the ticket?", bn: "শিনজুকু যেতে চাই। টিকিটের দাম কত?", ne: "सिन्जुकु जान चाहन्छु। टिकट कति हो?" },
-                        { speaker: "駅員", jp: "にひゃくえんです。ここにおかねをいれてください。", en: "200 yen. Please put the money in here.", bn: "দুইশ ইয়েন। এখানে টাকা ঢোকান।", ne: "दुई सय येन। यहाँ पैसा हाल्नुहोस्।" },
-                        { speaker: "駅員", jp: "それから、このボタンをおしてください。", en: "Then press this button.", bn: "তারপর এই বোতামটা চাপুন।", ne: "त्यसपछि यो बटन थिच्नुहोस्।" },
-                        { speaker: "ラキブ", jp: "わかりました。…あ、きっぷがでました。", en: "I see. …Oh, the ticket came out.", bn: "বুঝেছি। …ওহ, টিকিট বেরিয়েছে।", ne: "बुझें। …ओहो, टिकट निस्कियो।" },
-                        { speaker: "駅員", jp: "でんしゃはさんばんせんです。いそいでください。", en: "The train is on platform 3. Please hurry.", bn: "ট্রেন তিন নম্বর প্ল্যাটফর্মে। তাড়াতাড়ি করুন।", ne: "रेल तीन नम्बर प्लेटफर्ममा छ। हतार गर्नुहोस्।" },
-                        { speaker: "ラキブ", jp: "あ、そとはあめがふっていますね。", en: "Oh, it's raining outside.", bn: "ওহ, বাইরে বৃষ্টি হচ্ছে।", ne: "ओहो, बाहिर पानी परिरहेको छ।" },
-                        { speaker: "駅員", jp: "かさをかしましょうか。", en: "Shall I lend you an umbrella?", bn: "ছাতা ধার দেব?", ne: "छाता दिऊँ?" },
-                        { speaker: "ラキブ", jp: "ありがとうございます。あしたかえします。", en: "Thank you. I'll return it tomorrow.", bn: "ধন্যবাদ। কাল ফেরত দেব।", ne: "धन्यवाद। भोलि फिर्ता गर्छु।" }
+                        { speaker: "ラキブ", jp: "しんじゅくまで いきたいです。きっぷは いくらですか。", en: "I want to go to Shinjuku. How much is the ticket?", bn: "শিনজুকু যেতে চাই। টিকিটের দাম কত?", ne: "सिन्जुकु जान चाहन्छु। टिकट कति हो?" },
+                        { speaker: "駅員", jp: "にひゃくえんです。ここに おかねを いれて ください。", en: "200 yen. Please put the money in here.", bn: "দুইশ ইয়েন। এখানে টাকা ঢোকান।", ne: "दुई सय येन। यहाँ पैसा हाल्नुहोस्।" },
+                        { speaker: "駅員", jp: "それから、この ボタンを おして ください。", en: "Then press this button.", bn: "তারপর এই বোতামটা চাপুন।", ne: "त्यसपछि यो बटन थिच्नुहोस्।" },
+                        { speaker: "ラキブ", jp: "わかりました。…あ、きっぷが でました。", en: "I see. …Oh, the ticket came out.", bn: "বুঝেছি। …ওহ, টিকিট বেরিয়েছে।", ne: "बुझें। …ओहो, टिकट निस्कियो।" },
+                        { speaker: "駅員", jp: "でんしゃは さんばんせんです。いそいで ください。", en: "The train is on platform 3. Please hurry.", bn: "ট্রেন তিন নম্বর প্ল্যাটফর্মে। তাড়াতাড়ি করুন।", ne: "रेल तीन नम्बर प्लेटफर्ममा छ। हतार गर्नुहोस्।" },
+                        { speaker: "ラキブ", jp: "あ、そとは あめが ふって いますね。", en: "Oh, it's raining outside.", bn: "ওহ, বাইরে বৃষ্টি হচ্ছে।", ne: "ओहो, बाहिर पानी परिरहेको छ।" },
+                        { speaker: "駅員", jp: "かさを かしましょうか。", en: "Shall I lend you an umbrella?", bn: "ছাতা ধার দেব?", ne: "छाता दिऊँ?" },
+                        { speaker: "ラキブ", jp: "ありがとう ございます。あした かえします。", en: "Thank you. I'll return it tomorrow.", bn: "ধন্যবাদ। কাল ফেরত দেব।", ne: "धन्यवाद। भोलि फिर्ता गर्छु।" }
                     ]
                 }
             },

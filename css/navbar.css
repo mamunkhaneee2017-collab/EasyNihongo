@@ -912,3 +912,33 @@ html:lang(bn) .lang-btn{
     text-align:center;
     vertical-align:middle;
 }
+
+/* Phones: the 120px logo image plus the 28px wordmark is wider than the
+   space left of the ☰ button, so the wordmark ran under the icon.
+   Shrink both and keep the toggle from being squeezed. */
+@media(max-width:480px){
+
+.logo img{
+    width:84px;
+    height:63px;
+}
+
+.logo-text{
+    font-size:21px;
+    white-space:nowrap;
+}
+
+.menu-toggle{
+    flex-shrink:0;
+    margin-left:8px;
+}
+
+}
+
+@media(max-width:360px){
+
+.logo-text{
+    font-size:18px;
+}
+
+}

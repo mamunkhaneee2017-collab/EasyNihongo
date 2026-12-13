@@ -24,6 +24,8 @@
     const FMT = typeof jlptFormat !== "undefined" ? jlptFormat : null;
     const MOCKS = typeof mockTestIndex !== "undefined" ? mockTestIndex : [];
     const { t, esc, LEVELS } = Q;
+    const chTitle = (s) => (window.chapterTitle ? window.chapterTitle(s) : s);
+    const dg = (n) => (window.localDigits ? window.localDigits(n) : n);
 
     const TYPES = ["vocabulary", "kanji", "grammar"];
     const PREFS_KEY = "enTestPagePrefs";
@@ -118,7 +120,7 @@
                     <p class="tp-label">${esc(t("tp.chapters"))} <small>${esc(selected.length ? t("tp.chaptersPicked", { n: selected.length }) : t("tp.allChapters"))}</small></p>
                     <div class="tp-chapter-box">
                         <button type="button" class="tp-chip ${selected.length ? "" : "active"}" data-ch="all">${esc(t("tp.allChapters"))}</button>
-                        ${chapters.map((c, i) => `<button type="button" class="tp-chip ${selected.includes(i + 1) ? "active" : ""}" data-ch="${i + 1}" title="${esc(c.title)}"><b>${i + 1}</b> ${esc(c.title)}</button>`).join("")}
+                        ${chapters.map((c, i) => `<button type="button" class="tp-chip ${selected.includes(i + 1) ? "active" : ""}" data-ch="${i + 1}" title="${esc(chTitle(c.title))}"><b>${dg(i + 1)}</b> ${esc(chTitle(c.title))}</button>`).join("")}
                     </div>` : `<p class="tp-hint"><i class="fa-solid fa-shuffle"></i> ${esc(t("tp.mixedHint"))}</p>`}
 
                     <p class="tp-label">${esc(t("tp.count"))}</p>
@@ -255,9 +257,9 @@
             const raw = Q.levelRaw ? Q.levelRaw(prefs.chType, prefs.chLevel) : null;
             const order = raw && typeof chapterOrder === "function" ? chapterOrder(raw) : flat.chapters.map((_, n) => n);
             rows = order.map((i, shown) => ({ c: flat.chapters[i], i, shown })).map(({ c, i, shown }) => ({
-                n: shown + 1, title: c.title, key: `chapter:${prefs.chType}:${prefs.chLevel}:${i + 1}`, count: c.itemCount,
+                n: shown + 1, title: chTitle(c.title), key: `chapter:${prefs.chType}:${prefs.chLevel}:${i + 1}`, count: c.itemCount,
                 href: `chapter.html?level=${prefs.chLevel}&type=${prefs.chType}&chapter=${i + 1}`,
-                open: () => Q.openChapterQuiz(prefs.chType, prefs.chLevel, i + 1, c.title, rerenderCurrent)
+                open: () => Q.openChapterQuiz(prefs.chType, prefs.chLevel, i + 1, chTitle(c.title), rerenderCurrent)
             }));
         }
         const passedCount = rows.filter((r) => Q.bestFor(r.key) >= Q.PASS_PERCENT).length;
@@ -275,7 +277,7 @@
                         const best = Q.bestFor(r.key);
                         const tries = Q.attemptsFor(r.key);
                         return `<li class="${best >= Q.PASS_PERCENT ? "passed" : ""}">
-                            <span class="tp-ch-num">${r.n}</span>
+                            <span class="tp-ch-num">${dg(r.n)}</span>
                             <div class="tp-ch-text">
                                 <a href="${r.href}">${esc(r.title)}</a>
                                 <small>${esc(t("tp.items", { n: r.count }))}${tries ? ` · ${esc(t("qz.setup.best", { best, tries }))}` : ""}</small>

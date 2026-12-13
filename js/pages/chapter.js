@@ -39,7 +39,14 @@
     const grid = document.getElementById("lessonItemsGrid");
     const backLink = document.getElementById("backToChaptersLink");
 
-    if (badge) badge.textContent = `${level.toUpperCase()} · ${label}`;
+    // "N5 · শব্দভাণ্ডার": the type name follows the site language (nav.* keys).
+    if (badge) {
+        badge.textContent = `${level.toUpperCase()} · `;
+        const typeSpan = document.createElement("span");
+        typeSpan.textContent = label;
+        if (["vocabulary", "grammar", "kanji"].includes(type)) typeSpan.dataset.i18n = "nav." + type;
+        badge.appendChild(typeSpan);
+    }
     if (backLink) backLink.href = `chapters.html?level=${level}&type=${type}`;
 
     if (!chapter) {
@@ -49,6 +56,9 @@
         document.getElementById("nextChapterBtn")?.setAttribute("hidden", "");
         return;
     }
+
+    // Chapter title in the site language (data/chapter-titles-i18n.js).
+    const localTitle = (lang) => (window.chapterTitle ? window.chapterTitle(chapter.title, lang) : chapter.title);
 
     // Chapter number shown as a pill beside the title ("Chapter 3",
     // "অধ্যায় ৩"…), following the site language (locales "chapter.numberLabel").
@@ -61,8 +71,8 @@
         const dict = window[lang.toUpperCase() + "_STRINGS"] || {};
         const template = dict["chapter.numberLabel"] || (window.EN_STRINGS || {})["chapter.numberLabel"] || "Chapter {n}";
         title.innerHTML = `<span class="chapter-num-pill"></span><span class="chapter-title-text"></span>`;
-        title.querySelector(".chapter-num-pill").textContent = template.split("{n}").join(shownPos + 1);
-        title.querySelector(".chapter-title-text").textContent = chapter.title;
+        title.querySelector(".chapter-num-pill").textContent = template.split("{n}").join(window.localDigits ? window.localDigits(shownPos + 1, lang) : shownPos + 1);
+        title.querySelector(".chapter-title-text").textContent = localTitle(lang);
     }
     paintTitle();
     document.addEventListener("i18n:change", paintTitle);
@@ -94,6 +104,15 @@
     const isLastPart = partNum === partCount;
     const partUrl = (n) => `chapter.html?level=${level}&type=${type}&chapter=${chapterNum}&part=${n}`;
 
+    // Remember the last lesson opened, for the homepage's "Continue where
+    // you left off" bar (js/continue-banner.js). Browser-only, so it also
+    // works for guests.
+    try {
+        localStorage.setItem("enLastLesson", JSON.stringify({
+            level, type, chapter: chapterNum, part: partNum, shown: shownPos + 1, title: chapter.title, at: Date.now()
+        }));
+    } catch (e) { /* storage blocked */ }
+
     // Registered before the painters below, so they see the new language.
     let uiLang = null;
     document.addEventListener("i18n:change", (e) => { uiLang = (e.detail && e.detail.lang) || uiLang; });
@@ -103,7 +122,7 @@
         if (!uiLang) { try { lang = localStorage.getItem("lang") || "en"; } catch (e) { /* storage blocked */ } }
         const dict = window[lang.toUpperCase() + "_STRINGS"] || {};
         let s = dict[key] || (window.EN_STRINGS || {})[key] || fallback;
-        Object.keys(vars || {}).forEach((k) => { s = s.split(`{${k}}`).join(vars[k]); });
+        Object.keys(vars || {}).forEach((k) => { s = s.split(`{${k}}`).join(window.localDigits ? window.localDigits(vars[k], lang) : vars[k]); });
         return s;
     }
 
@@ -114,9 +133,10 @@
         const paintParts = () => {
             const chips = Array.from({ length: partCount }, (_, i) => {
                 const n = i + 1;
+                const shownN = window.localDigits ? window.localDigits(n) : n;
                 return n === partNum
-                    ? `<span class="chapter-part-chip is-current" aria-current="page">${n}</span>`
-                    : `<a class="chapter-part-chip" href="${partUrl(n)}">${n}</a>`;
+                    ? `<span class="chapter-part-chip is-current" aria-current="page">${shownN}</span>`
+                    : `<a class="chapter-part-chip" href="${partUrl(n)}">${shownN}</a>`;
             }).join("");
             partsNav.setAttribute("aria-label", uiText("chapter.partsAria", "Parts of this chapter"));
             partsNav.innerHTML = `<span class="chapter-part-label">${uiText("chapter.partLabel", "Part {n} of {total}", { n: partNum, total: partCount })}</span>${chips}`;
@@ -148,7 +168,16 @@
             chips = items.slice(0, 15).map((it) => it.char);
         }
         const more = chips.length < n && type !== "grammar" ? " …" : "";
-        let html = `<h2 class="lesson-summary-title"><i class="fa-solid fa-list-check"></i> ${esc(uiText("chapter.summaryTitle", "In this lesson you will learn"))}</h2>
+        let html = `<h2 class="lesson-summary-title"><i class="fa-solid fa-list-check"></i> ${esc(uiText("chapter.summaryTitle", "In this lesson you will learn"))}</h2>`;
+        // Teacher-written can-do goals (data/lesson-goals.js), N5 only for now.
+        const goalSet = window.lessonGoals && window.lessonGoals[level] && window.lessonGoals[level][chapter.id];
+        if (goalSet) {
+            const goalLang = uiLang || (() => { try { return localStorage.getItem("lang") || "en"; } catch (e) { return "en"; } })();
+            const goals = goalSet[goalLang] || goalSet.en;
+            html += `<p class="lesson-goals-lead">${esc(uiText("chapter.goalsLead", "By the end of this lesson you can:"))}</p>
+            <ul class="lesson-goals">${goals.map((g) => `<li><i class="fa-solid fa-check"></i> ${esc(g)}</li>`).join("")}</ul>`;
+        }
+        html += `
             <p class="lesson-summary-lead">${esc(lead)}</p>
             <div class="lesson-summary-chips" lang="ja">${chips.map((c) => `<span class="lesson-summary-chip">${esc(c)}</span>`).join("")}${more}</div>`;
         if (partCount > 1) {
@@ -163,6 +192,14 @@
         }).filter(Boolean);
         if (links.length) {
             html += `<p class="lesson-summary-also">${esc(uiText("chapter.summaryAlso", "Same lesson:"))} ${links.join(" ")}</p>`;
+        }
+        // Lesson 1 is written in hiragana/katakana only: point a student who
+        // can't read kana yet to the kana lessons first.
+        if (level === "n5" && shownPos === 0) {
+            html += `<div class="kana-first-note"><i class="fa-solid fa-circle-info"></i>
+                <div><p>${esc(uiText("chapter.kanaFirst", "Lessons 1–14 are written in hiragana and katakana. Can't read them yet? Learn them first — it takes about a week."))}</p>
+                <a href="hiragana.html">${esc(uiText("nav.hiragana", "Hiragana"))} <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="katakana.html">${esc(uiText("nav.katakana", "Katakana"))} <i class="fa-solid fa-arrow-right"></i></a></div></div>`;
         }
         return html;
     }
@@ -423,7 +460,7 @@
                         </button>
                         ${renderItem(item)}
                         <div class="card-actions">
-                            <button class="learned-btn" data-index="${globalIndex}">
+                            <button class="learned-btn" data-index="${globalIndex}" title="Mark as Learned" data-i18n-title="learn.markLearned" data-i18n-aria="learn.markLearned">
                                 <i class="fa-regular fa-circle-check"></i> <span data-i18n="learn.markLearned">Mark as Learned</span>
                             </button>
                             <button class="audio-btn" data-speak="${escapeAttr(speakTextFor(item))}" title="Listen" data-i18n-title="learn.listen">
@@ -435,6 +472,15 @@
             .join("");
         if (type === "grammar") initPractice(grid);
         markReviewItems();
+
+        // Icon key for the phone list view, where the buttons show icons only
+        // (shown by CSS only while the grid is in .compact-list).
+        const legend = document.createElement("p");
+        legend.className = "card-legend";
+        legend.innerHTML = `<span><i class="fa-regular fa-circle-check"></i> <span data-i18n="learn.learned">Learned</span></span>
+            <span><i class="fa-solid fa-volume-high"></i> <span data-i18n="learn.listen">Listen</span></span>
+            <span><i class="fa-regular fa-star"></i> <span data-i18n="learn.favorite">Favorite</span></span>`;
+        grid.insertAdjacentElement("beforebegin", legend);
     }
 
     // ?item=<flat index> (from the grammar contents page or a kanji's
@@ -576,14 +622,18 @@
 
         if (!convChapter && !storyChapter) return;
 
+        // Kana-only lessons are written with spaces between phrases; wrap
+        // those lines only at spaces / sentence ends (.jp-spaced).
+        const convSpaced = !!convChapter && convChapter.conversation.lines.some((l) => l.jp.includes(" "));
         const conversationHtml = convChapter ? `
             <div class="conversation-block">
                 <h3 class="conversation-title">${convChapter.conversation.title}</h3>
+                ${listenBar(true)}
                 <div class="conversation-lines">
                     ${convChapter.conversation.lines.map((line) => `
-                        <div class="conversation-line">
-                            <span class="conversation-speaker">${line.speaker}</span>
-                            <p class="conversation-jp">${line.jp}</p>
+                        <div class="conversation-line listen-unit" data-say="${escapeAttr(line.jp)}">
+                            <span class="conversation-speaker">${line.speaker} ${lineAudioBtn()}</span>
+                            <p class="conversation-jp${convSpaced ? " jp-spaced" : ""}">${line.jp}</p>
                             ${line.reading ? `<p class="conversation-reading">${line.reading}</p>` : ""}
                             <p class="conversation-translation" data-i18n-en="${escapeAttr(line.en)}" data-i18n-bn="${escapeAttr(line.bn)}" data-i18n-ne="${escapeAttr(line.ne || line.en)}">${line.en}</p>
                         </div>`).join("")}
@@ -593,19 +643,108 @@
         const storiesHtml = storyChapter ? storyChapter.stories.map((story) => `
             <div class="story-block">
                 <h3 class="story-title">${story.title}</h3>
+                ${listenBar(false)}
                 ${story.paragraphs.map((p) => `
-                    <div class="story-paragraph">
-                        <p class="story-jp">${p.jp}</p>
+                    <div class="story-paragraph listen-unit" data-say="${escapeAttr(p.jp)}">
+                        ${lineAudioBtn()}
+                        <p class="story-jp${story.paragraphs.some((x) => x.jp.includes(" ")) ? " jp-spaced" : ""}">${p.jp}</p>
                         ${p.reading ? `<p class="story-reading">${p.reading}</p>` : ""}
                         <p class="story-translation" data-i18n-en="${escapeAttr(p.en)}" data-i18n-bn="${escapeAttr(p.bn)}" data-i18n-ne="${escapeAttr(p.ne || p.en)}">${p.en}</p>
                     </div>`).join("")}
             </div>`).join("") : "";
 
         section.innerHTML = `
-            <h2 class="section-title">Conversation &amp; Short Stories</h2>
+            <h2 class="section-title" data-i18n="chapter.convStoriesTitle">${uiText("chapter.convStoriesTitle", "Conversation &amp; Short Stories")}</h2>
             ${conversationHtml}
             ${storiesHtml}`;
         section.hidden = false;
+        initListening(section);
+    }
+
+    /* ---------------- LISTEN / SHADOWING (conversation & stories) ----------------
+       "Listen to all" reads every line in turn and highlights it. "Shadowing"
+       does the same but pauses after each line for about as long as the line
+       took, so the student can say it aloud (a speaking drill). Each line also
+       has its own small speaker button. Uses js/speech.js. */
+
+    function listenBar(withShadow) {
+        if (!window.EasyNihongoSpeech || !window.EasyNihongoSpeech.isSupported()) return "";
+        return `<div class="listen-bar">
+            <button type="button" class="listen-btn" data-mode="play"><i class="fa-solid fa-play"></i> <span data-i18n="listen.playAll">${uiText("listen.playAll", "Listen to all")}</span></button>
+            ${withShadow ? `<button type="button" class="listen-btn" data-mode="shadow"><i class="fa-solid fa-microphone"></i> <span data-i18n="listen.shadow">${uiText("listen.shadow", "Shadowing")}</span></button>` : ""}
+            <button type="button" class="listen-stop" hidden><i class="fa-solid fa-stop"></i> <span data-i18n="listen.stop">${uiText("listen.stop", "Stop")}</span></button>
+            <p class="listen-hint" hidden data-i18n="listen.shadowHint">${uiText("listen.shadowHint", "After each line, say it aloud in the pause — copy the speed and the tone.")}</p>
+        </div>`;
+    }
+
+    function lineAudioBtn() {
+        if (!window.EasyNihongoSpeech || !window.EasyNihongoSpeech.isSupported()) return "";
+        return `<button type="button" class="line-audio-btn" title="Listen" data-i18n-title="learn.listen" data-i18n-aria="learn.listen"><i class="fa-solid fa-volume-high"></i></button>`;
+    }
+
+    function initListening(section) {
+        const speech = window.EasyNihongoSpeech;
+        if (!speech || !speech.isSupported()) return;
+        let run = 0;            // bumped on every start/stop, so old callbacks give up
+        let activeBar = null;
+        const sayText = (unit) => (unit.dataset.say || "").replace(/ /g, "");
+
+        function clearState() {
+            section.querySelectorAll(".listen-unit.is-speaking").forEach((u) => u.classList.remove("is-speaking"));
+            if (activeBar) {
+                activeBar.querySelectorAll(".listen-btn").forEach((b) => { b.hidden = false; });
+                activeBar.querySelector(".listen-stop").hidden = true;
+                activeBar.querySelector(".listen-hint").hidden = true;
+            }
+            activeBar = null;
+        }
+
+        function stopAll() {
+            run++;
+            speech.stop();
+            clearState();
+        }
+
+        function playUnits(units, mode, bar) {
+            stopAll();
+            const myRun = run;
+            activeBar = bar;
+            bar.querySelectorAll(".listen-btn").forEach((b) => { b.hidden = true; });
+            bar.querySelector(".listen-stop").hidden = false;
+            bar.querySelector(".listen-hint").hidden = mode !== "shadow";
+            let i = 0;
+            const next = () => {
+                if (myRun !== run) return;
+                section.querySelectorAll(".listen-unit.is-speaking").forEach((u) => u.classList.remove("is-speaking"));
+                if (i >= units.length) { clearState(); return; }
+                const unit = units[i++];
+                unit.classList.add("is-speaking");
+                unit.scrollIntoView({ block: "nearest", behavior: "smooth" });
+                const started = Date.now();
+                speech.speak(sayText(unit), {
+                    onEnd: () => {
+                        if (myRun !== run) return;
+                        const took = Date.now() - started;
+                        const gap = mode === "shadow" ? Math.max(1500, Math.round(took * 1.2) + 500) : 500;
+                        setTimeout(next, gap);
+                    }
+                });
+            };
+            next();
+        }
+
+        section.querySelectorAll(".listen-bar").forEach((bar) => {
+            const block = bar.closest(".conversation-block, .story-block");
+            const units = Array.from(block.querySelectorAll(".listen-unit"));
+            bar.querySelectorAll(".listen-btn").forEach((b) => b.addEventListener("click", () => playUnits(units, b.dataset.mode, bar)));
+            bar.querySelector(".listen-stop").addEventListener("click", stopAll);
+        });
+
+        section.querySelectorAll(".line-audio-btn").forEach((b) => b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            stopAll();
+            speech.speak(sayText(b.closest(".listen-unit")));
+        }));
     }
 
     renderConversationAndStories();
@@ -627,11 +766,26 @@
         }
     }
 
+    // "Complete chapter" box (painted further down, once progress loads).
+    const completedSet = new Set();
+    let signedIn = null;
+    let completeBox = null;
+    if (isLastPart && chapter.itemCount > 0) {
+        const quizSection = document.getElementById("chapterQuizSection");
+        if (quizSection) {
+            completeBox = document.createElement("div");
+            completeBox.className = "chapter-complete-box";
+            completeBox.hidden = true;
+            quizSection.insertAdjacentElement("afterend", completeBox);
+        }
+    }
+
     if (isLastPart && window.EasyNihongoQuiz && chapter.itemCount > 0) {
         const quiz = window.EasyNihongoQuiz;
         const repaint = quiz.renderCta(document.getElementById("chapterQuizSection"), {
             key: `chapter:${type}:${level}:${chapterNum}`,
-            onStart: () => quiz.openChapterQuiz(type, level, chapterNum, chapter.title, () => repaint && repaint())
+            // After the quiz closes, the complete box may unlock.
+            onStart: () => quiz.openChapterQuiz(type, level, chapterNum, localTitle(), () => { if (repaint) repaint(); paintComplete(); })
         });
     }
 
@@ -677,6 +831,11 @@
         const text = window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key) : (learned ? "Learned" : "Mark as Learned");
         button.innerHTML = `<i class="${learned ? "fa-solid" : "fa-regular"} fa-circle-check"></i> <span data-i18n="${key}"></span>`;
         button.querySelector("span").textContent = text;
+        // The phone list view hides the label, so the tooltip/aria keep the meaning.
+        button.title = text;
+        button.setAttribute("aria-label", text);
+        button.dataset.i18nTitle = key;
+        button.dataset.i18nAria = key;
     }
 
     document.querySelectorAll(".learned-btn").forEach((button) => {
@@ -691,6 +850,9 @@
                     if (!res.ok) throw Object.assign(new Error("request failed"), { status: res.status });
                     const data = await res.json();
                     setLearnedButtonState(button, data.completed);
+                    const idx = Number(button.dataset.index);
+                    if (data.completed) completedSet.add(idx); else completedSet.delete(idx);
+                    paintComplete();
                 })
                 .catch((err) => {
                     window.EasyNihongoSaveFailed ? window.EasyNihongoSaveFailed(err, "learn.loginLearned") : alert(err.message);
@@ -715,15 +877,85 @@
     }
 
     fetch(`/api/progress/completed?contentType=${type}&level=${level}`, { credentials: "same-origin" })
-        .then((res) => { if (res.status === 401) showGuestHint(); return res.ok ? res.json() : null; })
+        .then((res) => {
+            if (res.status === 401) { showGuestHint(); signedIn = false; paintComplete(); }
+            return res.ok ? res.json() : null;
+        })
         .then((data) => {
             if (!data) return;
+            signedIn = true;
             data.itemIndexes.forEach((index) => {
+                completedSet.add(index);
                 const button = document.querySelector(`.learned-btn[data-index="${index}"]`);
                 if (button) setLearnedButtonState(button, true);
             });
+            paintComplete();
         })
         .catch(() => {});
+
+    /* ---------------- COMPLETE THE WHOLE CHAPTER ----------------
+       On the last part, under the quiz: one button marks every item of the
+       chapter as learned (POST /api/progress/complete-chapter). It unlocks
+       only after the student scores PASS_PERCENT (80%) or more on this
+       chapter's quiz, so "complete" means the chapter was really learned.
+       Guests see a line asking them to log in. */
+
+    function paintComplete() {
+        const box = completeBox;
+        if (!box || signedIn === null) return;
+        const Q = window.EasyNihongoQuiz;
+        const pass = Q ? Q.PASS_PERCENT : 80;
+        const best = Q ? Q.bestFor(`chapter:${type}:${level}:${chapterNum}`) : -1;
+        let done = 0;
+        for (let i = chapter.startIndex; i <= chapter.endIndex; i++) if (completedSet.has(i)) done++;
+        const allDone = done === chapter.itemCount;
+        const n = (v) => (window.localDigits ? window.localDigits(v) : v);
+        let body;
+        if (!signedIn) {
+            body = `<p>${uiText("complete.guest", "Log in to mark this chapter as complete and save your progress.")}</p>
+                <a class="btn btn-primary complete-btn" href="login.html?redirect=${encodeURIComponent(location.pathname.split("/").pop() + location.search)}"><i class="fa-solid fa-right-to-bracket"></i> ${uiText("nav.login", "Log in")}</a>`;
+        } else if (allDone) {
+            body = `<p class="complete-done"><i class="fa-solid fa-circle-check"></i> ${uiText("complete.done", "Chapter complete — every item is marked as learned.")}</p>`;
+        } else if (best >= pass) {
+            body = `<p>${uiText("complete.ready", "You passed the quiz ({best}%). Mark all {total} items of this chapter as learned?", { best: n(best), total: n(chapter.itemCount), unit: type === "vocabulary" ? uiText("lv.words", "words").toLowerCase() : type === "kanji" ? uiText("lv.kanji", "kanji") : uiText("grammarPage.stat.points", "grammar points").toLowerCase() })}</p>
+                <button type="button" class="btn btn-primary complete-btn"><i class="fa-solid fa-flag-checkered"></i> ${uiText("complete.button", "Complete chapter")}</button>`;
+        } else {
+            body = `<p>${uiText("complete.locked", "Score {pass}% or more on the chapter quiz above to complete this chapter.", { pass: n(pass) })}${best >= 0 ? " " + uiText("complete.best", "Your best: {best}%.", { best: n(best) }) : ""}</p>
+                <button type="button" class="btn complete-btn" disabled><i class="fa-solid fa-lock"></i> ${uiText("complete.button", "Complete chapter")}</button>`;
+        }
+        box.className = "chapter-complete-box" + (allDone && signedIn ? " is-done" : "");
+        box.innerHTML = `<div class="chapter-complete-icon"><i class="fa-solid ${allDone && signedIn ? "fa-trophy" : "fa-flag-checkered"}"></i></div>
+            <div class="chapter-complete-text"><h3>${allDone && signedIn ? uiText("complete.doneTitle", "Well done!") : uiText("complete.title", "Finish this chapter")}</h3>${body}</div>`;
+        box.hidden = false;
+        const btn = box.querySelector("button.complete-btn:not([disabled])");
+        if (btn) btn.addEventListener("click", completeChapter);
+    }
+
+    function completeChapter() {
+        const btn = completeBox.querySelector("button.complete-btn");
+        if (btn) btn.disabled = true;
+        fetch("/api/progress/complete-chapter", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ contentType: type, level, chapter: chapterNum })
+        })
+            .then(async (res) => {
+                if (!res.ok) throw Object.assign(new Error("request failed"), { status: res.status });
+                for (let i = chapter.startIndex; i <= chapter.endIndex; i++) {
+                    completedSet.add(i);
+                    const b = document.querySelector(`.learned-btn[data-index="${i}"]`);
+                    if (b) setLearnedButtonState(b, true);
+                }
+                paintComplete();
+            })
+            .catch((err) => {
+                if (btn) btn.disabled = false;
+                window.EasyNihongoSaveFailed ? window.EasyNihongoSaveFailed(err, "learn.loginLearned") : alert(err.message);
+            });
+    }
+
+    if (completeBox) document.addEventListener("i18n:change", paintComplete);
 
     /* ---------------- CONTENT LANGUAGE ---------------- */
 

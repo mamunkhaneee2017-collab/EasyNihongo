@@ -74,6 +74,13 @@
 
     /* ---------------- boot ---------------- */
 
+    // Opened without a test (a bare link, bookmark or menu): go straight to
+    // the list of mock tests instead of showing "not found".
+    if (!testId) {
+        window.location.replace("quiz.html#mock");
+        return;
+    }
+
     if (!meta || !/^n[1-5]-\d+$/.test(testId) || !FMT) {
         root.innerHTML = `<div class="mk-card mk-center"><h2>${esc(t("mk.notFound"))}</h2>
             <a class="btn btn-primary" href="quiz.html#mock">${esc(t("mk.backToTests"))}</a></div>`;
@@ -88,7 +95,8 @@
         init();
     };
     script.onerror = () => {
-        root.innerHTML = `<div class="mk-card mk-center"><h2>${esc(t("mk.notFound"))}</h2></div>`;
+        root.innerHTML = `<div class="mk-card mk-center"><h2>${esc(t("mk.notFound"))}</h2>
+            <a class="btn btn-primary" href="quiz.html#mock">${esc(t("mk.backToTests"))}</a></div>`;
     };
     document.body.appendChild(script);
 

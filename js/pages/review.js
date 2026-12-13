@@ -46,7 +46,7 @@
         let s = dict[key];
         if (s === undefined) s = (window.EN_STRINGS || {})[key];
         if (s === undefined) s = key;
-        if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+        if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? (window.localDigits ? window.localDigits(vars[k], uiLang) : vars[k]) : m));
         return s;
     }
 

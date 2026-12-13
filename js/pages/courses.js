@@ -183,7 +183,7 @@ function applyRealProgress(dashboard){
 
     const t = (key, vars) => (window.EasyNihongoI18n ? window.EasyNihongoI18n.t(key, vars) : key);
     const typeName = ["grammar", "kanji", "vocabulary"].includes(next.type) ? t("nav." + next.type) : next.label;
-    title.textContent = `JLPT ${next.level.toUpperCase()} — ${typeName} ${t("dashboard.chapterN", { n: next.shownNumber || next.chapterNumber })}: ${next.title}`;
+    title.textContent = `JLPT ${next.level.toUpperCase()} — ${typeName} ${t("dashboard.chapterN", { n: next.shownNumber || next.chapterNumber })}: ${window.chapterTitle ? window.chapterTitle(next.title) : next.title}`;
     barFill.dataset.progress = String(percent);
     barFill.style.width = `${percent}%`;
     percentCounter.dataset.target = String(percent);

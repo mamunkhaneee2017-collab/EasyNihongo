@@ -26,13 +26,19 @@
         return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
     }
 
+    // Bangla / Nepali digits in those languages (js/i18n.js localDigits).
+    const fmt = (n) => {
+        const s = n.toLocaleString("en-US");
+        return window.localDigits ? window.localDigits(s) : s;
+    };
+
     function countUp(el, target) {
         const from = shown.has(el) ? shown.get(el) : 0;
         shown.set(el, target);
-        if (from === target) { el.textContent = target.toLocaleString(); return; }
+        if (from === target) { el.textContent = fmt(target); return; }
 
         const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduce) { el.textContent = target.toLocaleString(); return; }
+        if (reduce) { el.textContent = fmt(target); return; }
 
         const duration = 900;
         const start = performance.now();
@@ -40,7 +46,7 @@
             if (shown.get(el) !== target) return; // a newer value took over
             const t = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - t, 3);
-            el.textContent = Math.round(from + (target - from) * eased).toLocaleString();
+            el.textContent = fmt(Math.round(from + (target - from) * eased));
             if (t < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -58,6 +64,13 @@
         { students: 0, quizzesTaken: 0, studyHours: 0, totalVisits: 0 },
         window.SITE_CONTENT_STATS || {}
     ));
+
+    // Repaint in the new digits when the language changes.
+    document.addEventListener("i18n:change", () => {
+        document.querySelectorAll("[data-stat]").forEach((el) => {
+            if (shown.has(el)) el.textContent = fmt(shown.get(el));
+        });
+    });
 
     // Step 2 — live values from the server, when reachable.
     fetch(API, { headers: { Accept: "application/json" } })
